@@ -47,6 +47,8 @@ paper-jobs/
 | `models/forward_nsml.bestmodel.pickle` | Fig 5 canonical forward | `sledonei-overection-hishericabi` (SMLN_1), lowest mean grid_nRMSE (1.645) on `validated_designs` among regression-only SMLN models |
 | `models/forward_ns.bestmodel.pickle`   | Fig 4.a, Fig 4.b | `andancelerot-nontologicallyop-electionma` (SN_1) |
 | `models/forward_nsm.bestmodel.pickle`  | Fig 4.e | `horousedthesec-overactat-whitectlyana` (SMN_1) |
+| `models/forward_nsmlclbl.bestmodel.pickle` | Fig 4.f.1 (right bandpass) | `werediscussionali-…` (v3b_classweight SMLcLblN) |
+| `models/forward_nsmlclbr.bestmodel.pickle` | Fig 4.f.2 (left bandpass)  | `betractednessma-…` (v3b_classweight SMLcLbrN) |
 | `models/designer.pickle`               | Fig 6 designer (I, T) | `tubatre-duodendrill-towellect` |
 
 All are regression-only (MSE loss) models trained on subsets of the
@@ -82,8 +84,13 @@ biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_ns.yaml \
 biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsm.yaml \
   ++dataset_file=data/basic_sets/cascade.yaml
 
-# Fig 4.f (bandpass L/R) — NSMLcLbl / NSMLcLbr models
-# NOT YET SHIPPED — models need to be identified. See open question below.
+# Fig 4.f.1 (right bandpass generalization) — NSMLcLbl model
+biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbl.yaml \
+  ++dataset_file=data/basic_sets/<right_bandpass_set>.yaml
+
+# Fig 4.f.2 (left bandpass generalization) — NSMLcLbr model
+biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbr.yaml \
+  ++dataset_file=data/basic_sets/<left_bandpass_set>.yaml
 ```
 
 ### Fig 5 — canonical forward-model evaluation
@@ -157,17 +164,18 @@ Entry points:
 | `plot/scaffold_circuitplot.yaml` | Circuit diagrams for every recipe |
 | `plot/validation/quantile_coverage.yaml` | CRPS / coverage / KS (distribution models only — not paper-canonical) |
 
-## Open questions (will be resolved before publication)
+## Open questions
 
-1. **Fig 4.f (bandpass) models**: two additional regression models
-   (`NSMLcLbl` and `NSMLcLbr`) produce the Fig 4.f.1/f.2 predictions.
-   These don't currently have corresponding directories under
-   `biocomp-jobs/analysis/generalization/models/` and aren't shipped here.
-   The letter codes imply SMLN-style training with the `multi_layer`
-   class restricted to cascade + left/right bandpass respectively.
-2. **M designer model** (`nondentalissa-blackeredisplan-consiblenessoriza`):
-   pickle is currently missing. The `design/mit_m.yaml` job falls back
-   to the generic `designer.pickle`.
+1. **M designer model** (`nondentalissa-blackeredisplan-consiblenessoriza`):
+   pickle is not on any reachable filesystem (checked local dropbox and roy).
+   The `design/mit_m.yaml` job falls back to the generic `designer.pickle`;
+   rerunning will produce a new M design that differs numerically from
+   `dishippinni-aboutthemanatorse`. The published M run's artifacts are
+   preserved under `design/selected_runs/mit_m/`.
+2. **Improved NSML candidate** (`mysentist-milliferoupi-servandri`, mean
+   grid_nRMSE 1.575 vs shipped `sledonei` at 1.645): eval stats.json
+   exists on roy under `…/generalization_v3/eval_all/mysentist-…/stats.json`
+   but the best-model pickle was not retained.
 
 ## Provenance
 

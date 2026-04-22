@@ -1,0 +1,3 @@
+# Paper Fig 4.f.2 — left-bandpass prediction model (NSMLcLbr = SMLcLbrN).
+# Trained on cascade + right-bandpass; generalizes to left-bandpass.
+model_path: "${DIR}/../../models/forward_nsmlclbr.bestmodel.pickle"
