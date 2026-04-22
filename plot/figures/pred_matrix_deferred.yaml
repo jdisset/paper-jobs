@@ -1,0 +1,56 @@
+# Deferred matrix prediction template for use inside PlotLogger.
+# Runtime context (injected by PlotLogger): best_model, save_dir, step.
+# Caller must set: ern_name. Optional: trained_annotation, grid_resolution.
+!set_default ern_name: Pgu
+!set_default trained_annotation: ${[]}
+!set_default grid_resolution: 32
+
+!define xp_lookup: "${{ 'pgu': '.*MatrixPgu', 'case': '2023-02-16_Matrix', 'csy4': '.*MatrixCsy4' }}"
+!define xp_pattern: "${xp_lookup.get(ern_name.lower(), '.*Matrix' + ern_name)}"
+!define matrix_output_dir: "${str(save_dir) + '/matrix_eval' if save_dir else 'matrix_eval'}"
+
+!noconstruct dbdata: !DBSource &data
+  content:
+    - experiment_name: !iRegex ${xp_pattern}
+      calibration_name: !iRegex ".*[Ff][Ii][Nn][Aa][Ll].*"
+
+!define full_matrix_plot_data: ${bundle_uorf_data(construct(&data).get_data())[0]}
+
+!noconstruct _pred: !NetworkPrediction &pred
+  input_order: [[1, 0]]
+  predict_at: ${[d.x for d in full_matrix_plot_data]}
+  ground_truth: ${[d.y for d in full_matrix_plot_data]}
+  per_prediction_info: ${[d.metadata for d in full_matrix_plot_data]}
+  enable_gridstats: true
+  device: cpu
+  network_model:
+    network: ${[d.metadata['built_network'] for d in full_matrix_plot_data]}
+    model: ${best_model}
+
+!define D: ${construct(&pred).get_data()}
+
+nworkers: 1
+parallel_mode: none
+device: cpu
+
+figures:
+  - !UORFMatrixFigure
+    figure_spec:
+      title: "${ern_name} matrix prediction (step ${step})"
+      output_file: "${ern_name}_matrix_prediction.pdf"
+      output_dir: ${matrix_output_dir}
+      title_kwargs:
+        fontsize: 25
+        y: 1.01
+    plot_data: ${D}
+    annotate: ${trained_annotation}
+    show_individual_rmse: true
+    show_overall_rmse: true
+    plot_config:
+      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+    grid_plotconfigs:
+      - plot_config:
+          callstack_params:
+            smooth_2d_params:
+              knn_grid_params:
+                grid_resolution: ${grid_resolution}

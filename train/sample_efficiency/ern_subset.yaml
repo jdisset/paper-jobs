@@ -1,0 +1,16 @@
+# Parameterized composite dataset: L1 uORFs + a variable uORF subset from one ERN matrix.
+# Takes ern_experiment to select ERN type (e.g. 2023-11-26_MatrixPgu).
+!set_default uorf_subset: [[0, 0]]
+!set_default primary_set: "11_L1_uORFs"
+!set_default ern_experiment: "2023-11-26_MatrixPgu"
+
+<<: !NetworkSetUnion
+  name: ern_sample_efficiency
+  sets:
+    - !include file:$DIR/../all_architectures/basic_sets/${primary_set}.yaml
+    - !UorfFilter
+      uorf_values: ${uorf_subset}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: ${ern_experiment}
+            calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*

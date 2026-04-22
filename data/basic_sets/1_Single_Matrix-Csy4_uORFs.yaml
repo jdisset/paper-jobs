@@ -1,0 +1,40 @@
+!set_default dataweight_1_Single_Matrix_Csy4_uORFs: 0.0136
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_1_Single_Matrix_Csy4_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix-Csy4_uORFs
+      weight: ${dataweight_1_Single_Matrix_Csy4_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*wCsy4\)\+\(Csy4R.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*xCsy4\)\+\(Csy4R.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R1.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R2.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R3.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R5.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R6.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_name: !iRegex .*\(Csy4\)\+\(Csy4R8.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

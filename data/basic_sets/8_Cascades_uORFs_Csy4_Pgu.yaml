@@ -1,0 +1,17 @@
+!set_default dataweight_8_Cascades_uORFs_Csy4_Pgu: 0.0191
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_8_Cascades_uORFs_Csy4_Pgu > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 8_Cascades_uORFs_Csy4_Pgu
+      weight: ${dataweight_8_Cascades_uORFs_Csy4_Pgu}
+      source_set: !NetworkSet
+        content:
+          #all csy4 -> pgu
+          - experiment_name: 2023-10-10_Cascades_CCv4_2
+            recipe_name: !iRegex .*Csy4R_Pgu.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

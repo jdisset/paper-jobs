@@ -1,0 +1,14 @@
+!NetworkSetUnion
+name: vs_2_high_pass
+sets:
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Csy4.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Csy4-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+
+
+
+
+

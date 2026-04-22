@@ -1,0 +1,16 @@
+!set_default dataweight_1_Single_Matrix_Pgu_no_uORFs: 0.0312
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_1_Single_Matrix_Pgu_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix-Pgu_no-uORFs
+      weight: ${dataweight_1_Single_Matrix_Pgu_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-11-26_MatrixPgu
+            recipe_name: !iRegex .*\(Pgu\)\+\(PguR_Y\+B\).*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

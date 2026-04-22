@@ -1,0 +1,17 @@
+!set_default dataweight_8_Cascades_no_uORFs_Pgu_Csy4: 0.314
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_8_Cascades_no_uORFs_Pgu_Csy4 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 8_Cascades_no_uORFs_Pgu_Csy4
+      weight: ${dataweight_8_Cascades_no_uORFs_Pgu_Csy4}
+      source_set: !NetworkSet
+        content:
+          #all pgu -> csy4
+          - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+            recipe_name: !iRegex .*CascadePguCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

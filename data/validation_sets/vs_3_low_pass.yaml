@@ -1,0 +1,14 @@
+!NetworkSetUnion
+name: vs_3_low_pass
+sets:
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Pgu.yaml
+
+
+
+
+

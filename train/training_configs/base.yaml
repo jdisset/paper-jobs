@@ -1,0 +1,470 @@
+# ---- quick access variables -----
+# -- general training run settings --
+!set_default epochs: 1
+!set_default batches_per_step: 8 # notion of "step" is mostly used for logging, it's how many batches jax.scan over at once
+!set_default streaming_batches: false # whether to stream batches from disk (vs. load all into memory)
+
+!set_default nbatches: 2048 # number of batches in one epoch
+!set_default nreplicates: 1
+!set_default seed: null
+!set_default batch_size: 48
+
+# -- learning rate (on a cosine decay schedule):
+!set_default initial_learning_rate: 1e-4
+!set_default peak_learning_rate: 0.01
+!set_default final_learning_rate: 1e-5
+!set_default lr_sched_warmup_steps: 0.1
+!set_default lr_sched_end_steps: 0.9
+!set_default weight_decay: 0.003
+!set_default grad_clip_norm: 2.0
+!set_default lookahead_sync_period: 5 # how many batches to wait before updating the slow weights
+!set_default lookahead_step_size: 0.5 # how much to update the slow weights at each sync
+
+# -- network architectures:
+# initialization & activation:
+!set_default bias_offset: 0.0
+!set_default out_activation: none
+!set_default inner_activation: gelu
+!set_default initializer: xavier_normal
+
+# depth is the number of layers including the output layer (i.e. the number of hidden layers + 1)
+# transcription & translation nodes:
+!set_default transform_w: 48
+!set_default transform_d: 2
+!set_default transform_inner_w: 16
+!set_default transform_inner_d: 2
+!set_default transform_inner_outsize: 8
+!set_default rate_dim: 1
+!set_default affinity_dim: 1
+
+# ERN node:
+!set_default ern_w: 48
+!set_default ern_d: 2
+!set_default enable_layer_info: true # use the layer depth as an input to the ERN nodes
+
+# source (i.e. plasmid):
+!set_default source_w: 32
+!set_default source_d: 2
+
+# output (prt to fluo):
+!set_default output_w: 24
+!set_default output_d: 2
+
+
+# -- loss terms:
+!set_default negative_grad_penalty: 0.0 # penalize negative dy/dx gradients (favor monotonicity)
+
+# variable batch size: 0 = empty batch, 1 = full batch size
+!set_default start_batch_ratio: 0.5 # how much of the batch to use at the start of training
+!set_default end_batch_ratio: 1.0 # how much of the full batch size to use at the end of training
+!set_default batch_ratio_transition_steps: 0.4
+
+# variable sorting mse weight: 0 = full mse, 1 = full sorting
+!set_default start_sorting_mse_weight: 0.0 # how much of the sorting loss to use at the start of training
+!set_default end_sorting_mse_weight: 0.0 # how much of the sorting loss to use at the end of training
+!set_default sorting_mse_weight_transition_steps: 0.5
+
+# variable z-sorted mse weight: 0 = no z-order objective, 1 = full z-order objective
+!set_default start_z_sorting_mse_weight: 0.0
+!set_default end_z_sorting_mse_weight: 0.0
+!set_default z_sorting_mse_weight_transition_steps: 0.5
+
+# variable pinball weight: 0 = no pinball, 1 = full pinball target
+!set_default start_pinball_weight: 0.0
+!set_default end_pinball_weight: 0.0
+!set_default pinball_weight_transition_steps: 0.5
+!set_default pinball_use_z_order: false
+!set_default pinball_use_z_tau: false
+!set_default pinball_rank_clip_low: 0.0
+!set_default pinball_rank_clip_high: 1.0
+
+# variable CDF-calibration weight: 0 = off, 1 = pure CDF-calibration target
+!set_default start_cdf_calibration_weight: 0.0
+!set_default end_cdf_calibration_weight: 0.0
+!set_default cdf_calibration_weight_transition_steps: 0.5
+!set_default cdf_calibration_temperature: 0.15
+
+# energy-score loss controls (used by biocomp.train.energy_sampling_loss)
+!set_default energy_n_samples: 8
+!set_default energy_outputs_independent: true
+!set_default energy_include_input_z: true
+!set_default energy_z_distribution: uniform
+!set_default energy_z_normal_mean: 0.5
+!set_default energy_z_normal_std: 0.2
+!set_default energy_z_normal_clip: true
+!set_default start_energy_weight: 1.0
+!set_default end_energy_weight: 1.0
+!set_default energy_weight_transition_steps: 0.5
+!set_default start_energy_pairwise_weight: 0.5
+!set_default end_energy_pairwise_weight: 0.5
+!set_default energy_pairwise_weight_transition_steps: 0.5
+!set_default out_vs_in_energy_weight: 1.0
+!set_default start_coverage_calibration_weight: 0.0
+!set_default end_coverage_calibration_weight: 0.0
+!set_default coverage_calibration_weight_transition_steps: 0.5
+!set_default coverage_interval_low: 0.1
+!set_default coverage_interval_high: 0.9
+!set_default coverage_temperature: 0.15
+!set_default start_tail_pinball_weight: 0.0
+!set_default end_tail_pinball_weight: 0.0
+!set_default tail_pinball_weight_transition_steps: 0.5
+!set_default tail_tau_low: 0.03
+!set_default tail_tau_high: 0.97
+
+# inverse consistency loss controls (forward -> inverse cycle)
+!set_default start_inverse_consistency_weight: 0.001
+!set_default end_inverse_consistency_weight: 0.5
+!set_default inverse_consistency_weight_transition_steps: 0.5
+!set_default inverse_consistency_batch_size: 32
+!set_default inverse_consistency_sample_embeddings: true
+!set_default inverse_consistency_embedding_low: -1.0
+!set_default inverse_consistency_embedding_high: 1.0
+
+# KL divergence weight schedule:
+!set_default start_kl_weight: 1e-5
+!set_default end_kl_weight: 2e-4
+!set_default kl_weight_transition_steps: 0.4
+
+# loss function selector:
+!set_default loss_function_func: biocomp.train.sorting_loss
+
+# -------------------------------------
+
+__dracon__vars:
+  UORF_NAMES:
+    &UORFS [
+      00_empty_tc,
+      1w_uORF,
+      1x_uORF,
+      2x_uORF,
+      3x_uORF,
+      4x_uORF,
+      5x_uORF,
+      6x_uORF,
+      8x_uORF,
+    ]
+
+training_conf: !biocomp.train.TrainingConfig
+  n_batches: ${nbatches}
+  n_epochs: ${epochs}
+  batch_size: ${batch_size}
+  batches_per_step: ${batches_per_step}
+  n_replicates: ${nreplicates}
+  seed: ${seed}
+  streaming_batches: ${streaming_batches}
+
+  keep_in_history:
+    - loss
+    # - learning_rate
+    # - grad
+    # - x
+    # - y
+    # - yhat
+    - sublosses
+    # - debug
+    # - apply_aux
+
+  loss_function: !biocomp.utils.PartialFunction
+    func: ${loss_function_func}
+
+    kwargs:
+      negative_grad_penalty: ${negative_grad_penalty}
+      kl_weight: !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule # linear ramp-down
+        kwargs:
+          init_value: ${start_kl_weight}
+          end_value: ${end_kl_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(kl_weight_transition_steps)
+            * float(nbatches) * float(epochs)}
+
+      percent_batch_used: !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_batch_ratio}
+          end_value: ${end_batch_ratio}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(batch_ratio_transition_steps) * float(nbatches) * float(epochs)}
+      sorting_mse_weight:
+        !biocomp.utils.PartialFunctionResult # 0 = full mse, 1 = full sorting
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_sorting_mse_weight}
+          end_value: ${end_sorting_mse_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(sorting_mse_weight_transition_steps) * float(nbatches) * float(epochs)}
+      z_sorting_mse_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_z_sorting_mse_weight}
+          end_value: ${end_z_sorting_mse_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(z_sorting_mse_weight_transition_steps) * float(nbatches) * float(epochs)}
+      pinball_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_pinball_weight}
+          end_value: ${end_pinball_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(pinball_weight_transition_steps) * float(nbatches) * float(epochs)}
+      pinball_use_z_order: ${pinball_use_z_order}
+      pinball_use_z_tau: ${pinball_use_z_tau}
+      pinball_rank_clip_low: ${pinball_rank_clip_low}
+      pinball_rank_clip_high: ${pinball_rank_clip_high}
+      cdf_calibration_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_cdf_calibration_weight}
+          end_value: ${end_cdf_calibration_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(cdf_calibration_weight_transition_steps) * float(nbatches) * float(epochs)}
+      cdf_calibration_temperature: ${cdf_calibration_temperature}
+      energy_n_samples: ${energy_n_samples}
+      energy_outputs_independent: ${energy_outputs_independent}
+      energy_include_input_z: ${energy_include_input_z}
+      energy_z_distribution: ${energy_z_distribution}
+      energy_z_normal_mean: ${energy_z_normal_mean}
+      energy_z_normal_std: ${energy_z_normal_std}
+      energy_z_normal_clip: ${energy_z_normal_clip}
+      energy_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_energy_weight}
+          end_value: ${end_energy_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(energy_weight_transition_steps) * float(nbatches) * float(epochs)}
+      energy_pairwise_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_energy_pairwise_weight}
+          end_value: ${end_energy_pairwise_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(energy_pairwise_weight_transition_steps) * float(nbatches) * float(epochs)}
+      out_vs_in_energy_weight: ${out_vs_in_energy_weight}
+      coverage_calibration_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_coverage_calibration_weight}
+          end_value: ${end_coverage_calibration_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(coverage_calibration_weight_transition_steps) * float(nbatches) * float(epochs)}
+      coverage_interval_low: ${coverage_interval_low}
+      coverage_interval_high: ${coverage_interval_high}
+      coverage_temperature: ${coverage_temperature}
+      tail_pinball_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_tail_pinball_weight}
+          end_value: ${end_tail_pinball_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(tail_pinball_weight_transition_steps) * float(nbatches) * float(epochs)}
+      tail_tau_low: ${tail_tau_low}
+      tail_tau_high: ${tail_tau_high}
+      inverse_consistency_weight:
+        !biocomp.utils.PartialFunctionResult
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: ${start_inverse_consistency_weight}
+          end_value: ${end_inverse_consistency_weight}
+          power: 1
+          transition_begin: 0
+          transition_steps: ${float(inverse_consistency_weight_transition_steps) * float(nbatches) * float(epochs)}
+      inverse_consistency_batch_size: ${inverse_consistency_batch_size}
+      inverse_consistency_sample_embeddings: ${inverse_consistency_sample_embeddings}
+      inverse_consistency_embedding_low: ${inverse_consistency_embedding_low}
+      inverse_consistency_embedding_high: ${inverse_consistency_embedding_high}
+
+  optimizer_stack:
+    - !biocomp.utils.PartialFunction
+      func: optax.clip_by_global_norm
+      kwargs:
+        max_norm: ${grad_clip_norm}
+    - !biocomp.utils.PartialFunction
+      func: optax._src.alias.adamw
+      kwargs:
+        weight_decay: ${weight_decay}
+        learning_rate: !biocomp.utils.PartialFunctionResult
+          func: optax.warmup_cosine_decay_schedule
+          kwargs:
+            init_value: ${initial_learning_rate}
+            peak_value: ${peak_learning_rate}
+            warmup_steps: ${float(lr_sched_warmup_steps) * float(nbatches) * float(epochs)}
+            decay_steps: ${float(lr_sched_end_steps) * float(nbatches) * float(epochs)}
+            end_value: ${final_learning_rate}
+
+    # - !biocomp.utils.PartialFunction
+    #   func: optax.lookahead
+    #   kwargs:
+    #     sync_period: ${lookahead_sync_period}
+    #     slow_step_size: ${lookahead_step_size}
+
+compute_conf: !biocomp.compute.ComputeConfig
+  node_functions:
+    transcription: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tc
+        quantization_names: ["hEF1a"]
+        outer_wsize: ${transform_w}
+        outer_depth: ${transform_d}
+        inner_wsize: ${transform_w}
+        inner_depth: ${transform_d}
+        inner_outsize: ${transform_inner_outsize}
+        rate_dim: ${rate_dim}
+        is_inverse: false
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: sigmoid
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    translation: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tl
+        quantization_names: *UORFS
+        outer_wsize: ${transform_w}
+        outer_depth: ${transform_d}
+        inner_wsize: ${transform_w}
+        inner_depth: ${transform_d}
+        inner_outsize: ${transform_inner_outsize}
+        rate_dim: ${rate_dim}
+        is_inverse: false
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    inv_transcription: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tc
+        quantization_names: ["hEF1a"]
+        outer_wsize: ${transform_w}
+        outer_depth: ${transform_d}
+        inner_wsize: ${transform_w}
+        inner_depth: ${transform_d}
+        inner_outsize: ${transform_inner_outsize}
+        rate_dim: ${rate_dim}
+        is_inverse: true
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    inv_translation: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tl
+        quantization_names: *UORFS
+        outer_wsize: ${transform_w}
+        outer_depth: ${transform_d}
+        inner_wsize: ${transform_inner_w}
+        inner_depth: ${transform_inner_d}
+        inner_outsize: ${transform_inner_outsize}
+        rate_dim: ${rate_dim}
+        is_inverse: true
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    sequestron_ERN: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.sequestron_ERN
+      kwargs:
+        affinity_names:
+          - ERN::CasE#CasE_rec
+          - ERN::Csy4#Csy4_rec
+          - ERN::PgU#PgU_rec
+        affinity_dim: ${affinity_dim}
+        wsize: ${ern_w}
+        depth: ${ern_d}
+        out_dim: 1
+        subtype: 5p
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+        use_ern_layer_id: ${enable_layer_info}
+        max_ern_layers: 4 # for one-hot encoding of ERN layer id (when enabled)
+        bias_offset: ${bias_offset}
+
+    source: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.source_with_pos
+      kwargs:
+        stack:
+        max_L1s: 4 # maximum number of L1s in a plasmid
+        hidden_s: ${source_w}
+        depth: ${source_d}
+        bias_offset: ${bias_offset}
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+
+    inv_source: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.inv_source_with_pos
+      kwargs:
+        max_L1s: 4
+        hidden_s: ${source_w}
+        depth: ${source_d}
+        bias_offset: ${bias_offset}
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+
+    bias: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.bias
+      kwargs:
+        shape: [1]
+
+    numeric: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.bias
+      kwargs:
+        shape: [1]
+
+    aggregation: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.aggregation
+
+    inv_aggregation: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.inv_aggregation
+
+    output: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.grouped_output
+      kwargs:
+        wsize: ${output_w}
+        depth: ${output_d}
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: none
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    inv_output: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.inv_output
+      kwargs:
+        wsize: ${output_w}
+        depth: ${output_d}
+        inner_activation_name: ${inner_activation}
+        outer_activation_name: ${out_activation}
+        initializer_name: ${initializer}
+        bias_offset: ${bias_offset}
+
+    deadend: !biocomp.utils.PartialFunction
+      func: biocomp.nodes.single_passthrough
+
+data_conf: !biocomp.datautils.DataConfig
+  rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2

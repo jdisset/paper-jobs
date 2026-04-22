@@ -1,0 +1,7 @@
+!CleanupFilter
+name: basic_2d_single
+source_set: !NetworkSet
+  content:
+    - experiment_name: "2024-04-16_CasE_Csy4_Pgu_ratiosp"
+      recipe_name: "CasE_out_1_1"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*

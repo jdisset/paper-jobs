@@ -1,0 +1,59 @@
+# Shared design hyperparameters for the paper's MIT circuit designs.
+#
+# Included by the concrete `mit_{i,t,m}.yaml` jobs. Each concrete job sets
+# `architecture_file`, `targets_file`, and its own topology-specific loss
+# weights. This file fixes the optimization schedule (default: no TU masking,
+# mild L0 regularization, light entropy).
+#
+# Overrides land at `start.yaml`.
+
+# Loss weights — concrete jobs override per-topology.
+!set_default w_sinkhorn: 0.0
+!set_default w_lncc:     0.0
+!set_default w_rmse:     0.05
+!set_default w_mse:      0.0
+!set_default w_spectral: 0.0
+!set_default w_simse:    0.1
+!set_default w_zncc:     0.1
+!set_default w_contrast: 0.1
+!set_default w_gradient: 0.0
+
+# Grid / lattice settings
+!set_default grid_resolution_x: 32
+!set_default grid_resolution_y: 32
+!set_default grid_jitter_std:   0.01
+!set_default noise_std:         0.01
+!set_default eps_sinkhorn:      0.001
+!set_default n_sinkhorn_iters:  40
+!set_default lncc_kernel:       16
+
+# L0 penalty schedule (three phases; start quiet, ramp, hold)
+!set_default lambda_l0_phase1:     0.0
+!set_default lambda_l0_phase2_end: 0.001
+!set_default lambda_l0_phase3_end: 0.0
+
+# Asymmetric L0 with per-network TU threshold
+!set_default l0_alpha_below:  0.0
+!set_default l0_beta_above:   1.5
+!set_default l0_tu_threshold: 12
+!set_default l0_leak_coef:    0.002
+
+# TU masking: disabled by default (paper's published designs all use masking=none)
+!set_default tu_masking_mode:        none
+!set_default tu_log_alpha_init_mean: 0.0
+!set_default tu_log_alpha_init_std:  1.0
+
+# Entropy regularization
+!set_default lambda_entropy_phase1:     0.2
+!set_default lambda_entropy_phase2_end: 0.1
+!set_default lambda_entropy_phase3_end: 0.1
+
+# Two-timescale optimization (useful when masking is on; harmless otherwise)
+!set_default use_two_timescale: true
+!set_default tu_mask_lr_scale:  0.15
+
+swap_axes_duplicate: true
+topk_n: 4
+
+# Pull in scaffold/target/loss plumbing + default lattice optimizer config
+<<{>+}(<): !include file:$DIR/start.yaml

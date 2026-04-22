@@ -1,0 +1,20 @@
+!NetworkSetUnion
+name: vs_8_cascades
+sets:
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_Csy4.yaml
+
+
+
+
+

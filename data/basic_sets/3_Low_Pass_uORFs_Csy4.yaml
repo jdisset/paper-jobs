@@ -1,0 +1,40 @@
+!set_default dataweight_3_Low_Pass_uORFs_Csy4: 0.578
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_3_Low_Pass_uORFs_Csy4 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 3_Low_Pass_uORFs_Csy4
+      weight: ${dataweight_3_Low_Pass_uORFs_Csy4}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_1wCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_1xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_2xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_3xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_4xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_5xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_6xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex .*ERN_ERNuORFsum_8xCsy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+       #   - experiment_name: 2024-12-12_REPEATSv1-r_BGRM
+       #     recipe_name: !iRegex .*ERN_ERN.*
+       #     calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

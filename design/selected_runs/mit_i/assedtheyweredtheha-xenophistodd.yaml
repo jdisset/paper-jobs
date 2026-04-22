@@ -1,0 +1,108 @@
+_metadata:
+  datetime: '2026-01-08T22:22:44.244754'
+  loss: 0.08584633469581604
+  model_signature: tubatre-duodendrill-towellect
+  rank: 4
+  recipe_hash: assedtheyweredtheha-xenophistodd
+  replicate: 36
+  run_name: 20260108-run_2026-01-08T22:20:08-000
+  scaffold_network_id: 0
+  scaffold_network_name: I_allern (CasE, Csy4)_mNeonGreen
+  target_name: MIT_I_sharp
+
+!biocomp.recipe.Recipe
+name: I_allern (CasE, Csy4)_mNeonGreen
+description:
+metadata:
+content:
+- name: cotx1
+  units:
+  - name: L1.ST2-3_mKO2
+    slots:
+    - cHS4
+    - hEF1a
+    - mKO2
+    - L0.T_4560
+    source: plsmd_1
+    position_in_source: 0
+  ratios:
+  fluo_bias:
+- name: cotx2
+  units:
+  - name: L1_eBFP2
+    slots:
+    - cHS4
+    - hEF1a
+    - eBFP2
+    - L0.T_4560
+    source: plsmd_2
+    position_in_source: 0
+  - name: L1.1x_CasE_ST1-2
+    slots:
+    - cHS4
+    - hEF1a
+    - 1x_uORF
+    - CasE
+    - L0.T_4560
+    source: plsmd_3
+    position_in_source: 0
+  - name: L1.2x_Csy4_ST1-2
+    slots:
+    - cHS4
+    - hEF1a
+    - 2x_uORF
+    - Csy4
+    - L0.T_4560
+    source: plsmd_4
+    position_in_source: 0
+  ratios:
+  - value: 0.33342607816613185
+    locked: true
+  - value: 0.18841503193468045
+    locked: true
+  - value: 0.4781588898991877
+    locked: true
+  fluo_bias:
+- name: cotx3
+  units:
+  - name: L1.ST1-2_mMaroon1
+    slots:
+    - cHS4
+    - hEF1a
+    - mMaroon1
+    - L0.T_4560
+    source: plsmd_5
+    position_in_source: 0
+  - name: L1.ST2-3_CasER_mNG
+    slots:
+    - cHS4
+    - hEF1a
+    - CasE_rec
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_6
+    position_in_source: 0
+  - name: L1.ST1-2_1xCsy4R_CasE
+    slots:
+    - cHS4
+    - hEF1a
+    - 1x_uORF
+    - Csy4_rec
+    - CasE
+    - L0.T_4560
+    source: plsmd_7
+    position_in_source: 0
+  ratios:
+  - value: 0.2543089687824249
+    locked: true
+  - value: 0.4302746653556824
+    locked: true
+  - value: 0.3154163658618927
+    locked: true
+  fluo_bias:
+    tu_id: 0
+    value: 0.47408327460289
+    protein: mMaroon1
+    units: Rescaled AU
+input_order:
+axis_mapping:

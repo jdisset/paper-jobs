@@ -1,0 +1,16 @@
+!set_default dataweight_15_3_Color_uORF_Sums_no_uORFs: 0.0507
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_15_3_Color_uORF_Sums_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 15_3_Color_uORF_Sums_no_uORFs
+      weight: ${dataweight_15_3_Color_uORF_Sums_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-22_ConstraintsV2_2
+            recipe_name: !iRegex .*uORFsum0x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

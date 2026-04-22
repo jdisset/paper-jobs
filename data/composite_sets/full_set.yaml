@@ -1,0 +1,83 @@
+!NetworkSetUnion
+name: full_set
+sets: 
+#vs_1_single_sequestron
+#- !include file:$DIR/../basic_sets/1_Pgu_extra_no_uORFs.yaml
+#- !include file:$DIR/../basic_sets/1_Pgu_extra_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+# matrices:
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Pgu_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Pgu_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Csy4_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Csy4_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-CasE_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-CasE_no-uORFs.yaml
+#vs_2_high_pass
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Csy4.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Csy4-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+#vs_3_low_pass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Pgu.yaml
+#vs_4_dual_region_tlbr
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_ratios_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml
+#vs_5_dual_region_trbl
+- !include file:$DIR/../basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml
+#vs_6_3_corners_2d
+- !include file:$DIR/../basic_sets/6_3_Corners_2D_no_uORFs.yaml
+#vs_7_3_corners_3d
+- !include file:$DIR/../basic_sets/7_3_Corners_3D_no_uORFs.yaml
+#vs_8_cascades
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_Csy4.yaml
+#vs_9_dual_bandpass_trbl
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_no-uORFs_1xiRFP720.yaml
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_uORFs.yaml
+#vs_10_dual_region_tlbr
+- !include file:$DIR/../basic_sets/10_Bandpass_TLBR_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/10_Bandpass_TLBR_uORFs.yaml
+#vs_extras
+- !include file:$DIR/../basic_sets/11_L2_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L2_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L1_uORFs.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_ratios.yaml
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_1x8x-only.yaml
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+- !include file:$DIR/../basic_sets/16_Tied-Input_Sums_no_ratios.yaml
+- !include file:$DIR/../basic_sets/16_Tied-Input_Sums_ratios.yaml
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+
+
+
+
+
+

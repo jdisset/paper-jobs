@@ -1,0 +1,19 @@
+!Figure
+# Dimension-aware data plot (1D line / 2D heatmap / 3D z-slice stack).
+
+!require plot_data: "PlotData object (from a dataset / predictor iteration)"
+
+!set_default file_prefix: ""
+!set_default file_suffix: ".pdf"
+!set_default output_dir: "./"
+
+plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+
+figure_spec:
+  output_dir: ${output_dir}
+  title: "${plot_data.metadata['file_stem']} ${plot_data.metadata['datafile']['calibration_name']}"
+
+plot_tasks:
+  - !deferred
+    !define D: ${plot_data}
+    <<{<}: !include pkg:biocomptools:configs/plots/tasks/auto

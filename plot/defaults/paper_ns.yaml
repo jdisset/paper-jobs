@@ -1,0 +1,2 @@
+# Paper Fig 4.a (dual regions) + Fig 4.b (triple regions) forward model (NS / SN, regression-only).
+model_path: "${DIR}/../../models/forward_ns.bestmodel.pickle"

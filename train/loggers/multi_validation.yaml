@@ -1,0 +1,16 @@
+# expects a variable `validation_file` to be defined
+!set_default validation_period: -1
+!set_default validation_device: gpu
+
+validation_sets: !include file:${validation_file}
+
+loggers:
+  !each(fname) "${construct(@/validation_sets)}":
+    - !biocomptools.toollib.loggers.validationlogger.ValidationLossLogger
+      !define __debug: ${print(fname)}
+      name: ${fname.replace(".yaml", "").split("/")[-1]}
+      n_evals: 32768
+      enable_gridstats: false
+      call_at_interval: ${validation_period}
+      validation_set: !include file:${fname}
+      device: ${validation_device}

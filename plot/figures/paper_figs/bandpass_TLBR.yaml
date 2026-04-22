@@ -1,0 +1,84 @@
+# -----------------------------------------
+# Produces a bandpass TLBR prediction figure from the given model (as long as it's in the DB)...
+# -----------------------------------------
+# !! REQUIRED VARIABLES !!
+# - - - - - - - - - - - - - - - - - - - -
+# model_name: str
+# -----------------------------------------
+# OPTIONAL VARIABLES
+# - - - - - - - - - - - - - - - - - - - -
+!set_default output_dir: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Plots/auto/paper_predictions/bandpass_TLBR'
+!set_default grid_resolution: 100
+!set_default model_desc: null
+# -----------------------------------------
+
+# Load the model
+!set_default model_name: onestheywerestwa-dodeifo-roscotyl  # for BPBLTRv1_10
+
+# !set_default model_name: differenderstan-potropar-gustagent
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+
+!set_default xp_name: 2024-08-09_BPBRTL
+!set_default rcp_name: BPBLTRv1_10
+# !set_default rcp_name: BPBLTRv1_7
+
+!noconstruct sources: &gt_sources
+  - !DBSource
+    content:
+      - experiment_name: ${xp_name}
+        recipe_name: ${rcp_name}
+        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+# construct the ground truth data and put it in a variable as a list
+!define D_train: ${[construct(d).get_data()[0] for d in &gt_sources]}
+
+# now we generate the prediction data. technically we could make 3 different
+# predictors but that would be pretty innefficient. When you define a predictor
+# with multiple predict_at, ground_truth and network_models, the biocomp creates
+# a much more efficient single-pass predictor
+!noconstruct _: !NetworkPrediction &pred
+  predict_at: ${[d.x for d in D_train]}
+  ground_truth: ${[d.y for d in D_train]}
+  per_prediction_info: ${[d.metadata for d in D_train]}
+  input_order: [[0, 1, 2]]
+  z_value: uniform
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in D_train]}
+    model: ${model.absolute_path_to_model}
+
+!define predictor: ${construct(&pred)} # Yay! we now have a predictor that we can get data from
+
+# the figure defined in 3_dualRegion_composite.yaml needs 3 variables named D1, D2 and D3
+!define all_predictions: ${predictor.get_data()}
+!define D_pred: ${all_predictions[0]}
+
+figures:
+  - !deferred:Figure
+
+    # !define D: ${D_pred}
+    # !define output_file: pred_bandpassTLBR2.pdf
+    # !define title: Bandpass TLBR Prediction
+
+    # !define D: ${D_train[0]}
+    !define D: ${D_pred}
+    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+    !define title: null
+
+
+    # !define zslice: [0.35] # -> for new model
+    # !set_default iterslice: 0.4 # → for data
+    !set_default iterslice: 0.35 # → for v10
+
+    !define zslice: ${[iterslice]}
+
+    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-${rcp_name}-${iterslice}.png
+
+    # !define vlims: [0.08, 0.16]
+    !define vlims: [0.08, 0.13]
+    # !define vlims: [null, null]
+    !define xlims: [0.01, 0.7]
+    !define ylims: [0.01, 0.7]
+    <<{>+}: !include file:$DIR/_base_singlePlot

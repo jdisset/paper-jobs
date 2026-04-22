@@ -1,0 +1,74 @@
+<<(<): !include file:$DIR/common.yaml
+
+!define BIAS_RANGE: !biocomp.recipe.NumRange
+  min: 0.0
+  max: 0.6
+
+!define BIAS_FLUO_COTX3: !biocomp.recipe.FluoIntensity
+  tu_id: 0
+  value: "${BIAS_RANGE}"
+  protein: mMaroon1
+  units: "Rescaled AU"
+
+!define UORF_OPTIONS: [null, 1w_uORF, 1x_uORF, 2x_uORF, 3x_uORF, 4x_uORF, 5x_uORF, 6x_uORF, 8x_uORF]
+
+!define UORF_SLOT: !biocomp.recipe.Slot
+  part: ${UORF_OPTIONS}
+
+
+!define ERN_COMBINATIONS:
+  - [CasE, Csy4]
+  - [CasE, PgU]
+  - [Csy4, CasE]
+  - [Csy4, PgU]
+  - [PgU, CasE]
+  - [PgU, Csy4]
+
+recipes:
+  !each(combo) "${ERN_COMBINATIONS}":
+    - !biocomp.recipe.Recipe
+      name: "I_allern (${combo[0]}, ${combo[1]})"
+      description: "I with ALL parameters unlocked (uORFs, ratios, bias)"
+      input_order: [eBFP2, mKO2]
+      axis_mapping:
+        cotx1: y
+        cotx2: x
+      metadata:
+        ng_dna: 610.0
+      content:
+        - !biocomp.recipe.CoTransfection
+          name: cotx1
+          units:
+            - !biocomp.recipe.TranscriptionUnit
+              name: L1.ST2-3_mKO2
+              slots: [cHS4, hEF1a, mKO2, L0.T_4560]
+          ratios: ["${RATIO}"]
+        - !biocomp.recipe.CoTransfection
+          name: cotx2
+          units:
+            - !biocomp.recipe.TranscriptionUnit
+              name: L1.ST2-3_EBFP2
+              slots: [cHS4, hEF1a, eBFP2, L0.T_4560]
+            - !biocomp.recipe.TranscriptionUnit
+              name: "L1.ST1-2_${combo[0]}"
+              slots: [cHS4, hEF1a, "${UORF_SLOT}", "${combo[0]}", L0.T_4560]
+            - !biocomp.recipe.TranscriptionUnit
+              name: "L1.0x_${combo[1]}_ST1-2"
+              slots: [cHS4, hEF1a, "${UORF_SLOT}", "${combo[1]}", L0.T_4560]
+          ratios: ["${RATIO}", "${RATIO}", "${RATIO}"]
+        - !biocomp.recipe.CoTransfection
+          name: cotx3
+          units:
+            - !biocomp.recipe.TranscriptionUnit
+              name: L1.ST1-2_mMaroon1
+              slots: [cHS4, hEF1a, mMaroon1, L0.T_4560]
+            - !biocomp.recipe.TranscriptionUnit
+              name: "L1.ST2-3_${combo[0]}R_mNG"
+              slots: [cHS4, hEF1a, "${combo[0]}_rec", mNeonGreen, L0.T_4560]
+            - !biocomp.recipe.TranscriptionUnit
+              name: "L1.ST1-2_${combo[1]}R_${combo[0]}"
+              slots: [cHS4, hEF1a, "${combo[1]}_rec", "${UORF_SLOT}", "${combo[0]}", L0.T_4560]
+          ratios: ["${RATIO}", "${RATIO}", "${RATIO}"]
+          fluo_bias: "${BIAS_FLUO_COTX3}"
+
+recipe: ${&/recipes[0]}

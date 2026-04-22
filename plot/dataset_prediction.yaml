@@ -1,0 +1,68 @@
+# Prediction plot: for each network in `dataset_file`, draw ground truth
+# next to the model's prediction and write one PDF per network under
+# `${output_dir}/${model_signature}/`.
+#
+# Usage:
+#   biocomp-plot +plot/dataset_prediction.yaml \
+#     ++model_name=my-model \
+#     ++dataset_file=/abs/path/to/networkset.yaml \
+#     [+plot/defaults/distribution.yaml]    # optional preset
+#
+# Provide exactly one of model_name / model_path.
+
+!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/predictions
+!set_default model_name: null
+!set_default model_path: null
+
+# Sampling knobs (override via +plot/defaults/distribution.yaml).
+!set_default input_order: null
+!set_default max_evals: 250000
+!set_default seed: 0
+!set_default z_value: uniform
+!set_default z_normal_mean: 0.5
+!set_default z_normal_std: 0.2
+!set_default z_normal_clip: true
+!set_default disable_variational: true
+!set_default device: gpu
+
+# Model, dataset, predictor (all lazy via !define).
+# NB: inline rather than via _vocab.yaml — the `!each ${D}` pattern below
+# breaks when D resolves to a vocab-template call. See
+# dracon/bugreports/vocab-define-propagation.md.
+!define model: ${BiocompModel.load(model_path) if model_path is not None else ModelSelector(name=model_name).get_model().load()}
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+!define pred: !NetworkPrediction
+  predict_at: ${[d.x for d in D]}
+  ground_truth: ${[d.y for d in D]}
+  per_prediction_info: ${[d.metadata for d in D]}
+  input_order: ${input_order}
+  max_evals: ${max_evals}
+  seed: ${seed}
+  z_value: ${z_value}
+  z_normal_mean: ${z_normal_mean}
+  z_normal_std: ${z_normal_std}
+  z_normal_clip: ${z_normal_clip}
+  disable_variational: ${disable_variational}
+  device: ${device}
+  network_model: !NetworkModel
+    model: ${model}
+    network: ${[d.metadata['built_network'] for d in D]}
+
+!define model_signature: ${model.signature}
+!define prediction_data: ${pred.get_data_lazy()}
+
+nworkers: 1
+
+figures:
+  !each(d) "${list(zip(D, prediction_data))}":
+    - !deferred::reroot=true&clear_ctx=D&clear_ctx=pred&clear_ctx=prediction_data
+      !define ground_truth_data: ${d[0]}
+      !define predicted_data: ${d[1]}
+      <<: !include file:$DIR/figures/autofig_pred_combined.yaml
+      <<{+<}:
+        figure_spec:
+          output_dir: ${output_dir}/${model_signature}

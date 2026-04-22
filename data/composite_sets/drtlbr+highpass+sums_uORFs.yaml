@@ -1,0 +1,27 @@
+!NetworkSetUnion
+name: drtlbr+highpass+sums_uORFs
+sets: 
+#sum
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+# L2 additions (uORFs)
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+- !include file:$DIR/../basic_sets/11_L2_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L2_no_uORFs.yaml
+# drtlbr
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_ratios_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml
+# highpass
+#- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Csy4.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Csy4-2.yaml
+
+
+
+
+
+

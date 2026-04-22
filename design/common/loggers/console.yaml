@@ -1,0 +1,2 @@
+!biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+call_at_interval: 200

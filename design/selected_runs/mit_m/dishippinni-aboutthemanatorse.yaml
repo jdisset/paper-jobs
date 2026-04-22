@@ -1,0 +1,92 @@
+_metadata:
+  datetime: '2026-03-10T20:49:23.311169'
+  loss: 0.12179261445999146
+  model_signature: nondentalissa-blackeredisplan-consiblenessoriza
+  rank: 1
+  recipe_hash: dishippinni-aboutthemanatorse
+  replicate: 0
+  run_name: 20260310-run_2026-03-10T20:19:00-000
+  scaffold_network_id: 24
+  scaffold_network_name: two_and_one_skip (CasE, Csy4, PgU)_mNeonGreen_rep4
+  target_name: MIT_M_sharp
+
+!biocomp.recipe.Recipe
+name: two_and_one_skip (CasE, Csy4, PgU)_mNeonGreen_rep4
+content:
+- name: x1
+  units:
+  - name: tu_1
+    slots:
+    - hEF1a
+    - mKO2
+    - L0.T_4560
+    source: plsmd_1
+    position_in_source: 0
+    no_masking: true
+  - name: tu_2
+    slots:
+    - hEF1a
+    - PgU
+    - L0.T_4560
+    source: plsmd_7
+    position_in_source: 0
+  - name: tu_3
+    slots:
+    - hEF1a
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_8
+    position_in_source: 0
+  ratios:
+  - 0.40578
+  - 0.45602
+  - 0.1382
+- name: x2
+  units:
+  - name: tu_4
+    slots:
+    - hEF1a
+    - eBFP2
+    - L0.T_4560
+    source: plsmd_9
+    position_in_source: 0
+    no_masking: true
+  - name: tu_5
+    slots:
+    - hEF1a
+    - 1w_uORF
+    - PgU_rec
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_14
+    position_in_source: 0
+  ratios:
+  - 0.69218
+  - 0.30782
+- name: b
+  units:
+  - name: tu_6
+    slots:
+    - hEF1a
+    - mMaroon1
+    - L0.T_4560
+    source: plsmd_17
+    position_in_source: 0
+    no_masking: true
+  - name: tu_7
+    slots:
+    - hEF1a
+    - 1w_uORF
+    - PgU_rec
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_22
+    position_in_source: 0
+  ratios:
+  - 0.33309
+  - 0.66691
+  fluo_bias:
+    tu_id: 0
+    value: 0.41435572504997253
+    protein: mMaroon1
+    units: Rescaled AU

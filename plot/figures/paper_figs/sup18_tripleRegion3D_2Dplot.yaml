@@ -1,0 +1,92 @@
+# -----------------------------------------
+# Produces a 2D slice prediction plot from 3D triple region experiment
+# Supplementary Figure 18: Triple Region 3D Model Predictions (2D Visualization)
+# -----------------------------------------
+# !! REQUIRED VARIABLES !!
+# - - - - - - - - - - - - - - - - - - - -
+# model_name: str
+# -----------------------------------------
+# OPTIONAL VARIABLES
+# - - - - - - - - - - - - - - - - - - - -
+!set_default output_dir: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Plots/auto/paper_predictions'
+!set_default grid_resolution: 100
+!set_default model_desc: null
+# -----------------------------------------
+
+# Default experiment and recipe - can be overridden via CLI
+!set_default xp_name: 2023-11-17_PguConstraints1_BP_DR
+!set_default rcp_name: 3Rv1_3
+!set_default iterslice: 0.35
+
+# Default model name
+!set_default model_name: gabriednessau-ofaringen-olivicul
+
+# CMD line examples:
+# biocomp-plot +plot/auto_figures/paper_figs/sup18_tripleRegion3D_2Dplot.yaml
+# biocomp-plot +plot/auto_figures/paper_figs/sup18_tripleRegion3D_2Dplot.yaml ++iterslice=0.4
+# biocomp-plot +plot/auto_figures/paper_figs/sup18_tripleRegion3D_2Dplot.yaml ++model_name=gabriednessau-ofaringen-olivicul ++iterslice=0.3
+# biocomp-plot +plot/auto_figures/paper_figs/sup18_tripleRegion3D_2Dplot.yaml ++rcp_name=3Rv1_1 ++iterslice=0.3
+
+# Load the model from database
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+
+# Data source configuration for raw 3D data
+# This loads a 3D triple region experiment from the database
+# CAREFUL: NEVER use a non-default input_order on the DBSource, because it will mess up the prediction.
+!noconstruct sources: &gt_sources
+  - !DBSource
+    content:
+      - experiment_name: ${xp_name}
+        recipe_name: ${rcp_name}
+        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+# Construct the ground truth data and put it in a variable as a list
+!define D_train: ${[construct(d).get_data()[0] for d in &gt_sources]}
+
+# Generate the prediction data using NetworkPrediction
+# This creates a predictor that generates model predictions at the training data points
+!noconstruct _: !NetworkPrediction &pred
+  predict_at: ${[d.x for d in D_train]}
+  ground_truth: ${[d.y for d in D_train]}
+  per_prediction_info: ${[d.metadata for d in D_train]}
+  input_order: [[0, 1, 2]]
+  z_value: uniform
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in D_train]}
+    model: ${model.absolute_path_to_model}
+
+!define predictor: ${construct(&pred)} # Construct the predictor
+!define all_predictions: ${predictor.get_data()}
+!define D_pred: ${all_predictions[0]}
+
+figures:
+  - !deferred:Figure
+
+    # Prediction plotting configuration
+    # Plot the model predictions (not raw training data)
+    !define D: ${D_pred}
+    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+    !define title: null
+
+    # Slicing parameters
+    # The zslice parameter determines which 2D slice of the 3D data to plot
+    # zslice is a value between 0.0 and 1.0 representing the position along the third axis
+    # Example: zslice=[0.35] means plot the 2D slice at 35% along the Z-axis
+    !define zslice: ${[iterslice]}
+
+    # Output file naming includes model name, RMSE, recipe and slice information
+    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-SUP18_tripleRegion3D_2Dslice-${rcp_name}-${iterslice}.png
+
+    # Axis and value limits
+    # xlims and ylims define the plot boundaries (between 0.0 and 1.0)
+    # vlims define the colorbar value range
+    !define vlims: [0.05, null]
+    !define xlims: [0.01, 0.6]
+    !define ylims: [0.01, 0.6]
+
+    # Include base plotting configuration
+    # This inherits standard 2D plotting setup with colorbar and styling
+    <<{>+}: !include file:$DIR/_base_singlePlot.yaml

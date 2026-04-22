@@ -1,0 +1,27 @@
+!CleanupFilter
+name: validated_designs
+source_set: !NetworkSet
+  content:
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "T_1"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "T_2"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "I_1"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "I_2"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "M_4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2026-02-15_finaldesigns"
+      recipe_name: "M_6"
+      calibration_name: !iRegex .*final.*

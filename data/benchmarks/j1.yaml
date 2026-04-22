@@ -1,0 +1,104 @@
+!CleanupFilter
+name: vs_2
+source_set: !NetworkSet
+  content:
+    - experiment_name: "2023-10-31_ConstraintsV2_4"
+      recipe_name: "DRv2_T4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-04-09_BPv7_recombCIR"
+      recipe_name: "DRBLTRv1_3"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-08-09_BPBRTL"
+      recipe_name: "BPBLTRv1_8"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-02-18_BPv4_BPv5"
+      recipe_name: "BPv5_4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-29_ConstraintsV2_3"
+      recipe_name: "ERN_ERNuORFsum_6xCsy4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-29_ConstraintsV2_3"
+      recipe_name: "ERN_ERNuORFsum_3xCasE"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-29_ConstraintsV2_3"
+      recipe_name: "ERN_ERNuORFsum_1wPgu"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-04-09_BPv7_recombCIR"
+      recipe_name: "2I3Nv1_4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-22_ConstraintsV2_2"
+      recipe_name: "5p_sum_Pgu"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-10_Cascades_CCv4_2"
+      recipe_name: "1xCasER_Pgu"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-12-15_PguCsy4_PosTU_DOXEON"
+      recipe_name: "8xPguR_Csy4"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-01_Cascades_CCv4"
+      recipe_name: "2xCsy4R_CasE"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-12-01_2uORFsum"
+      recipe_name: "2uORFsum1x"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2024-12-01_2uORFsum"
+      recipe_name: "2uORFsum8x"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-29_ConstraintsV2_3"
+      recipe_name: !iRegex "8xPgu"
+      calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-10-31_ConstraintsV2_4"
+      recipe_name: !iRegex "rec_0xrec_Csy4"
+      calibration_name: !iRegex .*final.*
+
+    # - experiment_name: "2023-10-31_ConstraintsV2_4"
+    #   recipe_name: !iRegex "rec_4xrec_CasE"
+    #   calibration_name: !iRegex .*final.*
+    # - experiment_name: "2023-10-31_ConstraintsV2_4"
+    #   recipe_name: !iRegex "rec_5xrec_CasE"
+    #   calibration_name: !iRegex .*final.*
+
+    - experiment_name: "2023-03-26_MatrixCsy4"
+      recipe_name: "(2xCsy4)+(Csy4R5x_Y+B)"
+      calibration_name: !iRegex .*final.*
+
+    # 2023-02-16_Matrix_(R+CasE8x)+(L2CasER_Y+B)_eBFP2-mKate_data_circuits.pdf
+    - experiment_name: "2023-02-16_Matrix"
+      recipe_name: "(R+CasE8x)+(L2CasER_Y+B)"
+      calibration_name: !iRegex .*final.*
+
+    # 2023-11-26_MatrixPgu_(1wPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1_data_circuits.pdf
+    - experiment_name: "2023-11-26_MatrixPgu"
+      recipe_name: "(1wPgu)+(PguR3x_Y+B)"
+      calibration_name: !iRegex .*final.*
+
+      # 2023-12-15_PguCsy4_PosTU_DOXEON_1xPguR_Csy4_eBFP2-mKO2-mMaroon1_data_circuits.pdf
+    - experiment_name: "2023-12-15_PguCsy4_PosTU_DOXEON"
+      recipe_name: "4xPguR_Csy4"
+      calibration_name: !iRegex .*final.*
+
+      # 2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_10_eBFP2-mKO2-mMaroon1_data_circuits.pdf
+    - experiment_name: "2023-10-31_ConstraintsV2_4"
+      recipe_name: "2ERN_sum_CasE_Csy4_1_10"
+      calibration_name: !iRegex .*final.*
+
+    # 2024-12-01_uORFs_uORF_6x_mMaroon1_data_circuits
+    - experiment_name: "2024-12-01_uORFs"
+      recipe_name: "uORF_6x"
+      calibration_name: !iRegex .*final.*
+

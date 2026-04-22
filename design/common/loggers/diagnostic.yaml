@@ -1,0 +1,7 @@
+!biocomptools.toollib.loggers.designdiagnosticlogger.DesignDiagnosticLogger
+call_at_interval: 10
+max_history_len: 50
+generate_plots: true
+save_history: true
+max_networks_to_plot: 2
+max_targets_to_plot: 1

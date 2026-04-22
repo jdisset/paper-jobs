@@ -1,0 +1,157 @@
+# -----------------------------------------
+# Produces a triple region 3D prediction figure from the given model (as long as it's in the DB)...
+# -----------------------------------------
+# !! REQUIRED VARIABLES !!
+# - - - - - - - - - - - - - - - - - - - -
+# model_name: str
+# -----------------------------------------
+# OPTIONAL VARIABLES
+# - - - - - - - - - - - - - - - - - - - -
+!set_default output_dir: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Plots/auto/paper_predictions/tripleRegion3D'
+!set_default grid_resolution: 100
+!set_default model_desc: null
+# -----------------------------------------
+
+# CMD line: 
+# biocomp-plot +plot/auto_figures/paper_figs/tripleRegion3D.yaml ++model_name MODEL-NAME-HERE
+
+# Load the model
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+
+# ALMOST SAME AS IN 3_dualRegion_composite.yaml EXCEPT no special input_order
+# CAREFUL: NEVER use a non-default input_order on the DBSource, because it will mess up the prediction.
+!noconstruct sources: &gt_sources
+  - !DBSource
+    content:
+      - experiment_name: "2023-11-17_PguConstraints1_BP_DR"
+        recipe_name: "3Rv1_3"
+        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+# construct the ground truth data and put it in a variable as a list
+!define D_train: ${[construct(d).get_data()[0] for d in &gt_sources]}
+
+# now we generate the prediction data. technically we could make 3 different
+# predictors but that would be pretty innefficient. When you define a predictor
+# with multiple predict_at, ground_truth and network_models, the biocomp creates
+# a much more efficient single-pass predictor
+!noconstruct _: !NetworkPrediction &pred
+  predict_at: ${[d.x for d in D_train]}
+  ground_truth: ${[d.y for d in D_train]}
+  per_prediction_info: ${[d.metadata for d in D_train]}
+  input_order: [[0, 1, 2]]
+  z_value: uniform
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in D_train]}
+    model: ${model.absolute_path_to_model}
+
+!define predictor: ${construct(&pred)} # Yay! we now have a predictor that we can get data from
+
+# the figure defined in 3_dualRegion_composite.yaml needs 3 variables named D1, D2 and D3
+!define all_predictions: ${predictor.get_data()}
+!define D_pred: ${all_predictions[0]}
+
+figures:
+  - !deferred:Figure
+
+    !define D: ${D_pred}
+    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-tripleRegion3D.png
+    !define title: null
+    
+    # 3D plotting parameters
+    !define plotvars:
+      vlims: [0.02, 0.07]
+      zlims: [0.01, 0.6]
+      xlims: [0.01, 0.6]
+      ylims: [0.01, 0.6]
+    !define threshold: 0.2
+    !define nslices: 70
+    !define opacity: 0.18
+    !define angle: 45.0
+    !define diag_coef: 0.5
+    !define slices: ${linspace(plotvars['zlims'][0], plotvars['zlims'][1], int(nslices))}
+    
+    plot_config:
+      <<{+>}: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+      callstack_params:
+        smooth_3d_params:
+          draw_colorbar: false
+          show_inner_spines: false
+          show_slice_ticks: false
+          show_front_face_ticks: true
+          projection_angle: ${float(angle)}
+          projection_diag_coef: ${float(diag_coef)}
+          cube_edge_props:
+            bottom_right:
+              zaxis_title:
+                offset: [70, 0]
+                props:
+                  fontsize: 12
+                  rotation: 45
+                  ha: center
+                  va: center
+                  color: "#333333"
+              labels:
+                major:
+                  props:
+                    fontsize: 12
+                    ha: center
+                    va: center
+                    color: "#333333"
+                slice:
+                  props:
+                    fontsize: 12
+                    ha: center
+                    va: center
+                    color: "#333333"
+          smooth_2d_params:
+            draw_colorbar: false
+            knn_grid_params:
+              grid_resolution: 80
+              is_density_plot: false
+              knn_stats_params:
+                k: 1000
+                min_points: 25
+                radius: 0.2
+            heatmap_params:
+              bad_color: "#FFFFFF00"
+              image_interpolation: "bilinear"
+              opacity: ${float(opacity)}
+              show_image: True
+              clip_to_lowest_contour: True
+              contours:
+                - ${float(threshold)}
+              contours_linewidth: 0.2
+      rc_context:
+        axes.labelsize: 12
+        axes.titlesize: 12
+        ytick.labelsize: 12
+        xtick.labelsize: 12
+        font.size: 12
+    
+    figure_spec:
+      output_dir: ${output_dir}
+      output_file: ${output_file}
+      title: null
+      layout: !SimpleLayout
+        cols: 1
+        rows: 1
+
+    plot_tasks:
+      - !deferred
+        plot_config:
+          <<{+>}: !include file:$DIR/_base_style.yaml
+        plot_method:
+          func: biocomp.plotutils.smooth
+          kwargs:
+            plot_data: ${D}
+            zslices: ${[slices]}
+            ax: ${FIG.flat_ax}
+            title: "${title}"
+            xtitle: "$X_1$ (${D.input_names[0]})\n${D.metadata['pretty_inputs'][0]}"
+            ytitle: "$X_2$ (${D.input_names[1]})\n${D.metadata['pretty_inputs'][1]}"
+            ztitle: "$X_3$ (${D.input_names[2]})\n${D.metadata['pretty_inputs'][2]}"
+            vtitle: "${D.output_name}"

@@ -1,0 +1,17 @@
+!set_default dataweight_8_Cascades_no_uORFs_CasE_Pgu: 0.0286
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_8_Cascades_no_uORFs_CasE_Pgu > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 8_Cascades_no_uORFs_CasE_Pgu
+      weight: ${dataweight_8_Cascades_no_uORFs_CasE_Pgu}
+      source_set: !NetworkSet
+        content:
+          #all case -> pgu
+          - experiment_name: 2023-10-10_Cascades_CCv4_2
+            recipe_name: !iRegex .*CascadeCasEPgu.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

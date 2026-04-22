@@ -1,0 +1,4 @@
+- !SVGTarget
+  path: '${BIOCOMP_ROOT}/Designs/MIT_T_sharp.svg'
+  name: 'MIT_T_sharp'
+  transform_to_log_space: false

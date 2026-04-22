@@ -1,0 +1,27 @@
+# Composite dataset: L1 uORFs + same uORF subset from ALL three ERN matrices.
+# Same structure as pgu_subset.yaml but includes PgU, CasE, and Csy4.
+!set_default uorf_subset: [[0, 0]]
+!set_default primary_set: "11_L1_uORFs"
+
+<<: !NetworkSetUnion
+  name: all_ern_sample_efficiency
+  sets:
+    - !include file:$DIR/../all_architectures/basic_sets/${primary_set}.yaml
+    - !UorfFilter
+      uorf_values: ${uorf_subset}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-11-26_MatrixPgu
+            calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - !UorfFilter
+      uorf_values: ${uorf_subset}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-02-16_Matrix
+            calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - !UorfFilter
+      uorf_values: ${uorf_subset}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-03-26_MatrixCsy4
+            calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*

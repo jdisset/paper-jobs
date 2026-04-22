@@ -1,0 +1,17 @@
+!set_default dataweight_8_Cascades_no_uORFs_Csy4_CasE: 0.0412
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_8_Cascades_no_uORFs_Csy4_CasE > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 8_Cascades_no_uORFs_Csy4_CasE
+      weight: ${dataweight_8_Cascades_no_uORFs_Csy4_CasE}
+      source_set: !NetworkSet
+        content:
+          #all csy4 -> case
+          - experiment_name: 2023-10-01_Cascades_CCv4
+            recipe_name: !iRegex .*CascadeCsy4CasE.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

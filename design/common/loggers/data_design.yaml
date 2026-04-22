@@ -1,0 +1,14 @@
+!set_default logger_period: 50
+!set_default plot_save_interval: 200
+!set_default top_k: 5
+!set_default baseline_r2: 0
+!set_default baseline_rmse: 0
+
+!biocomptools.toollib.loggers.datadesignlogger.DataDesignLogger
+call_at_interval: ${logger_period}
+output_dir: ${save_dir}
+baseline_r2: ${baseline_r2}
+baseline_rmse: ${baseline_rmse}
+baseline_loss: ${baseline_rmse}
+top_k: ${top_k}
+save_interval: ${plot_save_interval}

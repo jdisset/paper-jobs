@@ -1,0 +1,42 @@
+# Cross product of models × validation sets: one prediction PDF per pair.
+#
+# Picks the best model per training_dataset_hash from a given training
+# experiment, then runs `dataset_prediction` over every validation set.
+#
+# Launch with:
+#   broodmon +plot/broodmon/plot_all_predictions.yaml \
+#     ++training_group=all_architectures
+#
+# Overrides:
+#   ++training_group=...         # training experiment name
+#   ++output_root=...
+#   --execution.parallelism=N    # defaults to 4
+
+!set_default training_group: all_architectures
+!set_default plot_root: $DIR/..
+!set_default training_root: $DIR/../../train
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/predictions
+
+!define validation_files: !include file:${training_root}/${training_group}/all_validation_sets.yaml
+
+!define _selector: !biocomptools.toollib.modelselector.ModelSelector
+  group_by: [training_dataset_hash]
+  experiment_name: ${training_group}
+  pick_best_per_group: true
+!define model_names: ${[m.name for m in _selector.get_models()]}
+
+!define pairs: ${[(df, mn) for df in validation_files for mn in model_names]}
+
+parallelism: 4
+artifact_dir: ${output_root}/_broodmon
+
+jobs:
+  !each(p) ${pairs}:
+    - !Job
+      name: ${p[1]}__${p[0].replace('.yaml', '').split('/')[-1]}
+      group: predictions
+      run: >-
+        biocomp-plot +${plot_root}/dataset_prediction.yaml
+        ++dataset_file "${p[0]}"
+        ++model_name "${p[1]}"
+        ++output_dir "${output_root}"

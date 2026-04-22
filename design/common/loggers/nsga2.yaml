@@ -1,0 +1,11 @@
+# NSGA2DesignLogger - Multi-objective NSGA2 monitoring
+# Displays pareto front evolution, ASCII predictions for top designs
+!biocomptools.toollib.loggers.nsga2logger.NSGA2DesignLogger
+call_at_interval: 5
+print_pareto: true
+print_predictions: true
+save_pareto: true
+n_top_to_visualize: 3
+prediction_resolution:
+  - 48
+  - 24

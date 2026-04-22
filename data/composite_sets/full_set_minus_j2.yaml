@@ -1,0 +1,3 @@
+!NetworkSetDifference
+set1: !include file:$DIR/full_set.yaml
+set2: !include file:$DIR/../../benchmarks/j2.yaml

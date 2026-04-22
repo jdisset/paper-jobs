@@ -1,0 +1,53 @@
+# this job will fetch the training_set of a training_program
+# and plot all data in it using the autofig_pred_combined plot
+# There's probably a way to not reconstruct the training model stack
+# (since it's literally the same as the one used in the training)
+# but no time for that now, so let's just do it like this
+
+!PlotLogger
+!define training_dataset: ${DBSource(content=training_set)}
+!define all_ground_truth_data: ${training_dataset.get_data()}
+
+# Create a predictor that stacks all networks from all training data
+# (much more efficient than having a separate predictor for each data)
+!noconstruct _: !NetworkPrediction &full_pred
+  predict_at: ${[d.x for d in all_ground_truth_data]}
+  ground_truth: ${[d.y for d in all_ground_truth_data]}
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in all_ground_truth_data]}
+    model:
+      compute_config: ${compute_conf}
+      rescaler: ${data_conf.rescaler}
+!define base_predictor: ${construct(&full_pred)}
+
+jobs:
+  # jobs of the plot logger are always deferred so that they can be reconstructed
+  # with up-to-date parameters at every step (e.g. the best_model variable)
+  - !deferred
+    !define output_dir: "${save_dir}/predictions/step_${str(step).zfill(4)}"
+    !define to_update: "${dict(save_csv_to=output_dir + '/predictions.csv', metadata=dict(step=step))}"
+    !define predictor: "${base_predictor.with_shared_from_model(best_model).model_copy(update=to_update)}"
+    !define all_predicted_data: ${predictor.get_data()}
+
+    parallel_mode: ray
+    nworkers: 10
+    max_batch_size: 30
+
+    clear_figure_context_keys:
+      [
+        "training_dataset",
+        "all_ground_truth_data",
+        "base_predictor",
+        "predictor",
+        "all_predicted_data",
+        "best_model",
+        "training_set",
+      ]
+
+    figures:
+      !each(d) "${list(zip(all_ground_truth_data, all_predicted_data))}":
+        - !deferred::reroot=true&clear_ctx=training_dataset&clear_ctx=all_ground_truth_data&clear_ctx=base_predictor&clear_ctx=predictor&clear_ctx=all_predicted_data
+          !define ground_truth_data: ${d[0]} # required by autofig_pred_combined
+          !define predicted_data: ${d[1]} # required by autofig_pred_combined
+          <<: !include file:$DIR/../../plot/auto/autofig_pred_combined

@@ -1,0 +1,8 @@
+# CMAESLogger - EC-specific monitoring for CMA-ES design optimization
+# Displays generation losses, sigma evolution, population validity with plotext graphs
+!biocomptools.toollib.loggers.cmaeslogger.CMAESLogger
+call_at_interval: 5
+plot_height: 15
+plot_width: 90
+show_table: true
+show_plots: true

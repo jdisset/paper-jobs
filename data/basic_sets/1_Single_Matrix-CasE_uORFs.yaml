@@ -1,0 +1,61 @@
+!set_default dataweight_1_Single_Matrix_CasE_uORFs: 0.000829
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_1_Single_Matrix_CasE_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix-CasE_uORFs
+      weight: ${dataweight_1_Single_Matrix_CasE_uORFs}
+      source_set: !NetworkSet
+        content: 
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*1x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*2x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*3x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*4x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*5x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*6x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*8x\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*1w\)\+\(L2CasER.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER1w.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER1x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER2x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER3x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER4x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER5x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER6x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*0x\)\+\(L2CasER8x.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

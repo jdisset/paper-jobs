@@ -1,0 +1,11 @@
+!NetworkSetUnion
+name: vs_9_bandpass_trbl
+sets:
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_no-uORFs_1xiRFP720.yaml
+- !include file:$DIR/../basic_sets/9_Bandpass_TRBL_uORFs.yaml
+
+
+
+
+

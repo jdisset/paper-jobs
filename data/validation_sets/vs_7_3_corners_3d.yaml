@@ -1,0 +1,9 @@
+!NetworkSetUnion
+name: vs_7_3_corners_3d
+sets:
+- !include file:$DIR/../basic_sets/7_3_Corners_3D_no_uORFs.yaml
+
+
+
+
+

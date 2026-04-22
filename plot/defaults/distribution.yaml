@@ -1,0 +1,13 @@
+# Sampling defaults for models trained with distributional prediction.
+#
+# Layer into an entry point via:
+#   <<{+<}: !include file:defaults/distribution.yaml
+#
+# These override the hard-coded defaults in _templates/load_prediction.yaml
+# without forcing every entry point to duplicate them.
+
+z_value: normal
+z_normal_mean: 0.5
+z_normal_std: 0.2
+z_normal_clip: true
+disable_variational: true

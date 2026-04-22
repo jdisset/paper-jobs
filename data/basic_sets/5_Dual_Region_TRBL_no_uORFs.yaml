@@ -1,0 +1,30 @@
+!set_default dataweight_5_Dual_Region_TRBL_no_uORFs: 0.296
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_5_Dual_Region_TRBL_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 5_Dual_Region_TRBL_no_uORFs
+      weight: ${dataweight_5_Dual_Region_TRBL_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2024-04-09_BPv7_recombCIR
+            recipe_name: !iRegex .*DRBLTR.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      ##  - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+      ##    recipe_name: .*DRBLTR.*
+      ##    calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      
+      
+      #!NetworkSet
+      #
+      #content:
+      #  - experiment_name: 2024-04-09_BPv7_recombCIR
+      #    recipe_name: !iRegex .*DRBLTR.*
+      #    calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      ##  - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+      ##    recipe_name: .*DRBLTR.*
+      ##    calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

@@ -1,0 +1,19 @@
+!NetworkSetUnion
+name: cascade-pgu-case_no-uORFs_ratios
+sets: 
+#all ratios
+- !include file:$DIR/../basic_sets/12_Ratios_2C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_ratios.yaml
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+
+
+
+
+
+

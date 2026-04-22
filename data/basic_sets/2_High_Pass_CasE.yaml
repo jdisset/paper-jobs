@@ -1,0 +1,16 @@
+!set_default dataweight_2_High_Pass_CasE: 0.15
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_2_High_Pass_CasE > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 2_High_Pass_CasE
+      weight: ${dataweight_2_High_Pass_CasE}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-22_ConstraintsV2_2
+            recipe_name: !iRegex .*5p_sum_CasE.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

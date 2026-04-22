@@ -1,0 +1,40 @@
+!set_default base_config: "regression-only"
+
+!set_default training_group: "matrices"
+!set_default training_set_file: "composite_sets/diagonalall.yaml"
+!set_default nreplicates: 1
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default xpname: ${training_group}_${base_config}
+!set_default runname: ${training_set_file.replace(".yaml", "").split("/")[-1]}
+
+<<(<): !include file:$DIR/matrices/var_definitions
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  training_set_file: ${training_set_file}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+training_set: !CleanupFilter
+  source_set: !include file:${training_set_file}
+
+save_all_steps: false
+
+n_workers: 8
+
+loggers:
+
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - <<: !include file:$DIR/loggers/plot_inner_nodes
+    call_at_interval: null
+    call_at: [-1]
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[+>]: !include file:$DIR/training_configs/${base_config}

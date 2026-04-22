@@ -1,0 +1,15 @@
+# Parameterized composite dataset: L1 uORFs + a variable PgU matrix subset.
+# Takes uorf_subset as a parameter (list of [x,y] pairs to include from PgU matrix).
+!set_default uorf_subset: [[0, 0]]
+!set_default primary_set: "11_L1_uORFs"
+
+<<: !NetworkSetUnion
+  name: pgu_sample_efficiency
+  sets:
+    - !include file:$DIR/../all_architectures/basic_sets/${primary_set}.yaml
+    - !UorfFilter
+      uorf_values: ${uorf_subset}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-11-26_MatrixPgu
+            calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*

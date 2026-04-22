@@ -1,0 +1,6 @@
+!CleanupFilter
+name: vs_all
+source_set: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/vs_1.yaml
+    - !include file:$DIR/vs_2.yaml

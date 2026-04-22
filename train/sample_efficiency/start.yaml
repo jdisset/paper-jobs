@@ -1,0 +1,20 @@
+# Parameterized entry point for PgU matrix sample efficiency study.
+# Inherits all training infra from ../start.yaml, overrides dataset and naming,
+# appends matrix prediction PlotLogger for end-of-training figure.
+!set_default uorf_subset: [[0, 0]]
+!set_default n_pgu_samples: 1
+!set_default replicate_id: 0
+!set_default epochs: 6
+!set_default base_config: regression-only
+!set_default ern_name: Pgu
+
+!define training_group: sample_efficiency
+!define training_set_file: $DIR/pgu_subset.yaml
+!define xpname: sample_efficiency_pgu
+!define runname: "k${n_pgu_samples}_r${replicate_id}"
+!define trained_annotation: ${uorf_subset}
+
+<<{+>}[~>]: !include file:$DIR/../start.yaml
+
+<<[<+]@loggers:
+  - !include file:$DIR/../loggers/matrix_prediction_logger.yaml

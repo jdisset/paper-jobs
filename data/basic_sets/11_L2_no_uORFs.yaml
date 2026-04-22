@@ -1,0 +1,16 @@
+!set_default dataweight_11_L2_no_uORFs: 0.198
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_11_L2_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 11_L2_no_uORFs
+      weight: ${dataweight_11_L2_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2022-11-10_uORFs_and_company
+            recipe_short_name: Y+B
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

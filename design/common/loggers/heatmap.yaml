@@ -1,0 +1,8 @@
+!biocomptools.toollib.loggers.designheatmaplogger.DesignHeatmapLogger
+call_at_interval: 128
+xres: 40
+yres: 20
+show_stats: true
+use_fresh_predictions: false 
+save_reproduction_pickle: false
+top_k: 8

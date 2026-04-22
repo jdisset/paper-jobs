@@ -1,0 +1,79 @@
+!set_default xp: ".*MatrixCsy4"
+!set_default recipe: ".*"
+!set_default calib: ".*FINAL"
+!set_default grid_resolution: 100
+!set_default output_dir: "${BIOCOMP_ROOT}/Plots/auto/paper_predictions/matrix_csy4"
+
+# !define model: "/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Models/20250630-3cornerspgu-001/training/hetonizati-pancreamerali-weretterstie.bestmodel.pickle"
+
+!set_default model_name: theproachingin-heistiatr-bythereingne
+!set_default model_desc: null
+
+# Load the model using ModelSelector (same pattern as paper_figs/bandpass.yaml)
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+# Load the full matrix data
+!noconstruct dbdata: !DBSource &data # leave input_order as default: [0, 1]
+  content:
+    - experiment_name: !Regex ${xp}
+      recipe_name: !Regex ${recipe}
+      calibration_name: !Regex ${calib}
+
+# FOR LATER: Get the uORF combinations to annotate
+!noconstruct training_set: !NetworkSet
+  content: ${model.training_dataset.network_data_pairs}
+!define uorf_info: ${[extract_uorf_info(n) for n, _ in construct(&/training_set).get_networks_and_data()]}
+# trained_annotation will be defined after uorf_raw
+# !define tset_name: ${model.training_dataset_name}
+
+
+!define full_matrix_plot_data: ${bundle_uorf_data(construct(&data).get_data())[0]}
+
+!noconstruct prediction_data:
+  - !NetworkPrediction &pred
+    input_order: [[1, 0]]
+    predict_at: ${[d.x for d in full_matrix_plot_data]}
+    ground_truth: ${[d.y for d in full_matrix_plot_data]}
+    per_prediction_info: ${[d.metadata for d in full_matrix_plot_data]}
+    z_value: uniform
+    max_evals: 300000
+    network_model:
+      network: ${[d.metadata['built_network'] for d in full_matrix_plot_data]}
+      model: ${model.absolute_path_to_model}
+
+!define D: ${construct(&pred).get_data_lazy()}
+
+!define uorf_raw: ${str(D[0].metadata['network_info']['ern_names'][0])}
+!define trained_annotation: ${[u['uorf_values'] for u in uorf_info if u is not None and u['ern_name'].lower() == uorf_raw.lower()]}
+!define uorf: "${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}"
+
+nworkers: 1
+
+figures:
+  - !UORFMatrixFigure
+    figure_spec:
+      title: null
+      output_file: "${uorf}_matrix_prediction_${model_name}_${model_desc}.png"
+      output_dir: ${output_dir}
+    
+    plot_data: ${D}
+    
+    annotate: ${trained_annotation}
+    
+    show_individual_rmse: true
+    show_overall_rmse: true
+    overall_rmse_fontsize: 16
+
+    rmse_fontsize: 12
+    rmse_prefix: "RMSE:\n"
+    
+    plot_config:
+      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+    
+    grid_plotconfigs:
+      - plot_config:
+          callstack_params:
+            smooth_2d_params:
+              knn_grid_params:
+                grid_resolution: ${grid_resolution}

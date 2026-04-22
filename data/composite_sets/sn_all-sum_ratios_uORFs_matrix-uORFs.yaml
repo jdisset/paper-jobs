@@ -1,0 +1,31 @@
+!NetworkSetUnion
+name: sn_all-sum_ratios_uORFs_matrix-uORFs
+sets: 
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_no_ratios.yaml
+#sum
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+# ratios
+- !include file:$DIR/../basic_sets/12_Ratios_2C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_ratios.yaml
+# L2 additions
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-CasE_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-CasE_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Csy4_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Csy4_uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Pgu_no-uORFs.yaml
+- !include file:$DIR/../basic_sets/1_Single_Matrix-Pgu_uORFs.yaml
+
+
+
+

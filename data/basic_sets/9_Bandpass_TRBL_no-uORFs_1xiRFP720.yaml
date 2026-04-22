@@ -1,0 +1,16 @@
+!set_default dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720: 0.00669
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 9_Bandpass_TRBL_no-uORFs_1xiRFP720
+      weight: ${dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720}
+      source_set: !NetworkSet
+        content:
+        - experiment_name: 2023-10-10_Cascades_CCv4_2
+          recipe_name: !iRegex .*BPv.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

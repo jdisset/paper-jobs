@@ -1,0 +1,37 @@
+# Data-only plot: one figure per network in `dataset_file`.
+#
+# Usage:
+#   biocomp-plot +plot/dataset_plot.yaml \
+#     ++dataset_file=/abs/path/to/networkset.yaml
+#
+#   # minimal panel layout (drop the circuit + network diagram):
+#   biocomp-plot +plot/dataset_plot.yaml \
+#     ++dataset_file=... ++data_only=true
+
+!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/data
+!set_default data_only: false
+
+# Lazy dataset load. Inline rather than via _vocab.yaml — see
+# dracon/bugreports/vocab-define-propagation.md.
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+
+# Select figure template based on data_only flag (accept str or bool from CLI).
+!define _data_only: ${data_only if isinstance(data_only, bool) else str(data_only).lower() in ('true', '1', 'yes')}
+!define autofig_file: ${'figures/autofig_data_only.yaml' if _data_only else 'figures/autofig_data_and_circuits.yaml'}
+
+nworkers: 1
+
+figures:
+  !each(plot_data) ${D}:
+    - !deferred::reroot=true&clear_ctx=D
+      !define plot_data: ${plot_data}
+      <<: !include file:$DIR/${autofig_file}
+      <<{+<}:
+        figure_spec:
+          output_dir: ${output_dir}/${dataset_name}

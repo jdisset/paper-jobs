@@ -1,0 +1,41 @@
+# DEPRECATED: Use targets/dataset_target.yaml instead
+# This file creates a single DataTarget from explicit experiment/recipe/calibration parameters
+#
+# Requires in context:
+#   model: loaded BiocompModel
+#   data_experiment_name, recipe_name, calibration_pattern: DB query params
+#
+# Provides:
+#   data_target: single DataTarget
+#   network: the original network
+
+!define rescaler: ${model.rescaler}
+
+# Data source - single network query
+!define dbsource: !biocomptools.toollib.datasources.DBSource
+  content:
+    - experiment_name: ${data_experiment_name}
+      recipe_name: ${recipe_name}
+      calibration_name: !biocomptools.toollib.networkselector.Regex ${calibration_pattern}
+
+!define plot_data_list: ${dbsource.get_data()}
+!define pdata: ${plot_data_list[0]}
+!define network: ${pdata.metadata['built_network']}
+
+# Data target - derive limits from actual data
+!define X_latent: ${rescaler.fwd(pdata.x)}
+!define Y_latent: ${rescaler.fwd(pdata.y)}
+
+# Calculate data-derived lattice extent with small padding
+!define xlim_raw: ${[float(X_latent[:, 0].min()), float(X_latent[:, 0].max())]}
+!define ylim_raw: ${[float(X_latent[:, 1].min()), float(X_latent[:, 1].max())]}
+!define lattice_x_extent: ${[xlim_raw[0] * 0.95, xlim_raw[1] * 1.05]}
+!define lattice_y_extent: ${[ylim_raw[0] * 0.95, ylim_raw[1] * 1.05]}
+
+!define data_target: !biocomp.design.DataTarget
+  X: ${X_latent}
+  Y: ${Y_latent}
+  name: ${network.name}
+  lattice_x_extent: ${lattice_x_extent}
+  lattice_y_extent: ${lattice_y_extent}
+  original_network: ${network}

@@ -1,0 +1,20 @@
+!NetworkSetUnion
+name: DRTRBL_CasE-Pgu_lowpass_highpass
+sets: 
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+# lowpass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+# highpass
+#- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+
+
+
+

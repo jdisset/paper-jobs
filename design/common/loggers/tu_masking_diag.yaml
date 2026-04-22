@@ -1,0 +1,9 @@
+# TUMaskingDiagLogger - diagnostic logging for TU masking convergence issues
+# Tracks: mask entropy, boundary TUs, revival rate, below-floor count
+# See biocomp-doc/for-ml-collaborators/tu_masking_introduction.md for context
+!biocomptools.toollib.loggers.tumaskingdiaglogger.TUMaskingDiagLogger
+call_at_interval: 1
+output_dir: null
+console_output: true
+track_revivals: true
+history_len: 500

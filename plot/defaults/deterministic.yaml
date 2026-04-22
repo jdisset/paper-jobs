@@ -1,0 +1,7 @@
+# Sampling defaults for deterministic / regression-only models.
+#
+# Layer into an entry point via:
+#   <<{+<}: !include file:defaults/deterministic.yaml
+
+z_value: uniform
+disable_variational: true

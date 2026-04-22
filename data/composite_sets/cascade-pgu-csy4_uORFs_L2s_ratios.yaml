@@ -1,0 +1,22 @@
+!NetworkSetUnion
+name: cascade-pgu-csy4_uORFs_L2s_ratios
+sets: 
+#all ratios
+- !include file:$DIR/../basic_sets/12_Ratios_2C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_ratios.yaml
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_no_ratios.yaml
+# L2 additions (uORFs)
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+- !include file:$DIR/../basic_sets/11_L2_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L2_no_uORFs.yaml
+
+
+
+
+

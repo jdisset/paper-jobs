@@ -1,0 +1,9 @@
+!NetworkSetUnion
+name: vs_5_dual_region_trbl
+sets:
+- !include file:$DIR/../basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml
+
+
+
+
+

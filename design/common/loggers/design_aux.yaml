@@ -1,0 +1,9 @@
+# DesignAuxLogger - tracks subloss components, TU stats, ratio evolution
+# output_dir is set during initialize() from training_program._save_dir
+!biocomptools.toollib.loggers.designauxlogger.DesignAuxLogger
+call_at_interval: 10
+output_dir: null
+save_pickle: true
+save_json: true
+generate_plots: true
+plot_period: 100

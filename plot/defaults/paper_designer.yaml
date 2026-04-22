@@ -1,0 +1,3 @@
+# Paper Fig 6 designer model (tubatre-duodendrill-towellect).
+# Used to plot predictions from designs produced by design/mit_{i,t,m}.yaml.
+model_path: "${DIR}/../../models/designer.pickle"

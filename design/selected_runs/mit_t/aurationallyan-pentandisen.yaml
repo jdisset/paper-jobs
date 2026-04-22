@@ -1,0 +1,113 @@
+_metadata:
+  datetime: '2026-01-07T20:46:33.029040'
+  loss: 0.15308690071105957
+  model_signature: tubatre-duodendrill-towellect
+  rank: 3
+  recipe_hash: aurationallyan-pentandisen
+  replicate: 1
+  run_name: 20260107-run_2026-01-07T20:44:21-000
+  scaffold_network_id: 0
+  scaffold_network_name: T_2_fully_unlocked_mNeonGreen
+  target_name: MIT_T_sharp
+
+!biocomp.recipe.Recipe
+name: T_2_fully_unlocked_mNeonGreen
+description:
+metadata:
+content:
+- name: cotx1
+  units:
+  - name: L1.ST2-3_mKO2
+    slots:
+    - cHS4
+    - hEF1a
+    - mKO2
+    - L0.T_4560
+    source: plsmd_1
+    position_in_source: 0
+  - name: L1.ST1-2_mNG
+    slots:
+    - cHS4
+    - hEF1a
+    - 4x_uORF
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_2
+    position_in_source: 0
+  ratios:
+  - 0.53599
+  - 0.46401
+  fluo_bias:
+- name: cotx2
+  units:
+  - name: L1.ST2-3_EBFP2
+    slots:
+    - cHS4
+    - hEF1a
+    - eBFP2
+    - L0.T_4560
+    source: plsmd_3
+    position_in_source: 0
+  - name: L1.ST1-2_CasE
+    slots:
+    - cHS4
+    - hEF1a
+    - 1x_uORF
+    - CasE
+    - L0.T_4560
+    source: plsmd_4
+    position_in_source: 0
+  - name: L1.0x_Csy4_ST1-2
+    slots:
+    - cHS4
+    - hEF1a
+    - 3x_uORF
+    - Csy4
+    - L0.T_4560
+    source: plsmd_5
+    position_in_source: 0
+  ratios:
+  - 0.33257
+  - 0.18922
+  - 0.47821
+  fluo_bias:
+- name: cotx3
+  units:
+  - name: L1.ST1-2_mMaroon1
+    slots:
+    - cHS4
+    - hEF1a
+    - mMaroon1
+    - L0.T_4560
+    source: plsmd_6
+    position_in_source: 0
+  - name: L1.ST2-3_CasER_mNG
+    slots:
+    - cHS4
+    - hEF1a
+    - CasE_rec
+    - mNeonGreen
+    - L0.T_4560
+    source: plsmd_7
+    position_in_source: 0
+  - name: L1.ST1-2_Csy4R_CasE
+    slots:
+    - cHS4
+    - hEF1a
+    - 1x_uORF
+    - Csy4_rec
+    - CasE
+    - L0.T_4560
+    source: plsmd_8
+    position_in_source: 0
+  ratios:
+  - 0.20842
+  - 0.50126
+  - 0.29032
+  fluo_bias:
+    tu_id: 0
+    value: 0.45695555210113525
+    protein: mMaroon1
+    units: Rescaled AU
+input_order:
+axis_mapping:

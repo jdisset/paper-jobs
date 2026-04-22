@@ -1,0 +1,25 @@
+!NetworkSetUnion
+name: BPTRBL_no_uORFs_DRTLBR_lowpass_cascades
+sets: 
+#relevant cascades
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_Csy4.yaml
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_no_ratios.yaml
+# lowpass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+# dual region
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_ratios_no_uORFs.yaml
+
+
+
+

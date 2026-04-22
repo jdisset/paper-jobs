@@ -1,0 +1,26 @@
+# Benchmark summary logger - runs benchmark_summary plot job at end of training
+# REQUIRED: benchmark_dataset variable must be set in including config
+
+!PlotLogger
+jobs:
+  - !deferred
+    figures:
+      - !deferred:Figure
+        plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+        figure_spec:
+          output_dir: ${save_dir}/plots/benchmark_summary
+          output_file: benchmark_${str(step).zfill(4)}.png
+          layout: !SimpleLayout
+            cols: 1
+            rows: 1
+            axes_size: [16, 3]
+        plot_tasks:
+          - !deferred
+            # This task creates benchmark data and generates the full summary
+            !define _bench: ${BenchmarkData(model=best_model, dataset_file=benchmark_dataset, max_items=benchmark_max_items if 'benchmark_max_items' in dir() else 12)}
+            !define _out: ${save_dir}/plots/benchmark_summary/benchmark_${str(step).zfill(4)}.png
+            plot_method:
+              func: biocomptools.toollib.figuremakers.benchmarkutils.generate_benchmark_summary
+              kwargs:
+                bench: ${_bench}
+                output_path: ${_out}

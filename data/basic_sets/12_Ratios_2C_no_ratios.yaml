@@ -1,0 +1,16 @@
+!set_default dataweight_12_Ratios_2C_no_ratios: 0.0124
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_12_Ratios_2C_no_ratios > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 12_Ratios_2C_no_ratios
+      weight: ${dataweight_12_Ratios_2C_no_ratios}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2025-04-03_NoiseFloorV2-2c
+            recipe_short_name: NoiseFloor_1_1
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

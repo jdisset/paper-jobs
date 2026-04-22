@@ -1,0 +1,13 @@
+!CleanupFilter
+name: basic_2d_only
+source_set: !NetworkSet
+  content:
+    - experiment_name: "2023-03-26_MatrixCsy4"
+      recipe_name: "(2xCsy4)+(Csy4R5x_Y+B)"
+      calibration_name: !iRegex .*final.*
+    - experiment_name: "2023-11-17_PguConstraints1_BP_DR"
+      recipe_name: "Csy4_ratio_1_10"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-10-31_ConstraintsV2_4"
+      recipe_name: "DRv2_T2"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*

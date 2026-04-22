@@ -1,0 +1,17 @@
+!set_default dataweight_2_High_Pass_Csy4_2: 1.0
+
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_2_High_Pass_Csy4_2 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 2_High_Pass_Csy4-2
+      weight: ${dataweight_2_High_Pass_Csy4_2}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-31_ConstraintsV2_4
+            recipe_name: !iRegex .*rec_0xrec_Csy4.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

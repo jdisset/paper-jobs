@@ -1,0 +1,16 @@
+!set_default dataweight_17_Plasmid_Location: 0.000169
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_17_Plasmid_Location > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 17_Plasmid_Location
+      weight: ${dataweight_17_Plasmid_Location}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+            recipe_name: !iRegex .*L2.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

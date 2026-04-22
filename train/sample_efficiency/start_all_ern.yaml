@@ -1,0 +1,25 @@
+# All-ERN sample efficiency study.
+# Same structure as start.yaml but trains on all three ERN matrices
+# and evaluates full-matrix prediction for each (PgU, CasE, Csy4).
+!set_default uorf_subset: [[0, 0]]
+!set_default n_pgu_samples: 1
+!set_default replicate_id: 0
+!set_default epochs: 6
+!set_default base_config: regression-only
+
+!define training_group: sample_efficiency
+!define training_set_file: $DIR/all_ern_subset.yaml
+!define xpname: sample_efficiency_all_ern
+!define runname: "k${n_pgu_samples}_r${replicate_id}"
+!define trained_annotation: ${uorf_subset}
+
+<<{+>}[~>]: !include file:$DIR/../start.yaml
+
+<<[<+]@loggers:
+  - !PlotLogger
+    call_at: [-1]
+    jobs:
+      !each(ern) "${['Pgu', 'CasE', 'Csy4']}":
+        - !deferred
+          !define ern_name: ${ern}
+          <<: !include file:$DIR/../../plot/auto_figures/pred_matrix_deferred.yaml

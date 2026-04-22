@@ -1,0 +1,22 @@
+!set_default dataweight_13_Ratios_3C_ratios: 0.0539
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_13_Ratios_3C_ratios > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 13_Ratios_3C_ratios
+      weight: ${dataweight_13_Ratios_3C_ratios}
+      source_set: !NetworkSetDifference
+        set1: !NetworkSet
+          content:
+            - experiment_name: 2025-04-03_NoiseFloorV2-3c
+              recipe_name: !iRegex .*BGM.*
+              calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+        set2: !NetworkSet
+          content:
+            - experiment_name: 2025-04-03_NoiseFloorV2-3c
+              recipe_name: !iRegex .*100-100-100.*
+              calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

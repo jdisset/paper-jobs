@@ -1,0 +1,21 @@
+!NetworkSetUnion
+name: vs_extras
+sets:
+# - !include file:$DIR/../basic_sets/11_L2_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L2_uORFs.yaml
+# - !include file:$DIR/../basic_sets/12_Ratios_2C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/12_Ratios_2C_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_no_ratios.yaml
+- !include file:$DIR/../basic_sets/13_Ratios_3C_ratios.yaml
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_1x8x-only.yaml
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+- !include file:$DIR/../basic_sets/16_Tied-Input_Sums_no_ratios.yaml
+- !include file:$DIR/../basic_sets/16_Tied-Input_Sums_ratios.yaml
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+
+
+
+
+

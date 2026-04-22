@@ -1,0 +1,27 @@
+# Run `dataset_plot` in parallel against every basic dataset.
+#
+# Launch with:
+#   broodmon +plot/broodmon/plot_all_basic_sets.yaml
+#
+# Overrides:
+#   ++output_root=...            # where per-dataset PDFs land
+#   --execution.parallelism=N    # change the concurrency (defaults to 4)
+
+!set_default plot_root: $DIR/..
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/basic_sets
+
+# Pull the list of basic dataset YAMLs once, lazily.
+!define dataset_files: !include file:$DIR/../../train/all_architectures/all_basics_sets.yaml
+
+parallelism: 4
+artifact_dir: ${output_root}/_broodmon
+
+jobs:
+  !each(f) ${dataset_files}:
+    - !Job
+      name: ${f.replace('.yaml', '').split('/')[-1]}
+      group: basic_sets
+      run: >-
+        biocomp-plot +${plot_root}/dataset_plot.yaml
+        ++dataset_file "${f}"
+        ++output_dir "${output_root}/${f.replace('.yaml', '').split('/')[-1]}"

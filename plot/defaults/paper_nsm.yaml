@@ -1,0 +1,2 @@
+# Paper Fig 4.e (cascade) forward model (NSM / SMN, regression-only).
+model_path: "${DIR}/../../models/forward_nsm.bestmodel.pickle"

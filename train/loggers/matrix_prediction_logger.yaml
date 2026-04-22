@@ -1,0 +1,7 @@
+# Matrix prediction logger — renders UORFMatrixFigure at end of training.
+# Caller must set: ern_name. Optional: trained_annotation, grid_resolution.
+!PlotLogger
+call_at: [-1]
+jobs:
+  - !deferred
+    <<: !include file:$DIR/../../plot/auto_figures/pred_matrix_deferred.yaml

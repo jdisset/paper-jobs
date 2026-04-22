@@ -1,0 +1,16 @@
+!set_default dataweight_1_Single_Matrix_Csy4_no_uORFs: 0.00159
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_1_Single_Matrix_Csy4_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix-Csy4_no-uORFs
+      weight: ${dataweight_1_Single_Matrix_Csy4_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-03-26_MatrixCsy4
+            recipe_short_name: !iRegex \(Csy4\)\+\(Csy4R_Y\+B\)
+            calibration_name: !iRegex FINAL.*
+    
+  else:
+    <<: !NetworkSet
+      content: []

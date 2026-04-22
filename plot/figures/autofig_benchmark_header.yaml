@@ -1,0 +1,22 @@
+!Figure
+# Header page for a benchmark PDF: model metadata + dataset summary.
+
+!require bench: "BenchmarkData"
+
+!set_default output_dir: ./figures
+
+figure_spec:
+  output_dir: ${output_dir}
+  output_file: benchmark_header.png
+  layout: !SimpleLayout
+    cols: 1
+    rows: 1
+    axes_size: [16, 3]
+
+plot_tasks:
+  - !deferred
+    plot_method:
+      func: biocomptools.toollib.figuremakers.benchmarkutils.render_summary_header
+      kwargs:
+        ax: ${FIG.flat_ax[0]}
+        bench: ${bench}

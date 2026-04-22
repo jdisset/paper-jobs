@@ -1,0 +1,17 @@
+!NetworkSetUnion
+name: DRTRBL_lowpass_highpass_sum
+sets: 
+#sum
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+# lowpass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+# highpass
+#- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+
+
+
+

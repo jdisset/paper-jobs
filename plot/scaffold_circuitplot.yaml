@@ -1,0 +1,42 @@
+# Per-recipe circuit + network diagram output for a scaffold architecture.
+#
+# Usage:
+#   biocomp-plot +plot/scaffold_circuitplot.yaml \
+#     ++architecture=two_and_one \
+#     ++output_dir=/tmp/circuit_plots
+
+!set_default architecture: two_and_one
+!set_default output_dir: ./circuitplots/
+
+!define arch_data: !include file:../design/architectures/all_networks.yaml
+!define arch_recipes:
+  two_and_one: ${arch_data['two_and_one_recipes']}
+  two_and_one_skip: ${arch_data['two_and_one_skip_recipes']}
+  three: ${arch_data['three_recipes']}
+  two: ${arch_data['two_recipes']}
+  all: ${arch_data['all_recipes']}
+
+figures:
+  - !each(r) ${construct(arch_recipes[architecture])}:
+    - !deferred
+      !define network: ${biocomp.network.recipe_to_networks(r)[0]}
+      figure_spec:
+        output_dir: ${output_dir}
+        output_file: circuit_${r.name}.pdf
+        title: ${r.name}
+      plot_tasks:
+        - !deferred
+          !define axnum: 0
+          <<: !include file:figures/tasks/circuit.yaml
+
+  - !each(r) ${construct(arch_recipes[architecture])}:
+    - !deferred
+      !define network: ${biocomp.network.recipe_to_networks(r)[0]}
+      figure_spec:
+        output_dir: ${output_dir}
+        output_file: diagram_${r.name}.pdf
+        title: ${r.name}
+      plot_tasks:
+        - !deferred
+          !define axnum: 0
+          <<: !include file:figures/tasks/diagram.yaml

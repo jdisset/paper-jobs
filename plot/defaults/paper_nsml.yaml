@@ -1,0 +1,6 @@
+# Paper Fig 5 canonical forward model (NSML / SMLN, regression-only).
+# Layer on top of any plot entry point:
+#
+#   biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsml.yaml \
+#     ++dataset_file=data/basic_sets/11_L1_uORFs.yaml
+model_path: "${DIR}/../../models/forward_nsml.bestmodel.pickle"

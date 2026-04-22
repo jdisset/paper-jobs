@@ -1,0 +1,10 @@
+!NetworkSetUnion
+name: vs_4_dual_region_tlbr
+sets:
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_ratios_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml
+
+
+
+
+

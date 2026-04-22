@@ -1,0 +1,23 @@
+# Inner-node activations visualization for a trained model.
+#
+# Usage:
+#   biocomp-plot +plot/innernodes.yaml ++model_name=my-model
+#   biocomp-plot +plot/innernodes.yaml ++model_path=/abs/path/to/model.pickle
+
+!set_default model_name: null
+!set_default model_path: null
+!set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/Figures/data/
+!set_default history_dir: null
+
+!define model: ${BiocompModel.load(model_path) if model_path is not None else ModelSelector(name=model_name).get_model().load()}
+
+nworkers: 1
+
+figures:
+  - !deferred:InnerNodesFigure
+    figure_spec:
+      output_dir: ${output_dir}
+      output_file: inner_nodes_${model.signature}.pdf
+      title: 'Inner Nodes Analysis for "${model.signature}"'
+    model: ${model}
+    history_dir: "${Path(history_dir) if history_dir else None}"

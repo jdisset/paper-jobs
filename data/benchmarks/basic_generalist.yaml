@@ -1,0 +1,41 @@
+!CleanupFilter
+name: basic_generalist
+source_set: !NetworkSet
+  content:
+    - experiment_name: "2024-04-16_CasE_Csy4_Pgu_ratiosp"
+      recipe_name: "CasE_out_1_1"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-11-17_PguConstraints1_BP_DR"
+      recipe_name: "Csy4_ratio_1_100"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-10-31_ConstraintsV2_4"
+      recipe_name: "DRv2_T2"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2024-04-09_BPv7_recombCIR"
+      recipe_name: "DRBLTRv1_3"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-10-01_Cascades_CCv4"
+      recipe_name: "CascadePguCasE"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-10-10_Cascades_CCv4_2"
+      recipe_name: "CascadeCsy4Pgu"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2023-11-17_PguConstraints1_BP_DR"
+      recipe_name: "3Rv1_3"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2024-02-18_BPv4_BPv5"
+      recipe_name: "BPv4_2"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2024-08-09_BPBRTL"
+      recipe_name: "BPBLTRv1_10"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: "2024-04-09_BPv7_recombCIR"
+      recipe_name: "2I3Nv1_4"
+      calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+    - experiment_name: "2025-08-21_MIT1"
+      recipe_name: "T_2"
+      calibration_name: !Regex v1.*
+    - experiment_name: 2025-08-07_BiocompGEN_v1
+      recipe_name: "T_2"
+      calibration_name: !Regex v1.*

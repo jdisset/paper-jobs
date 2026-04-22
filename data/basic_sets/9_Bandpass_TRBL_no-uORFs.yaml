@@ -1,0 +1,31 @@
+!set_default dataweight_9_Bandpass_TRBL_no_uORFs: 0.107
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_9_Bandpass_TRBL_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 9_Bandpass_TRBL_no-uORFs
+      weight: ${dataweight_9_Bandpass_TRBL_no_uORFs}
+      source_set: !NetworkSet
+        content:
+        - experiment_name: 2023-10-31_ConstraintsV2_4
+          recipe_short_name: !iRegex .*BPv.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+        - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+          recipe_short_name: !iRegex .*BPv3_1.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+        - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+          recipe_short_name: !iRegex .*BPv3_2.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].* 
+        - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+          recipe_short_name: !iRegex .*BPv3_3.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+        - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+          recipe_short_name: !iRegex .*BPv3_4.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+        - experiment_name: 2024-02-18_BPv4_BPv5
+          recipe_short_name: !iRegex .*BPv4.*
+          calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    
+  else:
+    <<: !NetworkSet
+      content: []

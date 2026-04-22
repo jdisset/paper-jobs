@@ -1,0 +1,214 @@
+# Optimization settings
+!set_default n_replicates: 1
+!set_default n_epochs: 12
+!set_default n_batches_per_epoch: 64
+!set_default batches_per_step: 1
+
+# Loss function weights - mixed losses for robust optimization
+!set_default w_sinkhorn: 0.5
+!set_default w_lncc: 0.2
+!set_default w_rmse: 0.3
+!set_default w_mse: 0.0
+!set_default w_spectral: 0.0
+!set_default w_simse: 0.0
+!set_default w_zncc: 0.0
+!set_default w_contrast: 0.01
+!set_default contrast_mode: target_gap
+!set_default contrast_focus: 8.0
+!set_default contrast_gap_weight: 1.0
+!set_default contrast_hi_weight: 1.0
+!set_default contrast_lo_weight: 1.0
+!set_default contrast_barrier_weight: 1.0
+!set_default contrast_min_frac: 1.0
+!set_default w_gradient: 0.01
+
+# TU masking settings
+!set_default tu_masking_mode: none  # "none", "direct", "latent_mlp", "binary"
+!set_default tu_log_alpha_init_mean: 2.0
+!set_default tu_log_alpha_init_std: 0.1
+!set_default tu_n_samples: 1
+
+# Three-phase schedule boundaries
+!set_default phase1_frac: 0.4
+!set_default phase2_frac: 0.75
+
+# L0 penalty schedule (disabled by default)
+!set_default lambda_l0_phase1: 0.0
+!set_default lambda_l0_phase2_end: 0.0
+!set_default lambda_l0_phase3_end: 0.0
+
+# L0 nonlinear threshold (per-network TU count threshold)
+!set_default l0_tu_threshold: null
+!set_default l0_excess_exponent: 2.0
+
+# Asymmetric L0 penalty curve (only used when l0_tu_threshold is set)
+!set_default l0_alpha_below: 0.5
+!set_default l0_beta_above: 2.0
+!set_default l0_blend_sharpness: 5.0
+!set_default l0_leak_coef: 0.0
+
+# Entropy regularization schedule
+# Positive = encourage exploration (toward 0.5), Negative = encourage commitment (away from 0.5)
+!set_default lambda_entropy_phase1: 0.0
+!set_default lambda_entropy_phase2_end: 0.0
+!set_default lambda_entropy_phase3_end: 0.0
+
+# Commitment penalty - penalizes TUs near 0.5 threshold (narrow band, surgical)
+# Only affects TUs in [0.5-margin, 0.5+margin], avoids pushing TUs the "wrong" direction
+!set_default lambda_commitment_phase1: 0.0
+!set_default lambda_commitment_phase2_end: 0.0
+!set_default lambda_commitment_phase3_end: 0.0
+!set_default commitment_margin: 0.05
+
+# Two-timescale optimization (slower LR for TU mask params)
+!set_default use_two_timescale: false
+!set_default tu_mask_lr_scale: 0.1
+
+# Schedule parameters
+!set_default grad_clip_norm: 1.0
+!set_default lr_init: 1e-5
+!set_default lr_peak: 0.01
+!set_default lr_end: 1e-4
+!set_default lr_warmup_frac: 0.1
+
+# Compute total steps and phase boundaries
+!define total_steps: ${int(n_epochs) * int(n_batches_per_epoch)}
+!define warmup_steps: ${int(float(lr_warmup_frac) * total_steps)}
+!define decay_steps: ${int(0.9 * total_steps)}
+
+# Grid/lattice settings
+!set_default grid_resolution_x: 32
+!set_default grid_resolution_y: 32
+!set_default grid_jitter_std: 0.01
+!set_default noise_std: 0.01
+!set_default eps_sinkhorn: 0.1
+!set_default n_sinkhorn_iters: 50
+!set_default lncc_kernel: 15
+
+# Regularization terms (disabled by default)
+!set_default lambda_tucount: 0.0
+!set_default max_tus_per_cotx: 5
+!set_default lambda_spread: 0.0
+!set_default max_ratio: 220.0
+!set_default lambda_ern_tying: 0.0
+!set_default lambda_coupling: 0.0
+!set_default min_ratio_threshold: 0.005
+
+# Hard-pruning configuration (disabled by default)
+# Periodic removal of low-ratio TUs with stack rebuild
+!set_default hard_pruning_enabled: false
+!set_default hard_pruning_interval: 500
+!set_default hard_pruning_ratio_threshold: 0.008
+!set_default hard_pruning_preserve_minimum_tus: 1
+
+design_conf: !biocomp.design.DesignConfig
+  auto_lock_topology_tus: false
+  n_replicates: ${n_replicates}
+  n_epochs: ${n_epochs}
+  batch_size: 1
+  n_batches_per_epoch: ${n_batches_per_epoch}
+  batches_per_step: ${batches_per_step}
+  reshuffle_batches: false
+  tu_masking: !biocomp.design.TUMaskingParams
+    mode: ${tu_masking_mode}
+    init_mean: ${float(tu_log_alpha_init_mean)}
+    init_std: ${float(tu_log_alpha_init_std)}
+  use_two_timescale: ${use_two_timescale}
+  tu_mask_lr_scale: ${float(tu_mask_lr_scale)}
+  hard_pruning_enabled: ${hard_pruning_enabled}
+  hard_pruning_interval: ${int(hard_pruning_interval)}
+  hard_pruning_ratio_threshold: ${float(hard_pruning_ratio_threshold)}
+  hard_pruning_preserve_minimum_tus: ${int(hard_pruning_preserve_minimum_tus)}
+  loss_function: !biocomp.utils.PartialFunction
+    func: biocomp.design.grid_distance_loss
+    kwargs:
+      w_sinkhorn: ${float(w_sinkhorn)}
+      w_lncc: ${float(w_lncc)}
+      w_mse: ${float(w_mse)}
+      w_rmse: ${float(w_rmse)}
+      w_spectral: ${float(w_spectral)}
+      w_simse: ${float(w_simse)}
+      w_zncc: ${float(w_zncc)}
+      w_contrast: ${float(w_contrast)}
+      contrast_mode: ${contrast_mode}
+      contrast_focus: ${float(contrast_focus)}
+      contrast_gap_weight: ${float(contrast_gap_weight)}
+      contrast_hi_weight: ${float(contrast_hi_weight)}
+      contrast_lo_weight: ${float(contrast_lo_weight)}
+      contrast_barrier_weight: ${float(contrast_barrier_weight)}
+      contrast_min_frac: ${float(contrast_min_frac)}
+      w_gradient: ${float(w_gradient)}
+      eps_sinkhorn: ${float(eps_sinkhorn)}
+      n_sinkhorn_iters: ${int(n_sinkhorn_iters)}
+      lncc_kernel: ${int(lncc_kernel)}
+      lambda_tucount: ${float(lambda_tucount)}
+      max_tus_per_cotx: ${int(max_tus_per_cotx)}
+      lambda_spread: ${float(lambda_spread)}
+      max_ratio: ${float(max_ratio)}
+      tu_n_samples: ${int(tu_n_samples)}
+      lambda_ern_tying: ${float(lambda_ern_tying)}
+      lambda_coupling: ${float(lambda_coupling)}
+      min_ratio_threshold: ${float(min_ratio_threshold)}
+      lambda_l0: !biocomp.utils.PartialFunctionResult
+        func: biocomp.optimutils.three_phase_schedule
+        kwargs:
+          total_steps: ${total_steps}
+          phase1_frac: ${float(phase1_frac)}
+          phase2_frac: ${float(phase2_frac)}
+          phase1_value: ${float(lambda_l0_phase1)}
+          phase2_end_value: ${float(lambda_l0_phase2_end)}
+          phase3_end_value: ${float(lambda_l0_phase3_end)}
+          phase2_power: 1.0
+          phase3_power: 2.0
+      lambda_entropy: !biocomp.utils.PartialFunctionResult
+        func: biocomp.optimutils.three_phase_schedule
+        kwargs:
+          total_steps: ${total_steps}
+          phase1_frac: ${float(phase1_frac)}
+          phase2_frac: ${float(phase2_frac)}
+          phase1_value: ${float(lambda_entropy_phase1)}
+          phase2_end_value: ${float(lambda_entropy_phase2_end)}
+          phase3_end_value: ${float(lambda_entropy_phase3_end)}
+          phase2_power: 1.0
+          phase3_power: 1.0
+      lambda_commitment: !biocomp.utils.PartialFunctionResult
+        func: biocomp.optimutils.three_phase_schedule
+        kwargs:
+          total_steps: ${total_steps}
+          phase1_frac: ${float(phase1_frac)}
+          phase2_frac: ${float(phase2_frac)}
+          phase1_value: ${float(lambda_commitment_phase1)}
+          phase2_end_value: ${float(lambda_commitment_phase2_end)}
+          phase3_end_value: ${float(lambda_commitment_phase3_end)}
+          phase2_power: 1.0
+          phase3_power: 1.0
+      commitment_margin: ${float(commitment_margin)}
+      l0_tu_threshold: ${l0_tu_threshold}
+      l0_excess_exponent: ${float(l0_excess_exponent)}
+      l0_alpha_below: ${float(l0_alpha_below)}
+      l0_beta_above: ${float(l0_beta_above)}
+      l0_blend_sharpness: ${float(l0_blend_sharpness)}
+      l0_leak_coef: ${float(l0_leak_coef)}
+  optimizer_stack:
+    - !biocomp.utils.PartialFunction
+      func: optax.clip_by_global_norm
+      kwargs:
+        max_norm: ${grad_clip_norm}
+    - !biocomp.utils.PartialFunction
+      func: optax.adamw
+      kwargs:
+        learning_rate: !biocomp.utils.PartialFunctionResult
+          func: optax.warmup_cosine_decay_schedule
+          kwargs:
+            init_value: ${float(lr_init)}
+            peak_value: ${float(lr_peak)}
+            warmup_steps: ${warmup_steps}
+            decay_steps: ${decay_steps}
+            end_value: ${float(lr_end)}
+
+sampling: !biocomp.design.LatticeSampling
+  resolution:
+    - ${grid_resolution_x}
+    - ${grid_resolution_y}
+  jitter_std: ${grid_jitter_std}
+  noise_std: ${noise_std}

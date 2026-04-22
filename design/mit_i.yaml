@@ -1,0 +1,27 @@
+# Paper Fig 6 — MIT "I" design
+#
+# Reproduces the configuration that produced the selected design
+# `assedtheyweredtheha-xenophistodd` (design_04 of the 2026-01-08 run).
+#
+# Scaffold: I_allern (CasE, Csy4) with uORFs, ratios, and bias unlocked.
+# Target:   MIT_I_sharp (logo).
+#
+#     biocomp-design +$DIR/mit_i.yaml [++model_path=...]
+
+!set_default xpname:            mit_i
+!set_default targets_file:      $DIR/targets/MIT_I_sharp_only.yaml
+!set_default architecture_file: $DIR/architectures/I_allern.yaml
+
+!set_default n_epochs:     30
+!set_default n_replicates: 5
+
+# Loss weights tuned for the "I" design (sharper contrast, weaker simse)
+!set_default w_rmse:     0.05
+!set_default w_simse:    0.1
+!set_default w_zncc:     0.1
+!set_default w_contrast: 0.12
+!set_default lncc_kernel: 16
+
+swap_axes_duplicate: true
+
+<<{>+}: !include file:$DIR/tbase.yaml

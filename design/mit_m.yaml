@@ -1,0 +1,34 @@
+# Paper Fig 6 — MIT "M" design
+#
+# Reproduces the configuration that produced the selected design
+# `dishippinni-aboutthemanatorse`.
+#
+# Scaffold: two_and_one_skip (2 + 1 layer network with skip, all 3 ERNs).
+# Target:   MIT_M_sharp (logo).
+#
+# NOTE: the original M design used a different trained model
+# (`nondentalissa-blackeredisplan-consiblenessoriza`) whose pickle is not
+# currently distributed with paper-jobs. Rerunning this job with the shipped
+# designer model will produce a new M design; it will not bit-match the
+# published result. The original design's output YAML and summary PDF are
+# preserved under `selected_runs/mit_m/` for reference.
+#
+#     biocomp-design +$DIR/mit_m.yaml [++model_path=...]
+
+!set_default xpname:            mit_m
+!set_default targets_file:      $DIR/targets/MIT_M_sharp_only.yaml
+!set_default architecture_file: $DIR/architectures/two_and_one_skip.yaml
+
+!set_default n_epochs:     30
+!set_default n_replicates: 4
+
+# Loss weights for the "M" design (softer contrast since target has a hole)
+!set_default w_rmse:     0.05
+!set_default w_simse:    0.1
+!set_default w_zncc:     0.1
+!set_default w_contrast: 0.07
+!set_default lncc_kernel: 16
+
+swap_axes_duplicate: true
+
+<<{>+}: !include file:$DIR/tbase.yaml

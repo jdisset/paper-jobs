@@ -1,0 +1,51 @@
+plot_config:
+  <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+
+  callstack_params:
+    heatmap_params:
+      axtransform: null
+      bad_color: "#EEEEEE00" # grey background where no data
+      contours: null
+      opacities: null
+    smooth_2d_params:
+      draw_colorbar: True
+      colorbar_params:
+        tick_props:
+          labelsize: 15.5
+        label_props:
+          size: 15.5
+      knn_grid_params:
+        grid_resolution: 250 # 250 is the default
+
+  rc_context:
+    figure.subplot.wspace: 30
+    axes.labelsize: 15.5
+    axes.titlesize: 15.5
+    ytick.labelsize: 15.5
+    xtick.labelsize: 15.5
+
+
+#    smooth_2d_params:
+#      draw_colorbar: True
+#      colorbar_params:
+#        tick_position: right
+#        tick_props:
+#          labelsize: 16
+#        label_props:
+#          size: 16
+#      knn_grid_params:
+#        grid_resolution: 250 # 250 is the default
+#
+#  rc_context:
+#    figure.subplot.wspace: 30
+#    axes.labelsize: 16
+#    axes.titlesize: 18
+#    ytick.labelsize: 16
+#    xtick.labelsize: 16
+
+    # set everything to black
+    xtick.color: black
+    ytick.color: black
+    axes.titlecolor: black
+    axes.labelcolor: black
+    axes.edgecolor: black # thin spines

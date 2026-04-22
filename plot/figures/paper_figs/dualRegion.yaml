@@ -1,0 +1,61 @@
+# -----------------------------------------
+# Produces a dual region prediction figure from the given model (as long as it's in the DB)...
+# -----------------------------------------
+# !! REQUIRED VARIABLES !!
+# - - - - - - - - - - - - - - - - - - - -
+# model_name: str
+# -----------------------------------------
+# OPTIONAL VARIABLES
+# - - - - - - - - - - - - - - - - - - - -
+!set_default output_dir: ./predictions
+!set_default grid_resolution: 100
+!set_default model_desc: null
+# !set_default model_name: "REAL_DATA"
+# -----------------------------------------
+
+# CMD line: 
+# biocomp-plot +plot/auto_figures/paper_figs/dualRegion_EDIT.yaml ++model_name MODEL-NAME-HERE
+
+!noconstruct sources: &gt_sources
+  - !DBSource
+    content:
+      - experiment_name: 2023-10-31_ConstraintsV2_4
+        recipe_name: DRv2_T2
+        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+# Load the model
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+
+# construct the ground truth data and put it in a variable as a list
+!define D_train: ${[construct(d).get_data()[0] for d in &gt_sources]}
+
+!noconstruct _: !NetworkPrediction &pred
+  predict_at: ${[d.x for d in D_train]}
+  ground_truth: ${[d.y for d in D_train]}
+  per_prediction_info: ${[d.metadata for d in D_train]}
+  input_order: [[0, 1]]
+  z_value: uniform
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in D_train]}
+    model: ${model.absolute_path_to_model}
+
+!define predictor: ${construct(&pred)} # Yay! we now have a predictor that we can get data from
+
+# the figure defined in 3_dualRegion_composite.yaml needs 3 variables named D1, D2 and D3
+!define all_predictions: ${predictor.get_data()}
+!define D_pred: ${all_predictions[0]}
+
+figures:
+  - 
+    !deferred:Figure
+    !define D: ${D_pred}
+    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-dualRegion.png
+    # !define output_file: dualRegion-${model_name}.pdf
+    !define title: null
+    !define zslice: null
+    !define vlims: [0.08, 0.45]
+    <<{>+}: !include file:$DIR/_base_singlePlot

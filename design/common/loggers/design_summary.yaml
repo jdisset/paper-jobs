@@ -1,0 +1,15 @@
+!biocomptools.toollib.loggers.design_summary_logger.DesignSummaryLogger
+call_at_interval: 500
+topk_per_target: 3
+generate_circuit_diagrams: true
+generate_histograms: true
+output_formats: ["png"]
+dpi: 200
+figsize: [18, 14]
+max_evals: 300000
+grid_resolution: [128, 128]
+eval_seed: 42
+output_dir: ${output_dir}
+model: ${model}
+targets: ${targets}
+dmanager: ${dmanager}

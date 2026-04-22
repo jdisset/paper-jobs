@@ -1,0 +1,142 @@
+# -----------------------------------------
+# Produces 1D cascade plots for Pgu/CasE networks
+# -----------------------------------------
+# OPTIONAL VARIABLES
+# - - - - - - - - - - - - - - - - - - - -
+!set_default output_dir: "${getenv('BIOCOMP_ROOT')}/Plots/auto/paper_predictions/cascades"
+!set_default model_name: tormentsanded-warderality-welligated
+!set_default model_desc: null
+!set_default text_size: 14  # Consistent text size for all elements
+!set_default figure_width: 2.5    # Smaller figure width for relatively larger text
+# !set_default figure_width: 4    # Smaller figure width for relatively larger text
+!set_default figure_height: 3   # Smaller figure height for relatively larger text
+!set_default rcp_name: "CascadeCsy4Pgu"
+# !set_default rcp_name: "CascadeCasEPgu"
+# !set_default rcp_name: "CascadePguCasE"
+!set_default xp_name: "2023-10-10_Cascades_CCv4_2"
+# !set_default xp_name: "2023-10-01_Cascades_CCv4"
+# -----------------------------------------
+
+# Slice values for X_2 (varying parameter) - edit these to change which slices are plotted
+!set_default slice_values: [0.14, 0.25, 0.375, 0.45]
+!set_default bias_value: 0.4
+
+# Legend labels with rescaler-transformed values
+# To regenerate legend_labels when slice_values change:
+# 1. Copy slice_values from above
+# 2. Run with bioenv active:
+#    python -c "
+#    from biocomp.datautils import CompressedSymLogRescaler
+#    from biocomp.plotting.plotting_core import format_powers
+#    rescaler = CompressedSymLogRescaler(input_range={'min': 500.0, 'max': 100000000.0}, low_end_compression=100.0, poly_region_threshold=300.0, poly_region_coef=0.4)
+#    slice_vals = [0.14, 0.25, 0.375, 0.45]  # <- UPDATE THIS
+#    labels = [f'\"$X_2 \\\\approx $ {format_powers(rescaler.inv(v), n_decimals=0)}\"' for v in slice_vals]
+#    print('[' + ', '.join(labels) + ']')
+#    "
+# 3. Copy the output and paste it below
+!set_default legend_labels: ["$X_2 \\approx $ $1e4$", "$X_2 \\approx $ $4e4$", "$X_2 \\approx $ $2e5$", "$X_2 \\approx $ $3e5$"]
+
+# CMD line: 
+# biocomp-plot +plot/auto_figures/paper_figs/cascades_1D.yaml
+# biocomp-plot +plot/auto_figures/paper_figs/cascades_1D.yaml ++model_name MODEL-NAME-HERE
+
+# Data source using modern DBSource syntax
+!noconstruct sources: &data_sources
+  - !DBSource
+    content:
+      - experiment_name: ${xp_name}
+        recipe_name: ${rcp_name}
+        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+
+# Load the model using ModelSelector
+!noconstruct mselect: !ModelSelector
+  name: ${model_name}
+!define model: ${construct(&/mselect).get_model()}
+
+# Construct the ground truth data
+!define D_train: ${[construct(d).get_data()[0] for d in &data_sources]}
+
+# Generate predictions
+!noconstruct _: !NetworkPrediction &pred
+  predict_at: ${[d.x for d in D_train]}
+  ground_truth: ${[d.y for d in D_train]}
+  per_prediction_info: ${[d.metadata for d in D_train]}
+  input_order: [[0, 1, 2]]
+  z_value: uniform
+  max_evals: 300000
+  network_model:
+    network: ${[d.metadata['built_network'] for d in D_train]}
+    model: ${model.absolute_path_to_model}
+
+!define predictor: ${construct(&pred)}
+!define all_predictions: ${predictor.get_data()}
+!define D: ${all_predictions[0]}
+
+!set_default output_file: "${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-XP-${xp_name}-${rcp_name}-cascades_1D_bias-${bias_value}.png"
+
+figures:
+  - !deferred:Figure
+    
+    figure_spec:
+      output_dir: ${output_dir}
+      output_file: ${output_file}
+      title: null
+      layout: !SimpleLayout
+        cols: 1
+        rows: 1
+        wspace: 1.5
+    
+    plot_config:
+      <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+      
+      rc_context:
+        # Figure dimensions and spacing
+        figure.figsize: ${[figure_width, figure_height]}
+        figure.subplot.hspace: 0.38
+        figure.subplot.wspace: 0.25
+        
+        # Consistent text sizes (configurable)
+        axes.labelsize: ${text_size}
+        axes.titlesize: ${text_size}
+        xtick.labelsize: ${text_size}
+        ytick.labelsize: ${text_size}
+        # set everything to black
+        xtick.color: black
+        ytick.color: black
+        axes.titlecolor: black
+        axes.labelcolor: black
+        axes.edgecolor: black
+        # Override matplotlib legend defaults
+        legend.loc: "upper left"
+        legend.frameon: true
+        legend.edgecolor: "black"
+      
+      callstack_params:
+        smooth_1d_params:
+          slices: ${[[v, bias_value] for v in slice_values]}
+          # To add more slices, edit slice_values at the top of the file
+          vlims: [0.01, 0.6]  # Adjusted to avoid extreme values
+          xlims: [0.06, 0.55]  # Slightly adjusted ranges
+          knn_stats_params:
+            radius: 0.14
+          show_std: false
+          std_mode: 'errorbar'
+          res: 100  # Lower resolution for stability
+          show_legend: true
+          lineplot_props:
+            - {marker: null, lw: 3.0, label: "${legend_labels[0]}"}
+            - {marker: null, lw: 3.0, label: "${legend_labels[1]}"}
+            - {marker: null, lw: 3.0, label: "${legend_labels[2]}"}
+            - {marker: null, lw: 3.0, label: "${legend_labels[3]}"}
+    
+    plot_tasks:
+      - !deferred
+        plot_method:
+          func: biocomp.plotutils.smooth
+          kwargs:
+            force_dim: 1
+            plot_data: ${D}
+            ax: ${FIG.flat_ax[0]}
+            # title: "Cascade Pgu/8xCasE\\nBias (mMaroon1): CasE$_{RS}$mNG"
+            xtitle: "$X_1$ (${D.input_names[0]}): ${D.metadata['pretty_inputs'][0]}"
+            ytitle: "${D.output_name}"

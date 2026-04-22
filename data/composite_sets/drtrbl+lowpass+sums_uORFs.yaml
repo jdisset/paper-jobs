@@ -1,0 +1,26 @@
+!NetworkSetUnion
+name: drtrbl+lowpass+sums_uORFs
+sets: 
+#sum
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+# L2 additions (uORFs)
+- !include file:$DIR/../basic_sets/17_Plasmid_Location.yaml
+- !include file:$DIR/../basic_sets/11_L2_uORFs.yaml
+- !include file:$DIR/../basic_sets/11_L2_no_uORFs.yaml
+# drtrbl
+- !include file:$DIR/../basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml
+# lowpass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Csy4.yaml
+
+
+
+
+
+

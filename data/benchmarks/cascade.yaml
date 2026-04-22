@@ -1,0 +1,7 @@
+!NetworkSet
+name: OneCascade
+content:
+  - experiment_name: 2023-10-10_Cascades_CCv4_2
+    recipe_name: 2xCasER_Pgu
+    calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
+

@@ -1,0 +1,86 @@
+figure_spec:
+  title: null
+  output_dir: ./figures_chosen/4/GRIDFINALPguCasE
+  output_file: 4_1D_8xPguR_CasE_GRID14.pdf
+  layout:
+    _target_: biocomp.plotutils.SimpleLayout
+
+plot_config:
+  <<: *pkg:biocomptools:configs/plot_config/default_plotconf
+  rescaler: *pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed
+  #general:
+    #vlims: [null, 1000000]
+    
+  rc_context:
+    figure.subplot.hspace: 0.38
+    figure.subplot.wspace: 0.25
+    
+    axes.labelsize: 14
+    axes.titlesize: 16
+    
+    xtick.labelsize: 14
+    ytick.labelsize: 14
+
+    # set everything to black
+    xtick.color: black
+    ytick.color: black
+    axes.titlecolor: black
+    axes.labelcolor: black
+    axes.edgecolor: black  # thin spines
+
+
+  callstack_params:
+    smooth_1d_params:
+      slices: [[0.14, 0.4], [0.19,0.4], [0.25, 0.4], [0.375, 0.4], [0.45, 0.4]] # list of [x2, x3, ...] coordinates. 1 slice = 1 line
+      #slices: [[0.14, 0.4],[0.19, 0.4],[0.45, 0.4]] # list of [x2, x3, ...] coordinates. 1 slice = 1 line
+      vlims: [0.065, 0.63] # there's no ylims in smooth_1d. y axis is output (range controlled by vlims) #not 1000000 
+      xlims: [0.055, 0.555]
+      #show_std: true
+      show_std: false
+      std_mode: 'errorbar' # 'fill' or 'errorbar'
+      lineplot_props: 
+        marker: null
+        lw: 3.0
+      knn_avg_params:
+        min_points: 10
+        radius: 0.14
+        k: 100000
+
+      #smooth_1d signature (directly from biocomp python code, need to be adapted to yaml if needed)
+      #---------------------------------------------------
+      #... # usual plot params (c.f. smooth_2d)
+      #res=500, # x resolution of the plot (how many points are used to plot the line)
+      #show_legend=True,
+      #show_std=True, # show standard deviation
+      #std_mode: str = "errorbar",  # "errorbar" or "fill"
+      #std_alpha: float = 0.15, # transparency of std shading when std_mode is "fill"
+      #n_errorbars: int = 5,
+      #lineplot_props: Optional[List[Dict] | Dict] = None, # props for plt.plot. If list of dict, each element is for a different line. If dict, all lines have the same props
+      #errorbar_props: Optional[List[Dict] | Dict] = None, # list of props to pass to plt.errorbar
+      #colors: Optional[List[Any]] = None,
+      #knn_avg_params: Dict = {},
+
+
+data_source:
+  group:
+    data_source:
+    - _target_: DBSource
+      network_query : |
+        SELECT * from network WHERE recipe_name = "8xPguR_CasE"
+        AND xp = "2023-11-17_PguConstraints1_BP_DR"
+      input_order : [0,1,2]
+      metadata:
+        title: Cascade Pgu/CasE
+
+figure_maker:
+  _target_: SingleFigure
+  plot_tasks:
+    - plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 1
+          plot_data: '${ftask: flat_data.${ptask: context.plot_task_index}}'
+          ax: '${ptask: context.figure.flat_ax.${ptask: context.plot_task_index}}'
+          title: '\begin{center} Cascade Pgu/8xCasE \\ Bias (mMaroon1): CasE\textsubscript{RS}mNG \end{center}'
+          xtitle: '\begin{center} X\textsubscript{1} (${ftask: flat_data.${ptask: context.plot_task_index}.input_names.0}): Pgu \end{center}'
+          ytitle: '\begin{center} mNeonGreen \end{center}'

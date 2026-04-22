@@ -1,0 +1,46 @@
+!NetworkSetUnion
+name: BP_uORFs_from-cascades_lowpass_highpass_max-sum_ALL
+sets: 
+#all cascades
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_no_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_CasE.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Csy4_Pgu.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_CasE_Csy4.yaml
+- !include file:$DIR/../basic_sets/8_Cascades_uORFs_Pgu_Csy4.yaml
+#single nodes
+- !include file:$DIR/../basic_sets/1_Single_Pgu_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Pgu_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_CasE_no_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_ratios.yaml
+- !include file:$DIR/../basic_sets/1_Single_Csy4_no_ratios.yaml
+#sum
+- !include file:$DIR/../basic_sets/14_2_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_no_uORFs.yaml
+- !include file:$DIR/../basic_sets/15_3_Color_uORF_Sums_uORFs.yaml
+# lowpass
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_CasE.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Pgu.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_no_uORFs_Csy4.yaml
+- !include file:$DIR/../basic_sets/3_Low_Pass_uORFs_Csy4.yaml
+# highpass
+#- !include file:$DIR/../basic_sets/2_High_Pass_CasE-2.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Pgu-2.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_CasE.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Pgu.yaml
+- !include file:$DIR/../basic_sets/2_High_Pass_Csy4.yaml
+#- !include file:$DIR/../basic_sets/2_High_Pass_Csy4-2.yaml
+
+
+
+
+

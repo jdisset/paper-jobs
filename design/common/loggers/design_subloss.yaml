@@ -1,0 +1,11 @@
+# DesignSublossLogger - comprehensive debugging visualization for design optimization
+# Generates detailed diagnostic plots showing Y_true vs Y_pred, per-pixel error maps,
+# loss contributions, regularization breakdown, and network comparisons
+# output_dir is set during initialize() from training_program._save_dir
+!biocomptools.toollib.loggers.designsublosslogger.DesignSublossLogger
+call_at_interval: 10
+output_dir: null
+save_pickle: true
+generate_plots: true
+plot_period: 50
+max_networks_to_plot: 4
