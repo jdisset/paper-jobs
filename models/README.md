@@ -13,7 +13,11 @@ presets.
 | `forward_nsmlclbr.bestmodel.pickle` | Fig 4.f.2 (left bandpass)  | `betractednessma-freezinglin-orthodontinuatio` (v3b_classweight SMLcLbrN) |
 | `designer.pickle`               | Fig 6 designer for I, T | `tubatre-duodendrill-towellect` |
 
-Still missing:
+The M design YAML (`design/selected_runs/mit_m/dishippinni-aboutthemanatorse.yaml`) records a
+different designer signature (`nondentalissa-blackeredisplan-consiblenessoriza`). That is the
+same model as the shipped `designer.pickle` — the signature mismatch is an artifact of a
+model-hashing algorithm change between runs, not a different training.
 
-- Original M designer (`nondentalissa-blackeredisplan-consiblenessoriza`) — pickle not on roy or any backup path I can reach. Only the run's output YAMLs and PDFs survive (preserved under `design/selected_runs/mit_m/`).
-- Improved SMLN candidate `mysentist-milliferoupi-servandri` (grid_nRMSE 1.575 vs shipped `sledonei` at 1.645) — eval stats.json exists on roy but the best-model pickle was not retained.
+Not shipped: improved SMLN candidate `mysentist-milliferoupi-servandri` (grid_nRMSE 1.575
+vs shipped `sledonei` at 1.645). Its eval stats.json exists on roy but the best-model pickle
+was not retained.

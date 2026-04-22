@@ -6,12 +6,13 @@
 # Scaffold: two_and_one_skip (2 + 1 layer network with skip, all 3 ERNs).
 # Target:   MIT_M_sharp (logo).
 #
-# NOTE: the original M design used a different trained model
-# (`nondentalissa-blackeredisplan-consiblenessoriza`) whose pickle is not
-# currently distributed with paper-jobs. Rerunning this job with the shipped
-# designer model will produce a new M design; it will not bit-match the
-# published result. The original design's output YAML and summary PDF are
-# preserved under `selected_runs/mit_m/` for reference.
+# NOTE: the published M design YAML records a different model signature
+# (`nondentalissa-blackeredisplan-consiblenessoriza`) but that is the *same*
+# model as the shipped `designer.pickle` (`tubatre-duodendrill-towellect`) —
+# the mismatch is an artifact of a model-hashing algorithm change, not a
+# different training run. Reruns are still stochastic, so the produced
+# design will not bit-match `dishippinni-aboutthemanatorse`; the published
+# selected-run artifacts are preserved under `selected_runs/mit_m/`.
 #
 #     biocomp-design +$DIR/mit_m.yaml [++model_path=...]
 

@@ -61,13 +61,13 @@ generalization condition classes. Letter codes:
 
 i.e. `NSML` = "trained on S+M+L+N".
 
-**Missing**: the original Fig 6 *M* design used a different designer
-model (`nondentalissa-blackeredisplan-consiblenessoriza`) whose pickle
-was not preserved. The `design/mit_m.yaml` job falls back to the
-shipped `designer.pickle`; rerunning will produce a new design that
-differs numerically from the published `dishippinni-aboutthemanatorse`.
-The original result's YAML + summary PDF + rendered panels are
-preserved under `design/selected_runs/mit_m/` for reference.
+**Note on the M designer signature**: the published M design run
+(`dishippinni-aboutthemanatorse`) records a different model signature
+(`nondentalissa-blackeredisplan-consiblenessoriza`). This is the *same*
+underlying model as the shipped `designer.pickle` (`tubatre-duodendrill-towellect`) —
+the signature mismatch is an artifact of a model-hashing algorithm
+change between runs, not a different training. `design/mit_m.yaml`
+correctly uses the shipped designer.
 
 ## Reproducing the figures
 
@@ -166,16 +166,11 @@ Entry points:
 
 ## Open questions
 
-1. **M designer model** (`nondentalissa-blackeredisplan-consiblenessoriza`):
-   pickle is not on any reachable filesystem (checked local dropbox and roy).
-   The `design/mit_m.yaml` job falls back to the generic `designer.pickle`;
-   rerunning will produce a new M design that differs numerically from
-   `dishippinni-aboutthemanatorse`. The published M run's artifacts are
-   preserved under `design/selected_runs/mit_m/`.
-2. **Improved NSML candidate** (`mysentist-milliferoupi-servandri`, mean
+1. **Improved NSML candidate** (`mysentist-milliferoupi-servandri`, mean
    grid_nRMSE 1.575 vs shipped `sledonei` at 1.645): eval stats.json
    exists on roy under `…/generalization_v3/eval_all/mysentist-…/stats.json`
-   but the best-model pickle was not retained.
+   but the best-model pickle was not retained. The shipped `sledonei`
+   is the best-preserved regression-only SMLN model.
 
 ## Provenance
 
