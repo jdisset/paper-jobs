@@ -8,6 +8,8 @@
 #   biocomp-plot +plot/dataset_plot.yaml \
 #     ++dataset_file=... ++data_only=true
 
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+
 !require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/data
@@ -21,8 +23,9 @@
 
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
 
-# Select figure template based on data_only flag (accept str or bool from CLI).
-!define _data_only: ${data_only if isinstance(data_only, bool) else str(data_only).lower() in ('true', '1', 'yes')}
+# Select figure template based on data_only flag (CLI may pass a string).
+!define _data_only: !as_bool
+  value: ${data_only}
 !define autofig_file: ${'figures/autofig_data_only.yaml' if _data_only else 'figures/autofig_data_and_circuits.yaml'}
 
 nworkers: 1

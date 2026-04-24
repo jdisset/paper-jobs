@@ -9,6 +9,8 @@
 #   !load_dataset { dataset_file }                -> list[PlotData]
 #   !load_pred    { model, D, [sampling knobs] }  -> NetworkPrediction
 #   !PaperModel   { slug }                        -> path str to a paper model pickle
+#   !as_bool      { value }                       -> bool (coerce CLI str/bool)
+#   !force_eval   { head, tail }                  -> tail (after forcing head)
 
 # Capture vocab's own directory so !PaperModel resolves paper-jobs/models/
 # independently of the caller's $DIR.
@@ -61,6 +63,20 @@
     network_model: !NetworkModel
       model: ${model}
       network: ${[d.metadata['built_network'] for d in D]}
+
+# as_bool — coerce a CLI-supplied value to bool. CLI passes strings; Python
+# callers pass bools. Accepts true/True/"true"/"1"/"yes"/"y"/"on" as truthy.
+!define as_bool: !fn
+  !require value: "CLI value to coerce"
+  !fn : ${value if isinstance(value, bool) else str(value).lower() in ('true', '1', 'yes', 'y', 'on')}
+
+# force_eval — return `tail` after forcing `head` to evaluate. Used to sequence
+# lazy ${...} dependencies (e.g. touch .y to populate stats cache, then read
+# stats). Names the "tuple-indexing" trick.
+!define force_eval: !fn
+  !require head: "expression whose evaluation is required first"
+  !require tail: "value to return after `head` has been evaluated"
+  !fn : ${tail}
 
 # PaperModel — resolve a paper model pickle path by slug.
 #   slug="designer"   -> <paper-jobs>/models/designer.pickle

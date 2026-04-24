@@ -24,6 +24,8 @@
 #
 # Provide exactly one of model_name / model_path.
 
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+
 !require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/predictions
@@ -123,10 +125,11 @@ figures:
         !define _row_svg_dir:    ${output_dir}/${model_signature}/svg/${dataset_name}
         # Per-network metrics from NetworkPrediction.enable_gridstats.
         # `prediction_stats` is only populated after `.y` is first accessed,
-        # so force `.y` evaluation here via a tuple expression. The MVP
-        # renderer drops entries whose value is None / nan, so passing the
-        # raw `prediction_stats` keys is safe even if some are missing.
-        !define _stats: "${(predicted_data.y, predicted_data.metadata.get('prediction_stats', {}))[1]}"
+        # so touch `.y` via !force_eval before reading stats. The MVP
+        # renderer drops entries whose value is None / nan.
+        !define _stats: !force_eval
+          head: ${predicted_data.y}
+          tail: ${predicted_data.metadata.get('prediction_stats', {})}
         # Panels list. Expression-form keeps dict values resolved eagerly so
         # the row template's `_data_panels` list comprehension sees concrete
         # dicts, not LazyInterpolables (see DRACON_GUIDELINES.md step-3
