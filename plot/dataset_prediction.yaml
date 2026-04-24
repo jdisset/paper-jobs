@@ -41,6 +41,8 @@
 !set_default show_mvp_global: !include file:$DIR/../common/plot_toggles.yaml@show_mvp_global
 
 # Sampling knobs (override via +plot/defaults/distribution.yaml).
+# Transition state: scalar !set_defaults stay for back-compat; a `sampling`
+# group (!PredictionSamplingConfig) wins over scalars when supplied.
 !set_default input_order: null
 !set_default max_evals: 250000
 !set_default seed: 0
@@ -50,6 +52,7 @@
 !set_default z_normal_clip: true
 !set_default disable_variational: true
 !set_default device: gpu
+!set_default sampling: null
 
 # Global MVP knobs.
 !set_default mvp_resample_per_experiment: 50000
@@ -75,6 +78,7 @@
   z_normal_clip: ${z_normal_clip}
   disable_variational: ${disable_variational}
   device: ${device}
+  sampling: ${sampling}
   network_model: !NetworkModel
     model: ${model}
     network: ${[d.metadata['built_network'] for d in D]}
