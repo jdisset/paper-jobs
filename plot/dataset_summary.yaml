@@ -1,0 +1,55 @@
+# One figure per network in `dataset_file`.
+# Each figure is a single row: recipe schematic | network diagram | data panel.
+# The data panel is dimension-aware: 1D histogram, 2D smooth_2d, 3D stack +
+# three z-slice heatmaps (low / med / high). Every row has the same physical
+# width and height so 3D data is correspondingly more compact.
+#
+# Files are written as both PDF and SVG, one per network:
+#   {output_dir}/pdf/{dataset_name}/{network_name}.pdf
+#   {output_dir}/svg/{dataset_name}/{network_name}.svg
+#
+# Usage:
+#   biocomp-plot +plot/dataset_summary.yaml \
+#     ++dataset_file=data/composite_sets/dim_sample_set.yaml
+
+!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/dataset_summaries
+
+# Per-row physical sizing (inches). Total row width = recipe + diagram + data.
+!set_default row_height: 4.0
+!set_default recipe_width: 5.0
+!set_default diagram_width: 5.0
+!set_default data_width: 6.0
+
+# Fixed data-coord canvas for the schematic and diagram, sized to fit the
+# largest networks in the paper datasets. Aspect ratio matches the cell
+# aspect (recipe_width/row_height and diagram_width/row_height) so the
+# schematic isn't squished. Set to null to fall back to per-recipe
+# auto-scaling.
+!set_default circuit_canvas_xlim: [-50.0, 500.0]
+!set_default circuit_canvas_ylim: [-50.0, 450.0]
+!set_default diagram_canvas_xlim: [-60.0, 500.0]
+!set_default diagram_canvas_ylim: [-60.0, 450.0]
+
+# 3D z-slice configuration for the data panel.
+!set_default z_values: [0.05, 0.3, 0.5]
+!set_default z_labels: [low, med, high]
+
+# Lazy-load the dataset (inline; see dataset_plot.yaml for rationale).
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+
+nworkers: 1
+
+figures:
+  !each(plot_data) ${D}:
+    - !deferred::reroot=true&clear_ctx=D
+      !define plot_data: ${plot_data}
+      !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+      !define _row_output_dir: ${output_dir}/pdf/${dataset_name}
+      !define _row_svg_dir:    ${output_dir}/svg/${dataset_name}
+      !define panels: "${[{'kind': 'data', 'plot_data': plot_data}]}"
+      <<: !include file:$DIR/figures/per_network_rows.yaml

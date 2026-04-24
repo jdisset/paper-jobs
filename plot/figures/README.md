@@ -18,6 +18,7 @@ can be `<<: !include`'d into an entry-point job's `figures:` list
 | `autofig_design_summary.yaml` | 4×2 design-result summary | `result` |
 | `uorfmatrix_figure.yaml` | uORF matrix heatmap (`!UORFMatrixFigure` tag) | `D` |
 | `pred_matrix_deferred.yaml` | Runtime matrix prediction (used by PlotLogger) | injected |
+| `per_network_rows.yaml` | Per-network `autofig_dataset_row` + output wiring (include inside your own `!each` loop) | `plot_data`, `panels`, `_stem`, `_row_output_dir`, `_row_svg_dir` |
 
 Sub-templates under `tasks/` (`circuit.yaml`, `diagram.yaml`) are task-
 level fragments intended to be `<<: !include`'d inside a `plot_tasks:`
