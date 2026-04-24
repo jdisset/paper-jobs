@@ -1,0 +1,37 @@
+# Paper-wide latent-space visual policy (SSOT values).
+#
+# This is a VALUE MAP, not a set of !set_defaults. Consumers reference
+# individual leaves via include-selectors in their own !set_default:
+#
+#   !set_default xlims: !include file:$DIR/../common/paper_latent.yaml@xlims
+#
+# Reason for the indirection: dracon's instruction/merge ordering means
+# `!set_default` values loaded via a propagated `<<(<): !include` are
+# NOT visible inside same-file `!define` / `!set_default` instructions.
+# Pulling the value via `!include ...@selector` runs at instruction time
+# and feeds the local default, so `!define _expr: ${xlims}` and
+# mapping-value `${xlims}` both see the SSOT value.
+#
+# Files with domain-specific overrides (e.g. ern_diff_density.yaml with
+# its negative-x difference axis) just declare their own `!set_default
+# xlims: [-0.7, 0.7]` and do not reference this file.
+
+# Latent-space axis lims. The paper operates in the canonical band [0, 0.65].
+xlims: [0, 0.65]
+ylims: [0, 0.65]
+zlims: [0, 0.65]
+
+# Auto-resolved vlims (quantile-driven) + floors for near-flat slices.
+vlims: [null, null]
+vlim_min_floor: -0.01
+vlim_min_range: 0.10
+
+# 3D side z-slice configuration (dim-aware data panels).
+z_values: [0.0, 0.25, 0.5]
+z_labels: [low, med, high]
+
+# 3D cube-view slicing (dim-aware data panels).
+stack_n_slices: 20
+stack_zrange: [0.0, 0.6]
+stack_zslices: null
+stack_vlim_quantiles: [0.01, 0.99]

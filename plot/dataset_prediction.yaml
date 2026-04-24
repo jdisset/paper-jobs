@@ -30,16 +30,15 @@
 !set_default model_name: null
 !set_default model_path: null
 
-# Row column visibility. circuit / diagram defaults are also defined in the
-# row template — re-declaring them here makes them visible to the
-# `_has_row_content` expression below (entry-file and row-template scopes
-# don't see each other's `!set_default`s).
-!set_default show_circuit: true
-!set_default show_diagram: true
-!set_default show_ground_truth: true
-!set_default show_prediction: true
-!set_default show_mvp_row: true          # per-network MVP column in the row
-!set_default show_mvp_global: true       # extra across-dataset MVP figure
+# Row column visibility toggles. Values come from common/plot_toggles.yaml
+# (paper-wide SSOT); autofig_dataset_row.yaml pulls the circuit/diagram
+# toggles from the same source.
+!set_default show_circuit: !include file:$DIR/../common/plot_toggles.yaml@show_circuit
+!set_default show_diagram: !include file:$DIR/../common/plot_toggles.yaml@show_diagram
+!set_default show_ground_truth: !include file:$DIR/../common/plot_toggles.yaml@show_ground_truth
+!set_default show_prediction: !include file:$DIR/../common/plot_toggles.yaml@show_prediction
+!set_default show_mvp_row: !include file:$DIR/../common/plot_toggles.yaml@show_mvp_row
+!set_default show_mvp_global: !include file:$DIR/../common/plot_toggles.yaml@show_mvp_global
 
 # Sampling knobs (override via +plot/defaults/distribution.yaml).
 !set_default input_order: null

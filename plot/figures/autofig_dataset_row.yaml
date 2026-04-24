@@ -1,0 +1,281 @@
+!Figure
+# ─────────────────────────────────────────────────────────────────────────
+# A single ROW figure: schematic | N panels.
+#
+# Each row produces ONE figure for ONE network. The "panels" list is the
+# canonical extension point — pass any number of data / mvp / (future)
+# panel descriptors and the row materializes the columns + axes for them.
+#
+# The schematic column (when present) renders the network diagram (top)
+# and the genetic circuit (bottom) stacked vertically inside one cell.
+# Toggle either half with `++show_circuit=false` / `++show_diagram=false`;
+# the cell shrinks appropriately. Disabling both drops the column.
+#
+# Used by:
+#   plot/dataset_summary.yaml      → panels: [{kind: data, plot_data: ...}]
+#   plot/dataset_prediction.yaml   → panels: [data(gt), data(pred), mvp(...)]
+#
+# Each panel is a dict:
+#   {kind: 'data',  plot_data: PlotData,                  title?: str, width?: float}
+#   {kind: 'mvp',   mvp_data:  MeasuredVsPredictedData,   title?: str, width?: float,
+#                   extra_metrics?: dict[str, float]}
+#
+# Dispatch is via dynamic include `tasks/${panel.kind}_panel`. To add a
+# new panel kind, just drop a new `tasks/<kind>_panel.yaml` task fragment
+# next to the existing ones — no row-template edit needed.
+#
+# REQUIRED context (set by the entry file):
+#   panels       — list of panel descriptors (>=1)
+#   output_dir   — directory the figure_spec writes to
+#   output_file  — basename (e.g. NETWORK.pdf)
+# ─────────────────────────────────────────────────────────────────────────
+
+!require panels: "list of panel descriptors (see header)"
+
+# ── Cell sizing ──────────────────────────────────────────────────────────
+# Physical size of one row, in inches. Total figure width = sum of the
+# visible column widths; height = row_height.
+!set_default row_height: 4.0
+!set_default schematic_width: 6.0  # combined diagram-on-top / circuit-on-bottom cell
+!set_default data_width: 7.0       # default per `kind: data` panel
+!set_default mvp_width: 4.0        # default per `kind: mvp` panel
+
+# Whitespace between columns (figure-fraction). Note: GridLayout uses a
+# single global wspace — bumping it widens every column gap uniformly.
+!set_default wspace: 0.10
+!set_default hspace: 0.02
+
+# ── Schematic column ─────────────────────────────────────────────────────
+# `show_circuit` / `show_diagram` values come from common/plot_toggles.yaml
+# (paper-wide SSOT). `schematic_gap_frac` controls the vertical gap between
+# the two halves (figure-fraction of the cell height). `diagram_first=false`
+# swaps the order so the circuit ends up on top.
+!set_default show_circuit: !include file:$DIR/../../common/plot_toggles.yaml@show_circuit
+!set_default show_diagram: !include file:$DIR/../../common/plot_toggles.yaml@show_diagram
+!set_default diagram_first: true
+!set_default schematic_gap_frac: 0.04
+
+# ── Fixed-canvas knobs for the schematic / diagram ───────────────────────
+# When set (in data coords), the schematic / diagram is rendered at its
+# natural extent and then the axes lims are widened to the canvas. Net
+# effect: small recipes appear small inside a uniformly-sized canvas while
+# large ones fill it. Text stays in data space — jeanplot's data-unit
+# auto-refresh re-sizes fonts on every draw based on the ax's current
+# data-to-points conversion, so glyphs scale together with the schematic.
+# Set to `null` to fall back to per-recipe auto-fit (no fixed canvas).
+!set_default circuit_canvas_xlim: null
+!set_default circuit_canvas_ylim: null
+!set_default diagram_canvas_xlim: null
+!set_default diagram_canvas_ylim: null
+
+# ── Data panel: SIDE z-slices (only used for 3D rows) ────────────────────
+# `z_values` / `z_labels` values come from common/paper_latent.yaml
+# (paper-wide SSOT). Side slices are stacked top-to-bottom in `z_labels`
+# order (row_idx 0 = low).
+!set_default z_values: !include file:$DIR/../../common/paper_latent.yaml@z_values
+!set_default z_labels: !include file:$DIR/../../common/paper_latent.yaml@z_labels
+# Vertical pad (in points) for each side-slice title. Negative values move
+# the title closer to the heatmap; positive values push it up. Default -2
+# tucks "low/med/high" tight against the panel.
+!set_default slice_title_pad: -2.0
+# Vertical / horizontal gap between side slices, as fraction of the cell.
+# Bump `slice_vgap_frac` to space low/med/high apart more visibly.
+!set_default slice_vgap_frac: 0.08
+!set_default slice_gap_frac: 0.04
+
+# ── Data panel: 3D cube view (smooth_3d stack) ───────────────────────────
+# `stack_n_slices` / `stack_zrange` / `stack_zslices` / `stack_vlim_quantiles`
+# values come from common/paper_latent.yaml (paper-wide SSOT). The cube
+# renders that many slice planes evenly spaced over the latent zrange;
+# colorbar quantiles clip outliers so every slice shares one color scale.
+!set_default stack_n_slices: !include file:$DIR/../../common/paper_latent.yaml@stack_n_slices
+!set_default stack_zrange: !include file:$DIR/../../common/paper_latent.yaml@stack_zrange
+!set_default stack_zslices: !include file:$DIR/../../common/paper_latent.yaml@stack_zslices
+!set_default stack_vlim_quantiles: !include file:$DIR/../../common/paper_latent.yaml@stack_vlim_quantiles
+# Fraction of the data cell taken by the cube; the rest goes to the 3 side
+# slices + a small horizontal gap. Lower = bigger side slices. With the
+# default `data_width: 7.0` and `stack_width_frac: 0.57`, the cube comes
+# out at ~4 inches wide (matching the default `mvp_width: 4.0`).
+!set_default stack_width_frac: 0.57
+# Optional flat-color fill for cube slices. When set (any matplotlib color),
+# each cube slice is rendered as a single solid-color silhouette of its
+# `clip_to_lowest_contour` region instead of the full colormap-shaded image.
+# Requires `clip_to_lowest_contour: true` on the cube heatmap_params (default
+# below). Set to `null` to keep the standard cmap fill.
+# !set_default stack_flat_fill: "#415D9C"
+!set_default stack_flat_fill: null
+
+# ── Axes lims for every heatmap (1D/2D/3D) ───────────────────────────────
+# Values come from common/paper_latent.yaml (paper-wide SSOT). They are
+# explicitly forwarded into every callstack leaf below via `<<{+<}`
+# deep-merge — the included plotconf's own `${xlims}` reads its OWN
+# scope, not ours, so overriding here is the only deterministic way
+# (see dracon skill → "!set_default scoping").
+!set_default xlims: !include file:$DIR/../../common/paper_latent.yaml@xlims
+!set_default ylims: ${xlims}
+!set_default zlims: ${xlims}
+!set_default vlims: !include file:$DIR/../../common/paper_latent.yaml@vlims
+!set_default vlim_min_floor: !include file:$DIR/../../common/paper_latent.yaml@vlim_min_floor
+!set_default vlim_min_range: !include file:$DIR/../../common/paper_latent.yaml@vlim_min_range
+
+
+# ── MVP panel knobs (forwarded into measured_vs_predicted) ───────────────
+# Trendline (multi-quantile stacked-poly fit) on by default so the visual
+# matches the calibration / bias-area metrics it summarises. Override e.g.
+# `++mvp_params="{show_trendline: false}"` to drop it.
+!set_default mvp_params: "${ {'show_trendline': True} }"
+
+# ── Title alignment ─────────────────────────────────────────────────────
+# Forwarded to `figure.suptitle(**title_kwargs)`. Default left-aligns the
+# network name within the figure boundary, with auto-wrap so long names
+# fold to multiple lines instead of overflowing the right edge. Override
+# via CLI as needed (e.g. `++title_kwargs="{ha: center, x: 0.5}"`).
+!set_default title_kwargs: "${ {'x': 0.01, 'y': 0.99, 'ha': 'left', 'va': 'top', 'fontsize': 11, 'wrap': True} }"
+
+# ── Multi-format save (e.g. SVG alongside the PDF) ───────────────────────
+# `figure_spec.extra_output_paths` writes the same matplotlib figure to
+# every additional path. Set from the entry file (dataset_summary.yaml).
+!set_default extra_output_paths: ${[]}
+
+# ── Derived values used below ────────────────────────────────────────────
+# `network` and `network_name` come from the first `kind: data` panel.
+# All circuit/diagram rendering is per-network so they only make sense
+# when at least one data panel is present (or the caller passes them in
+# explicitly via ++network=).
+!define _data_panels: "${[p for p in panels if p['kind'] == 'data']}"
+!set_default network: "${_data_panels[0]['plot_data'].metadata['built_network'] if _data_panels else None}"
+!set_default network_name: "${_data_panels[0]['plot_data'].metadata.get('network_name', _data_panels[0]['plot_data'].metadata.get('file_stem', 'unknown')) if _data_panels else 'unknown'}"
+
+# Per-panel widths: explicit `width` field wins, otherwise pick the kind
+# default (data_width / mvp_width). Future kinds: extend this dict-lookup.
+!define _panel_widths: "${[p.get('width', {'data': data_width, 'mvp': mvp_width}[p['kind']]) for p in panels]}"
+
+# Visible-column resolution. Order: [schematic?, *panels]. The schematic
+# column is rendered as ONE cell with diagram + circuit stacked inside;
+# it appears whenever at least one half is enabled (and disappears when
+# both are off). axnum for each task = its index in this list, matching
+# FIG.flat_ax order.
+!define _show_schematic: ${show_circuit or show_diagram}
+!define _visible_widths: "${
+  ([schematic_width] if _show_schematic else []) + _panel_widths
+}"
+!define _n_cols: ${len(_visible_widths)}
+!assert ${_n_cols > 0}: "at least one of show_circuit/show_diagram or one panel must be present"
+!define _total_w: ${sum(_visible_widths)}
+
+!define _schematic_axnum: ${0}
+!define _first_panel_axnum: ${1 if _show_schematic else 0}
+
+# ── Figure-wide plot_config (NATIVE compose-time merge) ──────────────────
+# Loads the canonical plotconf, then deep-merges our axes lims into every
+# heatmap leaf so the override is deterministic. Do NOT replace this with
+# `<<: ${_default_plotconf}` (antipattern: phase-mixes interpolation into
+# a merge key — see SKILL.md → merge operators).
+plot_config:
+  <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+  <<{+<}:
+    callstack_params:
+      heatmap_params:
+        vlims: ${vlims}
+      histogram_params:
+        xlims: ${xlims}
+        ylims: ${vlims}
+      smooth_1d_params:
+        xlims: ${xlims}
+        vlims: ${vlims}
+      smooth_2d_params:
+        xlims: ${xlims}
+        ylims: ${ylims}
+        vlims: ${vlims}
+        vlim_min_floor: ${vlim_min_floor}
+        vlim_min_range: ${vlim_min_range}
+      smooth_3d_params:
+        xlims: ${xlims}
+        ylims: ${ylims}
+        zlims: ${zlims}
+        vlims: ${vlims}
+
+# ── Cube-view smooth_3d_params ───────────────────────────────────────────
+# Pulled from the canonical plotconf via `@selector` (subtree-include),
+# then layered with the overrides taken from the canonical 3D_stack task
+# (biocomp-tools/.../configs/plots/tasks/3D_stack.yml).
+# `draw_colorbar: false` because each side z-slice has its own colorbar.
+# IMPORTANT: selector path uses `.` between segments (a leading `/` is
+# fine, but every interior `/` resets to root — see SKILL.md).
+!define _stack_smooth_3d_params:
+  <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2@callstack_params.smooth_3d_params
+  <<{+<}:
+    xlims: ${xlims}
+    ylims: ${ylims}
+    zlims: ${zlims}
+    vlims: ${vlims}
+    draw_colorbar: false
+    show_inner_spines: false
+    show_slice_ticks: false
+    show_front_face_ticks: true
+    xaxis_labelpad: 10
+    yaxis_labelpad: 10
+    smooth_2d_params:
+      vlim_min_floor: ${vlim_min_floor}
+      vlim_min_range: ${vlim_min_range}
+      knn_grid_params:
+        grid_resolution: 100
+        knn_stats_params:
+          density_power: 1
+          weight_by_densities: false
+          k: 100
+          min_points: 5
+          radius: 0.10
+      heatmap_params:
+        # Each cube slice is rendered with these. `show_image: false` would
+        # draw contour lines only (no fill). `contours` accepts numbers,
+        # "X%", "otsu", and "otsu:<bias>" (bias 0.0=low/0.5=vanilla/1.0=high).
+        # Symbolic levels are pre-resolved ONCE on the full latent Y so
+        # every slice in the cube shares the same level (see plotting_3d).
+        opacity: 0.3
+        show_image: true
+        clip_to_lowest_contour: true
+        flat_fill: ${stack_flat_fill}
+        contours: [otsu:0.75]
+        # contours: ["50%", "75%", "90%"]
+        contours_linewidth: 0.2
+
+# ── Layout ───────────────────────────────────────────────────────────────
+# GridLayout = N×1 grid where N is the visible-column count. col_widths
+# distribute the row's total width proportionally; `axes_size` sets the
+# per-cell physical dimensions.
+figure_spec:
+  output_file: ${output_file}
+  output_dir: ${output_dir}
+  extra_output_paths: ${extra_output_paths}
+  title: ${network_name}
+  title_kwargs: ${title_kwargs}
+  layout: !GridLayout
+    rows: 1
+    cols: ${_n_cols}
+    col_widths: ${[w / _total_w for w in _visible_widths]}
+    axes_size:
+      - ${_total_w / _n_cols}
+      - ${row_height}
+    wspace: ${wspace}
+    hspace: ${hspace}
+
+# ── Plot tasks ───────────────────────────────────────────────────────────
+# The schematic cell renders diagram (top) + circuit (bottom) into one
+# ax via fig.add_axes, all inside `tasks/schematic_panel.yaml`. Panels
+# loop via `!each` over the panels list with dynamic-include dispatch on
+# `panel['kind']` (see header).
+plot_tasks:
+  # SCHEMATIC (combined network diagram + genetic circuit)
+  - !each(_) ${[1] if _show_schematic else []}:
+      - !deferred
+        !define axnum: ${_schematic_axnum}
+        <<: !include file:$DIR/tasks/schematic_panel
+
+  # PANELS (loop over panels list with dynamic dispatch on kind)
+  - !each(_panel_idx_kv) ${list(enumerate(panels))}:
+      - !deferred
+        !define p_idx: ${_panel_idx_kv[0]}
+        !define panel: ${_panel_idx_kv[1]}
+        !define axnum: ${_first_panel_axnum + p_idx}
+        <<: !include "file:$DIR/tasks/${panel['kind']}_panel"

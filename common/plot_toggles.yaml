@@ -1,0 +1,20 @@
+# Paper-wide per-row column visibility toggles (SSOT values).
+#
+# This is a VALUE MAP, not a set of !set_defaults. Consumers reference
+# individual leaves via include-selectors in their own !set_default:
+#
+#   !set_default show_circuit: !include file:$DIR/../common/plot_toggles.yaml@show_circuit
+#
+# Reason for the indirection: dracon's instruction/merge ordering means
+# `!set_default` values loaded via a propagated `<<(<): !include` are
+# NOT visible inside same-file `!define` / `!set_default` instructions.
+# Pulling the value via `!include ...@selector` runs at instruction time
+# and feeds the local default, so compose-time `!define _has: ${show_*}`
+# expressions resolve correctly.
+
+show_circuit: true
+show_diagram: true
+show_ground_truth: true
+show_prediction: true
+show_mvp_row: true
+show_mvp_global: true
