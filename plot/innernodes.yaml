@@ -9,7 +9,7 @@
 !set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/Figures/data/
 !set_default history_dir: null
 
-!define model: ${BiocompModel.load(model_path) if model_path is not None else ModelSelector(name=model_name).get_model().load()}
+!define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
 
 nworkers: 1
 

@@ -23,7 +23,7 @@
 !set_default disable_variational: true
 !set_default device: gpu
 
-!define model: ${BiocompModel.load(model_path) if model_path is not None else ModelSelector(name=model_name).get_model().load()}
+!define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
 !define dbdata: !DBSource
   content: !include file:${dataset_file}
 !define D: ${dbdata.get_data()}

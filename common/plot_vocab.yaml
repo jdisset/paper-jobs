@@ -1,0 +1,66 @@
+# Shared vocabulary of plotting primitives for paper-jobs.
+#
+# Pull into an entry point via:
+#   <<(<): !include file:$DIR/../common/plot_vocab.yaml
+#
+# Exposed tags (as Dracon templates in the including file):
+#
+#   !load_model   { model_name?, model_path? }    -> BiocompModel
+#   !load_dataset { dataset_file }                -> list[PlotData]
+#   !load_pred    { model, D, [sampling knobs] }  -> NetworkPrediction
+#   !PaperModel   { slug }                        -> path str to a paper model pickle
+
+# Capture vocab's own directory so !PaperModel resolves paper-jobs/models/
+# independently of the caller's $DIR.
+!define _vocab_dir: $DIR
+
+# load_model — resolve a BiocompModel from a DB name or a pickle path.
+# Exactly one of model_name / model_path must be set.
+!define load_model: !fn
+  !set_default model_name: null
+  !set_default model_path: null
+  !fn : ${BiocompModel.resolve(name=model_name, path=model_path)}
+
+# load_dataset — materialize a list[PlotData] from a NetworkSet YAML.
+!define load_dataset: !fn
+  !require dataset_file: "path to a NetworkSet / CleanupFilter YAML"
+  !define _src: !DBSource
+    content: !include file:${dataset_file}
+  !fn : ${_src.get_data()}
+
+# load_pred — build a NetworkPrediction from a loaded model and a dataset.
+!define load_pred: !fn
+  !require model: "a loaded BiocompModel instance"
+  !require D: "list[PlotData] (e.g. from load_dataset)"
+  !set_default input_order: null
+  !set_default max_evals: 250000
+  !set_default seed: 0
+  !set_default z_value: uniform
+  !set_default z_normal_mean: 0.5
+  !set_default z_normal_std: 0.2
+  !set_default z_normal_clip: true
+  !set_default disable_variational: true
+  !set_default device: gpu
+  !fn : !NetworkPrediction
+    predict_at: ${[d.x for d in D]}
+    ground_truth: ${[d.y for d in D]}
+    per_prediction_info: ${[d.metadata for d in D]}
+    input_order: ${input_order}
+    max_evals: ${max_evals}
+    seed: ${seed}
+    z_value: ${z_value}
+    z_normal_mean: ${z_normal_mean}
+    z_normal_std: ${z_normal_std}
+    z_normal_clip: ${z_normal_clip}
+    disable_variational: ${disable_variational}
+    device: ${device}
+    network_model: !NetworkModel
+      model: ${model}
+      network: ${[d.metadata['built_network'] for d in D]}
+
+# PaperModel — resolve a paper model pickle path by slug.
+#   slug="designer"   -> <paper-jobs>/models/designer.pickle
+#   slug="<other>"    -> <paper-jobs>/models/forward_<slug>.bestmodel.pickle
+!define PaperModel: !fn
+  !require slug: "paper model slug (designer | ns | nsm | nsml | nsmlclbl | nsmlclbr)"
+  !fn : ${_vocab_dir + '/../models/' + ('designer.pickle' if slug == 'designer' else 'forward_' + slug + '.bestmodel.pickle')}
