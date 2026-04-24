@@ -267,10 +267,10 @@ figure_spec:
 # `panel['kind']` (see header).
 plot_tasks:
   # SCHEMATIC (combined network diagram + genetic circuit)
-  - !each(_) ${[1] if _show_schematic else []}:
-      - !deferred
-        !define axnum: ${_schematic_axnum}
-        <<: !include file:$DIR/tasks/schematic_panel
+  - !if ${_show_schematic}:
+      !deferred
+      !define axnum: ${_schematic_axnum}
+      <<: !include file:$DIR/tasks/schematic_panel
 
   # PANELS (loop over panels list with dynamic dispatch on kind)
   - !each(_panel_idx_kv) ${list(enumerate(panels))}:
