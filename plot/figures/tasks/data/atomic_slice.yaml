@@ -1,0 +1,17 @@
+# One 2D z-slice in the RxC slice grid on the right of a 3D data cell.
+# Computes (_ax, _D, _is_*, _title) from the atomic descriptor + subdivide,
+# then defers to `slice_2d_cell.yaml` for the actual smooth call (SSOT with
+# `autofig_pred_slices.yaml`).
+
+!define _D: ${atomic['panel']['plot_data']}
+!define _grid: ${FIG.subdivide(atomic['axnum'], atomic['subax_spec'])[atomic['subax_role']]}
+!define _ax: ${_grid[atomic['r']][atomic['c']]}
+!define _R: ${int(atomic['subax_spec']['regions']['slices']['grid'][0])}
+!define _C: ${int(atomic['subax_spec']['regions']['slices']['grid'][1])}
+!define _is_bottom_row: ${atomic['r'] == _R - 1}
+!define _is_left_col: ${atomic['c'] == 0}
+!define _is_right_col: ${atomic['c'] == _C - 1}
+!define _z: ${atomic['z']}
+!define _title: "z=${format(_z, '.2f')}"
+
+<<: !include file:$DIR/slice_2d_cell.yaml

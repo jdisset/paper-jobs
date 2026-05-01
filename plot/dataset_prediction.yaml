@@ -1,64 +1,45 @@
-# Per-network prediction plot: for each network in `dataset_file`, render
-# one row with the same layout as `dataset_summary.yaml` extended with
-# prediction + per-network MVP columns:
-#
-#   [circuit] [diagram] [ground truth] [prediction] [mvp]
-#
-# All row knobs (cube slice count, lims, canvas sizes, etc.) come from
-# the single SSOT template `figures/autofig_dataset_row.yaml` — the same
-# one the summary job uses. Override any of them on either job via
-# `++<name>=<value>` without touching the other.
-#
-# Additionally, when `show_mvp_global=true`, a single across-dataset MVP
-# scatter figure is emitted.
-#
-# Files written, one per network:
-#   {output_dir}/{model_signature}/pdf/{dataset_name}/{network_name}.pdf
-#   {output_dir}/{model_signature}/svg/{dataset_name}/{network_name}.svg
-#
-# Usage:
-#   biocomp-plot +plot/dataset_prediction.yaml \
-#     ++model_name=my-model \
-#     ++dataset_file=data/composite_sets/dim_sample_set.yaml \
-#     [+plot/defaults/distribution.yaml]    # optional sampling preset
-#
-# Provide exactly one of model_name / model_path.
+# Per-network prediction plot. One figure per network, laid out as a list
+# of independent rows of panels. Default layout is a single row
+#   [[diagram, circuit, ground_truth, prediction, mvp]]
+# (panels filtered by `show_*` toggles). Switch to a stacked layout with
+# `++layout=stacked`, which puts the schematic on row 1 and each data panel
+# on its own row. Run --help for the full discovered flag list.
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../common/paper_latent.yaml
+<<(<): !include file:$DIR/../common/plot_toggles.yaml
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+!require dataset_file:
+  help: "path to a YAML file defining a NetworkSet or CleanupFilter"
+  short: -d
 
-!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/predictions
-!set_default model_name: null
-!set_default model_path: null
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/predictions
+  help: "base output dir; one subdir per (model_signature, dataset)"
+  short: -o
 
-# Row column visibility toggles. Values come from common/plot_toggles.yaml
-# (paper-wide SSOT); autofig_dataset_row.yaml pulls the circuit/diagram
-# toggles from the same source.
-!set_default show_circuit: !include file:$DIR/../common/plot_toggles.yaml@show_circuit
-!set_default show_diagram: !include file:$DIR/../common/plot_toggles.yaml@show_diagram
-!set_default show_ground_truth: !include file:$DIR/../common/plot_toggles.yaml@show_ground_truth
-!set_default show_prediction: !include file:$DIR/../common/plot_toggles.yaml@show_prediction
-!set_default show_mvp_row: !include file:$DIR/../common/plot_toggles.yaml@show_mvp_row
-!set_default show_mvp_global: !include file:$DIR/../common/plot_toggles.yaml@show_mvp_global
+!set_default model_name:
+  default: null
+  help: "model name to resolve from the DB (mutually exclusive with model_path)"
+  short: -m
 
-# Sampling knobs (override via +plot/defaults/distribution.yaml).
-# Transition state: scalar !set_defaults stay for back-compat; a `sampling`
-# group (!PredictionSamplingConfig) wins over scalars when supplied.
+!set_default model_path:
+  default: null
+  help: "absolute path to a *.bestmodel.pickle (mutually exclusive with model_name)"
+
+!set_default layout:
+  default: row
+  help: "row | stacked. row = single horizontal strip; stacked = schematic / GT / pred / mvp on separate rows"
+
+!set_default max_evals:
+  default: 250000
+  help: "max model forward evaluations per network"
+
+!set_default device:
+  default: cpu
+  help: "jax device for prediction (gpu | cpu)"
+
 !set_default input_order: null
-!set_default max_evals: 250000
-!set_default seed: 0
-!set_default z_value: uniform
-!set_default z_normal_mean: 0.5
-!set_default z_normal_std: 0.2
-!set_default z_normal_clip: true
-!set_default disable_variational: true
-!set_default device: gpu
-!set_default sampling: null
-
-# Global MVP knobs.
-!set_default mvp_resample_per_experiment: 50000
-!set_default mvp_lattice_res: null
 
 # Model, dataset, predictor (all lazy via !define).
 !define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
@@ -67,44 +48,27 @@
 !define D: ${dbdata.get_data()}
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
 
-!define pred: !NetworkPrediction
-  predict_at: ${[d.x for d in D]}
-  ground_truth: ${[d.y for d in D]}
-  per_prediction_info: ${[d.metadata for d in D]}
+# NetworkPrediction wiring lives in plot_vocab.yaml's `load_pred` template.
+!define pred: !load_pred
+  model: ${model}
+  D: ${D}
   input_order: ${input_order}
   max_evals: ${max_evals}
-  seed: ${seed}
-  z_value: ${z_value}
-  z_normal_mean: ${z_normal_mean}
-  z_normal_std: ${z_normal_std}
-  z_normal_clip: ${z_normal_clip}
-  disable_variational: ${disable_variational}
   device: ${device}
-  sampling: ${sampling}
-  network_model: !NetworkModel
-    model: ${model}
-    network: ${[d.metadata['built_network'] for d in D]}
 
-!define model_signature: ${model.signature}
 !define prediction_data: ${pred.get_data_lazy()}
 
 # Per-network MVP holders: one MeasuredVsPredictedData per network, all
-# sharing the same parent `pred` (its internal cache is populated once on
-# first access, subsequent holders reuse it).
-!define mvp_per_network: "${
-  [MeasuredVsPredictedData(
-    predictions=[pred],
-    network_indices=[i],
-    resample_per_experiment=mvp_resample_per_experiment,
-    lattice_res=mvp_lattice_res,
-  ) for i in range(len(D))]
-}"
+# sharing the same `pred` (its internal predict cache is populated once
+# and reused). The `per_network_mvp` template (in plot_vocab.yaml) wraps
+# the !each iteration so it runs lazily at first access, when D is realized.
+!define mvp_per_network: !per_network_mvp
+  pred: ${pred}
+  D: ${D}
 
 # Across-dataset MVP (lazy: only constructed when `show_mvp_global=true`).
 !define mvp_global: !MeasuredVsPredictedData
   predictions: ${[pred]}
-  resample_per_experiment: ${mvp_resample_per_experiment}
-  lattice_res: ${mvp_lattice_res}
 
 nworkers: 1
 
@@ -114,36 +78,63 @@ nworkers: 1
 
 figures:
   # ── One row per network ─────────────────────────────────────────────
-  - !each(d) "${list(zip(range(len(D)), D, prediction_data)) if _has_row_content else []}":
-      - !deferred::reroot=true&clear_ctx=D&clear_ctx=pred&clear_ctx=prediction_data
-        !define _i: ${d[0]}
-        !define plot_data: ${d[1]}
-        !define predicted_data: ${d[2]}
-        !define _mvp_data: ${mvp_per_network[_i]}
-        !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-        !define _row_output_dir: ${output_dir}/${model_signature}/pdf/${dataset_name}
-        !define _row_svg_dir:    ${output_dir}/${model_signature}/svg/${dataset_name}
-        # Per-network metrics from NetworkPrediction.enable_gridstats.
-        # `prediction_stats` is only populated after `.y` is first accessed,
-        # so touch `.y` via !force_eval before reading stats. The MVP
-        # renderer drops entries whose value is None / nan.
-        !define _stats: !force_eval
-          head: ${predicted_data.y}
-          tail: ${predicted_data.metadata.get('prediction_stats', {})}
-        # Panels list. Expression-form keeps dict values resolved eagerly so
-        # the row template's `_data_panels` list comprehension sees concrete
-        # dicts, not LazyInterpolables (see DRACON_GUIDELINES.md step-3
-        # caveat). Disabled panels drop via short-circuit list concat.
-        !define panels: "${
-          ([{'kind': 'data', 'plot_data': plot_data,      'title': 'Ground Truth'}] if show_ground_truth else []) +
-          ([{'kind': 'data', 'plot_data': predicted_data, 'title': 'Prediction'}]   if show_prediction   else []) +
-          ([{'kind': 'mvp',  'mvp_data':  _mvp_data,      'title': 'Measured vs Predicted',
-             'noise_nrmse': _stats.get('data_nrmse'),
-             'extra_metrics': {'NRE':   _stats.get('noise_relative_error'),
-                               'nRMSE': _stats.get('grid_nrmse'),
-                               'noise': _stats.get('data_nrmse')}}] if show_mvp_row else [])
-        }"
-        <<: !include file:$DIR/figures/per_network_rows.yaml
+  - !if ${_has_row_content}:
+      !each(d) ${list(zip(range(len(D)), D, prediction_data))}:
+        - !deferred::reroot=true&clear_ctx=D&clear_ctx=pred&clear_ctx=prediction_data
+          !define _i: ${d[0]}
+          !define plot_data: ${d[1]}
+          !define predicted_data: ${d[2]}
+          !define _mvp_data: ${mvp_per_network[_i]}
+          !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+          !define _row_output_dir: ${output_dir}/${model.signature}/pdf/${dataset_name}
+          !define _row_svg_dir:    ${output_dir}/${model.signature}/svg/${dataset_name}
+          # Per-network metrics from NetworkPrediction.enable_gridstats.
+          # `prediction_stats` is only populated after `.y` is first accessed,
+          # so touch `.y` via !force_eval before reading stats. The MVP
+          # renderer drops entries whose value is None / nan.
+          !define _stats: !force_eval
+            head: ${predicted_data.y}
+            tail: ${predicted_data.metadata.get('prediction_stats', {})}
+          !define _mvp_extras:
+            NRE: ${_stats.get('noise_relative_error')}
+            nRMSE: ${_stats.get('grid_nrmse')}
+            noise: ${_stats.get('data_nrmse')}
+
+          !define rows: !compose_rows
+            groups:
+              -
+                - !if ${show_diagram}:
+                    kind: diagram
+                - !if ${show_circuit}:
+                    kind: circuit
+              -
+                - !if ${show_ground_truth}:
+                    kind: data
+                    plot_data: ${plot_data}
+                    title: Ground Truth
+              -
+                - !if ${show_prediction}:
+                    kind: data
+                    plot_data: ${predicted_data}
+                    title: Prediction
+              -
+                - !if ${show_mvp_row}:
+                    kind: mvp
+                    mvp_data: ${_mvp_data}
+                    title: Measured vs Predicted
+                    noise_nrmse: ${_stats.get('data_nrmse')}
+                    extra_metrics: ${_mvp_extras}
+
+            layout: ${layout}
+          # Embed inputs + metrics in the saved figure metadata.
+          !define _clean_metrics: ${dict((k, v) for k, v in _stats.items() if isinstance(v, (int, float, str)) or v is None)}
+          !define extra_metadata:
+            recipe_path: ${plot_data.metadata.get('recipe_path')}
+            dataset_file: ${dataset_file}
+            model_path: ${str(model_path)}
+            model_signature: ${model.signature}
+            metrics: ${_clean_metrics}
+          <<: !include file:$DIR/figures/per_network_rows.yaml
 
   # ── Optional global MVP scatter (across all networks) ───────────────
   - !if ${show_mvp_global}:
@@ -151,7 +142,7 @@ figures:
       <<: !include file:$DIR/figures/autofig_mvp_scatter.yaml
       <<{+<}:
         figure_spec:
-          output_dir: ${output_dir}/${model_signature}
+          output_dir: ${output_dir}/${model.signature}
           output_file: mvp_${dataset_name}.pdf
           extra_output_paths:
-            - ${output_dir}/${model_signature}/mvp_${dataset_name}.svg
+            - ${output_dir}/${model.signature}/mvp_${dataset_name}.svg

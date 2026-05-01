@@ -2,7 +2,7 @@
 #
 # Provides the shared `!each`-loop + per-row `!deferred` shape so callers
 # don't restate it. Callers must pre-populate a handful of per-row
-# !define'd names (plot_data, _stem, panels, _row_output_dir, _row_svg_dir)
+# !define'd names (plot_data, _stem, rows, _row_output_dir, _row_svg_dir)
 # before including this file, inside their own !each loop.
 #
 # Usage: include inside a `figures:` mapping, wrapping with your own
@@ -16,7 +16,7 @@
 #         !define _row_output_dir: <your output dir template>
 #         !define _row_svg_dir:    <your svg dir template>
 #         !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-#         !define panels: <panels list expression>
+#         !define rows: <rows-of-panels list expression>
 #         <<: !include file:$DIR/per_network_rows.yaml
 #
 # This file owns:

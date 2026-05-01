@@ -1,0 +1,23 @@
+# Task: measured-vs-predicted scatter on a single ax.
+#
+# REQUIRED VARS (from caller scope):
+#   panel  — dict with at least {mvp_data: MeasuredVsPredictedData};
+#            optional {title: str}.
+#   axnum  — index into FIG.flat_ax for this panel's axis.
+#
+# OPTIONAL row-level knobs:
+#   mvp_params — extra kwargs forwarded into measured_vs_predicted (e.g.
+#                show_violins, show_residual_std, vlims).
+
+!set_default mvp_params: ${ {} }
+
+plot_method:
+  func: biocomptools.toollib.figuremakers.datasetsummary.render_mvp_panel
+  kwargs:
+    ax: ${FIG.flat_ax[axnum]}
+    mvp_data: ${panel['mvp_data']}
+    title: ${panel.get('title', None)}
+    extra_metrics: ${panel.get('extra_metrics', None)}
+    noise_nrmse: ${panel.get('noise_nrmse', None)}
+    noise_floor: ${panel.get('noise_floor', None)}
+    mvp_params: ${mvp_params}

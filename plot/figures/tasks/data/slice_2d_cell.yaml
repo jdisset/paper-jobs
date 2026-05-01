@@ -1,0 +1,68 @@
+# SSOT for ONE 2D z-slice cell. Both `atomic_slice.yaml` (used by the
+# `autofig_dataset_row` cube + grid layout) and `autofig_pred_slices.yaml`
+# (Fig 6 stacked GT vs Pred grids) include this fragment with `<<:`.
+#
+# Required outer-scope `!define`s:
+#   _D                — PlotData for this slice
+#   _ax               — matplotlib Axes for this cell
+#   _z                — z-slice value
+#   _is_left_col      — bool, leftmost column?  (controls y tick labels + ylabel)
+#   _is_bottom_row    — bool, bottom row?       (controls x tick labels + xlabel)
+#   _is_right_col     — bool, rightmost column? (controls colorbar label)
+#   _title            — cell title string (e.g. "z=0.25")
+#
+# Optional outer-scope context vars (with sensible defaults):
+#   slice_show_title    (default true)
+#   slice_show_colorbar (default true)
+#   slice_title_pad     (default -2.0)
+#
+# Per-cell smooth_2d settings live under plot_config (NOT plot_method.kwargs)
+# so dracon's recursive merge with the figure-wide plotconf preserves the
+# inherited colorbar_params.tick_props that a flat plot_method.kwargs override
+# would clobber via plain dict.update.
+
+!set_default slice_show_title: true
+!set_default slice_title_pad: -2.0
+!set_default slice_show_colorbar: true
+
+plot_config:
+  callstack_params:
+    smooth_2d_params:
+      # Independent vlims per slice for max per-cell contrast — clear out
+      # the figure-wide range-expansion constraints (quantile clipping at
+      # [0.05, 0.95] is kept: it strips outliers, which actually IMPROVES
+      # contrast for the bulk of the data).
+      vlims: [null, null]
+      # Strip outliers but keep the bulk's full color range. Lower vlim_min_*
+      # caps so near-flat slices still get faithful min-of-data → max-of-data
+      # mapping (not artificially expanded to the figure-wide floor / range).
+      vlim_quantiles: [0.02, 0.98]
+      vlim_min_floor: 1.0
+      vlim_min_range: 0.0001
+      # Shared-axis behaviour: only edge cells render their tick labels and
+      # axis names. Colorbar is drawn for every cell but the colorbar axis
+      # name is only written on the rightmost column (room for the inset
+      # colorbars in the inter-cell gap).
+      draw_xlabel: ${_is_bottom_row}
+      draw_ylabel: ${_is_left_col}
+      draw_colorbar_label: ${_is_right_col}
+      setup_transformed_axis_params:
+        setup_xaxis_params:
+          show_labels: ${_is_bottom_row}
+        setup_yaxis_params:
+          show_labels: ${_is_left_col}
+      colorbar_params:
+        label_props:
+          rotation: 90
+          labelpad: 6
+
+plot_method:
+  func: biocomp.plotutils.smooth
+  kwargs:
+    plot_data: ${_D}
+    force_dim: 2
+    ax: ${_ax}
+    zslice: ${[_z]}
+    draw_colorbar: ${slice_show_colorbar}
+    title: ${_title if slice_show_title else None}
+    title_kwargs: "${ {'pad': slice_title_pad} }"

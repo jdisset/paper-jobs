@@ -1,0 +1,49 @@
+# Reference plot: ideal activation functions (ReLU, GELU, SELU) drawn on
+# the same latent-space axes as `ern_diff_density.yaml`, with MEFL tick
+# labels via the canonical paper rescaler. Intended as a visual control
+# against the learned single-ERN response.
+#
+# No dataset needed — curves are pure functions of the latent diff axis.
+#
+# Usage:
+#   biocomp-plot +paper-jobs/plot/activation_reference.yaml
+#   biocomp-plot +paper-jobs/plot/activation_reference.yaml ++activations="${['relu','gelu']}"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/activation_reference
+!set_default output_file: activation_reference.pdf
+!set_default xlims: ${[-0.7, .7]}
+!set_default ylims: ${[-0.05, .7]}
+!set_default figure_size: ${[4.0, 4.0]}
+!set_default activations: ${['relu', 'gelu', 'selu']}
+!set_default n_points: 400
+
+!define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+nworkers: 1
+
+figures:
+  - !Figure
+    figure_spec: !FigureSpec
+      output_dir: ${output_dir}
+      output_file: ${output_file}
+      title: "Ideal activations on latent ERN axes"
+      dpi: 300
+      layout: !SimpleLayout
+        rows: 1
+        cols: 1
+        axes_size: ${figure_size}
+    plot_tasks:
+      - !PlotTask
+        plot_config:
+          rescaler: !biocomp.datautils.IdentityRescaler {}
+        plot_method:
+          func: biocomptools.toollib.figuremakers.activation_reference.plot_activations
+          kwargs:
+            ax: ${FIG.flat_ax[0]}
+            xlims: ${xlims}
+            ylims: ${ylims}
+            label_rescaler: ${rescaler}
+            activations: ${activations}
+            n_points: ${n_points}
+            xtitle: "$$X_2 - X_1$$ (fluorescence diff)"
+            ytitle: "output fluorescence (MEFL)"

@@ -1,0 +1,44 @@
+# Cube view (smooth_3d) on the left half of a 3D data cell.
+
+!define D: ${atomic['panel']['plot_data']}
+!define _ax: ${FIG.subdivide(atomic['axnum'], atomic['subax_spec'])[atomic['subax_role']]}
+!define _zslices: "${
+  list(stack_zslices) if stack_zslices is not None
+  else list(linspace(stack_zrange[0], stack_zrange[1], int(stack_n_slices)))
+}"
+
+plot_config:
+  callstack_params:
+    smooth_3d_params:
+      draw_colorbar: false
+      show_inner_spines: false
+      show_slice_ticks: false
+      show_front_face_ticks: true
+      smooth_2d_params:
+        knn_grid_params:
+          grid_resolution: 100
+          knn_stats_params:
+            density_power: 1
+            weight_by_densities: false
+            k: 100
+            min_points: 5
+            radius: 0.10
+        heatmap_params:
+          opacity: 0.3
+          show_image: true
+          clip_to_lowest_contour: true
+          contours: ["otsu:0.75"]
+          contours_linewidth: 0.2
+
+plot_method:
+  func: biocomp.plotutils.smooth
+  kwargs:
+    plot_data: ${D}
+    force_dim: 3
+    ax: ${_ax}
+    zslices: ${[_zslices]}
+    title: ${atomic['panel'].get('title', None)}
+    xtitle: ${get_pretty_axis_label(0, D)}
+    ytitle: ${get_pretty_axis_label(1, D)}
+    ztitle: ${get_pretty_axis_label(2, D)}
+    vtitle: ${D.output_name}

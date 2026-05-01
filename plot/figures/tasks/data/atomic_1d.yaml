@@ -1,0 +1,10 @@
+# 1D histogram on the parent cell. `atomic` is set by autofig_dataset_row.
+
+!define D: ${atomic['panel']['plot_data']}
+!define axnum: ${atomic['axnum']}
+
+<<: !include pkg:biocomptools:configs/plots/tasks/1D
+<<{+<}:
+  plot_method:
+    kwargs:
+      title: ${atomic['panel'].get('title', None)}

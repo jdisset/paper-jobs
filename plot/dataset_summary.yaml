@@ -25,12 +25,14 @@
 # Fixed data-coord canvas for the schematic and diagram, sized to fit the
 # largest networks in the paper datasets. Aspect ratio matches the cell
 # aspect (recipe_width/row_height and diagram_width/row_height) so the
-# schematic isn't squished. Set to null to fall back to per-recipe
+# schematic isn't squished. Set xlim/ylim to null to fall back to per-recipe
 # auto-scaling.
-!set_default circuit_canvas_xlim: [-50.0, 500.0]
-!set_default circuit_canvas_ylim: [-50.0, 450.0]
-!set_default diagram_canvas_xlim: [-60.0, 500.0]
-!set_default diagram_canvas_ylim: [-60.0, 450.0]
+!set_default circuit_canvas:
+  xlim: [-50.0, 500.0]
+  ylim: [-50.0, 450.0]
+!set_default diagram_canvas:
+  xlim: [-60.0, 500.0]
+  ylim: [-60.0, 450.0]
 
 # 3D z-slice configuration for the data panel.
 !set_default z_values: [0.05, 0.3, 0.5]
@@ -51,5 +53,9 @@ figures:
       !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
       !define _row_output_dir: ${output_dir}/pdf/${dataset_name}
       !define _row_svg_dir:    ${output_dir}/svg/${dataset_name}
-      !define panels: "${[{'kind': 'data', 'plot_data': plot_data}]}"
+      !define _data_panel:
+        kind: data
+        plot_data: ${plot_data}
+      !define rows:
+        - - ${_data_panel}
       <<: !include file:$DIR/figures/per_network_rows.yaml

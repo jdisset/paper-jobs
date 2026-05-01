@@ -1,40 +1,52 @@
-# Data-only plot: one figure per network in `dataset_file`.
-#
-# Usage:
-#   biocomp-plot +plot/dataset_plot.yaml \
-#     ++dataset_file=/abs/path/to/networkset.yaml
-#
-#   # minimal panel layout (drop the circuit + network diagram):
-#   biocomp-plot +plot/dataset_plot.yaml \
-#     ++dataset_file=... ++data_only=true
+# Data-only plot: one figure per network in `dataset_file`. Renders the
+# canonical row layout (schematic on the left, dim-aware data view on the
+# right) using the same `autofig_dataset_row` template `dataset_prediction`
+# uses. Run `biocomp-plot +plot/dataset_plot.yaml --help` for the full list
+# of discovered flags (incl. inherited cube / slice-grid knobs).
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../common/paper_latent.yaml
+<<(<): !include file:$DIR/../common/plot_toggles.yaml
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+!require dataset_file:
+  help: "path to a YAML file defining a NetworkSet or CleanupFilter"
+  short: -d
 
-!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/data
-!set_default data_only: false
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/data
+  help: "base output dir; one subdir per dataset"
+  short: -o
 
-# Lazy dataset load. Inline rather than via _vocab.yaml — see
-# dracon/bugreports/vocab-define-propagation.md.
 !define dbdata: !DBSource
   content: !include file:${dataset_file}
 !define D: ${dbdata.get_data()}
-
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
-
-# Select figure template based on data_only flag (CLI may pass a string).
-!define _data_only: !as_bool
-  value: ${data_only}
-!define autofig_file: ${'figures/autofig_data_only.yaml' if _data_only else 'figures/autofig_data_and_circuits.yaml'}
 
 nworkers: 1
 
 figures:
-  !each(plot_data) ${D}:
-    - !deferred::reroot=true&clear_ctx=D
-      !define plot_data: ${plot_data}
-      <<: !include file:$DIR/${autofig_file}
-      <<{+<}:
-        figure_spec:
-          output_dir: ${output_dir}/${dataset_name}
+  - !each(d) "${list(zip(range(len(D)), D))}":
+      - !deferred::reroot=true&clear_ctx=D
+        !define _i: ${d[0]}
+        !define plot_data: ${d[1]}
+        !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+        !define _row_output_dir: ${output_dir}/${dataset_name}
+        !define _row_svg_dir:    ${output_dir}/${dataset_name}/svg
+        # Per-item `!if` drops the schematic panels when their toggles are off;
+        # the data panel is unconditional. compose_rows filters dropped entries.
+        !define rows: !compose_rows
+          groups:
+            -
+              - !if ${show_diagram}:
+                  kind: diagram
+              - !if ${show_circuit}:
+                  kind: circuit
+              - kind: data
+                plot_data: ${plot_data}
+                title: Data
+          layout: row
+        # Embed dataset + recipe context in the saved figure metadata.
+        !define extra_metadata:
+          recipe_path: ${plot_data.metadata.get('recipe_path')}
+          dataset_file: ${dataset_file}
+        <<: !include file:$DIR/figures/per_network_rows.yaml

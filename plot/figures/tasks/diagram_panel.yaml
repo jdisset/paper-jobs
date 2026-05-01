@@ -1,0 +1,18 @@
+# Task: render the network diagram on a single ax (panel kind: 'diagram').
+#
+# REQUIRED VARS (from caller scope):
+#   panel  — dict; reads optional {network, title, canvas_xlim, canvas_ylim}.
+#   axnum  — index into FIG.flat_ax for this panel's axis.
+#   network (fallback) — used if panel.network is missing.
+#
+# OPTIONAL row-level knobs:
+#   diagram_canvas — `{xlim, ylim}` mapping, fixed canvas overrides.
+
+plot_method:
+  func: biocomptools.toollib.figuremakers.networkdiagram.render_diagram_to_ax
+  kwargs:
+    ax: ${FIG.flat_ax[axnum]}
+    network: ${panel.get('network', network)}
+    title: ${panel.get('title', 'Network Diagram')}
+    canvas_xlim: ${panel.get('canvas_xlim', diagram_canvas['xlim'])}
+    canvas_ylim: ${panel.get('canvas_ylim', diagram_canvas['ylim'])}

@@ -1,0 +1,127 @@
+# ERN difference density plot: y vs (X2 - X1) for single-ERN circuits.
+#
+# Paper claim: a single-node ERN (CasE, Csy4, PgU) behaves approximately
+# like a ReLU of the scaled difference between its two inputs. This plot
+# pools points across a single-ERN dataset, transforms inputs and output
+# into latent space via the canonical paper rescaler, then shows the 2D
+# density of (X2 - X1, y). A dashed reference line y = max(0, X2 - X1)
+# anchors the ReLU shape.
+#
+# Two preprocessing modes (`++mode=raw` / `++mode=knn`):
+#
+# - raw: every raw datapoint becomes one (diff, y) entry.
+# - knn: per-network, we first build a Gaussian-KNN grid over the
+#   original (X1, X2) -> Y latent space (default 100x100, set via
+#   `++grid_resolution=N`). Each grid-cell center and its
+#   Nadaraya-Watson-smoothed y value becomes one "cleaned" data point.
+#   This filters out single-point outliers before differencing.
+#
+# Rendering is identical in both modes — `biocomp.plotutils.histogram`
+# (canonical paper density style). Style knobs (cmap, use_log_density,
+# noise_smooth, colorbar_params, vlims, ...) auto-bind from
+# `histogram_params` in default_plotconf_v2. Axes are relabeled in raw
+# fluorescence (MEFL) via the canonical paper rescaler.
+#
+# User-facing knobs (all via `++name=value`):
+#
+#   dataset_file       required — NetworkSet/CleanupFilter YAML
+#   mode               raw (default) | knn
+#   grid_resolution    KNN grid size (default 100)
+#   figure_size        [W, H] inches (default [6, 6])
+#   histogram_res      bins per unit for raw-mode histogram (default 300)
+#   xlims, ylims       latent axis limits (default [-1, 1] and [0, 1])
+#   relu_color         ReLU reference line color (default "#222222")
+#   relu_lw            ReLU reference line width (default 0.8)
+#   relu_alpha         ReLU reference alpha (default 0.7)
+#   relu_dashes        ReLU dash pattern, e.g. [4, 4]; pass `null` for a solid line
+#   relu_label         legend label for the ReLU reference line
+
+!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter (e.g. data/basic_sets/1_Single_CasE_no_ratios.yaml)"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/ern_diff_density
+!set_default output_file: null
+!set_default x1_idx: 0
+!set_default x2_idx: 1
+!set_default xlims: ${[-0.7, .7]}
+!set_default ylims: ${[-0.05, .7]}
+!set_default draw_relu_reference: true
+!set_default mode: knn
+!set_default grid_resolution: 400
+!set_default figure_size: ${[4.0, 4.0]}
+!set_default histogram_res: 300
+
+!set_default relu_color: "#F49A4C"
+!set_default relu_lw: 2.5
+!set_default relu_alpha: 1
+# !set_default relu_dashes: ${[5]}
+!set_default relu_dashes: null
+!set_default relu_label: "$$y = \\max(0, X_2 - X_1)$$"
+
+!define relu_style:
+  color: ${relu_color}
+  lw: ${relu_lw}
+  alpha: ${relu_alpha}
+  dashes: ${relu_dashes}
+  dash_capstyle: round
+  label: ${relu_label}
+
+!define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+
+!define diff_data:
+  !biocomptools.toollib.figuremakers.ern_diff_density.ERNDiffData
+  plot_data_list: ${D}
+  rescaler: ${rescaler}
+  x1_idx: ${x1_idx}
+  x2_idx: ${x2_idx}
+  mode: ${mode}
+  grid_resolution: ${grid_resolution}
+
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+!define default_output_file: "${dataset_name}_ern_diff_density_${mode}.svg"
+!define resolved_output_file: ${output_file if output_file is not None else default_output_file}
+!define n_points: ${diff_data.plot_data.metadata['n_points']}
+!define n_raw: ${diff_data.plot_data.metadata['n_raw_points']}
+!define n_networks: ${diff_data.plot_data.metadata['n_networks']}
+
+nworkers: 1
+
+figures:
+  - !Figure
+    figure_spec: !FigureSpec
+      output_dir: ${output_dir}
+      output_file: ${resolved_output_file}
+      title: "${dataset_name}  (mode=${mode}, ${n_points} pts from ${n_raw} raw / ${n_networks} networks)"
+      dpi: 300
+      layout: !SimpleLayout
+        rows: 1
+        cols: 1
+        axes_size: ${figure_size}
+    plot_tasks:
+      - !PlotTask
+        # Data is already in latent space (ERNDiffData applied the paper
+        # rescaler). IdentityRescaler keeps the canonical density
+        # primitive from double-transforming.
+        plot_config:
+          rescaler: !biocomp.datautils.IdentityRescaler {}
+          callstack_params:
+            histogram_params:
+              xlims: ${xlims}
+              ylims: ${ylims}
+              vlims: [0, null]
+              res: ${histogram_res}
+        plot_method:
+          func: biocomptools.toollib.figuremakers.ern_diff_density.histogram
+          kwargs:
+            plot_data: ${diff_data.plot_data}
+            ax: ${FIG.flat_ax[0]}
+            label_rescaler: ${rescaler}
+            draw_relu_reference: ${draw_relu_reference}
+            relu_reference_kwargs: ${relu_style}
+            xlims: ${xlims}
+            ylims: ${ylims}
+            xtitle: "$$X_2 - X_1$$ (fluorescence diff)"
+            ytitle: "output fluorescence (MEFL)"
