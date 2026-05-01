@@ -6,3 +6,5 @@ logs/
 command_logs/
 *.pdf.tmp
 *.log
+evaluate/scaling/figures
+evaluate/diagnostics
