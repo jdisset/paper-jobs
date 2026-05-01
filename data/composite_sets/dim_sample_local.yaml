@@ -1,0 +1,36 @@
+# One recipe per input dimension (1D / 2D / 3D), picked from selectors
+# known to resolve in the local biocomp DB. Useful for smoke testing
+# dim-aware plots end-to-end without needing every experiment referenced
+# by `dim_sample_set.yaml` to be present locally.
+#
+#   1D: uORF_0x recipe          (2024-12-01_uORFs            / uORF_0x — yields 2 networks, one per input fluorophore)
+#   2D: CasE_out_1_1 recipe     (2024-04-16_CasE_Csy4_Pgu_ratiosp / CasE_out_1_1)
+#   3D: 3-Corners 3Rv1_1 recipe (2023-11-17_PguConstraints1_BP_DR / 3Rv1_1)
+!set_default dataweight_dim_sample_local: 1.0
+
+<<: !CleanupFilter
+  name: dim_sample_local
+  weight: ${dataweight_dim_sample_local}
+  source_set: !NetworkSetUnion
+    sets:
+      # 1D — uORF_0x recipe (2 networks: one per input fluorophore).
+      # NetworkSelector can't filter further than (experiment, recipe,
+      # short_name, calibration); narrowing to a single network would
+      # require a custom filter.
+      - !NetworkSet
+        content:
+          - experiment_name: 2024-12-01_uORFs
+            recipe_name: !iRegex .*uORF_0x$
+            calibration_name: !iRegex .*final.*
+      # 2D — single CasE_out_1_1 recipe
+      - !NetworkSet
+        content:
+          - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+            recipe_name: !iRegex .*CasE_out_1_1.*
+            calibration_name: !iRegex final.*
+      # 3D — pin one specific 3Rv1 recipe (the parent basic_set matches all three)
+      - !NetworkSet
+        content:
+          - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+            recipe_name: !iRegex .*3Rv1_1.*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

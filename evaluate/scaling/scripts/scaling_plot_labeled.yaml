@@ -1,0 +1,77 @@
+# Exploratory variant: log-x, handpicked drawn as per-scenario colored stars with legend labels.
+#
+# Invocation:
+#   uv run --no-project python plot_scaling.py +scaling_plot_labeled.yaml
+#
+# Composition: this file fully specifies fields. It does not use ``!include`` because
+# dracon's merge-overwrite needed a more elaborate path-override pattern for a handful
+# of keys; duplicating the full config is clearer and keeps the file standalone.
+
+random_stats: ${DIR}/../data/random_sample_efficiency/stats.parquet
+handpicked_stats: ${DIR}/../data/handpicked/stats.parquet
+metric: rmse
+unseen_only: false
+
+out_dir: ${DIR}/../figures
+out_basename: scaling_labeled_${@/metric}
+
+# bigger canvas, log x
+width: 10.0
+height: 5.0
+dpi: 300
+
+xlabel: training samples from PgU matrix
+ylabel: RMSE (latent units)
+title: "PgU prediction scaling — full 9×9 matrix"
+xscale: log
+yscale: linear
+
+show_random: true
+random_color: "#4171A8"
+random_marker: o
+random_markersize: 5.0
+random_linewidth: 1.5
+random_error_mode: std
+random_elinewidth: 1.2
+random_capsize: 4.0
+random_capthick: 1.2
+random_label: "random mean ± std"
+random_band: true
+random_band_alpha: 0.15
+
+show_handpicked: true
+handpicked_mode: per_scenario
+handpicked_color: "#FF9560"
+handpicked_marker: "*"
+handpicked_size: 110.0
+handpicked_linewidth: 0.8
+handpicked_edgecolor: black
+handpicked_cmap: tab10
+handpicked_show_labels: true
+handpicked_label_fontsize: 8.0
+include_full_matrix: true
+handpicked_label: null
+
+show_legend: true
+legend_loc: best
+legend_fontsize: 8.0
+legend_ncol: 2
+legend_frameon: false
+
+grid_x: false
+grid_y: true
+grid_alpha: 0.25
+hide_top_spine: true
+hide_right_spine: true
+
+baselines_path: ${DIR}/../data/baselines.json
+show_noise_floor: true
+show_noise_floor_band: true
+noise_floor_color: "#666666"
+noise_floor_linestyle: "--"
+noise_floor_band_alpha: 0.07
+show_perfect_overfit: true
+perfect_overfit_color: "#AA7700"
+perfect_overfit_linestyle: ":"
+
+print_summary: true

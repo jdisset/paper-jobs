@@ -1,0 +1,197 @@
+# PgU prediction-performance scaling
+
+Data room for the paper figure comparing **random PgU-matrix sample selection**
+(k = 1, 2, 3, ..., 64 random cells) against **handpicked scenarios**
+(`single`, `3corners`, `diagonal`, `bounding_box1`, ...).
+
+All models are trained on the full L1 uORF baseline (`11_L1_uORFs`) plus a
+chosen subset of the 9×9 PgU matrix, then evaluated on the **full 9×9 matrix**
+(both trained and held-out cells).
+
+## Layout
+
+```
+evaluate/scaling/
+├── README.md                          this file
+├── data/
+│   ├── random_sample_efficiency/
+│   │   ├── stats.parquet              360 runs × 81 networks, schema below
+│   │   ├── grids.parquet              per-run KNN-smoothed prediction grids
+│   │   ├── groundtruth.parquet        per-network ground-truth grids
+│   │   ├── Pgu_matrix_groundtruth.pdf
+│   │   └── extraction_log.json        provenance of the above (feb 2026 run on roy)
+│   └── handpicked/
+│       ├── stats.parquet              9 scenarios × 81 networks (regenerated)
+│       └── stats_log.json             provenance of the handpicked eval
+├── models/
+│   ├── random/            <run-id>/training/  (360 runs, k=1..64, ~30 reps/k)
+│   └── handpicked/        {single,single_8x8,3corners,4corners,
+│                           inner_4corners,inner_box1,bounding_box1,
+│                           diagonal,full_matrix}/training/
+├── scripts/
+│   ├── pgu_subset_generator.py        SSOT for random + named subsets
+│   ├── vocabulary.yaml                local Dracon vocabulary for launchers
+│   ├── matrix_eval_logger.py          legacy in-training logger (restored)
+│   ├── extract_stats.py               regenerate stats.parquet from any runs dir
+│   ├── evaluate_handpicked.py         thin wrapper: handpicked → data/handpicked/stats.parquet
+│   ├── plot_scaling.py                the figure (random band + handpicked stars)
+│   ├── sample_efficiency_pgu.broodmon.yaml   random-subset training sweep
+│   ├── named_matrix_scenarios.broodmon.yaml  handpicked-scenario training sweep
+│   ├── legacy_03_plot_gridrmse_per_matrix_model.py   (per-matrix DB barplot)
+│   └── legacy_fig2C_pgu_comparison.py                (hardcoded-values barplot)
+└── figures/                           rendered output (pdf + png)
+```
+
+## Schema — `stats.parquet`
+
+One row per `(run_name, network)` pair. Key columns:
+
+| column | meaning |
+|---|---|
+| `run_name` | training-run dir name (random) or scenario label (handpicked) |
+| `model_signature` | `BiocompModel.signature` at load time |
+| `k` | number of matrix cells in training subset |
+| `ern_uorf`, `target_uorf` | uORF strength pair for this matrix cell (0 / 5 / 10 / 20 / 30 / 40 / 50 / 60 / 80) |
+| `was_trained` | True iff this cell was in the training subset |
+| `rmse` | per-datapoint RMSE (latent units) on this network's data |
+| `grid_rmse` | RMSE on the KNN-smoothed prediction grid vs ground-truth grid |
+| `grid_nrmse` | `grid_rmse / local_std` — noise-normalized |
+| `grid_snr`, `grid_kl`, `grid_r_squared`, `grid_gt_var` | other `enable_gridstats=True` outputs |
+| `data_nrmse`, `noise_relative_error` | NRE-style metrics |
+| `latent_{mean,std,min,max}` | summary of predicted values |
+
+## Reproducing the numbers
+
+### 0. Re-run the training sweeps
+
+The Broodmon launchers are Dracon-composed from the shared
+`common/broodmon.yaml` vocabulary and emit typed `!Job` specs:
+
+```bash
+broodmon +evaluate/scaling/scripts/sample_efficiency_pgu.broodmon.yaml
+broodmon +evaluate/scaling/scripts/named_matrix_scenarios.broodmon.yaml
+```
+
+Override sweep knobs directly, for example:
+
+```bash
+broodmon +evaluate/scaling/scripts/sample_efficiency_pgu.broodmon.yaml \
+  ++sample_counts="[1,2]" ++n_replicates=2
+```
+
+### 1. Re-aggregate the random sweep from the on-disk models
+
+```bash
+cd scripts
+uv run --no-project python extract_stats.py \
+  --runs-dir ../models/random \
+  --out ../data/random_sample_efficiency/stats_regenerated.parquet
+```
+
+Then compare against `stats.parquet` (which was produced on roy in Feb 2026).
+Expect bit-equivalence up to DB drift — the `stats.parquet` here is the
+frozen version used for the figure.
+
+### 2. Evaluate the handpicked models from scratch
+
+```bash
+cd scripts
+uv run --no-project python evaluate_handpicked.py
+```
+
+Writes `../data/handpicked/stats.parquet` with 9 × 81 = 729 rows. Re-run
+if the underlying `BiocompModel.load()` pipeline changes.
+
+### 3. Plot
+
+```bash
+cd scripts
+uv run --no-project python plot_scaling.py                       # rmse, full matrix
+uv run --no-project python plot_scaling.py --unseen-only         # rmse, held-out only
+uv run --no-project python plot_scaling.py --metric grid_rmse    # grid metric
+```
+
+Output lands in `../figures/scaling_<metric>[_unseen].{pdf,png}`.
+
+## Provenance and caveats
+
+- **Random sweep (`sample_efficiency_pgu_v1`)**: 360 successful runs from the
+  Feb 2026 broodmon pass on `roy`, k ∈ {1, 2, 3, 4, 5, 8, 12, 16, 24, 32, 48, 64},
+  ~30 replicates per k. Seed per (k, replicate_id): `k * 1000 + replicate_id`
+  (see `pgu_subset_generator.py::PguSubsetGenerator.generate_subset`). Each
+  run used `MatrixEvalLogger` (later replaced by YAML PlotJob
+  `plot/figures/pred_matrix_deferred.yaml`). The eval calls
+  `NetworkPrediction(input_order=[[1, 0]], enable_gridstats=True)` on the full
+  `2023-11-26_MatrixPgu` dataset.
+
+- **Handpicked runs (`named_matrix_pgu_11_L1_uORFs_2d_*`)**: Mar 3 2026,
+  **one replicate per scenario** (replicate_id=0). These runs were started
+  *after* the logger refactor and did not persist `matrix_eval/` dirs, so
+  we regenerate their stats via `evaluate_handpicked.py`. The bestmodel
+  pickles are preserved under `models/handpicked/<scenario>/training/`.
+
+- **Not the same cohort as the older `01-matrices/*All`/`*Pgu` DB models.**
+  Those models (queried by `legacy_03_plot_gridrmse_per_matrix_model.py`)
+  only have plain per-datapoint `RMSE` in the current SQLite DB — no
+  `grid_rmse` / `grid_nrmse`. The `fig2C_pgu_comparison.py` hardcoded
+  Pgu values (minimal=0.034, threeCorners=0.021, …) could not be matched
+  against the current DB; they may come from a prior DB snapshot.
+
+- **Deterministic?** Training is re-seeded per run but the matrix subset
+  is deterministic given `(k, replicate_id)`. Re-training from the same
+  subset will not reproduce the bestmodel pickle bit-for-bit (GPU non-
+  determinism), but should produce very similar metrics.
+
+## Results snapshot (Apr 2026 re-evaluation)
+
+### Random sweep — mean per-datapoint RMSE over full 9×9 matrix, aggregated per k
+
+| k | RMSE mean ± std | RMSE min–max | grid_nRMSE mean ± std | n |
+|---|---|---|---|---|
+| 1 | 0.063 ± 0.017 | 0.054–0.118 | 2.85 ± 2.37 | 30 |
+| 2 | 0.056 ± 0.007 | 0.052–0.081 | 2.10 ± 1.10 | 30 |
+| 3 | 0.053 ± 0.002 | 0.051–0.062 | 1.63 ± 0.37 | 30 |
+| 4 | 0.053 ± 0.001 | 0.052–0.056 | 1.69 ± 0.16 | 30 |
+| 5 | 0.055 ± 0.001 | 0.053–0.057 | 1.91 ± 0.23 | 30 |
+| 8 | 0.056 ± 0.001 | 0.054–0.057 | 2.15 ± 0.08 | 30 |
+| 12 | 0.056 ± 0.001 | 0.055–0.057 | 2.18 ± 0.07 | 30 |
+| 16 | 0.056 ± 0.001 | 0.054–0.057 | 2.22 ± 0.06 | 30 |
+| 24 | 0.056 ± 0.000 | 0.055–0.056 | 2.24 ± 0.04 | 30 |
+| 32 | 0.056 ± 0.000 | 0.055–0.056 | 2.26 ± 0.03 | 30 |
+| 48 | 0.056 ± 0.000 | 0.056–0.056 | 2.33 ± 0.03 | 30 |
+| 64 | 0.056 ± 0.000 | 0.055–0.056 | 2.33 ± 0.02 | 30 |
+
+### Handpicked scenarios — mean per-datapoint RMSE over full 9×9 matrix
+
+| scenario | k | RMSE (full) | RMSE (unseen only) | grid_nRMSE (full) |
+|---|---|---|---|---|
+| `single` ([0,0]) | 1 | **0.068** | 0.068 | 3.76 |
+| `single_8x8` ([80,80]) | 1 | **0.115** | 0.116 | 2.76 |
+| `3corners` | 3 | **0.060** | 0.058 | 2.77 |
+| `4corners` | 4 | 0.060 | 0.059 | 2.48 |
+| `inner_4corners` | 4 | 0.057 | 0.058 | 2.18 |
+| `inner_box1` | 8 | 0.059 | 0.061 | 2.22 |
+| `diagonal` | 9 | 0.056 | 0.056 | 2.26 |
+| `bounding_box1` | 32 | 0.056 | 0.050 | 2.28 |
+| `full_matrix` | 81 | 0.056 | — | 2.27 |
+
+### Key observation
+
+The handpicked scenarios **do not clearly beat random selection** at matched k
+in this cohort (single replicate per scenario, Mar 2026 runs). `single_8x8`
+(one training point in the top-right) is the worst case: its RMSE (0.115)
+falls at the upper edge of the k=1 random min–max band. Other handpicked
+scenarios land near the random mean. This differs from the `fig2C`
+hardcoded values (threeCorners Pgu=0.021, etc.), which came from a prior
+cohort not reproducible against the current DB.
+
+## Known quirks
+
+- `grid_nrmse` on this dataset is non-monotonic in k (drops from ~2.9 at k=1
+  to ~1.6 at k=3, rises back toward ~2.3 by k=64). Plain per-datapoint `rmse`
+  is flatter across k but its *variance* shrinks monotonically with k — that
+  is the sample-efficiency signature. The paper figure uses `rmse`.
+
+- The `k=81` handpicked scenario (`full_matrix`) trains on the same networks
+  it is evaluated on, so its `was_trained=True` is 81/81 — it is a
+  training-loss lower-bound, not a generalization number.

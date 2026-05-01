@@ -22,6 +22,7 @@ paper-jobs/
 ├── evaluate/         quantitative benchmarks (Fig 5 summary numbers)
 ├── design/           Fig 6 design jobs + published run artifacts
 ├── plot/             all plot entry points + reusable figure templates
+├── common/           shared Dracon vocabulary for Broodmon launchers
 └── README.md
 ```
 
@@ -126,6 +127,24 @@ not bit-exact reproductions.
 Published selected-run artifacts (recipe YAML + summary PDF + rendered
 circuit/network/prediction PNGs) are in `design/selected_runs/mit_{i,t,m}/`.
 
+#### Fig 6 validation — measured vs. predicted
+
+Each of the three selected designs was physically built and measured.
+The measured datasets live in the biocomp DB; `data/selected_designs/`
+contains dataset selectors verified to be recipe-equivalent to each
+selected run. Two jobs render the measured-vs-predicted panels —
+I and T get a 2D combined panel, M gets a 3×3 z-slice grid with the
+scaffold's (mKO2, eBFP2, mMaroon1) axis convention enforced:
+
+```bash
+biocomp-plot +evaluate/selected_designs.yaml     # I and T
+biocomp-plot +evaluate/selected_designs_m.yaml   # M (z-slice grid)
+```
+
+Outputs land in `design/selected_runs/validation_plots/<model_signature>/`
+(see the README there for the layout and the
+`data/selected_designs/README.md` for the DB-recipe mapping).
+
 ### Training from scratch
 
 The shipped `forward_*.bestmodel.pickle` models were trained as part of
@@ -153,16 +172,22 @@ Entry points:
 
 | File | Purpose |
 |------|---------|
-| `plot/dataset_plot.yaml` | Ground-truth only |
-| `plot/dataset_prediction.yaml` | GT + prediction side by side |
-| `plot/measured_vs_predicted.yaml` | Single scatter |
+| `plot/dataset_plot.yaml` | Ground-truth only — one figure per network: `[schematic \| dim-aware data view]`. 3D rows render a cube view + 3×3 z-slice grid. |
+| `plot/dataset_prediction.yaml` | Per-network: `[schematic \| ground truth \| prediction \| MVP scatter]`. 3D rows: cube + 3×3 grid for both GT and prediction columns. Optional global MVP figure (`--show-mvp-global`). |
+| `plot/dataset_summary.yaml` | Single PDF, one row per network with the same dim-aware data view. |
+| `plot/measured_vs_predicted.yaml` | Single across-dataset scatter |
 | `plot/benchmark_summary.yaml` | Multi-network PDF summary |
 | `plot/fluo_densities.yaml` | KDE violin plots |
 | `plot/innernodes.yaml` | Inner-node activation plots |
 | `plot/uorfmatrix.yaml` | Per-uORF response matrices |
-| `plot/recipe_prediction.yaml` | Single-recipe uniform grid |
+| `plot/recipe_prediction.yaml` | Single-recipe uniform-vs-experimental |
 | `plot/scaffold_circuitplot.yaml` | Circuit diagrams for every recipe |
 | `plot/validation/quantile_coverage.yaml` | CRPS / coverage / KS (distribution models only — not paper-canonical) |
+
+See `plot/README.md` for the architecture (atomic-task expansion, row
+template, embedded-metadata story) and `plot/figures/README.md` for
+figure templates + the 3D row knobs (`slice_grid`, `slice_zrange`,
+`stack_n_slices`, ...).
 
 ## Open questions
 

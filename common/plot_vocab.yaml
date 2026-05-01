@@ -84,3 +84,20 @@
 !define PaperModel: !fn
   !require slug: "paper model slug (designer | ns | nsm | nsml | nsmlclbl | nsmlclbr)"
   !fn : ${_vocab_dir + '/../models/' + ('designer.pickle' if slug == 'designer' else 'forward_' + slug + '.bestmodel.pickle')}
+
+# per_network_mvp — list[MeasuredVsPredictedData], one per network in D, all
+# sharing the same parent `pred` so its internal predict cache is populated
+# once and reused. Wrapped in a `!fn` template so the !each iteration runs
+# lazily at first access (when D is realized), not at compose time.
+!define per_network_mvp: !fn
+  !require pred: "a loaded NetworkPrediction"
+  !require D: "list[PlotData]"
+  !set_default resample_per_experiment: 100000
+  !set_default lattice_res: null
+  !fn :
+    !each(i) ${range(len(D))}:
+      - !MeasuredVsPredictedData
+        predictions: ${[pred]}
+        network_indices: ${[i]}
+        resample_per_experiment: ${resample_per_experiment}
+        lattice_res: ${lattice_res}

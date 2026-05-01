@@ -1,0 +1,10 @@
+# Re-evaluate the 360 random-subset models on the full PgU matrix.
+# Writes stats_regenerated.parquet next to the canonical stats.parquet for comparison.
+#
+# Invocation:
+#   uv run --no-project python extract_stats.py +extract_random.yaml
+
+runs_dir: ${DIR}/../models/random
+out: ${DIR}/../data/random_sample_efficiency/stats_regenerated.parquet
+ern: Pgu
+label_from_dirname: false

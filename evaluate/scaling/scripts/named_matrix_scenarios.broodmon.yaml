@@ -1,0 +1,51 @@
+# Named matrix scenario study.
+#
+# Trains on L1 uORFs + each named uORF subset (3corners, diagonal,
+# inner_box1, etc.) for a chosen ERN type. Unlike sample_efficiency_pgu
+# which sweeps random subsets, this runs one job per named scenario.
+#
+# Usage:
+#   broodmon +evaluate/scaling/scripts/named_matrix_scenarios.broodmon.yaml
+#   broodmon +evaluate/scaling/scripts/named_matrix_scenarios.broodmon.yaml ++ern_type=case
+#   broodmon +evaluate/scaling/scripts/named_matrix_scenarios.broodmon.yaml ++ern_type=all
+
+<<(<): !include file:$DIR/vocabulary.yaml
+
+!set_default training_root: $DIR/../../../train
+!set_default primary_set: "11_L1_uORFs"
+!set_default rate_dim: 2
+!set_default epochs: 8
+!set_default ern_type: pgu
+
+# ERN type -> experiment name + display name
+!define ern_map:
+  pgu:  {ern_name: Pgu,  ern_experiment: "2023-11-26_MatrixPgu"}
+  case: {ern_name: CasE, ern_experiment: "2023-02-16_Matrix"}
+  csy4: {ern_name: Csy4, ern_experiment: "2023-03-26_MatrixCsy4"}
+
+!define start: ${"start_all_ern" if ern_type == "all" else "start_ern"}
+
+!set_default xpname: named_matrix_${ern_type}_${primary_set}_${rate_dim}d
+
+parallelism: 1
+artifact_dir: ${DIR}/../broodmon_outputs/${xpname}/${now()}
+
+!define subset_generator: !PguSubsets {}
+
+jobs:
+  !each(job) ${construct(subset_generator).named_scenario_jobs}:
+    - !BiocompTrainJob
+      name: ${ern_type}_${job['name']}
+      group: named_matrix_scenarios
+      config: ${training_root}/sample_efficiency/${start}.yaml
+      extra_args: [--uniform-weights]
+      overrides:
+        uorf_subset: ${job['subset']}
+        n_pgu_samples: ${job['k']}
+        replicate_id: 0
+        xpname: ${xpname}_${job['name']}
+        ern_name: ${ern_map.get(ern_type, {}).get('ern_name', '')}
+        ern_experiment: ${ern_map.get(ern_type, {}).get('ern_experiment', '')}
+        rate_dim: ${rate_dim}
+        primary_set: ${primary_set}
+        epochs: ${epochs}

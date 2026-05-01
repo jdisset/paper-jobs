@@ -1,0 +1,14 @@
+# Validation sets available in paper-jobs.
+
+- $DIR/../validation_sets/vs_1_single_sequestron.yaml
+- $DIR/../validation_sets/vs_2_high_pass.yaml
+- $DIR/../validation_sets/vs_3_low_pass.yaml
+- $DIR/../validation_sets/vs_4_dual_region_tlbr.yaml
+- $DIR/../validation_sets/vs_5_dual_region_trbl.yaml
+- $DIR/../validation_sets/vs_6_3_corners_2d.yaml
+- $DIR/../validation_sets/vs_7_3_corners_3d.yaml
+- $DIR/../validation_sets/vs_8_cascades.yaml
+- $DIR/../validation_sets/vs_9_bandpass_trbl.yaml
+- $DIR/../validation_sets/vs_10_bandpass_tlbr.yaml
+- $DIR/../validation_sets/vs_constraints.yaml
+- $DIR/../validation_sets/vs_extras.yaml

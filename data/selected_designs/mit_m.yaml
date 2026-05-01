@@ -1,0 +1,27 @@
+# Experimental validation data for the selected "M" design (Fig 6).
+#
+# Corresponds to paper-jobs/design/selected_runs/mit_m/dishippinni-aboutthemanatorse.yaml
+# verified to be recipe-equivalent to DB recipe 2026-03-28_grant2_m_M_singlenode_export
+# (all TU ratios match exactly; 2/7 TUs (`L1.ST1-2_1wPguR_mNG`) couldn't be
+# slot-matched via the library cache because that plasmid isn't registered
+# in the L1 parts library, but the ratios 0.3078 and 0.6669 line up exactly
+# with local tu_5 / tu_7 which have the matching slot signature).
+#
+# The sibling recipe.yaml in the selected-run directory is a slightly
+# different export (slightly different ratios) that corresponds to
+# `2026-03-28_grant2_m_M_singlenode_replay`.
+
+!set_default dataweight_mit_m: 1.0
+!if ${dataweight_mit_m > 0}:
+  then:
+    <<: !CleanupFilter
+      name: mit_m
+      weight: ${dataweight_mit_m}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2026-03-28_grant2_m
+            recipe_name: M_singlenode_export
+            calibration_name: !iRegex .*final.*
+  else:
+    <<: !NetworkSet
+      content: []

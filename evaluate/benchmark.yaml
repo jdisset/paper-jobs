@@ -8,10 +8,13 @@
 # The dataset YAML is expected to live in paper-jobs/data/benchmarks/; override
 # ++dataset_file=... to benchmark against something else.
 
+<<(<): !include file:$DIR/../common/broodmon.yaml
+
 !set_default dataset_file: "${DIR}/../data/benchmarks/validated_designs.yaml"
-!set_default output_root:  "${DIR}/../out"
+!set_default output_root: "${DIR}/../out"
 
 parallelism: 2
+artifact_dir: ${output_root}/benchmarks/_broodmon
 
 !define models:
   - {name: nsml, path: "${DIR}/../models/forward_nsml.bestmodel.pickle"}
@@ -20,10 +23,11 @@ parallelism: 2
 
 jobs:
   !each(m) ${models}:
-    - !Job
+    - !BiocompPlotJob
       name: bench_${m.name}
-      run: >-
-        biocomp-plot +${DIR}/../plot/benchmark_summary.yaml
-        ++model_path=${m.path}
-        ++dataset_file=${dataset_file}
-        ++output_dir=${output_root}/benchmarks/${m.name}
+      group: benchmarks
+      config: ${DIR}/../plot/benchmark_summary.yaml
+      overrides:
+        model_path: ${m.path}
+        dataset_file: ${dataset_file}
+        output_dir: ${output_root}/benchmarks/${m.name}

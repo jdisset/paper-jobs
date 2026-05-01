@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-02-26 13:47:16",
+  "base_dir": "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2/Training/raw/sample_efficiency_pgu",
+  "n_runs": 360,
+  "n_stat_rows": 29160,
+  "n_grid_rows": 29160,
+  "n_errors": 0,
+  "errors": [],
+  "elapsed_seconds": 33.7
+}

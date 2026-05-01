@@ -1,0 +1,8 @@
+# Union of the three selected-design validation datasets (I, T, M) for Fig 6.
+
+!NetworkSetUnion
+name: mit_all
+sets:
+  - !include file:$DIR/mit_i.yaml
+  - !include file:$DIR/mit_t.yaml
+  - !include file:$DIR/mit_m.yaml

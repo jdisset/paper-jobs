@@ -1,0 +1,86 @@
+# Shared Broodmon vocabulary for paper-jobs batch launchers.
+
+!define CliValue: !fn
+  !require value: "value to pass after ++key="
+  !fn : ${value if isinstance(value, str) else repr(value).replace(" ", "")}
+
+!define OverrideArgs: !fn
+  !set_default overrides: {}
+  !fn : ${[f"++{k}={CliValue(value=v)}" for k, v in overrides.items() if v is not None]}
+
+!define CliJob: !fn
+  !require name: "job name"
+  !require command: "CLI executable"
+  !set_default args: []
+  !set_default group: null
+  !set_default cwd: null
+  !set_default tags: {}
+  !set_default resources: {}
+  !fn : !Job
+    name: ${name}
+    group: ${group}
+    cwd: ${cwd}
+    tags: ${tags}
+    resources: ${resources}
+    run: !Cmd
+      bin: ${command}
+      args: ${args}
+
+!define BiocompJob: !fn
+  !require name: "job name"
+  !require tool: "biocomp CLI executable"
+  !require config: "Dracon config path for +config.yaml"
+  !set_default overrides: {}
+  !set_default extra_args: []
+  !set_default group: null
+  !set_default cwd: null
+  !set_default tags: {}
+  !set_default resources: {}
+  !fn : !CliJob
+    name: ${name}
+    command: ${tool}
+    group: ${group}
+    cwd: ${cwd}
+    tags: ${tags}
+    resources: ${resources}
+    args: ${[f"+{config}"] + extra_args + OverrideArgs(overrides=overrides)}
+
+!define BiocompPlotJob: !fn
+  !require name: "job name"
+  !require config: "plot config path"
+  !set_default overrides: {}
+  !set_default extra_args: []
+  !set_default group: plots
+  !set_default cwd: null
+  !set_default tags: {}
+  !set_default resources: {}
+  !fn : !BiocompJob
+    name: ${name}
+    tool: biocomp-plot
+    config: ${config}
+    overrides: ${overrides}
+    extra_args: ${extra_args}
+    group: ${group}
+    cwd: ${cwd}
+    tags: ${tags}
+    resources: ${resources}
+
+!define BiocompTrainJob: !fn
+  !require name: "job name"
+  !require config: "training config path"
+  !set_default overrides: {}
+  !set_default extra_args: []
+  !set_default group: training
+  !set_default cwd: null
+  !set_default tags: {}
+  !set_default resources: {}
+  !fn : !BiocompJob
+    name: ${name}
+    tool: biocomp-train
+    config: ${config}
+    overrides: ${overrides}
+    extra_args: ${extra_args}
+    group: ${group}
+    cwd: ${cwd}
+    tags: ${tags}
+    resources: ${resources}

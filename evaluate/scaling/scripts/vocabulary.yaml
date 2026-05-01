@@ -1,0 +1,8 @@
+# Local vocabulary for scaling-study launchers.
+
+<<(<): !include file:$DIR/../../../common/broodmon.yaml
+
+!define _repo_path: ${str(Path(DIR).parents[2])}
+!define _import_ready: ${__import__("sys").path.insert(0, _repo_path) if _repo_path not in __import__("sys").path else None}
+
+!define PguSubsets: !fn:evaluate.scaling.scripts.pgu_subset_generator.PguSubsetGenerator {}

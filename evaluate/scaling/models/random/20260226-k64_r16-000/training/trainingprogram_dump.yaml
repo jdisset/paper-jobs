@@ -1,0 +1,1174 @@
+!biocomptools.run_training.TrainingProgram
+experiment_name: sample_efficiency_pgu
+run_name_suffix: k64_r16
+metadata:
+  base_config: regression-only
+  training_group: sample_efficiency
+  training_set_file: /home/jean/Code/biocompiler/biocomp-jobs/train/sample_efficiency/pgu_subset.yaml
+loggers:
+- periods: -1
+  trained_uorf_annotation:
+  - - 0
+    - 10
+  - - 0
+    - 20
+  - - 0
+    - 30
+  - - 0
+    - 40
+  - - 0
+    - 50
+  - - 0
+    - 60
+  - - 0
+    - 80
+  - - 5
+    - 0
+  - - 5
+    - 5
+  - - 5
+    - 10
+  - - 5
+    - 20
+  - - 5
+    - 30
+  - - 5
+    - 60
+  - - 5
+    - 80
+  - - 10
+    - 0
+  - - 10
+    - 5
+  - - 10
+    - 10
+  - - 10
+    - 20
+  - - 10
+    - 40
+  - - 10
+    - 60
+  - - 20
+    - 0
+  - - 20
+    - 10
+  - - 20
+    - 20
+  - - 20
+    - 40
+  - - 20
+    - 50
+  - - 20
+    - 60
+  - - 20
+    - 80
+  - - 30
+    - 10
+  - - 30
+    - 20
+  - - 30
+    - 30
+  - - 30
+    - 40
+  - - 30
+    - 60
+  - - 30
+    - 80
+  - - 40
+    - 5
+  - - 40
+    - 20
+  - - 40
+    - 30
+  - - 40
+    - 40
+  - - 40
+    - 50
+  - - 40
+    - 60
+  - - 50
+    - 0
+  - - 50
+    - 5
+  - - 50
+    - 10
+  - - 50
+    - 20
+  - - 50
+    - 30
+  - - 50
+    - 40
+  - - 50
+    - 50
+  - - 50
+    - 60
+  - - 50
+    - 80
+  - - 60
+    - 0
+  - - 60
+    - 5
+  - - 60
+    - 10
+  - - 60
+    - 20
+  - - 60
+    - 30
+  - - 60
+    - 40
+  - - 60
+    - 50
+  - - 60
+    - 60
+  - - 80
+    - 0
+  - - 80
+    - 5
+  - - 80
+    - 10
+  - - 80
+    - 20
+  - - 80
+    - 30
+  - - 80
+    - 50
+  - - 80
+    - 60
+  - - 80
+    - 80
+- periods: 10
+- periods: -1
+  jobs:
+  - figures:
+    - !deferred:InnerNodesFigure
+      model: ${best_model}
+      figure_spec: !InnerNodesFigureSpec
+        title: Inner Nodes and Embeddings at step ${step}
+        output_dir: ${save_dir}/plots/inner_nodes
+        output_file: inner_nodes_${str(step).zfill(4)}.png
+- periods: -1
+  save_optimizer_state: false
+training_conf: !biocomp.train.TrainingConfig
+  optimizer_stack:
+  - func: optax.clip_by_global_norm
+    kwargs:
+      max_norm: 2.0
+  - func: optax._src.alias.adamw
+    kwargs:
+      weight_decay: 0.003
+      learning_rate:
+        func: optax.warmup_cosine_decay_schedule
+        kwargs:
+          init_value: 0.0001
+          peak_value: 0.01
+          warmup_steps: 1228.8000000000002
+          decay_steps: 11059.2
+          end_value: 1e-05
+  seed: 2453768477
+  batches_per_step: 24
+  batch_size: 48
+  n_epochs: 6.0
+  keep_in_history:
+  - loss
+  - sublosses
+  loss_function: !biocomp.utils.PartialFunction
+    func: biocomp.train.sorting_loss
+    kwargs:
+      negative_grad_penalty: 0.2
+      kl_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0001
+          end_value: 0.001
+          power: 1
+          transition_begin: 0
+          transition_steps: 3686.3999999999996
+      percent_batch_used:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.5
+          end_value: 1.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 4915.200000000001
+      sorting_mse_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      z_sorting_mse_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      pinball_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      pinball_use_z_order: false
+      pinball_use_z_tau: false
+      pinball_rank_clip_low: 0.0
+      pinball_rank_clip_high: 1.0
+      cdf_calibration_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      cdf_calibration_temperature: 0.15
+      energy_n_samples: 8
+      energy_outputs_independent: true
+      energy_include_input_z: true
+      energy_z_distribution: uniform
+      energy_z_normal_mean: 0.5
+      energy_z_normal_std: 0.2
+      energy_z_normal_clip: true
+      energy_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 1.0
+          end_value: 1.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      energy_pairwise_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.5
+          end_value: 0.5
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      out_vs_in_energy_weight: 1.0
+      coverage_calibration_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      coverage_interval_low: 0.1
+      coverage_interval_high: 0.9
+      coverage_temperature: 0.15
+      tail_pinball_weight:
+        func: optax.polynomial_schedule
+        kwargs:
+          init_value: 0.0
+          end_value: 0.0
+          power: 1
+          transition_begin: 0
+          transition_steps: 6144.0
+      tail_tau_low: 0.03
+      tail_tau_high: 0.97
+compute_conf: !biocomp.compute.ComputeConfig
+  node_functions:
+    transcription:
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tc
+        quantization_names:
+        - hEF1a
+        outer_wsize: 48
+        outer_depth: 2
+        inner_wsize: 48
+        inner_depth: 2
+        inner_outsize: 8
+        rate_dim: 1
+        is_inverse: false
+        inner_activation_name: gelu
+        outer_activation_name: sigmoid
+        initializer_name: xavier_normal
+        bias_offset: 0.0
+    translation:
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tl
+        quantization_names:
+        - 00_empty_tc
+        - 1w_uORF
+        - 1x_uORF
+        - 2x_uORF
+        - 3x_uORF
+        - 4x_uORF
+        - 5x_uORF
+        - 6x_uORF
+        - 8x_uORF
+        outer_wsize: 48
+        outer_depth: 2
+        inner_wsize: 48
+        inner_depth: 2
+        inner_outsize: 8
+        rate_dim: 1
+        is_inverse: false
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+        bias_offset: 0.0
+    inv_transcription:
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tc
+        quantization_names:
+        - hEF1a
+        outer_wsize: 48
+        outer_depth: 2
+        inner_wsize: 48
+        inner_depth: 2
+        inner_outsize: 8
+        rate_dim: 1
+        is_inverse: true
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+        bias_offset: 0.0
+    inv_translation:
+      func: biocomp.nodes.transform_nn
+      kwargs:
+        transform_name: tl
+        quantization_names:
+        - 00_empty_tc
+        - 1w_uORF
+        - 1x_uORF
+        - 2x_uORF
+        - 3x_uORF
+        - 4x_uORF
+        - 5x_uORF
+        - 6x_uORF
+        - 8x_uORF
+        outer_wsize: 48
+        outer_depth: 2
+        inner_wsize: 16
+        inner_depth: 2
+        inner_outsize: 8
+        rate_dim: 1
+        is_inverse: true
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+        bias_offset: 0.0
+    sequestron_ERN:
+      func: biocomp.nodes.sequestron_ERN
+      kwargs:
+        affinity_names:
+        - ERN::CasE#CasE_rec
+        - ERN::Csy4#Csy4_rec
+        - ERN::PgU#PgU_rec
+        affinity_dim: 1
+        wsize: 48
+        depth: 2
+        out_dim: 1
+        subtype: 5p
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+        use_ern_layer_id: true
+        max_ern_layers: 4
+        bias_offset: 0.0
+    source:
+      func: biocomp.nodes.source_with_pos
+      kwargs:
+        stack:
+        max_L1s: 4
+        hidden_s: 32
+        depth: 2
+        bias_offset: 0.0
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+    inv_source:
+      func: biocomp.nodes.inv_source_with_pos
+      kwargs:
+        max_L1s: 4
+        hidden_s: 32
+        depth: 2
+        bias_offset: 0.0
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+    bias:
+      func: biocomp.nodes.bias
+      kwargs:
+        shape:
+        - 1
+    numeric:
+      func: biocomp.nodes.bias
+      kwargs:
+        shape:
+        - 1
+    aggregation:
+      func: biocomp.nodes.aggregation
+    inv_aggregation:
+      func: biocomp.nodes.inv_aggregation
+    output:
+      func: biocomp.nodes.grouped_output
+      kwargs:
+        wsize: 24
+        depth: 2
+        inner_activation_name: gelu
+        outer_activation_name: none
+        initializer_name: xavier_normal
+        bias_offset: 0.0
+    deadend:
+      func: biocomp.nodes.single_passthrough
+training_set: !biocomptools.toollib.networkselector.CleanupFilter
+  content:
+  - network_name: 2024-12-01_uORFs_uORF_6x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+  - network_name: 2024-12-01_uORFs_uORF_1w_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR5x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_4x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_2x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR3x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR8x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR5x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_5x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+  - network_name: 2024-12-01_uORFs_uORF_1w_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR8x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_0x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_8x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR5x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR8x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR8x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_8x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_6x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_5x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR8x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR5x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_2x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+  - network_name: 2024-12-01_uORFs_uORF_3x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+  - network_name: 2024-12-01_uORFs_uORF_1x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR8x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_1x_mMaroon1
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR3x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR4x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_4x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR6x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR5x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR5x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_0x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2024-12-01_uORFs_uORF_3x_mNeonGreen
+    datafile_path: 
+      Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1w_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR2x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1x_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR_Y+B).parquet
+  - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+    datafile_path: 
+      Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR2x_Y+B).parquet
+  name: pgu_sample_efficiency
+  source_set: !biocomptools.toollib.networkselector.NetworkSetUnion
+    content:
+    - network_name: 2024-12-01_uORFs_uORF_6x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+    - network_name: 2024-12-01_uORFs_uORF_1w_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR5x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_4x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_2x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR3x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR8x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR5x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_5x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+    - network_name: 2024-12-01_uORFs_uORF_1w_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR8x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_0x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_8x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR5x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR8x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR8x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_8x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_6x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_5x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR8x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR5x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_2x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+    - network_name: 2024-12-01_uORFs_uORF_3x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+    - network_name: 2024-12-01_uORFs_uORF_1x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR8x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_1x_mMaroon1
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR3x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR4x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_4x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR6x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR5x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR5x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_0x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2024-12-01_uORFs_uORF_3x_mNeonGreen
+      datafile_path: 
+        Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1w_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR2x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1x_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR_Y+B).parquet
+    - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+      datafile_path: 
+        Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR2x_Y+B).parquet
+    name: pgu_sample_efficiency
+    sets:
+    - content:
+      - network_name: 2024-12-01_uORFs_uORF_0x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_0x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_1w_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+      - network_name: 2024-12-01_uORFs_uORF_1w_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet
+      - network_name: 2024-12-01_uORFs_uORF_1x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_1x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_2x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_2x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_3x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_3x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_4x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_4x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_5x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_5x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_6x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_6x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_8x_mMaroon1
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+      - network_name: 2024-12-01_uORFs_uORF_8x_mNeonGreen
+        datafile_path: 
+          Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet
+      name: 11_L1_uORFs
+      weight: 4.76
+    - content:
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(Pgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR8x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1wPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR8x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(1xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(2xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR8x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(3xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR8x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(4xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(5xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR8x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR4x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(6xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1w_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR2x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR3x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR5x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR6x_Y+B).parquet
+      - network_name: 2023-11-26_MatrixPgu_(8xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1
+        datafile_path: 
+          Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR8x_Y+B).parquet

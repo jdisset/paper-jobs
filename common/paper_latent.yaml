@@ -1,37 +1,58 @@
-# Paper-wide latent-space visual policy (SSOT values).
+# Paper-wide latent-space visual policy (SSOT — values + flag metadata).
 #
-# This is a VALUE MAP, not a set of !set_defaults. Consumers reference
-# individual leaves via include-selectors in their own !set_default:
+# Consumed via propagating include:
 #
-#   !set_default xlims: !include file:$DIR/../common/paper_latent.yaml@xlims
+#   <<(<): !include file:$DIR/../common/paper_latent.yaml
 #
-# Reason for the indirection: dracon's instruction/merge ordering means
-# `!set_default` values loaded via a propagated `<<(<): !include` are
-# NOT visible inside same-file `!define` / `!set_default` instructions.
-# Pulling the value via `!include ...@selector` runs at instruction time
-# and feeds the local default, so `!define _expr: ${xlims}` and
-# mapping-value `${xlims}` both see the SSOT value.
-#
-# Files with domain-specific overrides (e.g. ern_diff_density.yaml with
-# its negative-x difference axis) just declare their own `!set_default
-# xlims: [-0.7, 0.7]` and do not reference this file.
+# The propagating include re-fires these `!set_default`s in the consumer's
+# compose scope, so `${slice_grid}` etc. resolve against these defaults
+# unless overridden via CLI (`--slice-grid='[2,4]'`) or an earlier
+# `!define` / `!set_default`. Mapping-body form below doubles as CLI flag
+# metadata via discovery — flags + help text + defaults all live here.
 
-# Latent-space axis lims. The paper operates in the canonical band [0, 0.65].
-xlims: [0, 0.65]
-ylims: [0, 0.65]
-zlims: [0, 0.65]
+# ── Latent-space axis lims (canonical paper band [0, 0.65]) ───────────────
+!set_default xlims:
+  default: [0, 0.65]
+  help: "latent x-axis limits"
+!set_default ylims:
+  default: [0, 0.65]
+  help: "latent y-axis limits"
+!set_default zlims:
+  default: [0, 0.65]
+  help: "latent z-axis limits (3D only)"
 
-# Auto-resolved vlims (quantile-driven) + floors for near-flat slices.
-vlims: [null, null]
-vlim_min_floor: -0.01
-vlim_min_range: 0.10
+# ── Color limits + near-flat-slice floors ─────────────────────────────────
+!set_default vlims:
+  default: [null, null]
+  help: "color-axis lims; [null, null] = auto via stack_vlim_quantiles"
+!set_default vlim_min_floor:
+  default: -0.01
+  help: "vlim floor for near-flat 2D slices (smooth_2d_params)"
+!set_default vlim_min_range:
+  default: 0.10
+  help: "minimum vlim range for near-flat 2D slices"
 
-# 3D side z-slice configuration (dim-aware data panels).
-z_values: [0.0, 0.25, 0.5]
-z_labels: [low, med, high]
+# ── 3D side-slice grid ────────────────────────────────────────────────────
+!set_default slice_grid:
+  default: [3, 3]
+  help: "3D side-slice grid shape [R, C]"
+!set_default slice_zrange:
+  default: [0.05, 0.5]
+  help: "z-range linspaced into R*C side slices"
+!set_default slice_zvalues:
+  default: null
+  help: "explicit z-values for side slices (overrides slice_zrange)"
 
-# 3D cube-view slicing (dim-aware data panels).
-stack_n_slices: 20
-stack_zrange: [0.0, 0.6]
-stack_zslices: null
-stack_vlim_quantiles: [0.01, 0.99]
+# ── 3D cube-view slicing ──────────────────────────────────────────────────
+!set_default stack_n_slices:
+  default: 16
+  help: "cube view: internal slice plane count"
+!set_default stack_zrange:
+  default: [0.0, 0.6]
+  help: "cube view: z-range"
+!set_default stack_zslices:
+  default: null
+  help: "cube view: explicit z-values (overrides stack_zrange)"
+!set_default stack_vlim_quantiles:
+  default: [0.01, 0.99]
+  help: "cube view: per-slice quantile fallback when vlims=[null, null]"

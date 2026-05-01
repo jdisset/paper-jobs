@@ -1,0 +1,40 @@
+# Four cascade networks chosen for the iRFP720 vs mMaroon1 marker diagnostic.
+# Same cascade architecture, same readout (mNeonGreen dependent), differing
+# only in the co-transfected marker and the source experiment date.
+#
+# Two are "stuck" (iRFP720 marker, 2023-10 cohort, NRE ≈ 9–12 under NSML
+# full training) and two are "well-fit" (mMaroon1 marker, 2023-11/12
+# cohort, NRE ≈ 2). Used by:
+#   paper-jobs/evaluate/diagnostics/cascade_marker_comparison.py
+# and visualised in:
+#   paper-jobs/out/generalization_fold_change/diagnostics/cascade_marker_comparison.png
+#
+# Usage — feed into any biocomp-plot entry point that takes a `dataset_file`:
+#   biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsml.yaml \
+#       ++dataset_file=data/special_sets/cascade_marker_examples.yaml
+
+!set_default dataweight_cascade_marker_examples: 1.0
+!if ${dataweight_cascade_marker_examples > 0}:
+  then:
+    <<: !CleanupFilter
+      name: cascade_marker_examples
+      weight: ${dataweight_cascade_marker_examples}
+      source_set: !NetworkSet
+        content:
+          # ── stuck (iRFP720 marker, 2023-10) ────────────────────────────
+          - experiment_name: 2023-10-01_Cascades_CCv4
+            recipe_name: CascadePguCasE
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-10_Cascades_CCv4_2
+            recipe_name: 4xCsy4R_Pgu
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          # ── well-fit (mMaroon1 marker, 2023-11/12) ─────────────────────
+          - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+            recipe_name: 2xPguR_CasE
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+            recipe_name: 5xPguR_Csy4
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+  else:
+    <<: !NetworkSet
+      content: []

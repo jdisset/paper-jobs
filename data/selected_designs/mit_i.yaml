@@ -1,0 +1,21 @@
+# Experimental validation data for the selected "I" design (Fig 6).
+#
+# Corresponds to paper-jobs/design/selected_runs/mit_i/assedtheyweredtheha-xenophistodd.yaml
+# verified to be recipe-equivalent to DB recipe 2026-02-15_finaldesigns_I_1
+# (100% slot + ratio match, all 7 TUs — plasmid-name differences are cosmetic,
+# same underlying parts).
+
+!set_default dataweight_mit_i: 1.0
+!if ${dataweight_mit_i > 0}:
+  then:
+    <<: !CleanupFilter
+      name: mit_i
+      weight: ${dataweight_mit_i}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2026-02-15_finaldesigns
+            recipe_name: I_1
+            calibration_name: !iRegex .*finaldesigns_v1.*
+  else:
+    <<: !NetworkSet
+      content: []

@@ -1,0 +1,4 @@
+ern: Pgu
+handpicked_stats: ${DIR}/../data/handpicked/stats.parquet
+reference_model: ${DIR}/../models/handpicked/full_matrix/training/monosterfi-phantergr-tacingles.bestmodel.pickle
+out: ${DIR}/../data/baselines.json

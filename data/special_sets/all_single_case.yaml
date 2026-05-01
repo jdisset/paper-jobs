@@ -1,0 +1,51 @@
+# All single-CasE networks (no uORFs, 1:1 ratios), excluding
+# timelapse and Variations experiments. Auto-generated from the
+# biocompdb -- regenerate via biocomp-devbook/claude/tmp/gen_special_sets.py.
+#
+# Filters:
+#   - architecture == 'single'
+#   - all uorf_values == 0
+#   - all cotx ratios == 1
+#   - exactly one ERN
+#
+# 9 networks across 8 experiments.
+
+!set_default dataweight_all_single_case: 1.0
+!if ${dataweight_all_single_case > 0}:
+  then:
+    <<: !CleanupFilter
+      name: all_single_case
+      weight: ${dataweight_all_single_case}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: (R+CasE0x)+(L2CasER_Y+B)
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-22_ConstraintsV2_2
+            recipe_name: 5p_sum_CasE
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: ERN_ERNuORFsum_0xCasE
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2023-10-31_ConstraintsV2_4
+            recipe_name: rec_0xrec_CasE
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+            recipe_name: CasE_out_1_1
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGM
+            recipe_name: CasE_out_1_1-r
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+            recipe_name: 5p_sum_CasE-r
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+            recipe_name: ERN_ERNuORFsum_0xCasE-r
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: ERN_ERNuORFsum_0xCasE-r2
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+
+  else:
+    <<: !NetworkSet
+      content: []

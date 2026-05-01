@@ -1,0 +1,56 @@
+# PgU matrix sample efficiency study.
+#
+# Goal: determine how many PgU matrix data points are needed for accurate
+# matrix-wide prediction. Each model is trained on ALL L1 uORF data (the
+# baseline architecture dataset) plus K randomly-chosen cells from the 9×9
+# PgU uORF matrix (81 total cells). After training, a PlotLogger
+# evaluates prediction quality across the full 9×9 matrix, including the
+# cells NOT seen during training — measuring generalisation from sparse
+# observations.
+#
+# By sweeping K from 1 to 64 with multiple random replicates per K, we can
+# plot prediction error vs training set size and identify the point of
+# diminishing returns: how few PgU matrix samples suffice for the model to
+# generalise across the full matrix.
+# Each (K, replicate) pair uses a deterministic random subset (seeded by
+# K*1000 + replicate_id), so results are reproducible. Jobs are shuffled
+# for balanced parallel load (light and heavy jobs interleaved).
+#
+# Usage:
+#   broodmon +evaluate/scaling/scripts/sample_efficiency_pgu.broodmon.yaml
+#   broodmon +evaluate/scaling/scripts/sample_efficiency_pgu.broodmon.yaml \
+#     ++sample_counts="[1,2]" ++n_replicates=2
+
+<<(<): !include file:$DIR/vocabulary.yaml
+
+!set_default training_root: $DIR/../../../train
+!set_default sample_counts: [1, 2, 3, 4, 5, 8, 12, 16, 24, 32, 48, 64]
+!set_default n_replicates: 20
+!set_default primary_set: "11_L1_uORFs"
+# !set_default primary_set: "15_3_Color_uORF_Sums_uORFs"
+!set_default rate_dim: 2
+!set_default xpname: sample_efficiency_pgu_${primary_set}_${rate_dim}d
+!set_default epochs: 8
+
+parallelism: 4
+artifact_dir: ${DIR}/../broodmon_outputs/${xpname}/${now()}
+
+!define subset_generator: !PguSubsets
+  sample_counts: ${sample_counts}
+  n_replicates: ${n_replicates}
+
+jobs:
+  !each(job) ${construct(subset_generator).jobs}:
+    - !BiocompTrainJob
+      name: pgu_k${job['k']}_r${job['r']}
+      group: sample_efficiency_pgu
+      config: ${training_root}/sample_efficiency/start.yaml
+      extra_args: [--uniform-weights]
+      overrides:
+        uorf_subset: ${job['subset']}
+        n_pgu_samples: ${job['k']}
+        replicate_id: ${job['r']}
+        xpname: ${xpname}
+        rate_dim: ${rate_dim}
+        primary_set: ${primary_set}
+        epochs: ${epochs}

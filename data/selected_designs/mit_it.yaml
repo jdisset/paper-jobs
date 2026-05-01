@@ -1,0 +1,15 @@
+# Union of the "I" and "T" selected-design validation datasets.
+#
+# I and T both have mMaroon1 present as a 3rd marker but the underlying
+# designs were conceived as 2-input circuits (the scaffold's
+# `axis_mapping` is `{cotx1: y, cotx2: x}`), so the dim-aware plot
+# dispatch projects them to 2D heatmaps cleanly.
+#
+# M is 3D and rendered separately — see `mit_m.yaml` and
+# `evaluate/selected_designs_m.yaml`.
+
+!NetworkSetUnion
+name: mit_it
+sets:
+  - !include file:$DIR/mit_i.yaml
+  - !include file:$DIR/mit_t.yaml

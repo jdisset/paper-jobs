@@ -1,20 +1,29 @@
-# Paper-wide per-row column visibility toggles (SSOT values).
+# Paper-wide per-row column visibility toggles (SSOT — values + flag metadata).
 #
-# This is a VALUE MAP, not a set of !set_defaults. Consumers reference
-# individual leaves via include-selectors in their own !set_default:
+# Consumed via propagating include:
 #
-#   !set_default show_circuit: !include file:$DIR/../common/plot_toggles.yaml@show_circuit
+#   <<(<): !include file:$DIR/../common/plot_toggles.yaml
 #
-# Reason for the indirection: dracon's instruction/merge ordering means
-# `!set_default` values loaded via a propagated `<<(<): !include` are
-# NOT visible inside same-file `!define` / `!set_default` instructions.
-# Pulling the value via `!include ...@selector` runs at instruction time
-# and feeds the local default, so compose-time `!define _has: ${show_*}`
-# expressions resolve correctly.
+# The propagating include re-fires these `!set_default`s in the consumer's
+# compose scope. Mapping-body form below doubles as CLI flag metadata via
+# discovery — flags + help text + defaults all live here. Override at
+# CLI as `--show-circuit=false` etc.
 
-show_circuit: true
-show_diagram: true
-show_ground_truth: true
-show_prediction: true
-show_mvp_row: true
-show_mvp_global: true
+!set_default show_circuit:
+  default: true
+  help: "render the genetic circuit half of the schematic"
+!set_default show_diagram:
+  default: true
+  help: "render the network-diagram half of the schematic"
+!set_default show_ground_truth:
+  default: true
+  help: "render the ground-truth column"
+!set_default show_prediction:
+  default: true
+  help: "render the prediction column"
+!set_default show_mvp_row:
+  default: true
+  help: "render the per-network measured-vs-predicted scatter panel"
+!set_default show_mvp_global:
+  default: true
+  help: "emit one across-dataset measured-vs-predicted figure"

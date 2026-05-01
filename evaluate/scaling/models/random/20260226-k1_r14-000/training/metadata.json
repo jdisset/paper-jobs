@@ -1,0 +1,1199 @@
+{
+  "trainingprogram_id": "5ac31d79-09fe-4d6f-be59-eaa52ff5addb",
+  "start_time": "2026-02-26 08:57:56",
+  "host": "jean@roy",
+  "biocomp_hash": "9bd23fe9553484c01fe77514a55c298c67406ed9",
+  "biocomptools_hash": "b4bb68da19cfcf41d41495da778c4997c5f364b6",
+  "dracon_hash": "480c517f943de2c71457f6240e2b9162f2a2a508",
+  "base_config": "regression-only",
+  "training_group": "sample_efficiency",
+  "training_set_file": "/home/jean/Code/biocompiler/biocomp-jobs/train/sample_efficiency/pgu_subset.yaml",
+  "training_id": "5ac31d79-09fe-4d6f-be59-eaa52ff5addb",
+  "run_name": "20260226-k1_r14-000",
+  "experiment_name": "sample_efficiency_pgu",
+  "training_set": {
+    "content": [
+      {
+        "network_name": "2024-12-01_uORFs_uORF_1x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_3x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_6x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_8x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_1w_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_2x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet"
+      },
+      {
+        "network_name": "2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1",
+        "datafile_path": "Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_5x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_5x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_2x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_4x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_3x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_1w_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_8x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_0x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_4x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_6x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_1x_mNeonGreen",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet"
+      },
+      {
+        "network_name": "2024-12-01_uORFs_uORF_0x_mMaroon1",
+        "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet"
+      }
+    ],
+    "name": "pgu_sample_efficiency"
+  },
+  "training_conf": {
+    "optimizer_stack": [
+      {
+        "func": "optax.clip_by_global_norm",
+        "args": [],
+        "kwargs": {
+          "max_norm": 2.0
+        },
+        "modules": []
+      },
+      {
+        "func": "optax._src.alias.adamw",
+        "args": [],
+        "kwargs": {
+          "weight_decay": 0.003,
+          "learning_rate": {
+            "func": "optax.warmup_cosine_decay_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0001,
+              "peak_value": 0.01,
+              "warmup_steps": 1228.8000000000002,
+              "decay_steps": 11059.2,
+              "end_value": 1e-05
+            },
+            "modules": []
+          }
+        },
+        "modules": []
+      }
+    ],
+    "seed": 3068407507,
+    "batches_per_step": 24,
+    "batch_size": 48,
+    "n_epochs": 6.0,
+    "n_replicates": 1,
+    "keep_in_history": [
+      "loss",
+      "sublosses"
+    ],
+    "loss_function": {
+      "func": "biocomp.train.sorting_loss",
+      "args": [],
+      "kwargs": {
+        "negative_grad_penalty": 0.2,
+        "kl_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0001,
+            "end_value": 0.001,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 3686.3999999999996
+          },
+          "modules": []
+        },
+        "percent_batch_used": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.5,
+            "end_value": 1.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 4915.200000000001
+          },
+          "modules": []
+        },
+        "sorting_mse_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "z_sorting_mse_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "pinball_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "pinball_use_z_order": false,
+        "pinball_use_z_tau": false,
+        "pinball_rank_clip_low": 0.0,
+        "pinball_rank_clip_high": 1.0,
+        "cdf_calibration_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "cdf_calibration_temperature": 0.15,
+        "energy_n_samples": 8,
+        "energy_outputs_independent": true,
+        "energy_include_input_z": true,
+        "energy_z_distribution": "uniform",
+        "energy_z_normal_mean": 0.5,
+        "energy_z_normal_std": 0.2,
+        "energy_z_normal_clip": true,
+        "energy_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 1.0,
+            "end_value": 1.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "energy_pairwise_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.5,
+            "end_value": 0.5,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "out_vs_in_energy_weight": 1.0,
+        "coverage_calibration_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "coverage_interval_low": 0.1,
+        "coverage_interval_high": 0.9,
+        "coverage_temperature": 0.15,
+        "tail_pinball_weight": {
+          "func": "optax.polynomial_schedule",
+          "args": [],
+          "kwargs": {
+            "init_value": 0.0,
+            "end_value": 0.0,
+            "power": 1,
+            "transition_begin": 0,
+            "transition_steps": 6144.0
+          },
+          "modules": []
+        },
+        "tail_tau_low": 0.03,
+        "tail_tau_high": 0.97
+      },
+      "modules": []
+    },
+    "n_batches": 2048,
+    "streaming_batches": false,
+    "clear_source_data": true
+  },
+  "compute_conf": {
+    "node_functions": {
+      "transcription": {
+        "func": "biocomp.nodes.transform_nn",
+        "args": [],
+        "kwargs": {
+          "transform_name": "tc",
+          "quantization_names": [
+            "hEF1a"
+          ],
+          "outer_wsize": 48,
+          "outer_depth": 2,
+          "inner_wsize": 48,
+          "inner_depth": 2,
+          "inner_outsize": 8,
+          "rate_dim": 1,
+          "is_inverse": false,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "sigmoid",
+          "initializer_name": "xavier_normal",
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "translation": {
+        "func": "biocomp.nodes.transform_nn",
+        "args": [],
+        "kwargs": {
+          "transform_name": "tl",
+          "quantization_names": [
+            "00_empty_tc",
+            "1w_uORF",
+            "1x_uORF",
+            "2x_uORF",
+            "3x_uORF",
+            "4x_uORF",
+            "5x_uORF",
+            "6x_uORF",
+            "8x_uORF"
+          ],
+          "outer_wsize": 48,
+          "outer_depth": 2,
+          "inner_wsize": 48,
+          "inner_depth": 2,
+          "inner_outsize": 8,
+          "rate_dim": 1,
+          "is_inverse": false,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal",
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "inv_transcription": {
+        "func": "biocomp.nodes.transform_nn",
+        "args": [],
+        "kwargs": {
+          "transform_name": "tc",
+          "quantization_names": [
+            "hEF1a"
+          ],
+          "outer_wsize": 48,
+          "outer_depth": 2,
+          "inner_wsize": 48,
+          "inner_depth": 2,
+          "inner_outsize": 8,
+          "rate_dim": 1,
+          "is_inverse": true,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal",
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "inv_translation": {
+        "func": "biocomp.nodes.transform_nn",
+        "args": [],
+        "kwargs": {
+          "transform_name": "tl",
+          "quantization_names": [
+            "00_empty_tc",
+            "1w_uORF",
+            "1x_uORF",
+            "2x_uORF",
+            "3x_uORF",
+            "4x_uORF",
+            "5x_uORF",
+            "6x_uORF",
+            "8x_uORF"
+          ],
+          "outer_wsize": 48,
+          "outer_depth": 2,
+          "inner_wsize": 16,
+          "inner_depth": 2,
+          "inner_outsize": 8,
+          "rate_dim": 1,
+          "is_inverse": true,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal",
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "sequestron_ERN": {
+        "func": "biocomp.nodes.sequestron_ERN",
+        "args": [],
+        "kwargs": {
+          "affinity_names": [
+            "ERN::CasE#CasE_rec",
+            "ERN::Csy4#Csy4_rec",
+            "ERN::PgU#PgU_rec"
+          ],
+          "affinity_dim": 1,
+          "wsize": 48,
+          "depth": 2,
+          "out_dim": 1,
+          "subtype": "5p",
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal",
+          "use_ern_layer_id": true,
+          "max_ern_layers": 4,
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "source": {
+        "func": "biocomp.nodes.source_with_pos",
+        "args": [],
+        "kwargs": {
+          "stack": null,
+          "max_L1s": 4,
+          "hidden_s": 32,
+          "depth": 2,
+          "bias_offset": 0.0,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal"
+        },
+        "modules": []
+      },
+      "inv_source": {
+        "func": "biocomp.nodes.inv_source_with_pos",
+        "args": [],
+        "kwargs": {
+          "max_L1s": 4,
+          "hidden_s": 32,
+          "depth": 2,
+          "bias_offset": 0.0,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal"
+        },
+        "modules": []
+      },
+      "bias": {
+        "func": "biocomp.nodes.bias",
+        "args": [],
+        "kwargs": {
+          "shape": [
+            1
+          ]
+        },
+        "modules": []
+      },
+      "numeric": {
+        "func": "biocomp.nodes.bias",
+        "args": [],
+        "kwargs": {
+          "shape": [
+            1
+          ]
+        },
+        "modules": []
+      },
+      "aggregation": {
+        "func": "biocomp.nodes.aggregation",
+        "args": [],
+        "kwargs": {},
+        "modules": []
+      },
+      "inv_aggregation": {
+        "func": "biocomp.nodes.inv_aggregation",
+        "args": [],
+        "kwargs": {},
+        "modules": []
+      },
+      "output": {
+        "func": "biocomp.nodes.grouped_output",
+        "args": [],
+        "kwargs": {
+          "wsize": 24,
+          "depth": 2,
+          "inner_activation_name": "gelu",
+          "outer_activation_name": "none",
+          "initializer_name": "xavier_normal",
+          "bias_offset": 0.0
+        },
+        "modules": []
+      },
+      "deadend": {
+        "func": "biocomp.nodes.single_passthrough",
+        "args": [],
+        "kwargs": {},
+        "modules": []
+      }
+    },
+    "extra": null
+  },
+  "data_conf": {
+    "valid_raw_value_range": {
+      "min": 500.0,
+      "max": 100000000.0
+    },
+    "acceptable_out_of_range_fraction_in_raw_data": 0.04,
+    "perform_data_checks": true,
+    "resampling": {
+      "method": "knn",
+      "kde_bw_method": 0.02,
+      "kde_samples": 4000,
+      "knn_k": 64,
+      "density_chunksize": 50000,
+      "density_threshold_quantile": 0.025,
+      "density_threshold_coords": 0.15
+    },
+    "rescaler": {},
+    "calibration_artifact_threshold_low": -700.0,
+    "calibration_artifact_threshold_high": 20000000.0
+  },
+  "data_manager_info": {
+    "network_names": [
+      "2024-12-01_uORFs_uORF_1x_mMaroon1",
+      "2024-12-01_uORFs_uORF_3x_mMaroon1",
+      "2024-12-01_uORFs_uORF_6x_mMaroon1",
+      "2024-12-01_uORFs_uORF_8x_mMaroon1",
+      "2024-12-01_uORFs_uORF_1w_mNeonGreen",
+      "2024-12-01_uORFs_uORF_2x_mMaroon1",
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1",
+      "2024-12-01_uORFs_uORF_5x_mMaroon1",
+      "2024-12-01_uORFs_uORF_5x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_2x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_4x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_3x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_1w_mMaroon1",
+      "2024-12-01_uORFs_uORF_8x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_0x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_4x_mMaroon1",
+      "2024-12-01_uORFs_uORF_6x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_1x_mNeonGreen",
+      "2024-12-01_uORFs_uORF_0x_mMaroon1"
+    ],
+    "input_dimensions": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "output_dimensions": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "data_config": {
+      "valid_raw_value_range": {
+        "min": 500.0,
+        "max": 100000000.0
+      },
+      "acceptable_out_of_range_fraction_in_raw_data": 0.04,
+      "perform_data_checks": true,
+      "resampling": {
+        "method": "knn",
+        "kde_bw_method": 0.02,
+        "kde_samples": 4000,
+        "knn_k": 64,
+        "density_chunksize": 50000,
+        "density_threshold_quantile": 0.025,
+        "density_threshold_coords": 0.15
+      },
+      "rescaler": {},
+      "calibration_artifact_threshold_low": -700.0,
+      "calibration_artifact_threshold_high": 20000000.0
+    }
+  },
+  "final_model_dump": {
+    "base_dir": "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2/Training/raw",
+    "experiment_name": "sample_efficiency_pgu",
+    "run_name_suffix": "k1_r14",
+    "metadata": {
+      "base_config": "regression-only",
+      "training_group": "sample_efficiency",
+      "training_set_file": "/home/jean/Code/biocompiler/biocomp-jobs/train/sample_efficiency/pgu_subset.yaml"
+    },
+    "loggers": [
+      {
+        "periods": -1,
+        "async_ok": true,
+        "parallel_ok": true,
+        "metadata": {},
+        "frequency": 1,
+        "history_window": null,
+        "history_mode": "window",
+        "required_metrics": [],
+        "required_arrays": [],
+        "call_at_start": false,
+        "call_at_end": false,
+        "ern_name": "Pgu",
+        "grid_resolution": 32,
+        "show_individual_rmse": true,
+        "show_overall_rmse": true,
+        "trained_uorf_annotation": [
+          [
+            40,
+            20
+          ]
+        ]
+      },
+      {
+        "periods": 10,
+        "async_ok": false,
+        "parallel_ok": false,
+        "metadata": {},
+        "frequency": 10,
+        "history_window": null,
+        "history_mode": "all",
+        "required_metrics": [],
+        "required_arrays": [
+          "loss",
+          "all_losses"
+        ],
+        "call_at_start": false,
+        "call_at_end": false,
+        "plot_height": 22,
+        "plot_width": 100,
+        "top_k_designs": 5
+      },
+      {
+        "periods": -1,
+        "async_ok": true,
+        "parallel_ok": true,
+        "metadata": {},
+        "frequency": 1,
+        "history_window": null,
+        "history_mode": "window",
+        "required_metrics": [],
+        "required_arrays": [],
+        "call_at_start": false,
+        "call_at_end": false,
+        "jobs": [
+          "<class 'dracon.nodes.DraconMappingNode'>"
+        ],
+        "extra_context": {}
+      },
+      {
+        "periods": -1,
+        "async_ok": true,
+        "parallel_ok": false,
+        "metadata": {},
+        "frequency": 1,
+        "history_window": null,
+        "history_mode": "window",
+        "required_metrics": [],
+        "required_arrays": [],
+        "call_at_start": false,
+        "call_at_end": false,
+        "output_dir": "checkpoints",
+        "save_optimizer_state": false
+      }
+    ],
+    "async_logging": true,
+    "async_store_location": "<class 'pathlib.PosixPath'>",
+    "keep_history_on_disk": false,
+    "save_all_steps": false,
+    "n_workers": 8,
+    "training_conf": {
+      "optimizer_stack": [
+        {
+          "func": "optax.clip_by_global_norm",
+          "args": [],
+          "kwargs": {
+            "max_norm": 2.0
+          },
+          "modules": []
+        },
+        {
+          "func": "optax._src.alias.adamw",
+          "args": [],
+          "kwargs": {
+            "weight_decay": 0.003,
+            "learning_rate": {
+              "func": "optax.warmup_cosine_decay_schedule",
+              "args": [],
+              "kwargs": {
+                "init_value": 0.0001,
+                "peak_value": 0.01,
+                "warmup_steps": 1228.8000000000002,
+                "decay_steps": 11059.2,
+                "end_value": 1e-05
+              },
+              "modules": []
+            }
+          },
+          "modules": []
+        }
+      ],
+      "seed": 3068407507,
+      "batches_per_step": 24,
+      "batch_size": 48,
+      "n_epochs": 6.0,
+      "n_replicates": 1,
+      "keep_in_history": [
+        "loss",
+        "sublosses"
+      ],
+      "loss_function": {
+        "func": "biocomp.train.sorting_loss",
+        "args": [],
+        "kwargs": {
+          "negative_grad_penalty": 0.2,
+          "kl_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0001,
+              "end_value": 0.001,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 3686.3999999999996
+            },
+            "modules": []
+          },
+          "percent_batch_used": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.5,
+              "end_value": 1.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 4915.200000000001
+            },
+            "modules": []
+          },
+          "sorting_mse_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "z_sorting_mse_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "pinball_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "pinball_use_z_order": false,
+          "pinball_use_z_tau": false,
+          "pinball_rank_clip_low": 0.0,
+          "pinball_rank_clip_high": 1.0,
+          "cdf_calibration_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "cdf_calibration_temperature": 0.15,
+          "energy_n_samples": 8,
+          "energy_outputs_independent": true,
+          "energy_include_input_z": true,
+          "energy_z_distribution": "uniform",
+          "energy_z_normal_mean": 0.5,
+          "energy_z_normal_std": 0.2,
+          "energy_z_normal_clip": true,
+          "energy_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 1.0,
+              "end_value": 1.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "energy_pairwise_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.5,
+              "end_value": 0.5,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "out_vs_in_energy_weight": 1.0,
+          "coverage_calibration_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "coverage_interval_low": 0.1,
+          "coverage_interval_high": 0.9,
+          "coverage_temperature": 0.15,
+          "tail_pinball_weight": {
+            "func": "optax.polynomial_schedule",
+            "args": [],
+            "kwargs": {
+              "init_value": 0.0,
+              "end_value": 0.0,
+              "power": 1,
+              "transition_begin": 0,
+              "transition_steps": 6144.0
+            },
+            "modules": []
+          },
+          "tail_tau_low": 0.03,
+          "tail_tau_high": 0.97
+        },
+        "modules": []
+      },
+      "n_batches": 2048,
+      "streaming_batches": false,
+      "clear_source_data": true
+    },
+    "compute_conf": {
+      "node_functions": {
+        "transcription": {
+          "func": "biocomp.nodes.transform_nn",
+          "args": [],
+          "kwargs": {
+            "transform_name": "tc",
+            "quantization_names": [
+              "hEF1a"
+            ],
+            "outer_wsize": 48,
+            "outer_depth": 2,
+            "inner_wsize": 48,
+            "inner_depth": 2,
+            "inner_outsize": 8,
+            "rate_dim": 1,
+            "is_inverse": false,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "sigmoid",
+            "initializer_name": "xavier_normal",
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "translation": {
+          "func": "biocomp.nodes.transform_nn",
+          "args": [],
+          "kwargs": {
+            "transform_name": "tl",
+            "quantization_names": [
+              "00_empty_tc",
+              "1w_uORF",
+              "1x_uORF",
+              "2x_uORF",
+              "3x_uORF",
+              "4x_uORF",
+              "5x_uORF",
+              "6x_uORF",
+              "8x_uORF"
+            ],
+            "outer_wsize": 48,
+            "outer_depth": 2,
+            "inner_wsize": 48,
+            "inner_depth": 2,
+            "inner_outsize": 8,
+            "rate_dim": 1,
+            "is_inverse": false,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal",
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "inv_transcription": {
+          "func": "biocomp.nodes.transform_nn",
+          "args": [],
+          "kwargs": {
+            "transform_name": "tc",
+            "quantization_names": [
+              "hEF1a"
+            ],
+            "outer_wsize": 48,
+            "outer_depth": 2,
+            "inner_wsize": 48,
+            "inner_depth": 2,
+            "inner_outsize": 8,
+            "rate_dim": 1,
+            "is_inverse": true,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal",
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "inv_translation": {
+          "func": "biocomp.nodes.transform_nn",
+          "args": [],
+          "kwargs": {
+            "transform_name": "tl",
+            "quantization_names": [
+              "00_empty_tc",
+              "1w_uORF",
+              "1x_uORF",
+              "2x_uORF",
+              "3x_uORF",
+              "4x_uORF",
+              "5x_uORF",
+              "6x_uORF",
+              "8x_uORF"
+            ],
+            "outer_wsize": 48,
+            "outer_depth": 2,
+            "inner_wsize": 16,
+            "inner_depth": 2,
+            "inner_outsize": 8,
+            "rate_dim": 1,
+            "is_inverse": true,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal",
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "sequestron_ERN": {
+          "func": "biocomp.nodes.sequestron_ERN",
+          "args": [],
+          "kwargs": {
+            "affinity_names": [
+              "ERN::CasE#CasE_rec",
+              "ERN::Csy4#Csy4_rec",
+              "ERN::PgU#PgU_rec"
+            ],
+            "affinity_dim": 1,
+            "wsize": 48,
+            "depth": 2,
+            "out_dim": 1,
+            "subtype": "5p",
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal",
+            "use_ern_layer_id": true,
+            "max_ern_layers": 4,
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "source": {
+          "func": "biocomp.nodes.source_with_pos",
+          "args": [],
+          "kwargs": {
+            "stack": null,
+            "max_L1s": 4,
+            "hidden_s": 32,
+            "depth": 2,
+            "bias_offset": 0.0,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal"
+          },
+          "modules": []
+        },
+        "inv_source": {
+          "func": "biocomp.nodes.inv_source_with_pos",
+          "args": [],
+          "kwargs": {
+            "max_L1s": 4,
+            "hidden_s": 32,
+            "depth": 2,
+            "bias_offset": 0.0,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal"
+          },
+          "modules": []
+        },
+        "bias": {
+          "func": "biocomp.nodes.bias",
+          "args": [],
+          "kwargs": {
+            "shape": [
+              1
+            ]
+          },
+          "modules": []
+        },
+        "numeric": {
+          "func": "biocomp.nodes.bias",
+          "args": [],
+          "kwargs": {
+            "shape": [
+              1
+            ]
+          },
+          "modules": []
+        },
+        "aggregation": {
+          "func": "biocomp.nodes.aggregation",
+          "args": [],
+          "kwargs": {},
+          "modules": []
+        },
+        "inv_aggregation": {
+          "func": "biocomp.nodes.inv_aggregation",
+          "args": [],
+          "kwargs": {},
+          "modules": []
+        },
+        "output": {
+          "func": "biocomp.nodes.grouped_output",
+          "args": [],
+          "kwargs": {
+            "wsize": 24,
+            "depth": 2,
+            "inner_activation_name": "gelu",
+            "outer_activation_name": "none",
+            "initializer_name": "xavier_normal",
+            "bias_offset": 0.0
+          },
+          "modules": []
+        },
+        "deadend": {
+          "func": "biocomp.nodes.single_passthrough",
+          "args": [],
+          "kwargs": {},
+          "modules": []
+        }
+      },
+      "extra": null
+    },
+    "data_conf": {
+      "valid_raw_value_range": {
+        "min": 500.0,
+        "max": 100000000.0
+      },
+      "acceptable_out_of_range_fraction_in_raw_data": 0.04,
+      "perform_data_checks": true,
+      "resampling": {
+        "method": "knn",
+        "kde_bw_method": 0.02,
+        "kde_samples": 4000,
+        "knn_k": 64,
+        "density_chunksize": 50000,
+        "density_threshold_quantile": 0.025,
+        "density_threshold_coords": 0.15
+      },
+      "rescaler": {},
+      "calibration_artifact_threshold_low": -700.0,
+      "calibration_artifact_threshold_high": 20000000.0
+    },
+    "training_set": {
+      "content": [
+        {
+          "network_name": "2024-12-01_uORFs_uORF_1x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_3x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_6x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_8x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_1w_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_2x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet"
+        },
+        {
+          "network_name": "2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1",
+          "datafile_path": "Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_5x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_5x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_2x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_4x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_3x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_1w_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_8x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_0x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_4x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_6x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_1x_mNeonGreen",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet"
+        },
+        {
+          "network_name": "2024-12-01_uORFs_uORF_0x_mMaroon1",
+          "datafile_path": "Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet"
+        }
+      ],
+      "name": "pgu_sample_efficiency",
+      "weight": null
+    },
+    "use_jax_sampling": true
+  },
+  "end_time": "2026-02-26 09:10:04"
+}

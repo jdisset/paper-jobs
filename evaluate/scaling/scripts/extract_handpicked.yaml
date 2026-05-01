@@ -1,0 +1,9 @@
+# Evaluate all 9 handpicked named-scenario models on the full PgU matrix.
+#
+# Invocation:
+#   uv run --no-project python extract_stats.py +extract_handpicked.yaml
+
+runs_dir: ${DIR}/../models/handpicked
+out: ${DIR}/../data/handpicked/stats.parquet
+ern: Pgu
+label_from_dirname: true
