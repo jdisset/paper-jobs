@@ -2,15 +2,24 @@
 # of independent rows of panels. Default layout is a single row
 #   [[diagram, circuit, ground_truth, prediction, mvp]]
 # (panels filtered by `show_*` toggles). Switch to a stacked layout with
-# `++layout=stacked`, which puts the schematic on row 1 and each data panel
+# `--layout=stacked`, which puts the schematic on row 1 and each data panel
 # on its own row. Run --help for the full discovered flag list.
+#
+# Modes
+#   --pred-only=true    drops schematics + ground truth, keeps prediction + per-network MVP
+#   --data-only=true    drops everything that needs the model; model_path may be left null
+#   (otherwise)         all panels honored individually via show_* toggles
+#
+# Both shortcuts override the per-panel `show_*` toggles. In data-only mode
+# `build_prediction_pipeline` short-circuits to (None, None, [None]*N) so
+# `BiocompModel.resolve` is never invoked and no prediction is computed.
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
 <<(<): !include file:$DIR/../common/paper_latent.yaml
 <<(<): !include file:$DIR/../common/plot_toggles.yaml
 
 !require dataset_file:
-  help: "path to a YAML file defining a NetworkSet or CleanupFilter"
+  help: "path to a YAML file defining a NetworkSet"
   short: -d
 
 !set_default output_dir:
@@ -20,61 +29,112 @@
 
 !set_default model_name:
   default: null
-  help: "model name to resolve from the DB (mutually exclusive with model_path)"
   short: -m
 
 !set_default model_path:
   default: null
-  help: "absolute path to a *.bestmodel.pickle (mutually exclusive with model_name)"
+  help: "absolute path to a *.bestmodel.pickle (mutually exclusive with model_name); not required in data_only mode"
 
 !set_default layout:
   default: row
   help: "row | stacked. row = single horizontal strip; stacked = schematic / GT / pred / mvp on separate rows"
 
-!set_default max_evals:
-  default: 250000
-  help: "max model forward evaluations per network"
-
-!set_default device:
-  default: cpu
-  help: "jax device for prediction (gpu | cpu)"
-
+!set_default max_evals: 350000
+!set_default device: cpu
 !set_default input_order: null
 
-# Model, dataset, predictor (all lazy via !define).
-!define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
+# Optional contextual blurb panel rendered before the data panels.
+# Markdown text (headings, **bold**, *italic*, `code`, - bullets). When
+# null (default), no blurb column is added. Pass `auto` to auto-build from
+# the loaded model via `build_model_blurb` (no-op in data-only mode where
+# no model is loaded).
+!set_default model_blurb:
+  default: null
+  help: "markdown blurb text, or 'auto' to derive from the loaded model (null = no blurb)"
+!set_default model_blurb_title:
+  default: null
+  help: "optional title above the blurb panel"
+!set_default model_label:
+  default: null
+  help: "user-facing short name used as the auto-blurb heading (defaults to signature)"
+
+# Mode shortcuts. Each !if branch re-defines the per-panel toggles in the
+# enclosing scope (dracon `!define` inside `!if` propagates upward).
+!set_default pred_only:
+  default: false
+  help: "shortcut: only render prediction + per-network MVP (drops schematics + ground truth)"
+!set_default data_only:
+  default: false
+  help: "shortcut: only render schematics + ground truth (no model required, no predictions)"
+
+!if ${pred_only}:
+  !define show_diagram: false
+  !define show_circuit: false
+  !define show_ground_truth: false
+  !define show_prediction: true
+  !define show_mvp_row: true
+  !define show_mvp_global: false
+
+!if ${data_only}:
+  !define show_diagram: true
+  !define show_circuit: true
+  !define show_ground_truth: true
+  !define show_prediction: false
+  !define show_mvp_row: false
+  !define show_mvp_global: false
+
+# Whether any per-network row content is enabled (skip per-network figures
+# entirely if not — useful when the user only wants the global MVP).
+!define _has_row_content: ${show_circuit or show_diagram or show_ground_truth or show_prediction or show_mvp_row}
+
+# Dataset (always loaded).
 !define dbdata: !DBSource
   content: !include file:${dataset_file}
 !define D: ${dbdata.get_data()}
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
 
-# NetworkPrediction wiring lives in plot_vocab.yaml's `load_pred` template.
-!define pred: !load_pred
-  model: ${model}
-  D: ${D}
-  input_order: ${input_order}
-  max_evals: ${max_evals}
-  device: ${device}
+# Prediction pipeline. `build_prediction_pipeline` is the SSOT entry point:
+# given (model_name, model_path, D), it returns (model, pred, prediction_data).
+# When BOTH identifiers are null it short-circuits to (None, None, [None]*N)
+# without invoking `BiocompModel.resolve` — making this the single SSOT entry
+# for both data-only (no model) and prediction figures.
+#
+# A single Python helper is the right shape because dracon's interpolation
+# eagerly resolves every referenced symbol upfront (it short-circuits at
+# eval time but pre-resolves all identifiers in an expression). A safe
+# `None`-returning value avoids the cascade of "must define X to safely
+# define Y to safely define Z".
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, input_order=input_order, max_evals=max_evals, device=device)}
+!define model:           ${_pipeline[0]}
+!define pred:            ${_pipeline[1]}
+!define prediction_data: ${_pipeline[2]}
+!define mvp_per_network: ${build_per_network_mvp(pred, D)}
 
-!define prediction_data: ${pred.get_data_lazy()}
-
-# Per-network MVP holders: one MeasuredVsPredictedData per network, all
-# sharing the same `pred` (its internal predict cache is populated once
-# and reused). The `per_network_mvp` template (in plot_vocab.yaml) wraps
-# the !each iteration so it runs lazily at first access, when D is realized.
-!define mvp_per_network: !per_network_mvp
-  pred: ${pred}
-  D: ${D}
-
-# Across-dataset MVP (lazy: only constructed when `show_mvp_global=true`).
+# Across-dataset MVP (only ever referenced inside `!if show_mvp_global`,
+# so it's never evaluated in data-only mode).
 !define mvp_global: !MeasuredVsPredictedData
   predictions: ${[pred]}
 
-nworkers: 1
+# Snapshot model + prediction metadata at outer scope. The per-network
+# deferred clears `pred` from context, so we extract these once here and
+# pass the resulting dicts in via context. None when no model.
+!define _model_meta: ${extract_model_metadata(model) if model is not None else None}
+!define _pred_meta:  ${extract_prediction_config(pred) if pred is not None else None}
 
-# Whether any per-network row content is enabled (skip per-network figures
-# entirely if not — useful when the user only wants the global MVP).
-!define _has_row_content: ${show_circuit or show_diagram or show_ground_truth or show_prediction or show_mvp_row}
+# Slice z labels in raw fluorescence space (e.g. "z=1e6"). Falls back to
+# the canonical EBFP2 rescaler when no model (matches dataset_plot.yaml).
+!define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+!define _slice_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
+
+# Output dir layout: per-model subdir when predicting (so different models
+# don't collide); flat dataset subdir in data-only mode.
+!define _output_subdir: ${model.signature if model is not None else dataset_name}
+
+# Resolve `model_blurb='auto'` -> built blurb from the loaded model.
+# Anything else (literal markdown, null) passes through unchanged.
+!define _resolved_blurb: ${build_model_blurb(model, label=model_label) if (model_blurb == 'auto' and model is not None) else (None if model_blurb == 'auto' else model_blurb)}
+
+nworkers: 1
 
 figures:
   # ── One row per network ─────────────────────────────────────────────
@@ -86,15 +146,24 @@ figures:
           !define predicted_data: ${d[2]}
           !define _mvp_data: ${mvp_per_network[_i]}
           !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-          !define _row_output_dir: ${output_dir}/${model.signature}/pdf/${dataset_name}
-          !define _row_svg_dir:    ${output_dir}/${model.signature}/svg/${dataset_name}
+          !define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${dataset_name}
+          !define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${dataset_name}
+          # Two-element title:
+          #   network_name     → bold line 1 (short_name, title-cased; protein
+          #                       caps preserved by smart_title)
+          #   network_subtitle → non-bold line 2 (sample count + cell type)
+          # Each renders as a separate text element so they can carry
+          # different fontweights.
+          !define _net: ${plot_data.metadata.get('network', {}) or {}}
+          !define _bn:  ${plot_data.metadata.get('built_network')}
+          !define network_name: ${smart_title(_net.get('short_name') or plot_data.metadata.get('file_stem', 'unknown'))}
+          !define network_subtitle: "n=${format(len(plot_data.x), ',')}  •  ${_bn.metadata.get('cell_type','?')}"
           # Per-network metrics from NetworkPrediction.enable_gridstats.
-          # `prediction_stats` is only populated after `.y` is first accessed,
-          # so touch `.y` via !force_eval before reading stats. The MVP
-          # renderer drops entries whose value is None / nan.
-          !define _stats: !force_eval
-            head: ${predicted_data.y}
-            tail: ${predicted_data.metadata.get('prediction_stats', {})}
+          # `predicted_stats` touches `.y` first to populate the stats cache,
+          # then returns `prediction_stats` — or `{}` when there is no
+          # prediction (data-only mode). The MVP renderer drops entries
+          # whose value is None / nan.
+          !define _stats: ${predicted_stats(predicted_data)}
           !define _mvp_extras:
             NRE: ${_stats.get('noise_relative_error')}
             nRMSE: ${_stats.get('grid_nrmse')}
@@ -108,15 +177,32 @@ figures:
                 - !if ${show_circuit}:
                     kind: circuit
               -
+                - !if ${_resolved_blurb is not None}:
+                    kind: gap
+                    width: 1
+                - !if ${_resolved_blurb is not None}:
+                    kind: blurb
+                    text: ${_resolved_blurb}
+                    title: ${model_blurb_title}
+              -
+                - kind: gap
+                  width: 1
+              -
                 - !if ${show_ground_truth}:
                     kind: data
                     plot_data: ${plot_data}
                     title: Ground Truth
               -
+                - kind: gap
+                  width: 3.0
+              -
                 - !if ${show_prediction}:
                     kind: data
                     plot_data: ${predicted_data}
                     title: Prediction
+              -
+                - kind: gap
+                  width: 3.0
               -
                 - !if ${show_mvp_row}:
                     kind: mvp
@@ -126,23 +212,29 @@ figures:
                     extra_metrics: ${_mvp_extras}
 
             layout: ${layout}
-          # Embed inputs + metrics in the saved figure metadata.
-          !define _clean_metrics: ${dict((k, v) for k, v in _stats.items() if isinstance(v, (int, float, str)) or v is None)}
-          !define extra_metadata:
-            recipe_path: ${plot_data.metadata.get('recipe_path')}
+          # Embed all data + model + prediction context in the saved
+          # figure metadata. SSOT: build_figure_metadata is the canonical
+          # composer (in biocomptools.toollib.figuremakers.datasetsummary).
+          !define extra_metadata: !build_figure_metadata
             dataset_file: ${dataset_file}
-            model_path: ${str(model_path)}
-            model_signature: ${model.signature}
-            metrics: ${_clean_metrics}
+            plot_data: ${plot_data}
+            model_meta: ${_model_meta}
+            pred_meta: ${_pred_meta}
+            metrics: ${_stats}
           <<: !include file:$DIR/figures/per_network_rows.yaml
 
   # ── Optional global MVP scatter (across all networks) ───────────────
   - !if ${show_mvp_global}:
-      !deferred::reroot=true&clear_ctx=D&clear_ctx=pred&clear_ctx=prediction_data
+      !deferred::reroot=true&clear_ctx=prediction_data
+      !define extra_metadata: !build_figure_metadata
+        dataset_file: ${dataset_file}
+        plot_data_list: ${D}
+        model_meta: ${_model_meta}
+        pred_meta: ${_pred_meta}
       <<: !include file:$DIR/figures/autofig_mvp_scatter.yaml
       <<{+<}:
         figure_spec:
-          output_dir: ${output_dir}/${model.signature}
+          output_dir: ${output_dir}/${_output_subdir}
           output_file: mvp_${dataset_name}.pdf
           extra_output_paths:
-            - ${output_dir}/${model.signature}/mvp_${dataset_name}.svg
+            - ${output_dir}/${_output_subdir}/mvp_${dataset_name}.svg

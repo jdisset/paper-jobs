@@ -1,0 +1,70 @@
+# Cross-product evaluation of subgroup-trained models against subgroup
+# datasets. Builds one job per subgroup for ground-truth rendering and one
+# job per (model, subgroup) pair for predictions. Both job types invoke the
+# canonical `dataset_prediction.yaml` entry point — `data_only=true` for
+# ground-truth, `pred_only=true` for predictions.
+#
+# Layout (inherited from dataset_prediction.yaml's `_output_subdir`):
+#   <output_root>/ground_truth/<sg>/<sg>/{pdf,svg}/<sg>/<network>.{pdf,svg}
+#   <output_root>/predictions/<sg>/<m>/<m_signature>/{pdf,svg}/<sg>/<network>.{pdf,svg}
+#
+# Inputs:
+#   subgroups : list of {name, dataset_file}  (e.g. N, S, M, Lc, Lbl, Lbr)
+#   models    : list of {name, path}          (e.g. NLc, SN, ...)
+#
+# Both default to []; override via:
+#   - layered include:  broodmon +eval_subgroup_grid.yaml +my_inventory.yaml
+#   - direct CLI:       ++subgroups='[{name: N, dataset_file: ...}, ...]'
+#                       ++models='[{name: NLc, path: ...}, ...]'
+#
+# Tune parallelism via `--parallelism N` (defaults to 4).
+
+!set_default plot_root: $DIR/..
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/eval_subgroup_grid
+
+!set_default device: cpu
+!set_default max_evals: 350000
+
+# Subgroup inventory: list of {name, dataset_file}. Override per task.
+!set_default subgroups: []
+
+# Model inventory: list of {name, path}. Override per task.
+!set_default models: []
+
+# Compose-time list of (model, subgroup) pairs for the prediction sweep.
+!define _pairs: ${[(m, sg) for m in models for sg in subgroups]}
+
+parallelism: 4
+
+jobs:
+  # ── Ground truth: one job per subgroup ─────────────────────────────────
+  - !each(sg) ${subgroups}:
+    - !Job
+      name: gt__${sg['name']}
+      group: ground_truth
+      run: !Cmd
+        bin: biocomp-plot
+        args:
+          - +${plot_root}/dataset_prediction.yaml
+          - ++dataset_file=${sg['dataset_file']}
+          - ++output_dir=${output_root}/ground_truth/${sg['name']}
+          - ++data_only=true
+          - ++layout=stacked
+
+  # ── Predictions: one job per (model, subgroup) pair ────────────────────
+  - !each(p) ${_pairs}:
+    - !Job
+      name: pred__${p[0]['name']}__${p[1]['name']}
+      group: predictions
+      run: !Cmd
+        bin: biocomp-plot
+        args:
+          - +${plot_root}/dataset_prediction.yaml
+          - ++dataset_file=${p[1]['dataset_file']}
+          - ++model_path=${p[0]['path']}
+          - ++model_label=${p[0]['name']}
+          - ++output_dir=${output_root}/predictions/${p[1]['name']}/${p[0]['name']}
+          - ++pred_only=true
+          - ++model_blurb=auto
+          - ++max_evals=${max_evals}
+          - ++device=${device}
