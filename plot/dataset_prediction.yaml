@@ -43,20 +43,19 @@
 !set_default device: cpu
 !set_default input_order: null
 
-# Optional contextual blurb panel rendered before the data panels.
-# Markdown text (headings, **bold**, *italic*, `code`, - bullets). When
-# null (default), no blurb column is added. Pass `auto` to auto-build from
-# the loaded model via `build_model_blurb` (no-op in data-only mode where
-# no model is loaded).
-!set_default model_blurb:
-  default: null
-  help: "markdown blurb text, or 'auto' to derive from the loaded model (null = no blurb)"
+# Optional contextual blurb panel rendered before the data panels. The
+# `kind: blurb` panel renders any markdown (headings, **bold**, *italic*,
+# `code`, - bullets, [color]text[/color]) via `render_blurb_to_ax`. The
+# default text reads model metadata fields directly; override
+# `model_blurb_text` with your own markdown to put anything in there.
+# Set `model_blurb_text=null` to disable. In data-only mode (no model)
+# the panel is auto-skipped.
 !set_default model_blurb_title:
   default: null
   help: "optional title above the blurb panel"
 !set_default model_label:
   default: null
-  help: "user-facing short name used as the auto-blurb heading (defaults to signature)"
+  help: "user-facing short name used as the blurb heading (defaults to model signature)"
 
 # Mode shortcuts. Each !if branch re-defines the per-panel toggles in the
 # enclosing scope (dracon `!define` inside `!if` propagates upward).
@@ -81,16 +80,20 @@
   !define show_ground_truth: true
   !define show_prediction: false
   !define show_mvp_row: false
+  !define show_mvp_floor: false
   !define show_mvp_global: false
 
 # Whether any per-network row content is enabled (skip per-network figures
 # entirely if not — useful when the user only wants the global MVP).
-!define _has_row_content: ${show_circuit or show_diagram or show_ground_truth or show_prediction or show_mvp_row}
+!define _has_row_content: ${show_circuit or show_diagram or show_ground_truth or show_prediction or show_mvp_row or show_mvp_floor}
 
-# Dataset (always loaded).
+# Dataset (always loaded). `filter_compatible` drops entries whose X
+# column count doesn't match the network's `nb_inputs` — these are
+# typically 1-input/N-output networks where `force_single_output`
+# pre-stuffed the extra Y columns into X, breaking per-network plotting.
 !define dbdata: !DBSource
   content: !include file:${dataset_file}
-!define D: ${dbdata.get_data()}
+!define D: ${filter_compatible(dbdata.get_data())}
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
 
 # Prediction pipeline. `build_prediction_pipeline` is the SSOT entry point:
@@ -108,7 +111,9 @@
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
-!define mvp_per_network: ${build_per_network_mvp(pred, D)}
+# Per-network MVP holders. `compute_noise_floor` is on iff the noise-floor
+# panel will actually consume the cloud (extra KNN tree + Gumbel-max sampling).
+!define mvp_per_network: ${build_per_network_mvp(pred, D, compute_noise_floor=show_mvp_floor)}
 
 # Across-dataset MVP (only ever referenced inside `!if show_mvp_global`,
 # so it's never evaluated in data-only mode).
@@ -130,9 +135,18 @@
 # don't collide); flat dataset subdir in data-only mode.
 !define _output_subdir: ${model.signature if model is not None else dataset_name}
 
-# Resolve `model_blurb='auto'` -> built blurb from the loaded model.
-# Anything else (literal markdown, null) passes through unchanged.
-!define _resolved_blurb: ${build_model_blurb(model, label=model_label) if (model_blurb == 'auto' and model is not None) else (None if model_blurb == 'auto' else model_blurb)}
+# Training-set summary. `training_set_count` returns `(n_trained, weights_recorded)`
+# — distinguishes models that dumped per-network weights from older ones that
+# only recorded names. `trained_on_status` builds the per-network markdown
+# fragment (empty when not in the training set).
+!define _train_summary: ${training_set_count(model)}
+
+!set_default model_blurb_text:
+  default: |
+    # ${model_label or 'Model Info'}
+    - __hash:__ `${model.signature}`
+    - __final training loss:__ ${'{:.4g}'.format(float(model.metadata['training_loss']))}
+
 
 nworkers: 1
 
@@ -164,10 +178,13 @@ figures:
           # prediction (data-only mode). The MVP renderer drops entries
           # whose value is None / nan.
           !define _stats: ${predicted_stats(predicted_data)}
+          # Model-MVP panel adds comparison ratios on top of auto RMSE / R².
+          # Noise-floor panel auto-shows RMSE / R² (kernel-vs-gt) and skips
+          # extras to keep it interpretable as a "kernel quality" reference.
           !define _mvp_extras:
-            NRE: ${_stats.get('noise_relative_error')}
-            nRMSE: ${_stats.get('grid_nrmse')}
-            noise: ${_stats.get('data_nrmse')}
+            kratio: ${_stats.get('kratio')}
+            grid_rmse: ${_stats.get('grid_rmse')}
+            grid_R²: ${_stats.get('grid_r_squared')}
 
           !define rows: !compose_rows
             groups:
@@ -177,22 +194,22 @@ figures:
                 - !if ${show_circuit}:
                     kind: circuit
               -
-                - !if ${_resolved_blurb is not None}:
+                - !if ${model is not None and model_blurb_text is not None}:
                     kind: gap
                     width: 1
-                - !if ${_resolved_blurb is not None}:
+                - !if ${model is not None and model_blurb_text is not None}:
                     kind: blurb
-                    text: ${_resolved_blurb}
+                    text: ${model_blurb_text}
                     title: ${model_blurb_title}
-              -
+              - !if ${model is not None and model_blurb_text is not None}:
                 - kind: gap
-                  width: 1
+                  width: 2
               -
                 - !if ${show_ground_truth}:
                     kind: data
                     plot_data: ${plot_data}
                     title: Ground Truth
-              -
+              - !if ${show_ground_truth}:
                 - kind: gap
                   width: 3.0
               -
@@ -204,12 +221,27 @@ figures:
                 - kind: gap
                   width: 3.0
               -
+                - !if ${show_mvp_floor}:
+                    kind: mvp_floor
+                    mvp_data: ${_mvp_data}
+                    title: Noise floor
+
+              -
+                - kind: gap
+                  width: 0.75
+
+              -
                 - !if ${show_mvp_row}:
                     kind: mvp
                     mvp_data: ${_mvp_data}
                     title: Measured vs Predicted
                     noise_nrmse: ${_stats.get('data_nrmse')}
                     extra_metrics: ${_mvp_extras}
+                    show_grid_overlay: ${show_mvp_grid_overlay}
+
+              -
+                - kind: gap
+                  width: 0.75
 
             layout: ${layout}
           # Embed all data + model + prediction context in the saved

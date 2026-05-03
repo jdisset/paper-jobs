@@ -24,6 +24,12 @@
 !set_default show_mvp_row:
   default: true
   help: "render the per-network measured-vs-predicted scatter panel"
+!set_default show_mvp_grid_overlay:
+  default: true
+  help: "overlay per-grid-cell kernel-smoothed (gt_mean, yhat_mean) on the MVP panel (mode = `grid_render` on the renderer; default density)"
+!set_default show_mvp_floor:
+  default: true
+  help: "render the data-only kernel-smoother noise-floor MVP twin (predicted = μ_g, measured = nearby y_j, density-weighted by the same Gaussian kernel)"
 !set_default show_mvp_global:
   default: true
   help: "emit one across-dataset measured-vs-predicted figure"

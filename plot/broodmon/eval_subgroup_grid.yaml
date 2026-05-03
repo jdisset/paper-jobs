@@ -23,7 +23,7 @@
 !set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/eval_subgroup_grid
 
 !set_default device: cpu
-!set_default max_evals: 350000
+!set_default max_evals: 500000
 
 # Subgroup inventory: list of {name, dataset_file}. Override per task.
 !set_default subgroups: []
@@ -34,37 +34,58 @@
 # Compose-time list of (model, subgroup) pairs for the prediction sweep.
 !define _pairs: ${[(m, sg) for m in models for sg in subgroups]}
 
-parallelism: 4
+parallelism: 8
 
 jobs:
+  # Each job shells out to `biocomp-plot` so PlotJob's loader context is
+  # available (helpers like `filter_compatible`, tags like
+  # `!MeasuredVsPredictedData`). `!DraconExec`'s worker uses a bare loader
+  # that lacks those symbols.
+  #
+  # Resume: each case writes `<dest>/.complete` on success; re-runs skip
+  # marked cases. `rm <dest>/.complete` to force redo. `set -e` ensures
+  # the marker is never written when biocomp-plot exits non-zero.
+
   # ── Ground truth: one job per subgroup ─────────────────────────────────
   - !each(sg) ${subgroups}:
     - !Job
       name: gt__${sg['name']}
       group: ground_truth
-      run: !Cmd
-        bin: biocomp-plot
-        args:
-          - +${plot_root}/dataset_prediction.yaml
-          - ++dataset_file=${sg['dataset_file']}
-          - ++output_dir=${output_root}/ground_truth/${sg['name']}
-          - ++data_only=true
-          - ++layout=stacked
+      run: |
+        set -e
+        DEST="${output_root}/ground_truth/${sg['name']}"
+        MARKER="$DEST/.complete"
+        if [ -f "$MARKER" ]; then
+          echo "Already complete: $MARKER (skipping)"
+          exit 0
+        fi
+        biocomp-plot \
+          "+${plot_root}/dataset_prediction.yaml" \
+          "++dataset_file=${sg['dataset_file']}" \
+          "++output_dir=$DEST" \
+          "++data_only=true"
+        touch "$MARKER"
 
   # ── Predictions: one job per (model, subgroup) pair ────────────────────
   - !each(p) ${_pairs}:
     - !Job
       name: pred__${p[0]['name']}__${p[1]['name']}
       group: predictions
-      run: !Cmd
-        bin: biocomp-plot
-        args:
-          - +${plot_root}/dataset_prediction.yaml
-          - ++dataset_file=${p[1]['dataset_file']}
-          - ++model_path=${p[0]['path']}
-          - ++model_label=${p[0]['name']}
-          - ++output_dir=${output_root}/predictions/${p[1]['name']}/${p[0]['name']}
-          - ++pred_only=true
-          - ++model_blurb=auto
-          - ++max_evals=${max_evals}
-          - ++device=${device}
+      run: |
+        set -e
+        DEST="${output_root}/predictions/${p[1]['name']}/${p[0]['name']}"
+        MARKER="$DEST/.complete"
+        if [ -f "$MARKER" ]; then
+          echo "Already complete: $MARKER (skipping)"
+          exit 0
+        fi
+        biocomp-plot \
+          "+${plot_root}/dataset_prediction.yaml" \
+          "++dataset_file=${p[1]['dataset_file']}" \
+          "++model_path=${p[0]['path']}" \
+          "++model_label=${p[0]['name']}" \
+          "++output_dir=$DEST" \
+          "++pred_only=true" \
+          "++max_evals=${max_evals}" \
+          "++device=${device}"
+        touch "$MARKER"

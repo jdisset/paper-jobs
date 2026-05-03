@@ -13,6 +13,7 @@ plot_method:
   kwargs:
     ax: ${FIG.flat_ax[axnum]}
     network: ${panel.get('network', network)}
-    title: ${panel.get('title', 'Genetic Circuit')}
+    title: ${panel.get('title', '')}
     canvas_xlim: ${panel.get('canvas_xlim', circuit_canvas['xlim'])}
     canvas_ylim: ${panel.get('canvas_ylim', circuit_canvas['ylim'])}
+    aspect: ${panel.get('aspect', circuit_aspect)}

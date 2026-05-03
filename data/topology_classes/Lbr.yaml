@@ -1,0 +1,47 @@
+# Topology class Lbr (multi_layer_bandpass_right).
+# Network inventory taken from the canonical training-set metadata of
+# the trained models (model_training_networks.csv).
+# 12 unique recipes. Calibration filter is regex-matched against
+# any FINAL-* calibration in the current DB.
+
+<<: !CleanupFilter
+  name: topology_class_Lbr
+  weight: 1.0
+  source_set: !NetworkSet
+    content:
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_10
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_11
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_12
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_3
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_5
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_6
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_7
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_8
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-08-09_BPBRTL
+        recipe_name: BPBLTRv1_9
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -1,23 +1,37 @@
 # Task: measured-vs-predicted scatter on a single ax.
 #
+# Calls `measured_vs_predicted` directly via the @configurable path —
+# defaults live in `plot_config.callstack_params.measured_vs_predicted_params`
+# (canonical: `pkg:biocomptools:configs/plot_config/default_plotconf_v2`).
+# Per-job overrides go through the standard layered plot_config pattern.
+#
 # REQUIRED VARS (from caller scope):
 #   panel  — dict with at least {mvp_data: MeasuredVsPredictedData};
-#            optional {title: str}.
+#            optional {title: str, extra_metrics: dict, noise_nrmse: float,
+#            noise_floor: float, show_grid_overlay: bool}.
 #   axnum  — index into FIG.flat_ax for this panel's axis.
 #
-# OPTIONAL row-level knobs:
-#   mvp_params — extra kwargs forwarded into measured_vs_predicted (e.g.
-#                show_violins, show_residual_std, vlims).
+# When `panel['show_grid_overlay']` is True (default), the per-grid-cell
+# (gt_mean, yhat_mean) crosses from the upstream cube-view kernel are
+# overlaid on top of the density. Set False to suppress.
 
-!set_default mvp_params: ${ {} }
+!define _mvp: ${panel['mvp_data']}
+!define _show_grid: ${panel.get('show_grid_overlay', True)}
+# Marginal "model − kernel" strip is disabled (`kernel_predicted: null`).
+# The `excess` metric in the stats box carries the model-vs-kernel summary.
 
 plot_method:
-  func: biocomptools.toollib.figuremakers.datasetsummary.render_mvp_panel
+  func: biocomp.plotting.plotting_mvp.measured_vs_predicted
   kwargs:
     ax: ${FIG.flat_ax[axnum]}
-    mvp_data: ${panel['mvp_data']}
+    measured: ${_mvp.measured}
+    predicted: ${_mvp.predicted}
+    kernel_predicted: null
+    rescaler: ${_mvp.rescaler}
     title: ${panel.get('title', None)}
     extra_metrics: ${panel.get('extra_metrics', None)}
     noise_nrmse: ${panel.get('noise_nrmse', None)}
     noise_floor: ${panel.get('noise_floor', None)}
-    mvp_params: ${mvp_params}
+    grid_measured: ${_mvp.grid_measured if _show_grid else None}
+    grid_predicted: ${_mvp.grid_predicted if _show_grid else None}
+    grid_weights: ${_mvp.grid_weights if _show_grid else None}

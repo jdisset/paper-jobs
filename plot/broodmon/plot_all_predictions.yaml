@@ -14,10 +14,10 @@
 
 !set_default training_group: all_architectures
 !set_default plot_root: $DIR/..
-!set_default training_root: $DIR/../../train
+!set_default data_root: $DIR/../../data
 !set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/predictions
 
-!define validation_files: !include file:${training_root}/${training_group}/all_validation_sets.yaml
+!define validation_files: !include file:${data_root}/${training_group}/all_validation_sets.yaml
 
 !define _selector: !biocomptools.toollib.modelselector.ModelSelector
   group_by: [training_dataset_hash]
@@ -25,18 +25,26 @@
   pick_best_per_group: true
 !define model_names: ${[m.name for m in _selector.get_models()]}
 
-!define pairs: ${[(df, mn) for df in validation_files for mn in model_names]}
+# `validation_files` items are LazyInterpolables (each line in the
+# included list contains `$DIR/...`); resolve to plain strings up-front
+# so downstream `.replace`/string-concat ops work without wrapping.
+!define pairs: ${[(df.resolve() if hasattr(df, 'resolve') else df, mn) for df in validation_files for mn in model_names]}
 
-parallelism: 4
+parallelism: 8
 artifact_dir: ${output_root}/_broodmon
 
 jobs:
+  # Lazy `!DraconExec` form: launcher records (program_path, context),
+  # worker subprocess composes the PlotJob with the supplied context.
+  # Per-worker dataset I/O, parallel composition, structured context.
   !each(p) ${pairs}:
     - !Job
       name: ${p[1]}__${p[0].replace('.yaml', '').split('/')[-1]}
       group: predictions
-      run: >-
-        biocomp-plot +${plot_root}/dataset_prediction.yaml
-        ++dataset_file "${p[0]}"
-        ++model_name "${p[1]}"
-        ++output_dir "${output_root}"
+      executable: !DraconExec
+        program_path: ${plot_root}/dataset_prediction.yaml
+        context:
+          dataset_file: ${p[0]}
+          model_name: ${p[1]}
+          output_dir: ${output_root}
+          pred_only: true

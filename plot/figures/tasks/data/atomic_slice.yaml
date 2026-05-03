@@ -11,7 +11,13 @@
 !define _is_bottom_row: ${atomic['r'] == _R - 1}
 !define _is_left_col: ${atomic['c'] == 0}
 !define _is_right_col: ${atomic['c'] == _C - 1}
+# Slice title: latent z by default; jobs that want raw-space labels (e.g.
+# "z=1e6") set `_slice_rescaler` at outer scope, typically to `model.rescaler`.
+!set_default _slice_rescaler: null
+# null = use the same compact `format_powers` formatter as the x/y tick
+# labels (e.g. "3e4"). Set to a Python format spec (e.g. ".0e") to bypass.
+!set_default _slice_z_fmt: null
 !define _z: ${atomic['z']}
-!define _title: "z=${format(_z, '.2f')}"
+!define _title: ${format_z_label(_z, _slice_rescaler, _slice_z_fmt)}
 
 <<: !include file:$DIR/slice_2d_cell.yaml

@@ -7,4 +7,4 @@ plot_method:
   kwargs:
     network: ${network}
     ax: ${FIG.flat_ax if axnum is None else FIG.flat_ax[axnum]}
-    title: "Genetic Circuit"
+    # title: "Genetic Circuit"

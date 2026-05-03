@@ -29,7 +29,7 @@
   default: -0.01
   help: "vlim floor for near-flat 2D slices (smooth_2d_params)"
 !set_default vlim_min_range:
-  default: 0.10
+  default: 0.1
   help: "minimum vlim range for near-flat 2D slices"
 
 # ── 3D side-slice grid ────────────────────────────────────────────────────
@@ -45,14 +45,14 @@
 
 # ── 3D cube-view slicing ──────────────────────────────────────────────────
 !set_default stack_n_slices:
-  default: 16
+  default: 20
   help: "cube view: internal slice plane count"
 !set_default stack_zrange:
-  default: [0.0, 0.6]
+  default: [0.0, 0.65]
   help: "cube view: z-range"
 !set_default stack_zslices:
   default: null
   help: "cube view: explicit z-values (overrides stack_zrange)"
 !set_default stack_vlim_quantiles:
-  default: [0.01, 0.99]
+  default: [0.02, 0.98]
   help: "cube view: per-slice quantile fallback when vlims=[null, null]"

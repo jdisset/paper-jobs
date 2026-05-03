@@ -22,7 +22,7 @@
 # would clobber via plain dict.update.
 
 !set_default slice_show_title: true
-!set_default slice_title_pad: -2.0
+!set_default slice_title_pad: 3.0
 !set_default slice_show_colorbar: true
 
 plot_config:
@@ -65,4 +65,7 @@ plot_method:
     zslice: ${[_z]}
     draw_colorbar: ${slice_show_colorbar}
     title: ${_title if slice_show_title else None}
-    title_kwargs: "${ {'pad': slice_title_pad} }"
+    title_kwargs: 
+      pad: ${slice_title_pad}
+      color: "#777777"
+      fontsize: 7

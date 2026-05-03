@@ -1,0 +1,935 @@
+# Topology class S (single_ern).
+# Network inventory taken from the canonical training-set metadata of
+# the trained models (model_training_networks.csv).
+# 308 unique recipes. Calibration filter is regex-matched against
+# any FINAL-* calibration in the current DB.
+
+<<: !CleanupFilter
+  name: topology_class_S
+  weight: 1.0
+  source_set: !NetworkSet
+    content:
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1w)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE3x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE4x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE6x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1wCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (1xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (5xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (Csy4)+(Csy4R_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 1wPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 1xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 2xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 3xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 4xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 5xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 6xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 8xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_0xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_0xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_0xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1wCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1wCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1wPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_1xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_2xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_2xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_2xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_3xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_3xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_3xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_4xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_4xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_4xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_5xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_5xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_5xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_6xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_6xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_6xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_8xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_8xCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_8xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-31_ConstraintsV2_4
+        recipe_name: rec_0xrec_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-31_ConstraintsV2_4
+        recipe_name: rec_0xrec_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: CasE_ratio_1_10
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: CasE_ratio_1_100
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: Csy4_ratio_1_10
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: Csy4_ratio_1_100
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: Pgu_ratio_1_10
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: Pgu_ratio_1_100
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (2xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (5xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (Pgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: CasE_ratio_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: CasE_ratio_1_5
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: Csy4_ratio_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: Csy4_ratio_1_5
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: Pgu_ratio_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: Pgu_ratio_1_5
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_1_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_1_2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_2_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Csy4_out_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Csy4_out_1_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Csy4_out_1_2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Csy4_out_2_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Pgu_out_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Pgu_out_1_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Pgu_out_1_2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: Pgu_out_2_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

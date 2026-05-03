@@ -24,24 +24,40 @@
 
 !require rows: "list of rows; each row is a list of panel descriptors"
 
-# Per-kind default cell widths (inches). Override per-panel via panel['width']
-# or per-kind via `++kind_widths.<kind>=N`.
+# Per-kind default cell widths (inches). For 'data', the value is a
+# {input_dim: width} mapping so 1D / 2D / 3D panels each get their natural
+# size (3D needs more room for the cube + slice grid). Other kinds take a
+# scalar. Override per-panel via panel['width'], or per-kind via
+# `++kind_widths.data.3=18.0` / `++kind_widths.mvp=6.0`.
 !set_default kind_widths:
-  data: 10.0
+  data:
+    1: 5.0
+    2: 5.0
+    3: 12.0
   mvp: 5.0
+  mvp_floor: 5.0
   diagram: 5.0
-  circuit: 5.0
+  circuit: 6.0
+  blurb: 4.0
 
 # Per-row vertical sizing (inches). If `row_heights` is null, every row uses
 # `row_height`; otherwise its length must match `len(rows)`.
 !set_default row_height: 5.0
 !set_default row_heights: null
 
+# Uniform scale multiplier applied to the final figure size (in inches).
+# Layout ratios (relative widths / heights) are preserved. Use as a single
+# knob for "make the whole figure bigger/smaller" without retuning every
+# kind_widths / row_height entry.
+!set_default figure_scale:
+  default: 0.75
+  help: "uniform scale multiplier on figure size (inches)"
+
 # Layout gaps. wspace = horizontal gap between cells in a row, hspace =
 # vertical gap between rows. Both forwarded into the matplotlib gridspec
 # as fractions of average cell size.
-!set_default wspace: 0.10
-!set_default hspace: 0.20
+!set_default wspace: 0.0
+!set_default hspace: 0.0
 
 # Diagram / circuit canvas overrides (per-row defaults; panel descriptors
 # can override individually via panel['canvas_xlim'] / panel['canvas_ylim']).
@@ -53,32 +69,49 @@
   xlim: null
   ylim: null
 
+# Aspect for diagram / circuit cells. "equal" preserves data aspect (may
+# leave whitespace bands); "auto" stretches content to fill the cell with
+# zero margins. Per-panel override via panel['aspect'].
+!set_default diagram_aspect:
+  default: equal
+  help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
+!set_default circuit_aspect:
+  default: equal
+  help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
+
 # Slice/cube knobs come from the propagated paper_latent.yaml above.
 # Local-only layout knobs:
-!set_default slice_title_pad: -2.0
+!set_default slice_title_pad: 5.0
 !set_default slice_show_title: true
 !set_default slice_show_colorbar: true
-!set_default slice_vgap_frac: 0.04
+
+!set_default slice_vgap_frac: 0.01
 # Horizontal gap between slice columns. Needs to fit the per-cell inset
 # colorbar protrusion (~11% of cell width); tighter packing wastes white
 # space, looser packing wastes data area.
-!set_default slice_hgap_frac: 0.2
+!set_default slice_hgap_frac: 0.16
+
 # Horizontal gap between the cube view and the slice grid.
-!set_default cube_slice_gap_frac: 0.08
+!set_default cube_slice_gap_frac: 0.12
 !set_default cube_frac_w:
-  default: 0.5
+  default: 0.45
   help: "fraction of the data cell width taken by the cube (rest is the slice grid)"
 !set_default stack_flat_fill: null
 
-!set_default mvp_params:
-  show_trendline: true
 !set_default title_kwargs:
-  x: 0.01
-  y: 0.99
+  x: 0.1
+  y: 1.05
   ha: left
-  va: top
+  va: bottom
   fontsize: 11
   wrap: true
+# Optional second line rendered as a separate fig.text so it can stay
+# non-bold while the main title remains bold via figure.titleweight rcParam.
+# Defaults to no subtitle; jobs that want one set `network_subtitle`.
+!set_default subtitle_kwargs:
+  fontweight: normal
+  fontsize: 9
+!set_default network_subtitle: null
 !set_default extra_output_paths: []
 
 # Embedded figure metadata. Entry files attach context (recipe, dataset,
@@ -93,6 +126,7 @@
   kind_widths: ${kind_widths}
   row_height: ${row_height}
   row_heights: ${row_heights}
+  figure_scale: ${figure_scale}
 
 # Network derivation: prefer the first data panel's built_network. Used as
 # the fallback for diagram/circuit panels and as the figure title source.
@@ -125,6 +159,10 @@ plot_config:
       smooth_2d_params:
         vlim_min_floor: ${vlim_min_floor}
         vlim_min_range: ${vlim_min_range}
+      smooth_3d_params:
+        vlims: [0, 0.7]
+        smooth_2d_params:
+          vlims: [0, 0.7]
 
 figure_spec:
   output_file: ${output_file}
@@ -132,11 +170,14 @@ figure_spec:
   extra_output_paths: ${extra_output_paths}
   title: ${network_name}
   title_kwargs: ${title_kwargs}
+  subtitle: ${network_subtitle}
+  subtitle_kwargs: ${subtitle_kwargs}
   metadata: ${extra_metadata}
   layout: !MultiRowGridLayout
     rows: ${_dims['row_widths_relative']}
     row_heights: ${_dims['row_heights_relative']}
     figure_size: ${_dims['figure_size']}
+    gap_mask: ${_dims['gap_mask']}
     wspace: ${wspace}
     hspace: ${hspace}
 

@@ -1,0 +1,119 @@
+# Topology class N (no_sequestron).
+# Network inventory taken from the canonical training-set metadata of
+# the trained models (model_training_networks.csv).
+# 36 unique recipes. Calibration filter is regex-matched against
+# any FINAL-* calibration in the current DB.
+
+<<: !CleanupFilter
+  name: topology_class_N
+  weight: 1.0
+  source_set: !NetworkSet
+    content:
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 1w_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 1x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 2x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 3x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 4x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 5x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 6x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: 8x_Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2022-11-10_uORFs_and_company
+        recipe_name: Y+B
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum0x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum1w
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum1x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum2x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum3x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum4x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum5x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum6x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: uORFsum8x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: L2_EBFP2_mKO2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: L2_EBFP2_mNG
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: L2_mKO2_EBFP2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: L2_mNG_EBFP2
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_2uORFsum
+        recipe_name: 2uORFsum
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_2uORFsum
+        recipe_name: 2uORFsum1x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_2uORFsum
+        recipe_name: 2uORFsum8x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_0x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_1w
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_1x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_2x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_3x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_4x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_5x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_6x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2024-12-01_uORFs
+        recipe_name: uORF_8x
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2025-04-03_NoiseFloorV2-2c
+        recipe_name: NoiseFloor_1_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2025-04-03_NoiseFloorV2-3c
+        recipe_name: BGM_100-100-100
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -1,0 +1,173 @@
+# Topology class Lc (multi_layer_cascade).
+# Network inventory taken from the canonical training-set metadata of
+# the trained models (model_training_networks.csv).
+# 54 unique recipes. Calibration filter is regex-matched against
+# any FINAL-* calibration in the current DB.
+
+<<: !CleanupFilter
+  name: topology_class_Lc
+  weight: 1.0
+  source_set: !NetworkSet
+    content:
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 1wCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 1wCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 1xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 1xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 2xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 2xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 3xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 3xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 4xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 4xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 5xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 5xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 6xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 6xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 8xCasER_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: 8xCsy4R_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: CascadeCasECsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: CascadeCsy4CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-01_Cascades_CCv4
+        recipe_name: CascadePguCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 1wCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 1wCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 1xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 1xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 2xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 2xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 3xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 3xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 4xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 4xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 5xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 5xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 6xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 6xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 8xCasER_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: 8xCsy4R_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: CascadeCasEPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-10-10_Cascades_CCv4_2
+        recipe_name: CascadeCsy4Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 1wPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 1xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 2xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 3xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 4xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 5xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 6xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+        recipe_name: 8xPguR_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 1wPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 1xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 2xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 3xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 4xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 5xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 6xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: 8xPguR_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+        recipe_name: CascadePguCsy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

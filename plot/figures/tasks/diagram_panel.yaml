@@ -13,6 +13,7 @@ plot_method:
   kwargs:
     ax: ${FIG.flat_ax[axnum]}
     network: ${panel.get('network', network)}
-    title: ${panel.get('title', 'Network Diagram')}
+    title: ${panel.get('title', '')}
     canvas_xlim: ${panel.get('canvas_xlim', diagram_canvas['xlim'])}
     canvas_ylim: ${panel.get('canvas_ylim', diagram_canvas['ylim'])}
+    aspect: ${panel.get('aspect', diagram_aspect)}

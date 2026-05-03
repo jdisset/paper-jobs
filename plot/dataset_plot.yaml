@@ -22,6 +22,11 @@
 !define D: ${dbdata.get_data()}
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
 
+# Slice z labels in raw fluorescence space (e.g. "z=1e6"). Same canonical
+# rescaler the default plot_config uses, surfaced as a context name so
+# atomic_slice.yaml's format_z_label sees it.
+!define _slice_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
 nworkers: 1
 
 figures:
@@ -32,6 +37,12 @@ figures:
         !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
         !define _row_output_dir: ${output_dir}/${dataset_name}
         !define _row_svg_dir:    ${output_dir}/${dataset_name}/svg
+        # Same two-element title scheme as dataset_prediction.yaml:
+        # bold short_name on line 1, n + cell_type non-bold on line 2.
+        !define _net: ${plot_data.metadata.get('network', {}) or {}}
+        !define _bn:  ${plot_data.metadata.get('built_network')}
+        !define network_name: ${smart_title(_net.get('short_name') or plot_data.metadata.get('file_stem', 'unknown'))}
+        !define network_subtitle: "n=${format(len(plot_data.x), ',')}  •  ${(_bn.metadata.get('cell_type') if _bn is not None else None) or '?'}"
         # Per-item `!if` drops the schematic panels when their toggles are off;
         # the data panel is unconditional. compose_rows filters dropped entries.
         !define rows: !compose_rows
@@ -45,8 +56,8 @@ figures:
                 plot_data: ${plot_data}
                 title: Data
           layout: row
-        # Embed dataset + recipe context in the saved figure metadata.
-        !define extra_metadata:
-          recipe_path: ${plot_data.metadata.get('recipe_path')}
+        # Embed all data context in the saved figure metadata.
+        !define extra_metadata: !build_figure_metadata
           dataset_file: ${dataset_file}
+          plot_data: ${plot_data}
         <<: !include file:$DIR/figures/per_network_rows.yaml
