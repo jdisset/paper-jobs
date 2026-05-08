@@ -113,9 +113,11 @@
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
-# Per-network MVP holders. `compute_noise_floor` is on iff the noise-floor
-# panel will actually consume the cloud (extra KNN tree + Gumbel-max sampling).
-!define mvp_per_network: ${build_per_network_mvp(pred, D, compute_noise_floor=show_mvp_floor)}
+# Per-network MVP holders are built INSIDE each per-network deferred (see
+# `_mvp_data` below) so MVP._initialize — which computes per-network grid
+# stats / kernel smoother — fires in the worker that owns that network,
+# parallel with siblings. Building them at this outer scope would force
+# all stats compute serially in main before parallel render dispatch.
 
 # Across-dataset MVP (only ever referenced inside `!if show_mvp_global`,
 # so it's never evaluated in data-only mode).
@@ -160,11 +162,15 @@ figures:
   # ── One row per network ─────────────────────────────────────────────
   - !if ${_has_row_content}:
       !each(d) ${list(zip(range(len(D)), D, prediction_data))}:
-        - !deferred::reroot=true&clear_ctx=D&clear_ctx=pred&clear_ctx=prediction_data
+        - !deferred::reroot=true&clear_ctx=D&clear_ctx=prediction_data
           !define _i: ${d[0]}
           !define plot_data: ${d[1]}
           !define predicted_data: ${d[2]}
-          !define _mvp_data: ${mvp_per_network[_i]}
+          !define _mvp_data: !MeasuredVsPredictedData
+            predictions: ${[pred]}
+            network_indices: ${[_i]}
+            resample_per_experiment: 100000
+            compute_noise_floor: ${show_mvp_floor}
           !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
           !define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${dataset_name}
           !define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${dataset_name}
