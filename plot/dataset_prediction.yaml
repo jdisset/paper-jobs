@@ -43,6 +43,7 @@
 !set_default device: cpu
 !set_default input_order: null
 !set_default n_stats_workers: 8  # parallel workers for per-network stat computation
+!set_default defer_stats_compute: false  # when true, stats run lazily per-figure (set by parallel render)
 
 # Optional contextual blurb panel rendered before the data panels. The
 # `kind: blurb` panel renders any markdown (headings, **bold**, *italic*,
@@ -108,7 +109,7 @@
 # eval time but pre-resolves all identifiers in an expression). A safe
 # `None`-returning value avoids the cascade of "must define X to safely
 # define Y to safely define Z".
-!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers)}
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute)}
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
@@ -150,6 +151,10 @@
 
 
 nworkers: 1
+
+# Pass pred to PlotJob so the parallel path (nworkers>1) can pre-trigger
+# predict in main and defer stats compute to per-figure workers.
+pred: ${pred}
 
 figures:
   # ── One row per network ─────────────────────────────────────────────
