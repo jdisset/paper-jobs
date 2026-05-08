@@ -42,6 +42,7 @@
 !set_default max_evals: 350000
 !set_default device: cpu
 !set_default input_order: null
+!set_default n_stats_workers: 8  # parallel workers for per-network stat computation
 
 # Optional contextual blurb panel rendered before the data panels. The
 # `kind: blurb` panel renders any markdown (headings, **bold**, *italic*,
@@ -107,7 +108,7 @@
 # eval time but pre-resolves all identifiers in an expression). A safe
 # `None`-returning value avoids the cascade of "must define X to safely
 # define Y to safely define Z".
-!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, input_order=input_order, max_evals=max_evals, device=device)}
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers)}
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
@@ -145,7 +146,7 @@
   default: |
     # ${model_label or 'Model Info'}
     - __hash:__ `${model.signature}`
-    - __final training loss:__ ${'{:.4g}'.format(float(model.metadata['training_loss']))}
+    - __final training loss:__ ${f'{float(model.metadata["training_loss"]):.4g}'}
 
 
 nworkers: 1
@@ -235,7 +236,6 @@ figures:
                     kind: mvp
                     mvp_data: ${_mvp_data}
                     title: Measured vs Predicted
-                    noise_nrmse: ${_stats.get('data_nrmse')}
                     extra_metrics: ${_mvp_extras}
                     show_grid_overlay: ${show_mvp_grid_overlay}
 

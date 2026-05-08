@@ -7,8 +7,8 @@
 #
 # REQUIRED VARS (from caller scope):
 #   panel  — dict with at least {mvp_data: MeasuredVsPredictedData};
-#            optional {title: str, extra_metrics: dict, noise_nrmse: float,
-#            noise_floor: float, show_grid_overlay: bool}.
+#            optional {title: str, extra_metrics: dict, noise_floor: float,
+#            show_grid_overlay: bool}.
 #   axnum  — index into FIG.flat_ax for this panel's axis.
 #
 # When `panel['show_grid_overlay']` is True (default), the per-grid-cell
@@ -30,7 +30,6 @@ plot_method:
     rescaler: ${_mvp.rescaler}
     title: ${panel.get('title', None)}
     extra_metrics: ${panel.get('extra_metrics', None)}
-    noise_nrmse: ${panel.get('noise_nrmse', None)}
     noise_floor: ${panel.get('noise_floor', None)}
     grid_measured: ${_mvp.grid_measured if _show_grid else None}
     grid_predicted: ${_mvp.grid_predicted if _show_grid else None}
