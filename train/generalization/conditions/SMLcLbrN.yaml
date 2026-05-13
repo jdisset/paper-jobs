@@ -1,0 +1,68 @@
+# Condition: SMLcLbrN (single_ern + multi_ern_1layer + cascade + bandpass_TLBR + no_sequestron) — class-weighted
+
+!define dataweight_1_Pgu_extra_no_uORFs: 0.04
+!define dataweight_1_Pgu_extra_uORFs: 0.04
+!define dataweight_1_Single_CasE_no_ratios: 0.04
+!define dataweight_1_Single_CasE_ratios: 0.04
+!define dataweight_1_Single_Csy4_no_ratios: 0.04
+!define dataweight_1_Single_Csy4_ratios: 0.04
+!define dataweight_1_Single_Matrix_CasE_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_CasE_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Csy4_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Csy4_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Pgu_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Pgu_uORFs: 0.04
+!define dataweight_1_Single_Pgu_no_ratios: 0.04
+!define dataweight_1_Single_Pgu_ratios: 0.04
+!define dataweight_2_High_Pass_CasE: 0.04
+!define dataweight_2_High_Pass_CasE_2: 0.04
+!define dataweight_2_High_Pass_Csy4: 0.04
+!define dataweight_2_High_Pass_Csy4_2: 0.04
+!define dataweight_2_High_Pass_Pgu: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_CasE: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_Csy4: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_Pgu: 0.04
+!define dataweight_3_Low_Pass_uORFs_CasE: 0.04
+!define dataweight_3_Low_Pass_uORFs_Csy4: 0.04
+!define dataweight_3_Low_Pass_uORFs_Pgu: 0.04
+!define dataweight_4_Dual_Region_TLBR_no_ratios_no_uORFs: 0.14285714285714285
+!define dataweight_4_Dual_Region_TLBR_no_uORFS_ratios: 0.14285714285714285
+!define dataweight_5_Dual_Region_TRBL_no_uORFs: 0.14285714285714285
+!define dataweight_6_3_Corners_2D_no_uORFs: 0.14285714285714285
+!define dataweight_7_3_Corners_3D_no_uORFs: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_no_ratios: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_ratios: 0.14285714285714285
+!define dataweight_8_Cascades_no_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_Csy4: 0.08333333333333333
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 0.5
+!define dataweight_10_Bandpass_TLBR_uORFs: 0.5
+!define dataweight_11_L1_uORFs: 0.08333333333333333
+!define dataweight_11_L2_no_uORFs: 0.08333333333333333
+!define dataweight_11_L2_uORFs: 0.08333333333333333
+!define dataweight_12_Ratios_2C_no_ratios: 0.08333333333333333
+!define dataweight_12_Ratios_2C_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_no_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_ratios: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_1x8x_only: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_uORFs: 0.08333333333333333
+!define dataweight_17_Plasmid_Location: 0.08333333333333333
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../topology_classes/single_ern.yaml
+    - !include file:$DIR/../topology_classes/multi_ern_1layer.yaml
+    - !include file:$DIR/../topology_classes/fine_cascade.yaml
+    - !include file:$DIR/../topology_classes/fine_bandpass_TLBR.yaml
+    - !include file:$DIR/../topology_classes/no_sequestron.yaml

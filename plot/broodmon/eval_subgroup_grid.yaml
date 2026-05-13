@@ -34,7 +34,7 @@
 # Compose-time list of (model, subgroup) pairs for the prediction sweep.
 !define _pairs: ${[(m, sg) for m in models for sg in subgroups]}
 
-parallelism: 8
+parallelism: 2
 
 jobs:
   # Each job shells out to `biocomp-plot` so PlotJob's loader context is
@@ -53,18 +53,23 @@ jobs:
       group: ground_truth
       run: |
         set -e
+        export JAX_PLATFORMS=cpu
+        export CUDA_VISIBLE_DEVICES=
+        export BIOCOMP_KNN_WORKERS=1
         DEST="${output_root}/ground_truth/${sg['name']}"
-        MARKER="$DEST/.complete"
-        if [ -f "$MARKER" ]; then
-          echo "Already complete: $MARKER (skipping)"
+        MARKER="$$DEST/.complete"
+        if [ -f "$$MARKER" ]; then
+          echo "Already complete: $$MARKER (skipping)"
           exit 0
         fi
         biocomp-plot \
           "+${plot_root}/dataset_prediction.yaml" \
           "++dataset_file=${sg['dataset_file']}" \
-          "++output_dir=$DEST" \
-          "++data_only=true"
-        touch "$MARKER"
+          "++output_dir=$$DEST" \
+          "++data_only=true" \
+          "++nworkers=4" \
+          "++output_svg=false"
+        touch "$$MARKER"
 
   # ── Predictions: one job per (model, subgroup) pair ────────────────────
   - !each(p) ${_pairs}:
@@ -73,10 +78,13 @@ jobs:
       group: predictions
       run: |
         set -e
+        export JAX_PLATFORMS=cpu
+        export CUDA_VISIBLE_DEVICES=
+        export BIOCOMP_KNN_WORKERS=1
         DEST="${output_root}/predictions/${p[1]['name']}/${p[0]['name']}"
-        MARKER="$DEST/.complete"
-        if [ -f "$MARKER" ]; then
-          echo "Already complete: $MARKER (skipping)"
+        MARKER="$$DEST/.complete"
+        if [ -f "$$MARKER" ]; then
+          echo "Already complete: $$MARKER (skipping)"
           exit 0
         fi
         biocomp-plot \
@@ -84,8 +92,11 @@ jobs:
           "++dataset_file=${p[1]['dataset_file']}" \
           "++model_path=${p[0]['path']}" \
           "++model_label=${p[0]['name']}" \
-          "++output_dir=$DEST" \
+          "++output_dir=$$DEST" \
           "++pred_only=true" \
           "++max_evals=${max_evals}" \
+          "++n_stats_workers=3" \
+          "++nworkers=4" \
+          "++output_svg=false" \
           "++device=${device}"
-        touch "$MARKER"
+        touch "$$MARKER"

@@ -1,0 +1,35 @@
+# Condition: SLbl (single_ern + bandpass_TRBL) — class-weighted
+
+!define dataweight_1_Pgu_extra_no_uORFs: 0.04
+!define dataweight_1_Pgu_extra_uORFs: 0.04
+!define dataweight_1_Single_CasE_no_ratios: 0.04
+!define dataweight_1_Single_CasE_ratios: 0.04
+!define dataweight_1_Single_Csy4_no_ratios: 0.04
+!define dataweight_1_Single_Csy4_ratios: 0.04
+!define dataweight_1_Single_Matrix_CasE_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_CasE_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Csy4_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Csy4_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Pgu_no_uORFs: 0.04
+!define dataweight_1_Single_Matrix_Pgu_uORFs: 0.04
+!define dataweight_1_Single_Pgu_no_ratios: 0.04
+!define dataweight_1_Single_Pgu_ratios: 0.04
+!define dataweight_2_High_Pass_CasE: 0.04
+!define dataweight_2_High_Pass_CasE_2: 0.04
+!define dataweight_2_High_Pass_Csy4: 0.04
+!define dataweight_2_High_Pass_Csy4_2: 0.04
+!define dataweight_2_High_Pass_Pgu: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_CasE: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_Csy4: 0.04
+!define dataweight_3_Low_Pass_no_uORFs_Pgu: 0.04
+!define dataweight_3_Low_Pass_uORFs_CasE: 0.04
+!define dataweight_3_Low_Pass_uORFs_Csy4: 0.04
+!define dataweight_3_Low_Pass_uORFs_Pgu: 0.04
+!define dataweight_9_Bandpass_TRBL_no_uORFs: 0.3333333333333333
+!define dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720: 0.3333333333333333
+!define dataweight_9_Bandpass_TRBL_uORFs: 0.3333333333333333
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../topology_classes/single_ern.yaml
+    - !include file:$DIR/../topology_classes/fine_bandpass_TRBL.yaml

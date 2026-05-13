@@ -1,0 +1,8 @@
+# Fine architecture: triple_region
+!define dataweight_6_3_Corners_2D_no_uORFs: 1.0
+!define dataweight_7_3_Corners_3D_no_uORFs: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/6_3_Corners_2D_no_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/7_3_Corners_3D_no_uORFs.yaml

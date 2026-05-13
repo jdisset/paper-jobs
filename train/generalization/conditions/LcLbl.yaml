@@ -1,0 +1,22 @@
+# Condition: LcLbl (cascade + bandpass_TRBL) — class-weighted
+
+!define dataweight_8_Cascades_no_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_Csy4: 0.08333333333333333
+!define dataweight_9_Bandpass_TRBL_no_uORFs: 0.3333333333333333
+!define dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720: 0.3333333333333333
+!define dataweight_9_Bandpass_TRBL_uORFs: 0.3333333333333333
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../topology_classes/fine_cascade.yaml
+    - !include file:$DIR/../topology_classes/fine_bandpass_TRBL.yaml

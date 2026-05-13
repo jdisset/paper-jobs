@@ -1,0 +1,22 @@
+# S_12 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_12
+  by_experiment:
+    2023-10-29_ConstraintsV2_3:
+      - ERN_ERNuORFsum_1xCsy4
+      - ERN_ERNuORFsum_1xPgu
+      - ERN_ERNuORFsum_2xCasE
+      - ERN_ERNuORFsum_2xCsy4
+      - ERN_ERNuORFsum_2xPgu
+      - ERN_ERNuORFsum_3xCasE
+      - ERN_ERNuORFsum_3xCsy4
+      - ERN_ERNuORFsum_3xPgu
+      - ERN_ERNuORFsum_4xCasE
+      - ERN_ERNuORFsum_4xCsy4
+      - ERN_ERNuORFsum_4xPgu
+      - ERN_ERNuORFsum_5xCasE
+      - ERN_ERNuORFsum_5xCsy4
+      - ERN_ERNuORFsum_5xPgu
+      - ERN_ERNuORFsum_6xCasE
+      - ERN_ERNuORFsum_6xCsy4

@@ -1,0 +1,18 @@
+# topology_class_Lbr_1 subset (12 networks).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lbr_1
+  by_experiment:
+    2024-08-09_BPBRTL:
+      - BPBLTRv1_1
+      - BPBLTRv1_10
+      - BPBLTRv1_11
+      - BPBLTRv1_12
+      - BPBLTRv1_2
+      - BPBLTRv1_3
+      - BPBLTRv1_4
+      - BPBLTRv1_5
+      - BPBLTRv1_6
+      - BPBLTRv1_7
+      - BPBLTRv1_8
+      - BPBLTRv1_9

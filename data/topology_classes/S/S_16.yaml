@@ -1,0 +1,22 @@
+# S_16 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_16
+  by_experiment:
+    2023-11-26_MatrixPgu:
+      - "(3xPgu)+(PguR_Y+B)"
+      - "(4xPgu)+(PguR1w_Y+B)"
+      - "(4xPgu)+(PguR1x_Y+B)"
+      - "(4xPgu)+(PguR2x_Y+B)"
+      - "(4xPgu)+(PguR3x_Y+B)"
+      - "(4xPgu)+(PguR4x_Y+B)"
+      - "(4xPgu)+(PguR5x_Y+B)"
+      - "(4xPgu)+(PguR6x_Y+B)"
+      - "(4xPgu)+(PguR8x_Y+B)"
+      - "(4xPgu)+(PguR_Y+B)"
+      - "(5xPgu)+(PguR1w_Y+B)"
+      - "(5xPgu)+(PguR1x_Y+B)"
+      - "(5xPgu)+(PguR2x_Y+B)"
+      - "(5xPgu)+(PguR3x_Y+B)"
+      - "(5xPgu)+(PguR4x_Y+B)"
+      - "(5xPgu)+(PguR5x_Y+B)"

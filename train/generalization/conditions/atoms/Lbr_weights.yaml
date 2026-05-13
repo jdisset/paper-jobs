@@ -1,0 +1,3 @@
+# Atomic weights: Lbr (bandpass_TLBR) — class-normalized (1/2)
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 0.5
+!define dataweight_10_Bandpass_TLBR_uORFs: 0.5

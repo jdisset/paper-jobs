@@ -1,0 +1,25 @@
+# S_13 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_13
+  by_experiment:
+    2023-10-29_ConstraintsV2_3:
+      - ERN_ERNuORFsum_6xPgu
+      - ERN_ERNuORFsum_8xCasE
+      - ERN_ERNuORFsum_8xCsy4
+      - ERN_ERNuORFsum_8xPgu
+      - Pgu
+    2023-10-31_ConstraintsV2_4:
+      - rec_0xrec_CasE
+      - rec_0xrec_Csy4
+    2023-11-17_PguConstraints1_BP_DR:
+      - CasE_ratio_1_10
+      - CasE_ratio_1_100
+      - Csy4_ratio_1_10
+      - Csy4_ratio_1_100
+      - Pgu_ratio_1_10
+      - Pgu_ratio_1_100
+    2023-11-26_MatrixPgu:
+      - "(1wPgu)+(PguR1w_Y+B)"
+      - "(1wPgu)+(PguR1x_Y+B)"
+      - "(1wPgu)+(PguR2x_Y+B)"

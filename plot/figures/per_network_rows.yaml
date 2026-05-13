@@ -34,5 +34,4 @@
   figure_spec:
     output_dir: ${_row_output_dir}
     output_file: ${_stem}.pdf
-    extra_output_paths:
-      - ${_row_svg_dir}/${_stem}.svg
+    extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}

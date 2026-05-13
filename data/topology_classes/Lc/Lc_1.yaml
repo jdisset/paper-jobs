@@ -1,0 +1,24 @@
+# Lc_1 subset (18 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lc_1
+  by_experiment:
+    2023-10-01_Cascades_CCv4:
+      - 1wCasER_Csy4
+      - 1wCsy4R_CasE
+      - 1xCasER_Csy4
+      - 1xCsy4R_CasE
+      - 2xCasER_Csy4
+      - 2xCsy4R_CasE
+      - 3xCasER_Csy4
+      - 3xCsy4R_CasE
+      - 4xCasER_Csy4
+      - 4xCsy4R_CasE
+      - 5xCasER_Csy4
+      - 5xCsy4R_CasE
+      - 6xCasER_Csy4
+      - 6xCsy4R_CasE
+      - 8xCasER_Csy4
+      - 8xCsy4R_CasE
+      - CascadeCasECsy4
+      - CascadeCsy4CasE

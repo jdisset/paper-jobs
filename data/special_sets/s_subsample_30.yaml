@@ -1,0 +1,132 @@
+# 30-network S-subsample for Layer-2 profiling.
+# 5 lightest + 20 middle (evenly spaced) + 5 heaviest from S.
+# Mixed 2D/3D inputs, datapoint counts spanning the real distribution.
+#
+# Generated from paper-jobs/data/topology_classes/S.yaml (308 networks total).
+
+!set_default dataweight_s_subsample_30: 1.0
+<<: !CleanupFilter
+  name: s_subsample_30
+  weight: ${dataweight_s_subsample_30}
+  source_set: !NetworkSet
+    content:
+      #   72809 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   74445 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   74858 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   74909 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   75258 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE2x)+(L2CasER6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   81835 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   85515 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE5x)+(L2CasER3x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #   92790 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE8x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  105244 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE1x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  110246 pts, 2D
+      - experiment_name: 2023-02-16_Matrix
+        recipe_name: (R+CasE0x)+(L2CasER1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  122102 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (6xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  135380 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R8x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  138731 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (4xCsy4)+(Csy4R5x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  141105 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (8xCsy4)+(Csy4R2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  142742 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (3xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  145163 pts, 2D
+      - experiment_name: 2023-03-26_MatrixCsy4
+        recipe_name: (2xCsy4)+(Csy4R4x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  161359 pts, 2D
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: 5xPgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  225363 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  227847 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (6xPgu)+(PguR1w_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  230172 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR2x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  231632 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (3xPgu)+(PguR1x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  234898 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (8xPgu)+(PguR_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  240808 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (1wPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  247086 pts, 2D
+      - experiment_name: 2023-11-26_MatrixPgu
+        recipe_name: (4xPgu)+(PguR6x_Y+B)
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  300928 pts, 3D
+      - experiment_name: 2023-10-29_ConstraintsV2_3
+        recipe_name: ERN_ERNuORFsum_6xCasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  532326 pts, 2D
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_2_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  532494 pts, 2D
+      - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        recipe_name: CasE_out_10_1
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  534256 pts, 3D
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_Pgu
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  547065 pts, 3D
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_Csy4
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+      #  574999 pts, 3D
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

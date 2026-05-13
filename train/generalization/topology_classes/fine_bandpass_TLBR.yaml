@@ -1,0 +1,8 @@
+# Fine architecture: bandpass TLBR (Lbr)
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 1.0
+!define dataweight_10_Bandpass_TLBR_uORFs: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_uORFs.yaml

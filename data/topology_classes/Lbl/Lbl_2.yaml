@@ -1,0 +1,23 @@
+# Lbl_2 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lbl_2
+  by_experiment:
+    2024-02-18_BPv4_BPv5:
+      - BPv4_7
+      - BPv5_1
+      - BPv5_2
+      - BPv5_3
+      - BPv5_4
+      - BPv5_5
+      - BPv5_6
+      - BPv5_7
+    2024-04-09_BPv7_recombCIR:
+      - BPv6_1
+      - BPv6_2
+      - BPv6_3
+      - BPv6_4
+      - BPv6_5
+      - BPv6_6
+      - BPv6_7
+      - BPv6_8

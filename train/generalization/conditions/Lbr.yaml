@@ -1,0 +1,6 @@
+# Condition: Lbr (bandpass_TLBR) — class-weighted
+
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 0.5
+!define dataweight_10_Bandpass_TLBR_uORFs: 0.5
+
+<<: !include file:$DIR/../topology_classes/fine_bandpass_TLBR.yaml

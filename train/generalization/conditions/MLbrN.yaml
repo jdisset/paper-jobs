@@ -1,0 +1,29 @@
+# Condition: MLbrN (multi_ern_1layer + bandpass_TLBR + no_sequestron) — class-weighted
+
+!define dataweight_4_Dual_Region_TLBR_no_ratios_no_uORFs: 0.14285714285714285
+!define dataweight_4_Dual_Region_TLBR_no_uORFS_ratios: 0.14285714285714285
+!define dataweight_5_Dual_Region_TRBL_no_uORFs: 0.14285714285714285
+!define dataweight_6_3_Corners_2D_no_uORFs: 0.14285714285714285
+!define dataweight_7_3_Corners_3D_no_uORFs: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_no_ratios: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_ratios: 0.14285714285714285
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 0.5
+!define dataweight_10_Bandpass_TLBR_uORFs: 0.5
+!define dataweight_11_L1_uORFs: 0.08333333333333333
+!define dataweight_11_L2_no_uORFs: 0.08333333333333333
+!define dataweight_11_L2_uORFs: 0.08333333333333333
+!define dataweight_12_Ratios_2C_no_ratios: 0.08333333333333333
+!define dataweight_12_Ratios_2C_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_no_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_ratios: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_1x8x_only: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_uORFs: 0.08333333333333333
+!define dataweight_17_Plasmid_Location: 0.08333333333333333
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../topology_classes/multi_ern_1layer.yaml
+    - !include file:$DIR/../topology_classes/fine_bandpass_TLBR.yaml
+    - !include file:$DIR/../topology_classes/no_sequestron.yaml

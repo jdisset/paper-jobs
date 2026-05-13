@@ -44,6 +44,7 @@
 !set_default input_order: null
 !set_default n_stats_workers: 8  # parallel workers for per-network stat computation
 !set_default defer_stats_compute: false  # when true, stats run lazily per-figure (set by parallel render)
+!set_default output_svg: true  # also write SVG alongside PDF (set false to halve disk usage)
 
 # Optional contextual blurb panel rendered before the data panels. The
 # `kind: blurb` panel renders any markdown (headings, **bold**, *italic*,
@@ -113,14 +114,9 @@
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
-# Per-network MVP holders are built INSIDE each per-network deferred (see
-# `_mvp_data` below) so MVP._initialize — which computes per-network grid
-# stats / kernel smoother — fires in the worker that owns that network,
-# parallel with siblings. Building them at this outer scope would force
-# all stats compute serially in main before parallel render dispatch.
+# Per-network MVP holders are built inside each per-network deferred so
+# MVP._initialize fires in the worker that owns that network.
 
-# Across-dataset MVP (only ever referenced inside `!if show_mvp_global`,
-# so it's never evaluated in data-only mode).
 !define mvp_global: !MeasuredVsPredictedData
   predictions: ${[pred]}
 
@@ -153,9 +149,6 @@
 
 
 nworkers: 1
-
-# Pass pred to PlotJob so the parallel path (nworkers>1) can pre-trigger
-# predict in main and defer stats compute to per-figure workers.
 pred: ${pred}
 
 figures:
@@ -279,5 +272,4 @@ figures:
         figure_spec:
           output_dir: ${output_dir}/${_output_subdir}
           output_file: mvp_${dataset_name}.pdf
-          extra_output_paths:
-            - ${output_dir}/${_output_subdir}/mvp_${dataset_name}.svg
+          extra_output_paths: ${[output_dir + '/' + _output_subdir + '/mvp_' + dataset_name + '.svg'] if output_svg else []}

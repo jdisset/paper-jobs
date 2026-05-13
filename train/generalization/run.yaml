@@ -1,0 +1,54 @@
+# Generalization sweep: 63 topology-class subsets, regression-layerinfo loss.
+#
+# 6 atomic groups {S, M, Lc, Lbl, Lbr, N} -> 63 non-empty subsets.
+# Each condition is trained via `start.yaml` with class-normalized weights
+# (1/class_size per dataset) so every topology class contributes equal total
+# weight regardless of dataset count. 1 seed; resume-aware (skips conditions
+# that already have a completed run on disk).
+#
+# Output: $BIOCOMP_ROOT/Training/raw/generalization/<DATE>-<COND>-000/
+#         and a chained eval into <output_root>/eval_all/.
+#
+# Usage:
+#   broodmon +paper-jobs/train/generalization/run.yaml
+
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Training/raw/generalization
+!set_default cond_dir: paper-jobs/train/generalization/conditions
+!set_default start_yaml: paper-jobs/train/generalization/start.yaml
+!set_default eval_datasets: paper-jobs/data/basic_sets
+!set_default skip_script: $DIR/train_if_needed.sh
+!set_default n_seeds: 1
+
+!define _gsizes: "${{ 'S': 25, 'M': 7, 'Lc': 12, 'Lbl': 3, 'Lbr': 2, 'N': 12 }}"
+!define _groups: "${['S', 'M', 'Lc', 'Lbl', 'Lbr', 'N']}"
+
+!define conditions: "${[
+  'S','M','Lc','Lbl','Lbr','N',
+  'SM','SLc','SLbl','SLbr','SN','MLc','MLbl','MLbr','MN','LcLbl','LcLbr','LcN','LblLbr','LblN','LbrN',
+  'SMLc','SMLbl','SMLbr','SMN','SLcLbl','SLcLbr','SLcN','SLblLbr','SLblN','SLbrN','MLcLbl','MLcLbr','MLcN','MLblLbr','MLblN','MLbrN','LcLblLbr','LcLblN','LcLbrN','LblLbrN',
+  'SMLcLbl','SMLcLbr','SMLcN','SMLblLbr','SMLblN','SMLbrN','SLcLblLbr','SLcLblN','SLcLbrN','SLblLbrN','MLcLblLbr','MLcLblN','MLcLbrN','MLblLbrN','LcLblLbrN',
+  'SMLcLblLbr','SMLcLblN','SMLcLbrN','SMLblLbrN','SLcLblLbrN','MLcLblLbrN',
+  'SMLcLblLbrN'
+]}"
+!define seeds: "${list(range(1, n_seeds + 1))}"
+!define cond_cost: "${{c: sum([_gsizes[g] for g in _groups if g in c]) for c in conditions}}"
+
+resources:
+  gpu_mem: 61
+
+jobs:
+  - !each(cond) ${conditions}:
+      !each(seed) ${seeds}:
+        - !Job
+          name: "reg_${cond}_s${seed}"
+          group: regression
+          resources: {gpu_mem: "${cond_cost[cond]}"}
+          run: "${skip_script} '${output_root}' '${cond}' ${n_seeds} biocomp-train '+${start_yaml}' '++training_set_file=${cond_dir}/${cond}.yaml' '++seed=${seed}' '++xpname=generalization' '++runname=${cond}' '--base-dir=${output_root}'"
+          cwd: /home/jean/Code/biocompiler
+        - !Job
+          name: "eval_reg_${cond}_s${seed}"
+          group: eval
+          resources: {gpu_mem: 31}
+          depends_on: ["reg_${cond}_s${seed}"]
+          run: "find '${output_root}' -path '*-${cond}-*/training/replicates/rep_*.model.pickle' -exec biocomp-eval --model-paths '{}' --eval-datasets '${eval_datasets}' -o '${output_root}/eval_all' --stats-only --skip-plots --device gpu \\;"
+          cwd: /home/jean/Code/biocompiler

@@ -1,0 +1,11 @@
+# Condition: M (multi_ern_1layer) — class-weighted
+
+!define dataweight_4_Dual_Region_TLBR_no_ratios_no_uORFs: 0.14285714285714285
+!define dataweight_4_Dual_Region_TLBR_no_uORFS_ratios: 0.14285714285714285
+!define dataweight_5_Dual_Region_TRBL_no_uORFs: 0.14285714285714285
+!define dataweight_6_3_Corners_2D_no_uORFs: 0.14285714285714285
+!define dataweight_7_3_Corners_3D_no_uORFs: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_no_ratios: 0.14285714285714285
+!define dataweight_16_Tied_Input_Sums_ratios: 0.14285714285714285
+
+<<: !include file:$DIR/../topology_classes/multi_ern_1layer.yaml

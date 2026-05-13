@@ -1,23 +1,30 @@
 # models/
 
-Pickled `BiocompModel` instances. Loaded by plot/design/evaluate jobs
-via `++model_path=$DIR/../models/<file>.pickle` or the `plot/defaults/paper_*.yaml`
-presets.
+Two model artifacts ship in this directory:
 
-| File | Role | Source sig |
-|------|------|------------|
-| `forward_nsml.bestmodel.pickle` | Fig 5 canonical forward (regression-only, SMLN) | `sledonei-overection-hishericabi` |
-| `forward_ns.bestmodel.pickle`   | Fig 4.a, 4.b (dual/triple regions) | `andancelerot-nontologicallyop-electionma` |
-| `forward_nsm.bestmodel.pickle`  | Fig 4.e (cascade) | `horousedthesec-overactat-whitectlyana` |
-| `forward_nsmlclbl.bestmodel.pickle` | Fig 4.f.1 (right bandpass) | `werediscussionali-antandered-preheadednesce` (v3b_classweight SMLcLblN) |
-| `forward_nsmlclbr.bestmodel.pickle` | Fig 4.f.2 (left bandpass)  | `betractednessma-freezinglin-orthodontinuatio` (v3b_classweight SMLcLbrN) |
-| `designer.pickle`               | Fig 6 designer for I, T | `tubatre-duodendrill-towellect` |
+| File | Role |
+|------|------|
+| `designer.pickle` | Fig 6 designer model for I, T, M designs (signature `tubatre-duodendrill-towellect`) |
 
-The M design YAML (`design/selected_runs/mit_m/dishippinni-aboutthemanatorse.yaml`) records a
-different designer signature (`nondentalissa-blackeredisplan-consiblenessoriza`). That is the
-same model as the shipped `designer.pickle` — the signature mismatch is an artifact of a
-model-hashing algorithm change between runs, not a different training.
+All paper prediction models live outside the repo, under
+`$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle`,
+one per non-empty subset of `{S, M, Lc, Lbl, Lbr, N}` (63 total). They are
+produced by the sweep in `paper-jobs/train/generalization/` and consumed by:
 
-Not shipped: improved SMLN candidate `mysentist-milliferoupi-servandri` (grid_nRMSE 1.575
-vs shipped `sledonei` at 1.645). Its eval stats.json exists on roy but the best-model pickle
-was not retained.
+- `paper-jobs/plot/broodmon/eval_topology_classes.yaml` — the cross-product evaluation.
+- `paper-jobs/plot/defaults/paper_{ns,nsm,nsml,nsmlclbl,nsmlclbr}.yaml` — Fig 4 / Fig 5 panel presets, each pinning one specific condition. Resolution is via the `!PaperModel` template in `paper-jobs/common/plot_vocab.yaml`.
+
+To use a paper model directly:
+
+```bash
+biocomp-plot +plot/dataset_prediction.yaml \
+  ++model_path=$BIOCOMP_ROOT/Models/generalization_models/SMLcLblLbrN.bestmodel.pickle \
+  ++dataset_file=data/basic_sets/11_L1_uORFs.yaml
+```
+
+## Designer
+
+The M design YAML (`design/selected_runs/mit_m/dishippinni-aboutthemanatorse.yaml`)
+records a different designer signature (`nondentalissa-blackeredisplan-consiblenessoriza`).
+That is the same model as `designer.pickle` — the signature mismatch is an
+artifact of a model-hashing algorithm change between runs, not a different training.

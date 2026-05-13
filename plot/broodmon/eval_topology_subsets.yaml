@@ -1,0 +1,49 @@
+# Topology-class grid evaluation, subset edition.
+#
+# Iterates over balanced ~16-network subsets instead of full classes,
+# yielding finer-grained jobs for better broodmon parallelism and
+# lighter per-job memory. 30 subsets total → 30 GT jobs
+# + 63 * N pred jobs.
+#
+# Run:
+#   broodmon +paper-jobs/plot/broodmon/eval_topology_subsets.yaml \
+#            ++output_root=/abs/path/to/out
+
+!set_default datasets_root: $DIR/../../data/topology_classes
+
+!define subgroups:
+  - { name: S_1, dataset_file: "${datasets_root}/S/S_1.yaml" }
+  - { name: S_2, dataset_file: "${datasets_root}/S/S_2.yaml" }
+  - { name: S_3, dataset_file: "${datasets_root}/S/S_3.yaml" }
+  - { name: S_4, dataset_file: "${datasets_root}/S/S_4.yaml" }
+  - { name: S_5, dataset_file: "${datasets_root}/S/S_5.yaml" }
+  - { name: S_6, dataset_file: "${datasets_root}/S/S_6.yaml" }
+  - { name: S_7, dataset_file: "${datasets_root}/S/S_7.yaml" }
+  - { name: S_8, dataset_file: "${datasets_root}/S/S_8.yaml" }
+  - { name: S_9, dataset_file: "${datasets_root}/S/S_9.yaml" }
+  - { name: S_10, dataset_file: "${datasets_root}/S/S_10.yaml" }
+  - { name: S_11, dataset_file: "${datasets_root}/S/S_11.yaml" }
+  - { name: S_12, dataset_file: "${datasets_root}/S/S_12.yaml" }
+  - { name: S_13, dataset_file: "${datasets_root}/S/S_13.yaml" }
+  - { name: S_14, dataset_file: "${datasets_root}/S/S_14.yaml" }
+  - { name: S_15, dataset_file: "${datasets_root}/S/S_15.yaml" }
+  - { name: S_16, dataset_file: "${datasets_root}/S/S_16.yaml" }
+  - { name: S_17, dataset_file: "${datasets_root}/S/S_17.yaml" }
+  - { name: S_18, dataset_file: "${datasets_root}/S/S_18.yaml" }
+  - { name: S_19, dataset_file: "${datasets_root}/S/S_19.yaml" }
+  - { name: M_1, dataset_file: "${datasets_root}/M/M_1.yaml" }
+  - { name: M_2, dataset_file: "${datasets_root}/M/M_2.yaml" }
+  - { name: Lc_1, dataset_file: "${datasets_root}/Lc/Lc_1.yaml" }
+  - { name: Lc_2, dataset_file: "${datasets_root}/Lc/Lc_2.yaml" }
+  - { name: Lc_3, dataset_file: "${datasets_root}/Lc/Lc_3.yaml" }
+  - { name: Lbl_1, dataset_file: "${datasets_root}/Lbl/Lbl_1.yaml" }
+  - { name: Lbl_2, dataset_file: "${datasets_root}/Lbl/Lbl_2.yaml" }
+  - { name: Lbr_1, dataset_file: "${datasets_root}/Lbr/Lbr_1.yaml" }
+  - { name: N_1, dataset_file: "${datasets_root}/N/N_1.yaml" }
+  - { name: N_2, dataset_file: "${datasets_root}/N/N_2.yaml" }
+  - { name: N_3, dataset_file: "${datasets_root}/N/N_3.yaml" }
+
+!define models: !include file:$DIR/topology_models.yaml
+!set_default models_root: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models
+
+<<(<): !include file:$DIR/eval_subgroup_grid.yaml

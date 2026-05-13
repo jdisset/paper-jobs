@@ -1,0 +1,25 @@
+# Profile target: a single heavy 3-input S-class network (~575k data points).
+# Same shape as dim_sample_pred.yaml but pinned to the long-tail worst-case
+# network from the S-target eval bucket. If per-network stat cost is super-
+# linear in data points, this will exhibit it; if memory pressure / pool
+# overhead is the cause, this will run roughly the same per-network as the
+# dim_sample's 3D network and the 19h/job in the eval is something else.
+#
+# Run via:
+#   ./paper-jobs/plot/profile/run.sh SMLcLblLbrN /tmp/profile_heavy_s_run heavy
+#   PYINSTRUMENT=1 ./paper-jobs/plot/profile/run.sh SMLcLblLbrN /tmp/profile_heavy_s_run heavy
+
+<<(<): !include file:$DIR/../dataset_prediction.yaml
+
+!set_default dataset_file: paper-jobs/data/special_sets/heavy_s_single.yaml
+
+!set_default model_cond: SMLcLblLbrN
+!set_default model_path: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models/${model_cond}.bestmodel.pickle
+!set_default model_label: ${model_cond}
+
+!set_default pred_only: true
+!set_default device: cpu
+!set_default max_evals: 500000
+!set_default n_stats_workers: 2
+
+!set_default output_dir: /tmp/profile_heavy_s_run

@@ -1,0 +1,13 @@
+# Atomic weights: Lc (cascade) — class-normalized (1/12)
+!define dataweight_8_Cascades_no_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_no_uORFs_Pgu_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Csy4: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_CasE_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Csy4_Pgu: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_CasE: 0.08333333333333333
+!define dataweight_8_Cascades_uORFs_Pgu_Csy4: 0.08333333333333333

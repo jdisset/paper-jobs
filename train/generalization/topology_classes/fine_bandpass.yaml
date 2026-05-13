@@ -1,0 +1,14 @@
+# Fine architecture: bandpass
+!define dataweight_9_Bandpass_TRBL_no_uORFs: 1.0
+!define dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720: 1.0
+!define dataweight_9_Bandpass_TRBL_uORFs: 1.0
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 1.0
+!define dataweight_10_Bandpass_TLBR_uORFs: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_no-uORFs_1xiRFP720.yaml
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_uORFs.yaml

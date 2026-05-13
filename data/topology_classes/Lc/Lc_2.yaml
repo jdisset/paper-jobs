@@ -1,0 +1,25 @@
+# Lc_2 subset (18 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lc_2
+  by_experiment:
+    2023-10-01_Cascades_CCv4:
+      - CascadePguCasE
+    2023-10-10_Cascades_CCv4_2:
+      - 1wCasER_Pgu
+      - 1wCsy4R_Pgu
+      - 1xCasER_Pgu
+      - 1xCsy4R_Pgu
+      - 2xCasER_Pgu
+      - 2xCsy4R_Pgu
+      - 3xCasER_Pgu
+      - 3xCsy4R_Pgu
+      - 4xCasER_Pgu
+      - 4xCsy4R_Pgu
+      - 5xCasER_Pgu
+      - 5xCsy4R_Pgu
+      - 6xCasER_Pgu
+      - 6xCsy4R_Pgu
+      - 8xCasER_Pgu
+      - 8xCsy4R_Pgu
+      - CascadeCasEPgu

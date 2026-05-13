@@ -1,0 +1,22 @@
+# S_14 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_14
+  by_experiment:
+    2023-11-26_MatrixPgu:
+      - "(1wPgu)+(PguR3x_Y+B)"
+      - "(1wPgu)+(PguR4x_Y+B)"
+      - "(1wPgu)+(PguR5x_Y+B)"
+      - "(1wPgu)+(PguR6x_Y+B)"
+      - "(1wPgu)+(PguR8x_Y+B)"
+      - "(1wPgu)+(PguR_Y+B)"
+      - "(1xPgu)+(PguR1w_Y+B)"
+      - "(1xPgu)+(PguR1x_Y+B)"
+      - "(1xPgu)+(PguR2x_Y+B)"
+      - "(1xPgu)+(PguR3x_Y+B)"
+      - "(1xPgu)+(PguR4x_Y+B)"
+      - "(1xPgu)+(PguR5x_Y+B)"
+      - "(1xPgu)+(PguR6x_Y+B)"
+      - "(1xPgu)+(PguR8x_Y+B)"
+      - "(1xPgu)+(PguR_Y+B)"
+      - "(2xPgu)+(PguR1w_Y+B)"

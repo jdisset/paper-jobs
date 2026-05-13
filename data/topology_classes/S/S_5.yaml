@@ -1,0 +1,23 @@
+# S_5 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_5
+  by_experiment:
+    2023-02-16_Matrix:
+      - "(R+CasE6x)+(L2CasER5x_Y+B)"
+      - "(R+CasE6x)+(L2CasER6x_Y+B)"
+      - "(R+CasE6x)+(L2CasER8x_Y+B)"
+      - "(R+CasE6x)+(L2CasER_Y+B)"
+      - "(R+CasE8x)+(L2CasER1w_Y+B)"
+      - "(R+CasE8x)+(L2CasER1x_Y+B)"
+      - "(R+CasE8x)+(L2CasER2x_Y+B)"
+      - "(R+CasE8x)+(L2CasER3x_Y+B)"
+      - "(R+CasE8x)+(L2CasER4x_Y+B)"
+      - "(R+CasE8x)+(L2CasER5x_Y+B)"
+      - "(R+CasE8x)+(L2CasER6x_Y+B)"
+      - "(R+CasE8x)+(L2CasER8x_Y+B)"
+      - "(R+CasE8x)+(L2CasER_Y+B)"
+    2023-03-26_MatrixCsy4:
+      - "(1wCsy4)+(Csy4R1w_Y+B)"
+      - "(1wCsy4)+(Csy4R1x_Y+B)"
+      - "(1wCsy4)+(Csy4R2x_Y+B)"

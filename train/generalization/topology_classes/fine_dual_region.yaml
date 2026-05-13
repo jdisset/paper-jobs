@@ -1,0 +1,14 @@
+# Fine architecture: dual_region
+!define dataweight_4_Dual_Region_TLBR_no_ratios_no_uORFs: 1.0
+!define dataweight_4_Dual_Region_TLBR_no_uORFS_ratios: 1.0
+!define dataweight_5_Dual_Region_TRBL_no_uORFs: 1.0
+!define dataweight_16_Tied_Input_Sums_no_ratios: 1.0
+!define dataweight_16_Tied_Input_Sums_ratios: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/4_Dual_Region_TLBR_no_ratios_no_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/16_Tied-Input_Sums_no_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/16_Tied-Input_Sums_ratios.yaml

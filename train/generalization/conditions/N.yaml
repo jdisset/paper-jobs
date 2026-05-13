@@ -1,0 +1,16 @@
+# Condition: N (no_sequestron) — class-weighted
+
+!define dataweight_11_L1_uORFs: 0.08333333333333333
+!define dataweight_11_L2_no_uORFs: 0.08333333333333333
+!define dataweight_11_L2_uORFs: 0.08333333333333333
+!define dataweight_12_Ratios_2C_no_ratios: 0.08333333333333333
+!define dataweight_12_Ratios_2C_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_no_ratios: 0.08333333333333333
+!define dataweight_13_Ratios_3C_ratios: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_1x8x_only: 0.08333333333333333
+!define dataweight_14_2_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_no_uORFs: 0.08333333333333333
+!define dataweight_15_3_Color_uORF_Sums_uORFs: 0.08333333333333333
+!define dataweight_17_Plasmid_Location: 0.08333333333333333
+
+<<: !include file:$DIR/../topology_classes/no_sequestron.yaml

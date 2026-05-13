@@ -1,4 +1,5 @@
-# Paper Fig 4.a (dual regions) + Fig 4.b (triple regions) forward model (NS / SN, regression-only).
+# Paper Fig 4.a (dual regions) + Fig 4.b (triple regions) — SN model
+# (regression-layerinfo, generalization sweep, S+N classes).
 <<(<): !include file:$DIR/../../common/plot_vocab.yaml
 model_path: !PaperModel
-  slug: ns
+  slug: SN

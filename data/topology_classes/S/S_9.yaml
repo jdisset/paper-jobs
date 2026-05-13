@@ -1,0 +1,22 @@
+# S_9 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_9
+  by_experiment:
+    2023-03-26_MatrixCsy4:
+      - "(5xCsy4)+(Csy4R6x_Y+B)"
+      - "(5xCsy4)+(Csy4R8x_Y+B)"
+      - "(5xCsy4)+(Csy4R_Y+B)"
+      - "(6xCsy4)+(Csy4R1w_Y+B)"
+      - "(6xCsy4)+(Csy4R1x_Y+B)"
+      - "(6xCsy4)+(Csy4R2x_Y+B)"
+      - "(6xCsy4)+(Csy4R3x_Y+B)"
+      - "(6xCsy4)+(Csy4R4x_Y+B)"
+      - "(6xCsy4)+(Csy4R5x_Y+B)"
+      - "(6xCsy4)+(Csy4R6x_Y+B)"
+      - "(6xCsy4)+(Csy4R8x_Y+B)"
+      - "(6xCsy4)+(Csy4R_Y+B)"
+      - "(8xCsy4)+(Csy4R1w_Y+B)"
+      - "(8xCsy4)+(Csy4R1x_Y+B)"
+      - "(8xCsy4)+(Csy4R2x_Y+B)"
+      - "(8xCsy4)+(Csy4R3x_Y+B)"

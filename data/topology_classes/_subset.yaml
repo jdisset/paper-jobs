@@ -1,0 +1,27 @@
+# Reusable template for a balanced topology-class subset.
+#
+# Usage from a subset file:
+#   <<(<): !include file:$DIR/../_subset.yaml
+#   <<: !TopologySubset
+#     name: topology_class_S_1
+#     by_experiment:
+#       <experiment_name>:
+#         - <recipe_name>
+#         - <recipe_name>
+#       ...
+#
+# Defaults: weight=1.0, calibration_name=!iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+
+!define TopologySubset: !fn
+  !require name: "subset name"
+  !require by_experiment: "mapping of experiment_name -> list[recipe_name]"
+  !set_default weight: 1.0
+  !fn : !CleanupFilter
+    name: ${name}
+    weight: ${weight}
+    source_set: !NetworkSet
+      content:
+        !each(pair) ${[(e, r) for e in by_experiment for r in by_experiment[e]]}:
+          - experiment_name: ${pair[0]}
+            recipe_name: ${pair[1]}
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

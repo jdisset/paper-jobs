@@ -1,0 +1,55 @@
+# Topology class: single_ern
+# All basic set weights overridden to 1.0 via !define
+!define dataweight_1_Pgu_extra_no_uORFs: 1.0
+!define dataweight_1_Pgu_extra_uORFs: 1.0
+!define dataweight_1_Single_CasE_no_ratios: 1.0
+!define dataweight_1_Single_CasE_ratios: 1.0
+!define dataweight_1_Single_Csy4_no_ratios: 1.0
+!define dataweight_1_Single_Csy4_ratios: 1.0
+!define dataweight_1_Single_Matrix_CasE_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_CasE_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Csy4_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Csy4_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Pgu_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Pgu_uORFs: 1.0
+!define dataweight_1_Single_Pgu_no_ratios: 1.0
+!define dataweight_1_Single_Pgu_ratios: 1.0
+!define dataweight_2_High_Pass_CasE: 1.0
+!define dataweight_2_High_Pass_CasE_2: 1.0
+!define dataweight_2_High_Pass_Csy4: 1.0
+!define dataweight_2_High_Pass_Csy4_2: 1.0
+!define dataweight_2_High_Pass_Pgu: 1.0
+!define dataweight_3_Low_Pass_no_uORFs_CasE: 1.0
+!define dataweight_3_Low_Pass_no_uORFs_Csy4: 1.0
+!define dataweight_3_Low_Pass_no_uORFs_Pgu: 1.0
+!define dataweight_3_Low_Pass_uORFs_CasE: 1.0
+!define dataweight_3_Low_Pass_uORFs_Csy4: 1.0
+!define dataweight_3_Low_Pass_uORFs_Pgu: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/1_Pgu_extra_no_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Pgu_extra_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_CasE_no_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_CasE_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Csy4_no_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Csy4_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-CasE_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-CasE_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-Csy4_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-Csy4_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-Pgu_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Matrix-Pgu_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Pgu_no_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/1_Single_Pgu_ratios.yaml
+    - !include file:$DIR/../../../data/basic_sets/2_High_Pass_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/2_High_Pass_CasE-2.yaml
+    - !include file:$DIR/../../../data/basic_sets/2_High_Pass_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/2_High_Pass_Csy4-2.yaml
+    - !include file:$DIR/../../../data/basic_sets/2_High_Pass_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_no_uORFs_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_no_uORFs_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_no_uORFs_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_uORFs_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_uORFs_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/3_Low_Pass_uORFs_Pgu.yaml

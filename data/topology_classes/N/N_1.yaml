@@ -1,0 +1,24 @@
+# N_1 subset (17 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_N_1
+  by_experiment:
+    2022-11-10_uORFs_and_company:
+      - 1w_Y+B
+      - 1x_Y+B
+      - 2x_Y+B
+      - 3x_Y+B
+      - 4x_Y+B
+      - 5x_Y+B
+      - 6x_Y+B
+      - 8x_Y+B
+      - Y+B
+    2023-10-22_ConstraintsV2_2:
+      - uORFsum0x
+      - uORFsum1w
+      - uORFsum1x
+      - uORFsum2x
+      - uORFsum3x
+      - uORFsum4x
+      - uORFsum5x
+      - uORFsum6x

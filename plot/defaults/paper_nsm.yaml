@@ -1,4 +1,5 @@
-# Paper Fig 4.e (cascade) forward model (NSM / SMN, regression-only).
+# Paper Fig 4.e (cascade) — SMN model
+# (regression-layerinfo, generalization sweep, S+M+N classes).
 <<(<): !include file:$DIR/../../common/plot_vocab.yaml
 model_path: !PaperModel
-  slug: nsm
+  slug: SMN

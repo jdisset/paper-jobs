@@ -1,0 +1,25 @@
+# Lbl_1 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lbl_1
+  by_experiment:
+    2023-10-10_Cascades_CCv4_2:
+      - BPv2_T12
+      - BPv2_T13
+    2023-10-31_ConstraintsV2_4:
+      - BPv2_T15
+      - BPv2_T16
+      - BPv2_T17
+    2023-11-17_PguConstraints1_BP_DR:
+      - BPv3_1
+      - BPv3_2
+      - BPv3_3
+      - BPv3_4
+      - BPv3_5
+    2024-02-18_BPv4_BPv5:
+      - BPv4_1
+      - BPv4_2
+      - BPv4_3
+      - BPv4_4
+      - BPv4_5
+      - BPv4_6

@@ -1,0 +1,25 @@
+# N_2 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_N_2
+  by_experiment:
+    2023-10-22_ConstraintsV2_2:
+      - uORFsum8x
+    2023-12-15_PguCsy4_PosTU_DOXEON:
+      - L2_EBFP2_mKO2
+      - L2_EBFP2_mNG
+      - L2_mKO2_EBFP2
+      - L2_mNG_EBFP2
+    2024-12-01_2uORFsum:
+      - 2uORFsum
+      - 2uORFsum1x
+      - 2uORFsum8x
+    2024-12-01_uORFs:
+      - uORF_0x
+      - uORF_1w
+      - uORF_1x
+      - uORF_2x
+      - uORF_3x
+      - uORF_4x
+      - uORF_5x
+      - uORF_6x

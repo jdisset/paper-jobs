@@ -1,0 +1,22 @@
+# topology_class_M_2 subset (14 networks).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_M_2
+  by_experiment:
+    2023-10-31_ConstraintsV2_4:
+      - DRv2_T4
+      - DRv2_T5
+      - DRv2_T6
+    2023-11-17_PguConstraints1_BP_DR:
+      - 3Rv1_1
+      - 3Rv1_2
+      - 3Rv1_3
+    2024-04-09_BPv7_recombCIR:
+      - 2I3Nv1_1
+      - 2I3Nv1_2
+      - 2I3Nv1_3
+      - 2I3Nv1_4
+      - DRBLTRv1_1
+      - DRBLTRv1_2
+      - DRBLTRv1_3
+      - DRBLTRv1_4

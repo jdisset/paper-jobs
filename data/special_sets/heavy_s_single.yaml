@@ -1,0 +1,25 @@
+# Single heaviest S-class network — for profiling the per-network stat
+# bottleneck that's making S-target predictions take ~19 hours/job in the
+# eval grid.
+#
+# Picked the network with the highest data-point count in
+# paper-jobs/data/topology_classes/S.yaml (574,999 points, 3-input recipe).
+# That's ~5x the dim_sample 3D's data and represents the long-tail extreme
+# of per-network stat cost.
+#
+# 3 inputs because S includes the multi-uORF "5p_sum" recipes (3 input
+# fluorophores → mNeonGreen output) — these are the heaviest items in the
+# class. The 2-input matrix recipes peak around 532k points (similar order
+# of magnitude).
+#
+# Yields 1 network in the local DB (single input-marker combo for this recipe).
+
+!set_default dataweight_heavy_s_single: 1.0
+<<: !CleanupFilter
+  name: heavy_s_single
+  weight: ${dataweight_heavy_s_single}
+  source_set: !NetworkSet
+    content:
+      - experiment_name: 2023-10-22_ConstraintsV2_2
+        recipe_name: 5p_sum_CasE
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -1,0 +1,55 @@
+# Generalization training entry point — TRUE exclusion training.
+#
+# Each condition trains ONLY on the basic_sets that belong to its topology
+# classes. No base weighting, no other networks in the compute stack.
+# This gives true held-out evaluation — zero information leakage.
+#
+# Usage:
+#   biocomp-train +paper-jobs/train/generalization/start.yaml \
+#     ++training_set_file=paper-jobs/train/generalization/conditions/SMLcLblLbrN.yaml \
+#     ++seed=1
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "generalization"
+!set_default training_set_file: "conditions/SMLcLblLbrN.yaml"
+
+!set_default nreplicates: 3
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 2048
+!set_default batch_size: 48
+!set_default seed: null
+
+!define rate_dim: 2
+
+!set_default xpname: generalization
+!set_default runname: ${training_set_file.replace(".yaml", "").split("/")[-1]}
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  training_set_file: ${training_set_file}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+# Train ONLY on the condition's datasets — the condition file IS the training set.
+training_set: !CleanupFilter
+  source_set: !include file:${training_set_file}
+
+save_all_steps: false
+save_all_replicates: true
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - <<: !include file:$DIR/../loggers/plot_inner_nodes
+    call_at_interval: null
+    call_at: [-1]
+    execution_mode: inline
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

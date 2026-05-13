@@ -1,0 +1,23 @@
+# S_11 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_11
+  by_experiment:
+    2023-10-22_ConstraintsV2_2:
+      - 5p_sum_Pgu
+    2023-10-29_ConstraintsV2_3:
+      - 1wPgu
+      - 1xPgu
+      - 2xPgu
+      - 3xPgu
+      - 4xPgu
+      - 5xPgu
+      - 6xPgu
+      - 8xPgu
+      - ERN_ERNuORFsum_0xCasE
+      - ERN_ERNuORFsum_0xCsy4
+      - ERN_ERNuORFsum_0xPgu
+      - ERN_ERNuORFsum_1wCasE
+      - ERN_ERNuORFsum_1wCsy4
+      - ERN_ERNuORFsum_1wPgu
+      - ERN_ERNuORFsum_1xCasE

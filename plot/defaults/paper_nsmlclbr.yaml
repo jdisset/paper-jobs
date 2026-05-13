@@ -1,5 +1,5 @@
-# Paper Fig 4.f.2 — left-bandpass prediction model (NSMLcLbr = SMLcLbrN).
-# Trained on cascade + right-bandpass; generalizes to left-bandpass.
+# Paper Fig 4.f.2 — left-bandpass prediction model (SMLcLbrN).
+# Trained on S+M+Lc+Lbr+N (right-bandpass); generalizes to left-bandpass (Lbl).
 <<(<): !include file:$DIR/../../common/plot_vocab.yaml
 model_path: !PaperModel
-  slug: nsmlclbr
+  slug: SMLcLbrN

@@ -1,0 +1,39 @@
+# Topology class: multi_layer
+# All basic set weights overridden to 1.0 via !define
+!define dataweight_8_Cascades_no_uORFs_CasE_Csy4: 1.0
+!define dataweight_8_Cascades_no_uORFs_CasE_Pgu: 1.0
+!define dataweight_8_Cascades_no_uORFs_Csy4_CasE: 1.0
+!define dataweight_8_Cascades_no_uORFs_Csy4_Pgu: 1.0
+!define dataweight_8_Cascades_no_uORFs_Pgu_CasE: 1.0
+!define dataweight_8_Cascades_no_uORFs_Pgu_Csy4: 1.0
+!define dataweight_8_Cascades_uORFs_CasE_Csy4: 1.0
+!define dataweight_8_Cascades_uORFs_CasE_Pgu: 1.0
+!define dataweight_8_Cascades_uORFs_Csy4_CasE: 1.0
+!define dataweight_8_Cascades_uORFs_Csy4_Pgu: 1.0
+!define dataweight_8_Cascades_uORFs_Pgu_CasE: 1.0
+!define dataweight_8_Cascades_uORFs_Pgu_Csy4: 1.0
+!define dataweight_9_Bandpass_TRBL_no_uORFs: 1.0
+!define dataweight_9_Bandpass_TRBL_no_uORFs_1xiRFP720: 1.0
+!define dataweight_9_Bandpass_TRBL_uORFs: 1.0
+!define dataweight_10_Bandpass_TLBR_no_uORFs: 1.0
+!define dataweight_10_Bandpass_TLBR_uORFs: 1.0
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_CasE_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_CasE_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_Csy4_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_Csy4_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_Pgu_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_no_uORFs_Pgu_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_CasE_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_CasE_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_Csy4_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_Csy4_Pgu.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_Pgu_CasE.yaml
+    - !include file:$DIR/../../../data/basic_sets/8_Cascades_uORFs_Pgu_Csy4.yaml
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_no-uORFs_1xiRFP720.yaml
+    - !include file:$DIR/../../../data/basic_sets/9_Bandpass_TRBL_uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_no-uORFs.yaml
+    - !include file:$DIR/../../../data/basic_sets/10_Bandpass_TLBR_uORFs.yaml

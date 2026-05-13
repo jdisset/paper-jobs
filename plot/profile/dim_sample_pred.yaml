@@ -1,0 +1,38 @@
+# Minimal profile / smoke-test job for the eval_topology_classes pipeline.
+#
+# Runs a single prediction (pred_only) of one model on the canonical
+# representative dataset (dim_sample_local — 4 networks: 1D x2, 2D, 3D),
+# producing the SAME outputs as one cell of the topology-class grid eval.
+#
+# Use this to profile the bottleneck without paying the 19h-per-job
+# tax that S-target predictions have in the full sweep.
+#
+# Run with the helper script (recommended):
+#   ./paper-jobs/plot/profile/run.sh                 # default: SMLcLblLbrN
+#   ./paper-jobs/plot/profile/run.sh SN              # any v3b condition
+#   PYINSTRUMENT=1 ./paper-jobs/plot/profile/run.sh  # under pyinstrument
+#
+# Or invoke biocomp-plot directly:
+#   biocomp-plot +paper-jobs/plot/profile/dim_sample_pred.yaml \
+#                ++model_cond=SMLcLblLbrN
+#
+# Output: /tmp/profile_run/<model_signature>/{pdf,svg}/<dataset_name>/
+
+<<(<): !include file:$DIR/../dataset_prediction.yaml
+
+# Pin the dataset to the 4-network 1D/2D/3D representative sample.
+!set_default dataset_file: paper-jobs/data/composite_sets/dim_sample_local.yaml
+
+# Pick the model by condition code (e.g. SMLcLblLbrN, SMLcLblN, SN, ...).
+# Resolves to the canonical paths Models/generalization_models/<cond>.bestmodel.pickle.
+!set_default model_cond: SMLcLblLbrN
+!set_default model_path: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models/${model_cond}.bestmodel.pickle
+!set_default model_label: ${model_cond}
+
+# Same evaluation flags as the eval grid uses, so timings are comparable.
+!set_default pred_only: true
+!set_default device: cpu
+!set_default max_evals: 500000
+!set_default n_stats_workers: 2
+
+!set_default output_dir: /tmp/profile_run

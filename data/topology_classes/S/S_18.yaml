@@ -1,0 +1,23 @@
+# S_18 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_18
+  by_experiment:
+    2023-11-26_MatrixPgu:
+      - "(8xPgu)+(PguR4x_Y+B)"
+      - "(8xPgu)+(PguR5x_Y+B)"
+      - "(8xPgu)+(PguR6x_Y+B)"
+      - "(8xPgu)+(PguR8x_Y+B)"
+      - "(8xPgu)+(PguR_Y+B)"
+      - "(Pgu)+(PguR1w_Y+B)"
+      - "(Pgu)+(PguR1x_Y+B)"
+      - "(Pgu)+(PguR2x_Y+B)"
+      - "(Pgu)+(PguR3x_Y+B)"
+      - "(Pgu)+(PguR4x_Y+B)"
+      - "(Pgu)+(PguR5x_Y+B)"
+      - "(Pgu)+(PguR6x_Y+B)"
+      - "(Pgu)+(PguR8x_Y+B)"
+      - "(Pgu)+(PguR_Y+B)"
+    2023-12-15_PguCsy4_PosTU_DOXEON:
+      - CasE_ratio_10_1
+      - CasE_ratio_1_5

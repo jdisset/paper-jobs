@@ -43,24 +43,41 @@ paper-jobs/
 
 ## Models
 
-| File | Used for | Provenance |
-|------|----------|------------|
-| `models/forward_nsml.bestmodel.pickle` | Fig 5 canonical forward | `sledonei-overection-hishericabi` (SMLN_1), lowest mean grid_nRMSE (1.645) on `validated_designs` among regression-only SMLN models |
-| `models/forward_ns.bestmodel.pickle`   | Fig 4.a, Fig 4.b | `andancelerot-nontologicallyop-electionma` (SN_1) |
-| `models/forward_nsm.bestmodel.pickle`  | Fig 4.e | `horousedthesec-overactat-whitectlyana` (SMN_1) |
-| `models/forward_nsmlclbl.bestmodel.pickle` | Fig 4.f.1 (right bandpass) | `werediscussionali-…` (v3b_classweight SMLcLblN) |
-| `models/forward_nsmlclbr.bestmodel.pickle` | Fig 4.f.2 (left bandpass)  | `betractednessma-…` (v3b_classweight SMLcLbrN) |
-| `models/designer.pickle`               | Fig 6 designer (I, T) | `tubatre-duodendrill-towellect` |
+The paper's prediction models are the 63 outputs of the generalization
+training sweep (`train/generalization/`), one per non-empty subset of
+`{S, M, Lc, Lbl, Lbr, N}`. They live at:
 
-All are regression-only (MSE loss) models trained on subsets of the
-generalization condition classes. Letter codes:
+```
+$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle
+```
 
-- `S` = single_ern
-- `M` = multi_ern_1layer
-- `L` = multi_layer
-- `N` = no_sequestron
+Letter codes:
 
-i.e. `NSML` = "trained on S+M+L+N".
+- `S`   = single ERN
+- `M`   = multi-ERN, 1 layer
+- `Lc`  = multi-layer cascade
+- `Lbl` = multi-layer bandpass (TRBL)
+- `Lbr` = multi-layer bandpass (TLBR)
+- `N`   = no sequestron
+
+A subset code names the exact training scope, e.g. `SMLcLblLbrN` =
+"trained on all six classes". Each model is regression-only (MSE,
+`regression-layerinfo` config).
+
+Fig 4 / Fig 5 presets in `plot/defaults/paper_*.yaml` resolve to specific
+conditions via the `!PaperModel` template:
+
+| Preset | Condition | Used for |
+|--------|-----------|----------|
+| `paper_ns.yaml`      | `SN`           | Fig 4.a, 4.b (dual / triple regions) |
+| `paper_nsm.yaml`     | `SMN`          | Fig 4.e (cascade) |
+| `paper_nsml.yaml`    | `SMLcLblLbrN`  | Fig 5 canonical (full topology coverage) |
+| `paper_nsmlclbl.yaml`| `SMLcLblN`     | Fig 4.f.1 (right-bandpass generalization) |
+| `paper_nsmlclbr.yaml`| `SMLcLbrN`     | Fig 4.f.2 (left-bandpass generalization) |
+
+`paper-jobs/models/` itself only ships the design model
+(`designer.pickle`, signature `tubatre-duodendrill-towellect`) — see
+`models/README.md`.
 
 **Note on the M designer signature**: the published M design run
 (`dishippinni-aboutthemanatorse`) records a different model signature
@@ -147,16 +164,22 @@ Outputs land in `design/selected_runs/validation_plots/<model_signature>/`
 
 ### Training from scratch
 
-The shipped `forward_*.bestmodel.pickle` models were trained as part of
-the larger `biocomp-jobs/train/generalization/` experiment. A minimal
-per-condition training command (one epoch, one seed):
+The 63 paper prediction models are produced by the generalization sweep
+(`train/generalization/`). Full sweep:
 
 ```bash
-biocomp-train +train/start.yaml \
-  ++base_config=regression-only \
-  ++training_set_file=data/all_architectures/all_training_sets_v2.yaml \
-  ++epochs=20
+broodmon +paper-jobs/train/generalization/run.yaml
 ```
+
+Single condition (e.g. for debugging):
+
+```bash
+biocomp-train +paper-jobs/train/generalization/start.yaml \
+  ++training_set_file=paper-jobs/train/generalization/conditions/SMLcLblLbrN.yaml \
+  ++seed=1
+```
+
+See `train/generalization/README.md` for layout and outputs.
 
 Sample-efficiency sweeps (supplementary):
 
@@ -189,25 +212,16 @@ template, embedded-metadata story) and `plot/figures/README.md` for
 figure templates + the 3D row knobs (`slice_grid`, `slice_zrange`,
 `stack_n_slices`, ...).
 
-## Open questions
-
-1. **Improved NSML candidate** (`mysentist-milliferoupi-servandri`, mean
-   grid_nRMSE 1.575 vs shipped `sledonei` at 1.645): eval stats.json
-   exists on roy under `…/generalization_v3/eval_all/mysentist-…/stats.json`
-   but the best-model pickle was not retained. The shipped `sledonei`
-   is the best-preserved regression-only SMLN model.
-
 ## Provenance
 
-| Source path | paper-jobs destination |
-|------------|------------------------|
-| `biocomp-jobs/analysis/generalization/models/SMLN_1/sledonei-overection-hishericabi.bestmodel.pickle` | `models/forward_nsml.bestmodel.pickle` |
-| `biocomp-jobs/analysis/generalization/models/SN_1/andancelerot-nontologicallyop-electionma.bestmodel.pickle` | `models/forward_ns.bestmodel.pickle` |
-| `biocomp-jobs/analysis/generalization/models/SMN_1/horousedthesec-overactat-whitectlyana.bestmodel.pickle` | `models/forward_nsm.bestmodel.pickle` |
+| Source | paper-jobs destination |
+|--------|------------------------|
+| `$BIOCOMP_ROOT/Training/raw/generalization_v3b_classweight/.../<DATE>-<COND>-000/training/*.bestmodel.pickle` | `$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle` (63 files, copied flat) |
 | `$BIOCOMP_ROOT/Models/designers/tubatre-duodendrill-towellect/tubatre-duodendrill-towellect.pickle` | `models/designer.pickle` |
 | `biocomp-jobs/design/{tbase,start,mit_{i,t,m}_manual}.yaml` | `design/{tbase,start,mit_{i,t,m}}.yaml` (rewired: relative paths, scaffold includes pointed directly at chosen architectures, model default → `models/designer.pickle`) |
 | `biocomp-jobs/design/architectures/{common,I_allern,T_2_fully_unlocked,two_and_one_skip}.yaml` | `design/architectures/` (T_2_fully_unlocked rewrapped as `recipes:` list) |
 | `biocomp-jobs/plot/**` | `plot/**` (minus `__archived/`, `examples/`) |
-| `biocomp-jobs/train/start.yaml` + `training_configs/{base,regression-only}.yaml` | `train/` |
+| `biocomp-jobs/train/generalization/{start_exclusive,scripts/run_v3b_classweight,scripts/train_if_needed.sh,conditions/block6_Lsplit_classweight,topology_classes}` | `train/generalization/{start,run,train_if_needed.sh,conditions,topology_classes}` (rewired: includes target paper-jobs/data/basic_sets) |
+| `biocomp-jobs/train/training_configs/{base,regression-only,regression-layerinfo}.yaml` | `train/training_configs/` |
 | `biocomp-jobs/train/sample_efficiency/**` | `train/sample_efficiency/**` |
 | `biocomp-jobs/train/all_architectures/{basic,composite,validation}_sets/**` | `data/**` |

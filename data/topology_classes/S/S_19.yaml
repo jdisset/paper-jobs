@@ -1,0 +1,23 @@
+# S_19 subset (16 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_19
+  by_experiment:
+    2023-12-15_PguCsy4_PosTU_DOXEON:
+      - Csy4_ratio_10_1
+      - Csy4_ratio_1_5
+      - Pgu_ratio_10_1
+      - Pgu_ratio_1_5
+    2024-04-16_CasE_Csy4_Pgu_ratiosp:
+      - CasE_out_10_1
+      - CasE_out_1_1
+      - CasE_out_1_2
+      - CasE_out_2_1
+      - Csy4_out_10_1
+      - Csy4_out_1_1
+      - Csy4_out_1_2
+      - Csy4_out_2_1
+      - Pgu_out_10_1
+      - Pgu_out_1_1
+      - Pgu_out_1_2
+      - Pgu_out_2_1

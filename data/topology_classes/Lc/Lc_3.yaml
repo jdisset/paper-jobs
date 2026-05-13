@@ -1,0 +1,26 @@
+# Lc_3 subset (18 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_Lc_3
+  by_experiment:
+    2023-10-10_Cascades_CCv4_2:
+      - CascadeCsy4Pgu
+    2023-11-17_PguConstraints1_BP_DR:
+      - 1wPguR_CasE
+      - 1xPguR_CasE
+      - 2xPguR_CasE
+      - 3xPguR_CasE
+      - 4xPguR_CasE
+      - 5xPguR_CasE
+      - 6xPguR_CasE
+      - 8xPguR_CasE
+    2023-12-15_PguCsy4_PosTU_DOXEON:
+      - 1wPguR_Csy4
+      - 1xPguR_Csy4
+      - 2xPguR_Csy4
+      - 3xPguR_Csy4
+      - 4xPguR_Csy4
+      - 5xPguR_Csy4
+      - 6xPguR_Csy4
+      - 8xPguR_Csy4
+      - CascadePguCsy4

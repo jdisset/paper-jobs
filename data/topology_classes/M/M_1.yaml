@@ -1,0 +1,20 @@
+# topology_class_M_1 subset (14 networks).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_M_1
+  by_experiment:
+    2023-10-31_ConstraintsV2_4:
+      - 2ERN_sum_CasE_Csy4_1_1
+      - 2ERN_sum_CasE_Csy4_1_10
+      - 2ERN_sum_CasE_Csy4_1_100
+      - 2ERN_sum_CasE_Csy4_1_2
+      - 2ERN_sum_CasE_Csy4_1_5
+      - 2ERN_sum_CasE_Csy4_1_50
+      - 2ERN_sum_Csy4_CasE_1_1
+      - 2ERN_sum_Csy4_CasE_1_10
+      - 2ERN_sum_Csy4_CasE_1_100
+      - 2ERN_sum_Csy4_CasE_1_2
+      - 2ERN_sum_Csy4_CasE_1_5
+      - 2ERN_sum_Csy4_CasE_1_50
+      - DRv2_T2
+      - DRv2_T3

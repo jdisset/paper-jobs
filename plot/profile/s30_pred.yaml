@@ -1,0 +1,31 @@
+# Layer-2 profile target: 30 representative S-class networks (5 lightest +
+# 20 mid-spread + 5 heaviest, mixed 2D/3D, datapoints spanning 73k → 575k).
+#
+# This is the smallest test that reproduces the real eval's per-network
+# distribution AND exercises the n_stats_workers=2 PoolExecutor over many
+# tasks (15 batches → enough to reveal pool overhead and steady-state
+# memory growth that the 4-net or 1-net profiles can't surface).
+#
+# Expected runtime in the ~30-60 min range; if much longer, pool overhead /
+# memory pressure is real; if linear with the dim_sample (~750s ≈ 12.5min),
+# the 19h-per-job in the eval is concurrency-side (Layer-3 effects) rather
+# than per-job scaling.
+#
+# Run:
+#   ./paper-jobs/plot/profile/run.sh SMLcLblLbrN /tmp/profile_s30 s30
+#   PYINSTRUMENT=1 ./paper-jobs/plot/profile/run.sh SMLcLblLbrN /tmp/profile_s30 s30
+
+<<(<): !include file:$DIR/../dataset_prediction.yaml
+
+!set_default dataset_file: paper-jobs/data/special_sets/s_subsample_30.yaml
+
+!set_default model_cond: SMLcLblLbrN
+!set_default model_path: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models/${model_cond}.bestmodel.pickle
+!set_default model_label: ${model_cond}
+
+!set_default pred_only: true
+!set_default device: cpu
+!set_default max_evals: 500000
+!set_default n_stats_workers: 2
+
+!set_default output_dir: /tmp/profile_s30_run

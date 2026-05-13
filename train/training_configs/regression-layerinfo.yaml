@@ -1,0 +1,5 @@
+# disable sorting mse weight. 0 = full mse, 1 = full sorting
+!define start_sorting_mse_weight: 0.0 # how much of the sorting loss to use at the start of training
+!define end_sorting_mse_weight: 0.0 # how much of the sorting loss to use at the end of training
+
+<<: !include file:$DIR/base.yaml

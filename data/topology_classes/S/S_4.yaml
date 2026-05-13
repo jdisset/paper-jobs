@@ -1,0 +1,23 @@
+# S_4 subset (17 entries).
+<<(<): !include file:$DIR/../_subset.yaml
+<<: !TopologySubset
+  name: topology_class_S_4
+  by_experiment:
+    2023-02-16_Matrix:
+      - "(R+CasE4x)+(L2CasER6x_Y+B)"
+      - "(R+CasE4x)+(L2CasER8x_Y+B)"
+      - "(R+CasE4x)+(L2CasER_Y+B)"
+      - "(R+CasE5x)+(L2CasER1w_Y+B)"
+      - "(R+CasE5x)+(L2CasER1x_Y+B)"
+      - "(R+CasE5x)+(L2CasER2x_Y+B)"
+      - "(R+CasE5x)+(L2CasER3x_Y+B)"
+      - "(R+CasE5x)+(L2CasER4x_Y+B)"
+      - "(R+CasE5x)+(L2CasER5x_Y+B)"
+      - "(R+CasE5x)+(L2CasER6x_Y+B)"
+      - "(R+CasE5x)+(L2CasER8x_Y+B)"
+      - "(R+CasE5x)+(L2CasER_Y+B)"
+      - "(R+CasE6x)+(L2CasER1w_Y+B)"
+      - "(R+CasE6x)+(L2CasER1x_Y+B)"
+      - "(R+CasE6x)+(L2CasER2x_Y+B)"
+      - "(R+CasE6x)+(L2CasER3x_Y+B)"
+      - "(R+CasE6x)+(L2CasER4x_Y+B)"
