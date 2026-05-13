@@ -225,7 +225,6 @@ plot_tasks:
               rescaler: ${panel['mvp_data'].rescaler}
               title: ${panel.get('title', None)}
               extra_metrics: ${panel.get('extra_metrics', None)}
-              noise_nrmse: ${panel.get('noise_nrmse', None)}
               noise_floor: ${panel.get('noise_floor', None)}
               grid_measured: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', True) else None}
               grid_predicted: ${panel['mvp_data'].grid_predicted if panel.get('show_grid_overlay', True) else None}

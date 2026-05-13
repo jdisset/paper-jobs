@@ -1,0 +1,20 @@
+!set_default dataweight_2_TU_addition: 1.0
+# Two transcription units producing the SAME fluorophore (mNeonGreen),
+# carried on two distinct co-transfections. The mNeonGreen output is the
+# linear sum of the two TU contributions, weighted by per-cotx amounts.
+# Restricted to the no-uORF flavor `2uORFsum` (sibling recipes
+# `2uORFsum1x` / `2uORFsum8x` add a uORF on one of the two TUs and are
+# excluded so the addition is unweighted on either input).
+!if ${dataweight_2_TU_addition > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 2_TU_addition
+      weight: ${dataweight_2_TU_addition}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2024-12-01_2uORFsum
+            recipe_name: !iRegex .*_2uORFsum$
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+  else:
+    <<: !NetworkSet
+      content: []

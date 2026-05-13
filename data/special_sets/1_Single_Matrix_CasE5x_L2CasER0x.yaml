@@ -1,0 +1,14 @@
+!set_default dataweight_1_Single_Matrix_CasE5x_L2CasER0x: 1.0
+!if ${dataweight_1_Single_Matrix_CasE5x_L2CasER0x > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix_CasE5x_L2CasER0x
+      weight: ${dataweight_1_Single_Matrix_CasE5x_L2CasER0x}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-02-16_Matrix
+            recipe_name: !iRegex .*\(R\+CasE5x\)\+\(L2CasER_Y\+B\).*
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+  else:
+    <<: !NetworkSet
+      content: []
