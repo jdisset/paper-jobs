@@ -80,12 +80,12 @@
 
 # PaperModel — resolve a paper model pickle path by slug.
 #   slug="designer"   -> <paper-jobs>/models/designer.pickle
-#   slug="<COND>"     -> $BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle
+#   slug="<COND>"     -> <paper-jobs>/models/generalization/<COND>.bestmodel.pickle
 # where <COND> is a v3b_classweight condition code (e.g. SN, SMN, SMLcLblLbrN,
 # SMLcLblN, SMLcLbrN — see paper-jobs/train/generalization/README.md).
 !define PaperModel: !fn
   !require slug: "model slug — 'designer' or a v3b_classweight condition code"
-  !fn : ${_vocab_dir + '/../models/designer.pickle' if slug == 'designer' else getenv('BIOCOMP_ROOT') + '/Models/generalization_models/' + slug + '.bestmodel.pickle'}
+  !fn : ${_vocab_dir + '/../models/designer.pickle' if slug == 'designer' else _vocab_dir + '/../models/generalization/' + slug + '.bestmodel.pickle'}
 
 # per_network_mvp — list[MeasuredVsPredictedData], one per network in D, all
 # sharing the same parent `pred` so its internal predict cache is populated

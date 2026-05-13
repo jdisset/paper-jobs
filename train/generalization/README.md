@@ -7,7 +7,8 @@ resulting cross-product evaluation is a clean measure of generalization
 across topology families.
 
 This is the canonical training sweep that produces the model set under
-`$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle`.
+`paper-jobs/models/generalization/<COND>.bestmodel.pickle` (~11 MB total,
+shipped in-repo).
 
 ## Topology classes
 
@@ -50,7 +51,7 @@ biocomp-train +paper-jobs/train/generalization/start.yaml \
 - Per-run training artifacts → `$BIOCOMP_ROOT/Training/raw/generalization/<DATE>-<COND>-000/`
 - Chained eval against `paper-jobs/data/basic_sets/` → `<output_root>/eval_all/`
 - Canonical released models (one per condition, copied/renamed flat) →
-  `$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle`
+  `paper-jobs/models/generalization/<COND>.bestmodel.pickle`
 
-The flat `Models/generalization_models/` layout is what
+The flat `models/generalization/` layout is what
 `paper-jobs/plot/broodmon/eval_topology_classes.yaml` reads from.

@@ -24,9 +24,9 @@
 !set_default dataset_file: paper-jobs/data/composite_sets/dim_sample_local.yaml
 
 # Pick the model by condition code (e.g. SMLcLblLbrN, SMLcLblN, SN, ...).
-# Resolves to the canonical paths Models/generalization_models/<cond>.bestmodel.pickle.
+# Resolves to paper-jobs/models/generalization/<cond>.bestmodel.pickle.
 !set_default model_cond: SMLcLblLbrN
-!set_default model_path: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models/${model_cond}.bestmodel.pickle
+!set_default model_path: $DIR/../../models/generalization/${model_cond}.bestmodel.pickle
 !set_default model_label: ${model_cond}
 
 # Same evaluation flags as the eval grid uses, so timings are comparable.

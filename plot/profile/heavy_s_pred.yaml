@@ -14,7 +14,7 @@
 !set_default dataset_file: paper-jobs/data/special_sets/heavy_s_single.yaml
 
 !set_default model_cond: SMLcLblLbrN
-!set_default model_path: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models/${model_cond}.bestmodel.pickle
+!set_default model_path: $DIR/../../models/generalization/${model_cond}.bestmodel.pickle
 !set_default model_label: ${model_cond}
 
 !set_default pred_only: true

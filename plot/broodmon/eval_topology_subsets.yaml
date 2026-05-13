@@ -44,6 +44,6 @@
   - { name: N_3, dataset_file: "${datasets_root}/N/N_3.yaml" }
 
 !define models: !include file:$DIR/topology_models.yaml
-!set_default models_root: ${getenv('BIOCOMP_ROOT')}/Models/generalization_models
+!set_default models_root: $DIR/../../models/generalization
 
 <<(<): !include file:$DIR/eval_subgroup_grid.yaml

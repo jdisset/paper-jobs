@@ -45,10 +45,10 @@ paper-jobs/
 
 The paper's prediction models are the 63 outputs of the generalization
 training sweep (`train/generalization/`), one per non-empty subset of
-`{S, M, Lc, Lbl, Lbr, N}`. They live at:
+`{S, M, Lc, Lbl, Lbr, N}`. They ship with the repo at:
 
 ```
-$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle
+paper-jobs/models/generalization/<COND>.bestmodel.pickle
 ```
 
 Letter codes:
@@ -216,7 +216,7 @@ figure templates + the 3D row knobs (`slice_grid`, `slice_zrange`,
 
 | Source | paper-jobs destination |
 |--------|------------------------|
-| `$BIOCOMP_ROOT/Training/raw/generalization_v3b_classweight/.../<DATE>-<COND>-000/training/*.bestmodel.pickle` | `$BIOCOMP_ROOT/Models/generalization_models/<COND>.bestmodel.pickle` (63 files, copied flat) |
+| `$BIOCOMP_ROOT/Training/raw/generalization_v3b_classweight/.../<DATE>-<COND>-000/training/*.bestmodel.pickle` | `models/generalization/<COND>.bestmodel.pickle` (63 files, ~11 MB total, in-repo) |
 | `$BIOCOMP_ROOT/Models/designers/tubatre-duodendrill-towellect/tubatre-duodendrill-towellect.pickle` | `models/designer.pickle` |
 | `biocomp-jobs/design/{tbase,start,mit_{i,t,m}_manual}.yaml` | `design/{tbase,start,mit_{i,t,m}}.yaml` (rewired: relative paths, scaffold includes pointed directly at chosen architectures, model default → `models/designer.pickle`) |
 | `biocomp-jobs/design/architectures/{common,I_allern,T_2_fully_unlocked,two_and_one_skip}.yaml` | `design/architectures/` (T_2_fully_unlocked rewrapped as `recipes:` list) |
