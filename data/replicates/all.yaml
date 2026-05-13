@@ -1,0 +1,27 @@
+# All replicate groups (22 total)
+# Auto-generated from biocomp-devbook/claude/tmp/replicate_runs.csv.
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/selectors/001_single_case_21dd83bc.yaml
+    - !include file:$DIR/selectors/002_single_pgu_d1421198.yaml
+    - !include file:$DIR/selectors/003_single_csy4_7c161abe.yaml
+    - !include file:$DIR/selectors/004_highpass_case_fbd0157c.yaml
+    - !include file:$DIR/selectors/005_highpass_csy4_f20001d0.yaml
+    - !include file:$DIR/selectors/006_highpass_pgu_f46efa34.yaml
+    - !include file:$DIR/selectors/007_lowpass_case_dd82c002.yaml
+    - !include file:$DIR/selectors/008_lowpass_csy4_38e092bc.yaml
+    - !include file:$DIR/selectors/009_lowpass_pgu_b7fb7d5a.yaml
+    - !include file:$DIR/selectors/010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de.yaml
+    - !include file:$DIR/selectors/011_dual_region_case_pgu_e8338041.yaml
+    - !include file:$DIR/selectors/012_triple_region_csy4_case_pgu_d63663f0.yaml
+    - !include file:$DIR/selectors/013_triple_region_csy4_case_pgu_fa3116b3.yaml
+    - !include file:$DIR/selectors/014_bandpass_right_case_pgu_csy4_dcd24ce4.yaml
+    - !include file:$DIR/selectors/015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919.yaml
+    - !include file:$DIR/selectors/016_bandpass_right_case_pgu_csy4_csy4_8x_ern_case_2x_ern_pgu_8x__b619fd3a.yaml
+    - !include file:$DIR/selectors/017_dual_region_case_pgu_e340d60d.yaml
+    - !include file:$DIR/selectors/018_dual_region_case_pgu_020620aa.yaml
+    - !include file:$DIR/selectors/019_triple_region_csy4_case_pgu_csy4_4x_rec_case_3x_rec_pgu_1x_e_082d6304.yaml
+    - !include file:$DIR/selectors/020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d.yaml
+    - !include file:$DIR/selectors/021_constitutive_1_input_a29ea7e4.yaml
+    - !include file:$DIR/selectors/022_dual_region_case_pgu_3c0406ad.yaml

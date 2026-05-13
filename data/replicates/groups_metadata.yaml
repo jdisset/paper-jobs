@@ -1,0 +1,616 @@
+# Per-group replicate metadata (one entry per replicate group).
+# Auto-generated. Drives paper-jobs/special_study/replicate_metrics.yaml.
+
+groups:
+  001_single_case_21dd83bc:
+    short_name: 'single CasE'
+    fingerprint: 21dd83bc34403136ce3e
+    has_bio: True
+    has_tech: True
+    n_xps: 5
+    n_total_runs: 9
+    n_bio_pairs: 10
+    n_tech_within_pairs: 6
+    representative_recipe: 2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_1_1
+    runs:
+      - xp: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        raw_basename: 'CasE_out_1_1'
+        recipe_name: '2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_1_1'
+        calibration: '2024-04-16_CasE_Csy4_Pgu_ratiosp_FINAL-KFJBBIXDFLZVI'
+        tech_idx_in_xp: 0
+      - xp: 2024-05-23_timelapseV1_72h
+        raw_basename: 'CasE_1_1_tl72'
+        recipe_name: '2024-05-23_timelapseV1_72h_CasE_1_1_tl72'
+        calibration: '2024-05-23_timelapseV1_72h_FINAL-VK63M7BDEUZQE'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'CasE_1_1_c1_m1_1'
+        recipe_name: '2024-07-04_SN_VariationsM1_CasE_1_1_c1_m1_1'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'CasE_1_1_c1_m1_2'
+        recipe_name: '2024-07-04_SN_VariationsM1_CasE_1_1_c1_m1_2'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'CasE_1_1_c1_m1_3'
+        recipe_name: '2024-07-04_SN_VariationsM1_CasE_1_1_c1_m1_3'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 2
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'CasE_1_1_c1_m2_1'
+        recipe_name: '2024-07-04_SN_VariationsM2_CasE_1_1_c1_m2_1'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'CasE_1_1_c1_m2_2'
+        recipe_name: '2024-07-04_SN_VariationsM2_CasE_1_1_c1_m2_2'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'CasE_1_1_c1_m2_3'
+        recipe_name: '2024-07-04_SN_VariationsM2_CasE_1_1_c1_m2_3'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 2
+      - xp: 2024-12-23_REPEATSv1-r_BGM
+        raw_basename: 'CasE_out_1_1-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGM_CasE_out_1_1-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGM_final-4JMBE5HIBDMSO'
+        tech_idx_in_xp: 0
+  002_single_pgu_d1421198:
+    short_name: 'single PgU'
+    fingerprint: d1421198c158a2741204
+    has_bio: True
+    has_tech: True
+    n_xps: 5
+    n_total_runs: 9
+    n_bio_pairs: 10
+    n_tech_within_pairs: 6
+    representative_recipe: 2023-10-29_ConstraintsV2_3_Pgu
+    runs:
+      - xp: 2023-10-29_ConstraintsV2_3
+        raw_basename: 'Pgu'
+        recipe_name: '2023-10-29_ConstraintsV2_3_Pgu'
+        calibration: '2023-10-29_ConstraintsV2_3_FINAL-KMWMCVHKCXNLQ'
+        tech_idx_in_xp: 0
+      - xp: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        raw_basename: 'Pgu_out_1_1'
+        recipe_name: '2024-04-16_CasE_Csy4_Pgu_ratiosp_Pgu_out_1_1'
+        calibration: '2024-04-16_CasE_Csy4_Pgu_ratiosp_FINAL-KFJBBIXDFLZVI'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Pgu_1_1_c1_m1_1'
+        recipe_name: '2024-07-04_SN_VariationsM1_Pgu_1_1_c1_m1_1'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Pgu_1_1_c1_m1_2'
+        recipe_name: '2024-07-04_SN_VariationsM1_Pgu_1_1_c1_m1_2'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Pgu_1_1_c1_m1_3'
+        recipe_name: '2024-07-04_SN_VariationsM1_Pgu_1_1_c1_m1_3'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 2
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Pgu_1_1_c1_m2_1'
+        recipe_name: '2024-07-04_SN_VariationsM2_Pgu_1_1_c1_m2_1'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Pgu_1_1_c1_m2_2'
+        recipe_name: '2024-07-04_SN_VariationsM2_Pgu_1_1_c1_m2_2'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Pgu_1_1_c1_m2_3'
+        recipe_name: '2024-07-04_SN_VariationsM2_Pgu_1_1_c1_m2_3'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 2
+      - xp: 2024-12-23_REPEATSv1-r_BGM
+        raw_basename: 'Pgu_out_1_1-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGM_Pgu_out_1_1-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGM_final-4JMBE5HIBDMSO'
+        tech_idx_in_xp: 0
+  003_single_csy4_7c161abe:
+    short_name: 'single Csy4'
+    fingerprint: 7c161abeccce2d5604b8
+    has_bio: True
+    has_tech: True
+    n_xps: 4
+    n_total_runs: 8
+    n_bio_pairs: 6
+    n_tech_within_pairs: 6
+    representative_recipe: 2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_1_1
+    runs:
+      - xp: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+        raw_basename: 'Csy4_out_1_1'
+        recipe_name: '2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_1_1'
+        calibration: '2024-04-16_CasE_Csy4_Pgu_ratiosp_FINAL-KFJBBIXDFLZVI'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Csy4_1_1_c1_m1_1'
+        recipe_name: '2024-07-04_SN_VariationsM1_Csy4_1_1_c1_m1_1'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Csy4_1_1_c1_m1_2'
+        recipe_name: '2024-07-04_SN_VariationsM1_Csy4_1_1_c1_m1_2'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM1
+        raw_basename: 'Csy4_1_1_c1_m1_3'
+        recipe_name: '2024-07-04_SN_VariationsM1_Csy4_1_1_c1_m1_3'
+        calibration: '2024-07-04_SN_VariationsM1_FINALv2-HHWHZYBBKPKQA'
+        tech_idx_in_xp: 2
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Csy4_1_1_c1_m2_1'
+        recipe_name: '2024-07-04_SN_VariationsM2_Csy4_1_1_c1_m2_1'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 0
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Csy4_1_1_c1_m2_2'
+        recipe_name: '2024-07-04_SN_VariationsM2_Csy4_1_1_c1_m2_2'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 1
+      - xp: 2024-07-04_SN_VariationsM2
+        raw_basename: 'Csy4_1_1_c1_m2_3'
+        recipe_name: '2024-07-04_SN_VariationsM2_Csy4_1_1_c1_m2_3'
+        calibration: '2024-07-04_SN_VariationsM2_FINALv2-DNTP7VJIYW4QS'
+        tech_idx_in_xp: 2
+      - xp: 2024-12-23_REPEATSv1-r_BGM
+        raw_basename: 'Csy4_out_1_1-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGM_Csy4_out_1_1-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGM_final-4JMBE5HIBDMSO'
+        tech_idx_in_xp: 0
+  004_highpass_case_fbd0157c:
+    short_name: 'Highpass CasE'
+    fingerprint: fbd0157cb93aaa91632d
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCasE
+    runs:
+      - xp: 2023-10-29_ConstraintsV2_3
+        raw_basename: 'ERN_ERNuORFsum_0xCasE'
+        recipe_name: '2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCasE'
+        calibration: '2023-10-29_ConstraintsV2_3_FINAL-KMWMCVHKCXNLQ'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'ERN_ERNuORFsum_0xCasE-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_ERN_ERNuORFsum_0xCasE-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'ERN_ERNuORFsum_0xCasE-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_ERN_ERNuORFsum_0xCasE-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  005_highpass_csy4_f20001d0:
+    short_name: 'Highpass Csy4'
+    fingerprint: f20001d089445a0c6a30
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCsy4
+    runs:
+      - xp: 2023-10-29_ConstraintsV2_3
+        raw_basename: 'ERN_ERNuORFsum_0xCsy4'
+        recipe_name: '2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCsy4'
+        calibration: '2023-10-29_ConstraintsV2_3_FINAL-KMWMCVHKCXNLQ'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'ERN_ERNuORFsum_0xCsy4-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_ERN_ERNuORFsum_0xCsy4-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'ERN_ERNuORFsum_0xCsy4-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_ERN_ERNuORFsum_0xCsy4-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  006_highpass_pgu_f46efa34:
+    short_name: 'Highpass PgU'
+    fingerprint: f46efa3447aa1ced74cb
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xPgu
+    runs:
+      - xp: 2023-10-29_ConstraintsV2_3
+        raw_basename: 'ERN_ERNuORFsum_0xPgu'
+        recipe_name: '2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xPgu'
+        calibration: '2023-10-29_ConstraintsV2_3_FINAL-KMWMCVHKCXNLQ'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'ERN_ERNuORFsum_0xPgu-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_ERN_ERNuORFsum_0xPgu-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'ERN_ERNuORFsum_0xPgu-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_ERN_ERNuORFsum_0xPgu-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  007_lowpass_case_dd82c002:
+    short_name: 'Lowpass CasE'
+    fingerprint: dd82c002b256fd39283c
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-22_ConstraintsV2_2_5p_sum_CasE
+    runs:
+      - xp: 2023-10-22_ConstraintsV2_2
+        raw_basename: '5p_sum_CasE'
+        recipe_name: '2023-10-22_ConstraintsV2_2_5p_sum_CasE'
+        calibration: '2023-10-22_ConstraintsV2_2_FINAL-UGYMFQS27CXCS'
+        tech_idx_in_xp: 0
+      - xp: 2023-10-31_ConstraintsV2_4
+        raw_basename: 'rec_0xrec_CasE'
+        recipe_name: '2023-10-31_ConstraintsV2_4_rec_0xrec_CasE'
+        calibration: '2023-10-31_ConstraintsV2_4_FINAL-JPX3WCLR4TQIE'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: '5p_sum_CasE-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_5p_sum_CasE-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+  008_lowpass_csy4_38e092bc:
+    short_name: 'Lowpass Csy4'
+    fingerprint: 38e092bca3f42829d5c7
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-22_ConstraintsV2_2_5p_sum_Csy4
+    runs:
+      - xp: 2023-10-22_ConstraintsV2_2
+        raw_basename: '5p_sum_Csy4'
+        recipe_name: '2023-10-22_ConstraintsV2_2_5p_sum_Csy4'
+        calibration: '2023-10-22_ConstraintsV2_2_FINAL-UGYMFQS27CXCS'
+        tech_idx_in_xp: 0
+      - xp: 2023-10-31_ConstraintsV2_4
+        raw_basename: 'rec_0xrec_Csy4'
+        recipe_name: '2023-10-31_ConstraintsV2_4_rec_0xrec_Csy4'
+        calibration: '2023-10-31_ConstraintsV2_4_FINAL-JPX3WCLR4TQIE'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: '5p_sum_Csy4-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_5p_sum_Csy4-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+  009_lowpass_pgu_b7fb7d5a:
+    short_name: 'Lowpass PgU'
+    fingerprint: b7fb7d5aaa87ac519abd
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-22_ConstraintsV2_2_5p_sum_Pgu
+    runs:
+      - xp: 2023-10-22_ConstraintsV2_2
+        raw_basename: '5p_sum_Pgu'
+        recipe_name: '2023-10-22_ConstraintsV2_2_5p_sum_Pgu'
+        calibration: '2023-10-22_ConstraintsV2_2_FINAL-UGYMFQS27CXCS'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: '5p_sum_Pgu-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_5p_sum_Pgu-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: '5p_sum_Pgu-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_5p_sum_Pgu-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de:
+    short_name: 'bandpass right CasE+PgU→Csy4 (Csy4: 5x ERN; CasE: 5x REC; PgU: 5x REC)'
+    fingerprint: 195793de00d6ac5fec4e
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2024-02-18_BPv4_BPv5_BPv5_4
+    runs:
+      - xp: 2024-02-18_BPv4_BPv5
+        raw_basename: 'BPv5_4'
+        recipe_name: '2024-02-18_BPv4_BPv5_BPv5_4'
+        calibration: '2024-02-18_BPv4_BPv5_FINAL-LZIYTIIPSVRJO'
+        tech_idx_in_xp: 0
+      - xp: 2024-05-23_timelapseV1_72h
+        raw_basename: 'BPv5_4_tl72'
+        recipe_name: '2024-05-23_timelapseV1_72h_BPv5_4_tl72'
+        calibration: '2024-05-23_timelapseV1_72h_FINAL-VK63M7BDEUZQE'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'BPv5_4-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_BPv5_4-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  011_dual_region_case_pgu_e8338041:
+    short_name: 'dual region CasE+PgU'
+    fingerprint: e833804183ed48b3c3e1
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2024-04-09_BPv7_recombCIR_DRBLTRv1_3
+    runs:
+      - xp: 2024-04-09_BPv7_recombCIR
+        raw_basename: 'DRBLTRv1_3'
+        recipe_name: '2024-04-09_BPv7_recombCIR_DRBLTRv1_3'
+        calibration: '2024-04-09_BPv7_recombCIR_FINAL-XBB7UHWTTAEGE'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'DRBLTRv1_3-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_DRBLTRv1_3-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'DRBLTRv1_3-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_DRBLTRv1_3-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  012_triple_region_csy4_case_pgu_d63663f0:
+    short_name: 'triple region Csy4+CasE+PgU'
+    fingerprint: d63663f08a9f8c446687
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-11-17_PguConstraints1_BP_DR_3Rv1_3
+    runs:
+      - xp: 2023-11-17_PguConstraints1_BP_DR
+        raw_basename: '3Rv1_3'
+        recipe_name: '2023-11-17_PguConstraints1_BP_DR_3Rv1_3'
+        calibration: '2023-11-17_PguConstraints1_BP_DR_FINAL-X65ONXM2UB3FW'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: '3Rv1_3-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_3Rv1_3-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: '3Rv1_3-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_3Rv1_3-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  013_triple_region_csy4_case_pgu_fa3116b3:
+    short_name: 'triple region Csy4+CasE+PgU'
+    fingerprint: fa3116b3d66610d30089
+    has_bio: True
+    has_tech: False
+    n_xps: 3
+    n_total_runs: 3
+    n_bio_pairs: 3
+    n_tech_within_pairs: 0
+    representative_recipe: 2024-04-09_BPv7_recombCIR_2I3Nv1_4
+    runs:
+      - xp: 2024-04-09_BPv7_recombCIR
+        raw_basename: '2I3Nv1_4'
+        recipe_name: '2024-04-09_BPv7_recombCIR_2I3Nv1_4'
+        calibration: '2024-04-09_BPv7_recombCIR_FINAL-XBB7UHWTTAEGE'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: '2I3Nv1_4-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_2I3Nv1_4-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: '2I3Nv1_4-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_2I3Nv1_4-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  014_bandpass_right_case_pgu_csy4_dcd24ce4:
+    short_name: 'bandpass right CasE+PgU→Csy4'
+    fingerprint: dcd24ce4a5ddd3d76343
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-11-17_PguConstraints1_BP_DR_BPv3_3
+    runs:
+      - xp: 2023-11-17_PguConstraints1_BP_DR
+        raw_basename: 'BPv3_3'
+        recipe_name: '2023-11-17_PguConstraints1_BP_DR_BPv3_3'
+        calibration: '2023-11-17_PguConstraints1_BP_DR_FINAL-X65ONXM2UB3FW'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'BPv3_3-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_BPv3_3-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+  015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919:
+    short_name: 'bandpass right CasE+PgU→Csy4 (Csy4: 2x ERN; PgU: 2x REC)'
+    fingerprint: b9d6a919fb42565d5aba
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2026-02-17_GRANT_bplow_1
+    runs:
+      - xp: 2026-02-17_GRANT
+        raw_basename: 'bplow_1'
+        recipe_name: '2026-02-17_GRANT_bplow_1'
+        calibration: '2026-02-17_GRANT_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+      - xp: 2026-03-28_grant2_m
+        raw_basename: 'bplow_1'
+        recipe_name: '2026-03-28_grant2_m_bplow_1'
+        calibration: '2026-03-28_grant2_m_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+  016_bandpass_right_case_pgu_csy4_csy4_8x_ern_case_2x_ern_pgu_8x__b619fd3a:
+    short_name: 'bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 2x ERN; PgU: 8x REC)'
+    fingerprint: b619fd3ab11d511c2fc9
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2026-02-17_GRANT_bplow_2
+    runs:
+      - xp: 2026-02-17_GRANT
+        raw_basename: 'bplow_2'
+        recipe_name: '2026-02-17_GRANT_bplow_2'
+        calibration: '2026-02-17_GRANT_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+      - xp: 2026-03-28_grant2_m
+        raw_basename: 'bplow_2'
+        recipe_name: '2026-03-28_grant2_m_bplow_2'
+        calibration: '2026-03-28_grant2_m_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+  017_dual_region_case_pgu_e340d60d:
+    short_name: 'dual region CasE+PgU'
+    fingerprint: e340d60d6e3121e09150
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-31_ConstraintsV2_4_DRv2_T2
+    runs:
+      - xp: 2023-10-31_ConstraintsV2_4
+        raw_basename: 'DRv2_T2'
+        recipe_name: '2023-10-31_ConstraintsV2_4_DRv2_T2'
+        calibration: '2023-10-31_ConstraintsV2_4_FINAL-JPX3WCLR4TQIE'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'DRv2_T2-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_DRv2_T2-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  018_dual_region_case_pgu_020620aa:
+    short_name: 'dual region CasE+PgU'
+    fingerprint: 020620aa4f253ec7d99f
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-31_ConstraintsV2_4_DRv2_T4
+    runs:
+      - xp: 2023-10-31_ConstraintsV2_4
+        raw_basename: 'DRv2_T4'
+        recipe_name: '2023-10-31_ConstraintsV2_4_DRv2_T4'
+        calibration: '2023-10-31_ConstraintsV2_4_FINAL-JPX3WCLR4TQIE'
+        tech_idx_in_xp: 0
+      - xp: 2024-05-23_timelapseV1_72h
+        raw_basename: 'DRv2_T4_tl72'
+        recipe_name: '2024-05-23_timelapseV1_72h_DRv2_T4_tl72'
+        calibration: '2024-05-23_timelapseV1_72h_FINAL-VK63M7BDEUZQE'
+        tech_idx_in_xp: 0
+  019_triple_region_csy4_case_pgu_csy4_4x_rec_case_3x_rec_pgu_1x_e_082d6304:
+    short_name: 'triple region Csy4+CasE+PgU (Csy4: 4x REC; CasE: 3x REC; PgU: 1x ERN)'
+    fingerprint: 082d6304cbdcad19268d
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2026-02-17_GRANT_lower_right_1
+    runs:
+      - xp: 2026-02-17_GRANT
+        raw_basename: 'lower_right_1'
+        recipe_name: '2026-02-17_GRANT_lower_right_1'
+        calibration: '2026-02-17_GRANT_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+      - xp: 2026-03-28_grant2_m
+        raw_basename: 'lower_right_1'
+        recipe_name: '2026-03-28_grant2_m_lower_right_1'
+        calibration: '2026-03-28_grant2_m_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+  020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d:
+    short_name: 'triple region Csy4+CasE+PgU (Csy4: 6x REC; PgU: weak ERN)'
+    fingerprint: ad96209d1b595d2cba39
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2026-02-17_GRANT_lower_right_2
+    runs:
+      - xp: 2026-02-17_GRANT
+        raw_basename: 'lower_right_2'
+        recipe_name: '2026-02-17_GRANT_lower_right_2'
+        calibration: '2026-02-17_GRANT_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+      - xp: 2026-03-28_grant2_m
+        raw_basename: 'lower_right_2'
+        recipe_name: '2026-03-28_grant2_m_lower_right_2'
+        calibration: '2026-03-28_grant2_m_final-YF5EKX7OBZ47Q'
+        tech_idx_in_xp: 0
+  021_constitutive_1_input_a29ea7e4:
+    short_name: 'constitutive 1-input'
+    fingerprint: a29ea7e45e7dde1bc99b
+    has_bio: False
+    has_tech: True
+    n_xps: 1
+    n_total_runs: 2
+    n_bio_pairs: 0
+    n_tech_within_pairs: 1
+    representative_recipe: 2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2
+    runs:
+      - xp: 2023-12-15_PguCsy4_PosTU_DOXEON
+        raw_basename: 'L2_EBFP2_mKO2'
+        recipe_name: '2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2'
+        calibration: '2023-12-15_PguCsy4_PosTU_DOXEON_FINAL-CYHNYHGVH6NRQ'
+        tech_idx_in_xp: 0
+      - xp: 2023-12-15_PguCsy4_PosTU_DOXEON
+        raw_basename: 'L2_mKO2_EBFP2'
+        recipe_name: '2023-12-15_PguCsy4_PosTU_DOXEON_L2_mKO2_EBFP2'
+        calibration: '2023-12-15_PguCsy4_PosTU_DOXEON_FINAL-CYHNYHGVH6NRQ'
+        tech_idx_in_xp: 1
+  022_dual_region_case_pgu_3c0406ad:
+    short_name: 'dual region CasE+PgU'
+    fingerprint: 3c0406ad4c5c4a06df0f
+    has_bio: False
+    has_tech: True
+    n_xps: 1
+    n_total_runs: 2
+    n_bio_pairs: 0
+    n_tech_within_pairs: 1
+    representative_recipe: 2024-12-23_REPEATSv1-r_BGRM_DRBLTRv1_m
+    runs:
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'DRBLTRv1_m'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_DRBLTRv1_m'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 0
+      - xp: 2024-12-23_REPEATSv1-r_BGRM
+        raw_basename: 'DRBLTRv1_m-r'
+        recipe_name: '2024-12-23_REPEATSv1-r_BGRM_DRBLTRv1_m-r'
+        calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
+        tech_idx_in_xp: 1

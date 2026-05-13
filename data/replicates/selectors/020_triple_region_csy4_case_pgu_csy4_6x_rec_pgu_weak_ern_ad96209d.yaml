@@ -1,0 +1,21 @@
+# Replicate group: triple region Csy4+CasE+PgU (Csy4: 6x REC; PgU: weak ERN)
+# group_id: 020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d
+# n_runs=2  n_xps=2
+
+!set_default dataweight_020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d: 1.0
+!if ${dataweight_020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d
+      weight: ${dataweight_020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2026-02-17_GRANT
+            recipe_name: !iRegex ^2026\-02\-17_GRANT_lower_right_2$
+            calibration_name: !iRegex ^2026\-02\-17_GRANT_final\-YF5EKX7OBZ47Q$
+          - experiment_name: 2026-03-28_grant2_m
+            recipe_name: !iRegex ^2026\-03\-28_grant2_m_lower_right_2$
+            calibration_name: !iRegex ^2026\-03\-28_grant2_m_final\-YF5EKX7OBZ47Q$
+  else:
+    <<: !NetworkSet
+      content: []

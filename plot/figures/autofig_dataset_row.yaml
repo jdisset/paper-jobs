@@ -187,4 +187,69 @@ plot_tasks:
         !define atomic: ${_atomic}
         !define panel: ${_atomic['panel']}
         !define axnum: ${_atomic['axnum']}
+        # WORKAROUND: inline plot_method dispatch for *_panel kinds.
+        # The interpolated `<<: !include "file:.../tasks/${...}"` form
+        # silently drops the include's content when task_file is a bare
+        # name (no slash). Data atomics use `data/atomic_*` (slash), so
+        # they pass through the dynamic include path unaffected. Bug
+        # filed: dracon include returns empty mapping for bare-name
+        # paths inside !each + !deferred + interpolated `<<: !include`.
+        !if ${_atomic['task_file'] == 'diagram_panel'}:
+          plot_method:
+            func: biocomptools.toollib.figuremakers.networkdiagram.render_diagram_to_ax
+            kwargs:
+              ax: ${FIG.flat_ax[axnum]}
+              network: ${panel.get('network', network)}
+              title: ${panel.get('title', '')}
+              canvas_xlim: ${panel.get('canvas_xlim', diagram_canvas['xlim'])}
+              canvas_ylim: ${panel.get('canvas_ylim', diagram_canvas['ylim'])}
+              aspect: ${panel.get('aspect', diagram_aspect)}
+        !if ${_atomic['task_file'] == 'circuit_panel'}:
+          plot_method:
+            func: biocomptools.toollib.figuremakers.geneticcircuit.render_circuit_to_ax
+            kwargs:
+              ax: ${FIG.flat_ax[axnum]}
+              network: ${panel.get('network', network)}
+              title: ${panel.get('title', '')}
+              canvas_xlim: ${panel.get('canvas_xlim', circuit_canvas['xlim'])}
+              canvas_ylim: ${panel.get('canvas_ylim', circuit_canvas['ylim'])}
+              aspect: ${panel.get('aspect', circuit_aspect)}
+        !if ${_atomic['task_file'] == 'mvp_panel'}:
+          plot_method:
+            func: biocomp.plotting.plotting_mvp.measured_vs_predicted
+            kwargs:
+              ax: ${FIG.flat_ax[axnum]}
+              measured: ${panel['mvp_data'].measured}
+              predicted: ${panel['mvp_data'].predicted}
+              kernel_predicted: null
+              rescaler: ${panel['mvp_data'].rescaler}
+              title: ${panel.get('title', None)}
+              extra_metrics: ${panel.get('extra_metrics', None)}
+              noise_nrmse: ${panel.get('noise_nrmse', None)}
+              noise_floor: ${panel.get('noise_floor', None)}
+              grid_measured: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', True) else None}
+              grid_predicted: ${panel['mvp_data'].grid_predicted if panel.get('show_grid_overlay', True) else None}
+              grid_weights: ${panel['mvp_data'].grid_weights if panel.get('show_grid_overlay', True) else None}
+        !if ${_atomic['task_file'] == 'mvp_floor_panel'}:
+          plot_method:
+            func: biocomp.plotting.plotting_mvp.noise_floor_panel
+            kwargs:
+              ax: ${FIG.flat_ax[axnum]}
+              measured: ${panel['mvp_data'].noise_floor_measured}
+              predicted: ${panel['mvp_data'].noise_floor_predicted}
+              rescaler: ${panel['mvp_data'].rescaler}
+              title: ${panel.get('title', 'Noise floor')}
+              extra_metrics: ${panel.get('extra_metrics', None)}
+              grid_measured: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', False) else None}
+              grid_predicted: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', False) else None}
+              grid_weights: ${panel['mvp_data'].grid_weights if panel.get('show_grid_overlay', False) else None}
+        !if ${_atomic['task_file'] == 'blurb_panel'}:
+          plot_method:
+            func: biocomptools.toollib.figuremakers.blurbpanel.render_blurb_to_ax
+            kwargs:
+              ax: ${FIG.flat_ax[axnum]}
+              text: ${panel.get('text', '')}
+              title: ${panel.get('title', None)}
+              fontsize: ${panel.get('fontsize', 9)}
+              title_kwargs: ${panel.get('title_kwargs', None)}
         <<: !include "file:$DIR/tasks/${_atomic['task_file']}"

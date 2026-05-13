@@ -1,0 +1,24 @@
+# Replicate group: Highpass Csy4
+# group_id: 005_highpass_csy4_f20001d0
+# n_runs=3  n_xps=3
+
+!set_default dataweight_005_highpass_csy4_f20001d0: 1.0
+!if ${dataweight_005_highpass_csy4_f20001d0 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 005_highpass_csy4_f20001d0
+      weight: ${dataweight_005_highpass_csy4_f20001d0}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex ^2023\-10\-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCsy4$
+            calibration_name: !iRegex ^2023\-10\-29_ConstraintsV2_3_FINAL\-KMWMCVHKCXNLQ$
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+            recipe_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_ERN_ERNuORFsum_0xCsy4\-r$
+            calibration_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_v1\-6UIEMQG2HY3ZW$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_ERN_ERNuORFsum_0xCsy4\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

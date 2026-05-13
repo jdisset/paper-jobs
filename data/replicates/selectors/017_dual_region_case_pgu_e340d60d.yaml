@@ -1,0 +1,21 @@
+# Replicate group: dual region CasE+PgU
+# group_id: 017_dual_region_case_pgu_e340d60d
+# n_runs=2  n_xps=2
+
+!set_default dataweight_017_dual_region_case_pgu_e340d60d: 1.0
+!if ${dataweight_017_dual_region_case_pgu_e340d60d > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 017_dual_region_case_pgu_e340d60d
+      weight: ${dataweight_017_dual_region_case_pgu_e340d60d}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-31_ConstraintsV2_4
+            recipe_name: !iRegex ^2023\-10\-31_ConstraintsV2_4_DRv2_T2$
+            calibration_name: !iRegex ^2023\-10\-31_ConstraintsV2_4_FINAL\-JPX3WCLR4TQIE$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_DRv2_T2\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

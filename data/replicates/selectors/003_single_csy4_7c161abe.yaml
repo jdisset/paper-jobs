@@ -1,0 +1,39 @@
+# Replicate group: single Csy4
+# group_id: 003_single_csy4_7c161abe
+# n_runs=8  n_xps=4
+
+!set_default dataweight_003_single_csy4_7c161abe: 1.0
+!if ${dataweight_003_single_csy4_7c161abe > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 003_single_csy4_7c161abe
+      weight: ${dataweight_003_single_csy4_7c161abe}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+            recipe_name: !iRegex ^2024\-04\-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_1_1$
+            calibration_name: !iRegex ^2024\-04\-16_CasE_Csy4_Pgu_ratiosp_FINAL\-KFJBBIXDFLZVI$
+          - experiment_name: 2024-07-04_SN_VariationsM1
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM1_Csy4_1_1_c1_m1_1$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM1_FINALv2\-HHWHZYBBKPKQA$
+          - experiment_name: 2024-07-04_SN_VariationsM1
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM1_Csy4_1_1_c1_m1_2$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM1_FINALv2\-HHWHZYBBKPKQA$
+          - experiment_name: 2024-07-04_SN_VariationsM1
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM1_Csy4_1_1_c1_m1_3$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM1_FINALv2\-HHWHZYBBKPKQA$
+          - experiment_name: 2024-07-04_SN_VariationsM2
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM2_Csy4_1_1_c1_m2_1$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM2_FINALv2\-DNTP7VJIYW4QS$
+          - experiment_name: 2024-07-04_SN_VariationsM2
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM2_Csy4_1_1_c1_m2_2$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM2_FINALv2\-DNTP7VJIYW4QS$
+          - experiment_name: 2024-07-04_SN_VariationsM2
+            recipe_name: !iRegex ^2024\-07\-04_SN_VariationsM2_Csy4_1_1_c1_m2_3$
+            calibration_name: !iRegex ^2024\-07\-04_SN_VariationsM2_FINALv2\-DNTP7VJIYW4QS$
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGM
+            recipe_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGM_Csy4_out_1_1\-r$
+            calibration_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGM_final\-4JMBE5HIBDMSO$
+  else:
+    <<: !NetworkSet
+      content: []

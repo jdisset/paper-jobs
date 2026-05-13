@@ -1,0 +1,24 @@
+# Replicate group: bandpass right CasE+PgU→Csy4 (Csy4: 5x ERN; CasE: 5x REC; PgU: 5x REC)
+# group_id: 010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de
+# n_runs=3  n_xps=3
+
+!set_default dataweight_010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de: 1.0
+!if ${dataweight_010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de
+      weight: ${dataweight_010_bandpass_right_case_pgu_csy4_csy4_5x_ern_case_5x_rec_pgu_5x__195793de}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2024-02-18_BPv4_BPv5
+            recipe_name: !iRegex ^2024\-02\-18_BPv4_BPv5_BPv5_4$
+            calibration_name: !iRegex ^2024\-02\-18_BPv4_BPv5_FINAL\-LZIYTIIPSVRJO$
+          - experiment_name: 2024-05-23_timelapseV1_72h
+            recipe_name: !iRegex ^2024\-05\-23_timelapseV1_72h_BPv5_4_tl72$
+            calibration_name: !iRegex ^2024\-05\-23_timelapseV1_72h_FINAL\-VK63M7BDEUZQE$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_BPv5_4\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

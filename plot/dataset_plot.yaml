@@ -50,8 +50,10 @@ figures:
             -
               - !if ${show_diagram}:
                   kind: diagram
+                  network: ${_bn}
               - !if ${show_circuit}:
                   kind: circuit
+                  network: ${_bn}
               - kind: data
                 plot_data: ${plot_data}
                 title: Data

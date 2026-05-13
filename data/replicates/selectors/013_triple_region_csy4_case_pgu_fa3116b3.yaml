@@ -1,0 +1,24 @@
+# Replicate group: triple region Csy4+CasE+PgU
+# group_id: 013_triple_region_csy4_case_pgu_fa3116b3
+# n_runs=3  n_xps=3
+
+!set_default dataweight_013_triple_region_csy4_case_pgu_fa3116b3: 1.0
+!if ${dataweight_013_triple_region_csy4_case_pgu_fa3116b3 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 013_triple_region_csy4_case_pgu_fa3116b3
+      weight: ${dataweight_013_triple_region_csy4_case_pgu_fa3116b3}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2024-04-09_BPv7_recombCIR
+            recipe_name: !iRegex ^2024\-04\-09_BPv7_recombCIR_2I3Nv1_4$
+            calibration_name: !iRegex ^2024\-04\-09_BPv7_recombCIR_FINAL\-XBB7UHWTTAEGE$
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+            recipe_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_2I3Nv1_4\-r$
+            calibration_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_v1\-6UIEMQG2HY3ZW$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_2I3Nv1_4\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

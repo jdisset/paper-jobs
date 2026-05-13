@@ -1,0 +1,21 @@
+# Replicate group: constitutive 1-input
+# group_id: 021_constitutive_1_input_a29ea7e4
+# n_runs=2  n_xps=1
+
+!set_default dataweight_021_constitutive_1_input_a29ea7e4: 1.0
+!if ${dataweight_021_constitutive_1_input_a29ea7e4 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 021_constitutive_1_input_a29ea7e4
+      weight: ${dataweight_021_constitutive_1_input_a29ea7e4}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+            recipe_name: !iRegex ^2023\-12\-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2$
+            calibration_name: !iRegex ^2023\-12\-15_PguCsy4_PosTU_DOXEON_FINAL\-CYHNYHGVH6NRQ$
+          - experiment_name: 2023-12-15_PguCsy4_PosTU_DOXEON
+            recipe_name: !iRegex ^2023\-12\-15_PguCsy4_PosTU_DOXEON_L2_mKO2_EBFP2$
+            calibration_name: !iRegex ^2023\-12\-15_PguCsy4_PosTU_DOXEON_FINAL\-CYHNYHGVH6NRQ$
+  else:
+    <<: !NetworkSet
+      content: []

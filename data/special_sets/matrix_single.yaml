@@ -1,0 +1,54 @@
+# Selects a single network from one of the matrix experiments, parameterized
+# by ERN name plus uORF counts on the positive (ERN) and negative (REC) arms.
+#
+# Matrix experiments mapped:
+#   pgu  -> 2023-11-26_MatrixPgu      recipe: (<pos>Pgu)+(PguR<neg>_Y+B)
+#   csy4 -> 2023-03-26_MatrixCsy4     recipe: (<pos>Csy4)+(Csy4R<neg>_Y+B)
+#   case -> 2023-02-16_Matrix         recipe: (R+CasE<pos>)+(L2CasER<neg>_Y+B)
+#
+# `pos`/`neg` are uORF strength tokens like "1x", "2x", "8x", "1w".
+# Empty strings -> no uORF on that arm. CasE has no empty form on the positive
+# arm in the database; "0x" is the no-uORF case there, so an empty
+# `positive_uorfs` is mapped to "0x" only for ERN=case.
+#
+# Examples:
+#   biocomp-check --dataset paper-jobs/data/special_sets/matrix_single.yaml
+#   biocomp-check --dataset paper-jobs/data/special_sets/matrix_single.yaml \
+#       ++ern=csy4 ++positive_uorfs=2x ++negative_uorfs=4x
+
+!set_default ern: pgu
+!set_default positive_uorfs: ""
+!set_default negative_uorfs: ""
+!set_default dataweight_matrix_single: 1.0
+
+!define _matrix_table:
+  pgu:
+    experiment: 2023-11-26_MatrixPgu
+    pos_arm: ${positive_uorfs}Pgu
+    neg_arm: PguR${negative_uorfs}_Y+B
+  csy4:
+    experiment: 2023-03-26_MatrixCsy4
+    pos_arm: ${positive_uorfs}Csy4
+    neg_arm: Csy4R${negative_uorfs}_Y+B
+  case:
+    experiment: 2023-02-16_Matrix
+    pos_arm: R+CasE${positive_uorfs or '0x'}
+    neg_arm: L2CasER${negative_uorfs}_Y+B
+
+!define _entry: ${_matrix_table[ern]}
+!define _recipe_name: "(${_entry['pos_arm']})+(${_entry['neg_arm']})"
+!define _name_tag: ${ern}_pos-${positive_uorfs or 'none'}_neg-${negative_uorfs or 'none'}
+
+!if ${dataweight_matrix_single > 0}:
+  then:
+    <<: !CleanupFilter
+      name: matrix_single_${_name_tag}
+      weight: ${dataweight_matrix_single}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: ${_entry['experiment']}
+            recipe_name: ${_recipe_name}
+            calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+  else:
+    <<: !NetworkSet
+      content: []

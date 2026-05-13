@@ -1,0 +1,37 @@
+# Shared !Figure fragment: 2-input latent-space density + dashed reference.
+# Outer scope must provide: projection_data, rescaler, reference_curve_fn,
+# reference_style, xlims, ylims, x_axis_symmetric, xtitle, ytitle,
+# output_dir, final_output_file, title, figure_size, histogram_res.
+!Figure
+figure_spec: !FigureSpec
+  output_dir: ${output_dir}
+  output_file: ${final_output_file}
+  title: ${title}
+  dpi: 300
+  layout: !SimpleLayout
+    rows: 1
+    cols: 1
+    axes_size: ${figure_size}
+plot_tasks:
+  - !PlotTask
+    plot_config:
+      rescaler: !biocomp.datautils.IdentityRescaler {}
+      callstack_params:
+        histogram_params:
+          xlims: ${xlims}
+          ylims: ${ylims}
+          vlims: [0, null]
+          res: ${histogram_res / max(xlims[1] - xlims[0], ylims[1] - ylims[0])}
+    plot_method:
+      func: biocomptools.toollib.figuremakers.latent_projection_density.histogram
+      kwargs:
+        plot_data: ${projection_data.plot_data}
+        ax: ${FIG.flat_ax[0]}
+        label_rescaler: ${rescaler}
+        x_axis_symmetric: ${x_axis_symmetric}
+        reference_curve_fn: ${reference_curve_fn}
+        reference_curve_kwargs: ${reference_style}
+        xlims: ${xlims}
+        ylims: ${ylims}
+        xtitle: ${xtitle}
+        ytitle: ${ytitle}

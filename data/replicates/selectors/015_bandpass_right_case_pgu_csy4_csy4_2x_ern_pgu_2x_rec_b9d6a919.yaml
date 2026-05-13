@@ -1,0 +1,21 @@
+# Replicate group: bandpass right CasE+PgU→Csy4 (Csy4: 2x ERN; PgU: 2x REC)
+# group_id: 015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919
+# n_runs=2  n_xps=2
+
+!set_default dataweight_015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919: 1.0
+!if ${dataweight_015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919
+      weight: ${dataweight_015_bandpass_right_case_pgu_csy4_csy4_2x_ern_pgu_2x_rec_b9d6a919}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2026-02-17_GRANT
+            recipe_name: !iRegex ^2026\-02\-17_GRANT_bplow_1$
+            calibration_name: !iRegex ^2026\-02\-17_GRANT_final\-YF5EKX7OBZ47Q$
+          - experiment_name: 2026-03-28_grant2_m
+            recipe_name: !iRegex ^2026\-03\-28_grant2_m_bplow_1$
+            calibration_name: !iRegex ^2026\-03\-28_grant2_m_final\-YF5EKX7OBZ47Q$
+  else:
+    <<: !NetworkSet
+      content: []

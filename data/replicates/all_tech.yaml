@@ -1,0 +1,7 @@
+# All tech-only replicate groups (2 groups)
+# Auto-generated from biocomp-devbook/claude/tmp/replicate_runs.csv.
+
+<<: !NetworkSetUnion
+  sets:
+    - !include file:$DIR/selectors/021_constitutive_1_input_a29ea7e4.yaml
+    - !include file:$DIR/selectors/022_dual_region_case_pgu_3c0406ad.yaml

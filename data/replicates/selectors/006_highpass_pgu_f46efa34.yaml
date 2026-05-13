@@ -1,0 +1,24 @@
+# Replicate group: Highpass PgU
+# group_id: 006_highpass_pgu_f46efa34
+# n_runs=3  n_xps=3
+
+!set_default dataweight_006_highpass_pgu_f46efa34: 1.0
+!if ${dataweight_006_highpass_pgu_f46efa34 > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 006_highpass_pgu_f46efa34
+      weight: ${dataweight_006_highpass_pgu_f46efa34}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-29_ConstraintsV2_3
+            recipe_name: !iRegex ^2023\-10\-29_ConstraintsV2_3_ERN_ERNuORFsum_0xPgu$
+            calibration_name: !iRegex ^2023\-10\-29_ConstraintsV2_3_FINAL\-KMWMCVHKCXNLQ$
+          - experiment_name: 2024-12-23_REPEATSv1-r_BGRM
+            recipe_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_ERN_ERNuORFsum_0xPgu\-r$
+            calibration_name: !iRegex ^2024\-12\-23_REPEATSv1\-r_BGRM_v1\-6UIEMQG2HY3ZW$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_ERN_ERNuORFsum_0xPgu\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

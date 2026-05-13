@@ -1,5 +1,5 @@
 # Reference plot: ideal activation functions (ReLU, GELU, SELU) drawn on
-# the same latent-space axes as `ern_diff_density.yaml`, with MEFL tick
+# the same latent-space axes as `ern_diff_density.yaml`, with MEF tick
 # labels via the canonical paper rescaler. Intended as a visual control
 # against the learned single-ERN response.
 #
@@ -46,4 +46,4 @@ figures:
             activations: ${activations}
             n_points: ${n_points}
             xtitle: "$$X_2 - X_1$$ (fluorescence diff)"
-            ytitle: "output fluorescence (MEFL)"
+            ytitle: "output fluorescence (MEF)"

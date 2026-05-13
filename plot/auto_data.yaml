@@ -1,0 +1,33 @@
+# One smooth_2d figure per network in `dataset_file` — bare-bones companion
+# to `dataset_plot.yaml` (no schematic / diagram panels).
+
+!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto_data
+!set_default figure_size: ${[5.0, 5.0]}
+
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D_all: ${dbdata.get_data()}
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+
+nworkers: 1
+
+figures:
+  !each(d) ${D_all}:
+    - !Figure
+      !define D: ${d}
+      !define _stem: ${D.metadata.get('network_name', D.metadata.get('file_stem', 'unknown'))}
+      plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+      figure_spec: !FigureSpec
+        output_dir: ${output_dir}/${dataset_name}
+        output_file: "${_stem}.svg"
+        title: ${_stem}
+        dpi: 300
+        layout: !SimpleLayout
+          cols: 1
+          axes_size: ${figure_size}
+      plot_tasks:
+        - !PlotTask
+          !define axnum: 0
+          <<: !include pkg:biocomptools:configs/plots/tasks/2D
