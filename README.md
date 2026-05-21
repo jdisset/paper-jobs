@@ -28,7 +28,7 @@ paper-jobs/
 
 ## Prerequisites
 
-1. `biocomp`, `biocomptools`, and `dracon` installed (`uv pip install -e ...`).
+1. `biocomp`, `biocomptools`, `dracon`, and `jeanplot` installed (`uv pip install -e ...`).
 2. The project-wide SQLite database (`$BIOCOMP_SQLITE_DB_PATH`) populated
    with experiments referenced by `data/basic_sets/*.yaml`. Obtain from
    the project maintainer — the raw experimental data is not distributed
@@ -40,6 +40,17 @@ paper-jobs/
    ```
    Plot jobs write under `$BIOCOMP_ROOT/Plots/...` by default; override
    with `++output_dir=...`.
+
+## CLIs
+
+- `jeanplot +plot/...` for everything under `plot/`. These jobs are Figure-typed
+  YAML; biocomp-domain panels (CircuitPanel, NetworkDiagramPanel, MVPNetworkPanel,
+  the per-network row composer, etc.) come from `biocomptools.jeanplot_panels`
+  via `!import`. paper-jobs' shared vocab in `common/` wires biocomp data
+  loading (model + dataset + prediction) into the same composition.
+- `biocomp-plot +evaluate/...` for everything under `evaluate/`. These are
+  still on the legacy biocomp-plot path.
+- `biocomp-design +design/...`, `biocomp-train +train/...` — unchanged.
 
 ## Models
 
@@ -95,19 +106,19 @@ Per-panel prediction plots. Pick the model preset matching the panel:
 
 ```bash
 # Fig 4.a (dual regions) and 4.b (triple regions) — NS model
-biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_ns.yaml \
+jeanplot +plot/dataset_prediction.yaml +plot/defaults/paper_ns.yaml \
   ++dataset_file=data/basic_sets/<dual_or_triple_set>.yaml
 
 # Fig 4.e (cascade) — NSM model
-biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsm.yaml \
+jeanplot +plot/dataset_prediction.yaml +plot/defaults/paper_nsm.yaml \
   ++dataset_file=data/basic_sets/cascade.yaml
 
 # Fig 4.f.1 (right bandpass generalization) — NSMLcLbl model
-biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbl.yaml \
+jeanplot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbl.yaml \
   ++dataset_file=data/basic_sets/<right_bandpass_set>.yaml
 
 # Fig 4.f.2 (left bandpass generalization) — NSMLcLbr model
-biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbr.yaml \
+jeanplot +plot/dataset_prediction.yaml +plot/defaults/paper_nsmlclbr.yaml \
   ++dataset_file=data/basic_sets/<left_bandpass_set>.yaml
 ```
 
