@@ -32,6 +32,9 @@
 !import biocomptools.toollib.figuremakers.latent_projection_density: [TwoInputProjectionData, identity_reference, relu_reference]
 !import biocomptools.toollib.figuremakers.datasetsummary: [build_prediction_pipeline, filter_compatible, predicted_stats, extract_model_metadata, extract_prediction_config, maybe_build_mvp, smart_title, build_figure_metadata, format_z_label]
 !import biocomptools.plot: [get_pretty_axis_label]
+!import numpy: [array, ndarray, linspace, arange, meshgrid, zeros, ones, full, empty, histogram, histogram2d, digitize, diag, eye]
+!import matplotlib.pyplot:
+  get_cmap: get_cmap
 
 !define _vocab_dir: $DIR
 
