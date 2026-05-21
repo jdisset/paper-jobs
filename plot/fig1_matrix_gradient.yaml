@@ -35,9 +35,8 @@
 !set_default output_dir:
   default: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
   short: -o
-!set_default output_file: matrix_gradient_${ern}_${positive_uorfs or 'none'}.pdf
-!set_default output_svg:
-  default: false
+!set_default output_file: matrix_gradient_${ern}_${positive_uorfs or 'none'}.svg
+!set_default output_svg: true
 
 # --- layout ---
 !set_default figure_size: [3, 2.5]
