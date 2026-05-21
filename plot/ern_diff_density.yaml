@@ -1,18 +1,20 @@
 # `y` vs `X2 - X1` density for single-ERN circuits (CasE / Csy4 / PgU).
 # A dashed `y = max(0, X2 - X1)` reference anchors the ReLU shape.
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter (e.g. data/basic_sets/1_Single_CasE_no_ratios.yaml)"
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/ern_diff_density
 !set_default output_file: null
 !set_default x1_idx: 0
 !set_default x2_idx: 1
-!set_default xlims: ${[-0.65, .65]}
-!set_default ylims: ${[-0.01, .5]}
+!set_default xlims: [-0.65, 0.65]
+!set_default ylims: [-0.01, 0.5]
 !set_default mode: knn_uniform
 !set_default grid_resolution: 700
 !set_default max_centroid_offset_frac: 0.7
-!set_default figure_size: ${[5.0, 4.0]}
+!set_default figure_size: [5.0, 4.0]
 !set_default histogram_res: 200
 
 !set_default draw_reference: true
@@ -20,10 +22,10 @@
 !set_default reference_lw: 1.0
 !set_default reference_alpha: 0.7
 !set_default reference_dashes: [5, 5]
-!set_default reference_label: "$$y = \\max(0, X_2 - X_1)$$"
+!set_default reference_label: !raw "$y = \\max(0, X_2 - X_1)$"
 
 !define x_axis_symmetric: true
-!define xtitle: "$$X_2 - X_1$$ (fluorescence diff)"
+!define xtitle: !raw "$X_2 - X_1$ (fluorescence diff)"
 !define ytitle: "output fluorescence (MEF)"
 
 !define reference_style:
@@ -45,7 +47,7 @@
   content: !include file:${dataset_file}
 !define D: ${dbdata.get_data()}
 
-!define projection_data: !biocomptools.toollib.figuremakers.latent_projection_density.TwoInputProjectionData
+!define projection_data: !TwoInputProjectionData
   plot_data_list: ${D}
   rescaler: ${rescaler}
   projection: diff
@@ -64,7 +66,4 @@
 !define n_networks: ${projection_data.plot_data.metadata['n_networks']}
 !define title: "${dataset_name}  (mode=${mode}, ${n_points} pts from ${n_raw} raw / ${n_networks} networks)"
 
-nworkers: 1
-
-figures:
-  - !include file:$DIR/figures/two_input_density_figure.yaml
+figure: !include file:$DIR/figures/two_input_density_figure.yaml

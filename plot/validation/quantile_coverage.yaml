@@ -1,12 +1,12 @@
 # Quantile coverage / CRPS / pinball / KS benchmark for a distributional model.
 #
-# Usage:
-#   biocomp-plot +plot/validation/quantile_coverage.yaml \
-#     ++model_name=my-model \
-#     ++dataset_file=/abs/path/to/networkset.yaml \
+#   jeanplot +plot/validation/quantile_coverage.yaml \
+#     ++model_name=my-model ++dataset_file=/abs/path/to/networkset.yaml \
 #     [+plot/defaults/distribution.yaml]
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
 
 !set_default model_name: null
 !set_default model_path: null
@@ -25,31 +25,25 @@
 !set_default save_csv_to: ${output_dir}/quantile_coverage.csv
 !set_default save_json_to: ${output_dir}/quantile_coverage.json
 
-nworkers: 1
-
-figures:
-  - !Figure
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      layout: !SimpleLayout { cols: 1, rows: 1, axes_size: [16, 10] }
-    plot_tasks:
-      - !PlotTask
-        plot_method:
-          func: biocomptools.toollib.figuremakers.quantilecoverage.render_quantile_coverage_summary
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            model_name: ${model_name}
-            model_path: ${model_path}
-            dataset_file: ${dataset_file}
-            n_samples_per_point: ${n_samples_per_point}
-            seed: ${seed}
-            max_evals: ${max_evals}
-            device: ${device}
-            disable_variational: ${disable_variational}
-            z_value: ${z_value}
-            z_normal_mean: ${z_normal_mean}
-            z_normal_std: ${z_normal_std}
-            z_normal_clip: ${z_normal_clip}
-            save_csv_to: ${save_csv_to}
-            save_json_to: ${save_json_to}
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${output_file}
+  min_dimensions: !Size
+    width: 16.0
+    height: 10.0
+  children:
+    - !QuantileCoveragePanel
+      dataset_file: ${dataset_file}
+      model_name: ${model_name}
+      model_path: ${model_path}
+      n_samples_per_point: ${n_samples_per_point}
+      seed: ${seed}
+      max_evals: ${max_evals}
+      device: ${device}
+      disable_variational: ${disable_variational}
+      z_value: ${z_value}
+      z_normal_mean: ${z_normal_mean}
+      z_normal_std: ${z_normal_std}
+      z_normal_clip: ${z_normal_clip}
+      save_csv_to: ${save_csv_to}
+      save_json_to: ${save_json_to}

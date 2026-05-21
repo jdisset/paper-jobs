@@ -1,42 +1,35 @@
-# Per-recipe circuit + network diagram output for a scaffold architecture.
+# Per-recipe circuit + network diagram for one recipe in a scaffold arch.
+# Renders ONE recipe per invocation; sweep via broodmon for full arch.
 #
-# Usage:
-#   biocomp-plot +plot/scaffold_circuitplot.yaml \
-#     ++architecture=two_and_one \
-#     ++output_dir=/tmp/circuit_plots
+#   jeanplot +plot/scaffold_circuitplot.yaml \
+#     ++architecture=two_and_one ++recipe_index=0 ++output_dir=/tmp/cp
+
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
 
 !set_default architecture: two_and_one
+!set_default recipe_index: 0
+!set_default mode: circuit          # circuit | diagram
 !set_default output_dir: ./circuitplots/
 
-!define arch_data: !include file:../design/architectures/all_networks.yaml
-!define arch_recipes:
-  two_and_one: ${arch_data['two_and_one_recipes']}
-  two_and_one_skip: ${arch_data['two_and_one_skip_recipes']}
-  three: ${arch_data['three_recipes']}
-  two: ${arch_data['two_recipes']}
-  all: ${arch_data['all_recipes']}
+!define _arch_data: !include file:$DIR/../design/architectures/all_networks.yaml
+!define _arch_recipes:
+  two_and_one: ${_arch_data['two_and_one_recipes']}
+  two_and_one_skip: ${_arch_data['two_and_one_skip_recipes']}
+  three: ${_arch_data['three_recipes']}
+  two: ${_arch_data['two_recipes']}
+  all: ${_arch_data['all_recipes']}
 
-figures:
-  - !each(r) ${construct(arch_recipes[architecture])}:
-    - !deferred
-      !define network: ${biocomp.network.recipe_to_networks(r)[0]}
-      figure_spec:
-        output_dir: ${output_dir}
-        output_file: circuit_${r.name}.pdf
-        title: ${r.name}
-      plot_tasks:
-        - !deferred
-          !define axnum: 0
-          <<: !include file:figures/tasks/circuit.yaml
+!define _recipe: ${construct(_arch_recipes[architecture])[recipe_index]}
+!define _network: ${biocomp.network.recipe_to_networks(_recipe)[0]}
 
-  - !each(r) ${construct(arch_recipes[architecture])}:
-    - !deferred
-      !define network: ${biocomp.network.recipe_to_networks(r)[0]}
-      figure_spec:
-        output_dir: ${output_dir}
-        output_file: diagram_${r.name}.pdf
-        title: ${r.name}
-      plot_tasks:
-        - !deferred
-          !define axnum: 0
-          <<: !include file:figures/tasks/diagram.yaml
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${mode}_${_recipe.name}.pdf
+  subtitle: ${_recipe.name}
+  children:
+    - !if ${mode == 'circuit'}:
+        then: !CircuitPanel
+          network: ${_network}
+    - !if ${mode == 'diagram'}:
+        then: !NetworkDiagramPanel
+          network: ${_network}

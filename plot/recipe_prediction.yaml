@@ -1,11 +1,12 @@
 # Recipe prediction: Uniform X vs Experimental X sampling for one recipe.
 #
-# Usage:
-#   biocomp-plot +plot/recipe_prediction.yaml \
+#   jeanplot +plot/recipe_prediction.yaml \
 #     ++recipe_path=/abs/path/to/recipe.yaml \
 #     ++model_name=my-model
 #
 # Model resolution: model_name > model_path > $BIOCOMP_DESIGNER_MODEL.
+
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
 
 !require recipe_path: "path to a recipe YAML file"
 
@@ -23,26 +24,27 @@
   resolution: ${resolution}
   n_samples: ${n_samples}
 
-nworkers: 1
+!define _biocomp_fig: !deferred::reroot=true:BiocompPlotFigure
+  plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${data.network_name}_uniform_vs_experimental.pdf
+    title: ${data.network_name}
+    layout: !SimpleLayout { cols: 2, axes_size: [5, 5] }
+  plot_tasks:
+    - !deferred
+      !define D: ${data.uniform_data}
+      !define axnum: 0
+      <<: !include pkg:biocomptools:configs/plots/tasks/auto
+      <<{+<}:
+        plot_method: { kwargs: { title: "Uniform X" } }
+    - !deferred
+      !define D: ${data.experimental_data}
+      !define axnum: 1
+      <<: !include pkg:biocomptools:configs/plots/tasks/auto
+      <<{+<}:
+        plot_method: { kwargs: { title: "Experimental X" } }
 
-figures:
-  - !deferred::reroot=true:Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${data.network_name}_uniform_vs_experimental.pdf
-      title: ${data.network_name}
-      layout: !SimpleLayout { cols: 2, axes_size: [5, 5] }
-    plot_tasks:
-      - !deferred
-        !define D: ${data.uniform_data}
-        !define axnum: 0
-        <<: !include pkg:biocomptools:configs/plots/tasks/auto
-        <<{+<}:
-          plot_method: { kwargs: { title: "Uniform X" } }
-      - !deferred
-        !define D: ${data.experimental_data}
-        !define axnum: 1
-        <<: !include pkg:biocomptools:configs/plots/tasks/auto
-        <<{+<}:
-          plot_method: { kwargs: { title: "Experimental X" } }
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${construct(_biocomp_fig)}
+  output_dir: ${output_dir}
