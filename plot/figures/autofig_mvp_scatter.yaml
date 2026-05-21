@@ -1,33 +1,33 @@
-!Figure
-# Across-dataset measured-vs-predicted scatter. Caller binds `mvp_global`
-# (a `MeasuredVsPredictedData` aggregating all networks).
+# Across-dataset measured-vs-predicted scatter. Caller binds:
+#   mvp_global  -- a MeasuredVsPredictedData aggregating all networks.
+# Selector-extract `figure` after include and layer overrides on it.
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/paper_latent.yaml
 
 !require mvp_global: "MeasuredVsPredictedData across the full dataset"
 
 !set_default mvp_width: 6.0
 !set_default mvp_height: 6.0
-!set_default extra_output_paths: ${[]}
+!set_default extra_output_paths: []
 !set_default title: "Measured vs Predicted"
-!set_default extra_metadata: ${ {} }
+!set_default extra_metadata: {}
+!set_default output_dir: "./"
+!set_default output_file: "mvp.pdf"
+!set_default show_mvp_grid_overlay: true
 
-plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-
-figure_spec:
+figure: !Figure
+  theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
   output_dir: ${output_dir}
   output_file: ${output_file}
   extra_output_paths: ${extra_output_paths}
-  title: ${title}
   metadata: ${extra_metadata}
-  layout: !SimpleLayout
-    rows: 1
-    cols: 1
-    axes_size:
-      - ${mvp_width}
-      - ${mvp_height}
-
-plot_tasks:
-  - !deferred
-    !define panel:
+  layout: !LayoutConstraints
+    direction: row
+  children:
+    - !MVPNetworkPanel
       mvp_data: ${mvp_global}
-    !define axnum: 0
-    <<: !include file:$DIR/tasks/mvp_panel
+      mode: mvp
+      title: ${title}
+      show_grid_overlay: ${show_mvp_grid_overlay}
+      min_dimensions: !Size { width: ${mvp_width}, height: ${mvp_height} }

@@ -7,6 +7,29 @@
 #   !as_bool        { value }                          -> bool
 #   !force_eval     { head, tail }                     -> tail (after touching head)
 #   !per_network_mvp { pred, D, ... }                  -> list[MeasuredVsPredictedData]
+#
+# Also pulls in: jeanplot biocomp panel types via !import (CircuitPanel,
+# MVPNetworkPanel, build_per_network_row, ...), and biocomp domain types
+# (DBSource, BiocompModel, NetworkModel, NetworkPrediction, ...).
+
+<<(<): !include file:$DIR/jeanplot_panels.yaml
+
+!import biocomptools.toollib.datasources: [DBSource, DataSource]
+!import biocomptools.toollib.networkselector: [NetworkSet, NetworkSetUnion, NetworkSetIntersection, NetworkSetDifference, NetworkSelector, NetworkFilter, CleanupFilter, Regex, iRegex]
+!import biocomptools.toollib.modelselector: [ModelSelector]
+!import biocomptools.toollib.models: [NetworkDataPair]
+!import biocomptools.modelmodel: [BiocompModel, NetworkModel]
+!import biocomptools.toollib.networkprediction: [NetworkPrediction, PredictionSamplingConfig]
+!import biocomptools.toollib.figuremakers.measuredvspredicted: [MeasuredVsPredictedData]
+!import biocomptools.toollib.figuremakers.datasetsummary:
+  build_prediction_pipeline: build_prediction_pipeline
+  filter_compatible: filter_compatible
+  predicted_stats: predicted_stats
+  extract_model_metadata: extract_model_metadata
+  extract_prediction_config: extract_prediction_config
+  maybe_build_mvp: maybe_build_mvp
+  smart_title: smart_title
+  build_figure_metadata: build_figure_metadata
 
 !define _vocab_dir: $DIR
 

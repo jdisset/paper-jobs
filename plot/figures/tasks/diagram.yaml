@@ -1,7 +1,0 @@
-# Network diagram task. Caller binds: network, axnum (optional).
-!set_default axnum: null
-plot_method:
-  func: biocomptools.toollib.figuremakers.networkdiagram.render_diagram_to_ax
-  kwargs:
-    network: ${network}
-    ax: ${FIG.flat_ax if axnum is None else FIG.flat_ax[axnum]}

@@ -1,10 +1,10 @@
-# One figure per network, rendered via `autofig_dataset_row`. Callers
-# pre-bind `plot_data`, `_stem`, `rows`, `_row_output_dir`, `_row_svg_dir`
-# (and any extras) inside an `!each` + `!deferred` wrapper before
-# `<<: !include`-ing this file.
+# One figure per network. Callers pre-bind `plot_data`, `_stem`, `panels`,
+# `_row_output_dir`, `_row_svg_dir` (and any extras) inside an `!each` +
+# `!deferred` wrapper, then `<<: !include` this file.
+
+!set_default output_svg: false
+!define output_dir: ${_row_output_dir}
+!define output_file: "${_stem}.pdf"
+!define extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
+
 <<: !include file:$DIR/autofig_dataset_row.yaml
-<<{+<}:
-  figure_spec:
-    output_dir: ${_row_output_dir}
-    output_file: ${_stem}.pdf
-    extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}

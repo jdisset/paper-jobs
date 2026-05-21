@@ -1,13 +1,16 @@
-# Paper-wide plot_config. `default_plotconf_v2` + cube-view overlay +
-# near-flat vlim protection. Include as `plot_config: <<: !include file:...`.
-<<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-<<{+<}:
-  callstack_params:
-    smooth_2d_params:
+# Paper-wide theme: jeanplot plots theme + near-flat vlim protection.
+# Use as a Figure.theme by selector-include:
+#   theme: !include file:$DIR/../common/plot_config_paper.yaml@rules
+
+<<(<): !include file:$DIR/paper_latent.yaml
+
+rules: !cascade:jstyle
+  <<: !include pkg:jeanplot:resources/themes/plots.yaml@rules
+  <<{+<}:
+    SmoothPanel2D:
       vlim_min_floor: ${vlim_min_floor}
       vlim_min_range: ${vlim_min_range}
-    smooth_3d_params:
-      <<{+<}: !include pkg:biocomptools:configs/plot_config/cube_view_v1
-      smooth_2d_params:
+    SmoothPanel3D:
+      SmoothPanel2D:
         vlim_min_floor: ${vlim_min_floor}
         vlim_min_range: ${vlim_min_range}

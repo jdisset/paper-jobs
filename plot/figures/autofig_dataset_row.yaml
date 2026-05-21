@@ -1,127 +1,63 @@
-!Figure
-# Multi-row panel figure. `rows` = list of rows, each row = list of panel
-# dicts. Atomic dispatch + per-task plot_config live in Python (see
-# `datasetsummary.panel_plot_method` / `panel_plot_config` registries —
-# adding a new kind = one entry, no YAML edits).
+# Per-network plot row. Caller binds:
+#   panels, plot_data, [predicted_data], [mvp_data], [blurb_text],
+#   [blurb_title], [mvp_extras], [network].
+# The row composer dispatches each panel kind to the right jeanplot Panel.
 
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
 <<(<): !include file:$DIR/../../common/paper_latent.yaml
 
-!require rows: "list of rows; each row is a list of panel descriptors"
+!require panels: "list of panel kinds (diagram | circuit | blurb | ground_truth | prediction | mvp_row | mvp_floor | mvp_global | ground_truth_slices | prediction_slices)"
+!require plot_data: "biocomp PlotData (ground truth)"
 
-!set_default kind_widths:
-  data:  { 1: 5.0, 2: 5.0, 3: 12.0 }
-  mvp: 5.0
-  mvp_floor: 5.0
-  diagram: 5.0
-  circuit: 6.0
-  blurb: 4.0
-  slices: 9.0
-
+!set_default predicted_data: null
+!set_default mvp_data: null
+!set_default blurb_text: null
+!set_default blurb_title: null
+!set_default mvp_extras: null
+!set_default network: null
+!set_default show_mvp_grid_overlay: true
+!set_default layout: row
 !set_default row_height: 5.0
-!set_default row_heights: null
-!set_default figure_scale:
-  default: 0.75
-  help: "uniform scale multiplier on figure size (inches)"
-!set_default wspace: 0.0
-!set_default hspace: 0.0
+!set_default kind_widths: null
+!set_default rescaler: null
 
-!set_default circuit_canvas: { xlim: null, ylim: null }
-!set_default diagram_canvas: { xlim: null, ylim: null }
-!set_default diagram_aspect:
-  default: equal
-  help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
-!set_default circuit_aspect:
-  default: equal
-  help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
-
-!set_default slice_title_pad: 5.0
-!set_default slice_show_title: true
-!set_default slice_show_colorbar: true
-!set_default _slice_rescaler: null
-!set_default _slice_z_fmt: null
-!set_default slice_vgap_frac: 0.01
-!set_default slice_hgap_frac: 0.16
-!set_default cube_slice_gap_frac: 0.12
-!set_default cube_frac_w:
-  default: 0.45
-  help: "fraction of the data cell width taken by the cube"
-!set_default stack_flat_fill: null
-
-!set_default title_kwargs:
-  x: 0.1
-  y: 1.05
-  ha: left
-  va: bottom
-  fontsize: 11
-  wrap: true
-!set_default subtitle_kwargs: { fontweight: normal, fontsize: 9 }
-!set_default network_subtitle: null
-!set_default extra_output_paths: []
-!set_default extra_metadata: {}
-
-!define _dims: !layout_dimensions
-  rows: ${rows}
-  kind_widths: ${kind_widths}
-  row_height: ${row_height}
-  row_heights: ${row_heights}
-  figure_scale: ${figure_scale}
-
-!define _all_panels: ${[p for row in rows for p in row]}
-!define _data_panels: ${[p for p in _all_panels if p['kind'] == 'data']}
-!assert ${len(_all_panels) > 0}: "rows must contain at least one panel"
-!define _first_data_meta: ${_data_panels[0]['plot_data'].metadata if _data_panels else {}}
-
-!set_default network: ${_first_data_meta.get('built_network', None)}
-!set_default network_name: ${_first_data_meta.get('network_name', _first_data_meta.get('file_stem', 'unknown'))}
-
-!define _atomics: !compose_atomics
-  rows: ${rows}
+!set_default _slice_grid_kwargs:
   slice_grid: ${slice_grid}
   slice_zrange: ${slice_zrange}
   slice_zvalues: ${slice_zvalues}
-  cube_frac_w: ${cube_frac_w}
-  cube_slice_gap_frac: ${cube_slice_gap_frac}
-  slice_vgap_frac: ${slice_vgap_frac}
-  slice_hgap_frac: ${slice_hgap_frac}
+  zslices: ${stack_zslices}
+  cube_frac_w: 0.45
 
-plot_config:
-  <<: !include file:$DIR/../../common/plot_config_paper.yaml
+!set_default output_dir: "./"
+!set_default output_file: "row.pdf"
+!set_default extra_output_paths: []
+!set_default extra_metadata: {}
+!set_default network_name: null
+!set_default network_subtitle: null
 
-figure_spec:
-  output_file: ${output_file}
+figure: !Figure
+  theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
   output_dir: ${output_dir}
+  output_file: ${output_file}
   extra_output_paths: ${extra_output_paths}
-  title: ${network_name}
-  title_kwargs: ${title_kwargs}
-  subtitle: ${network_subtitle}
-  subtitle_kwargs: ${subtitle_kwargs}
   metadata: ${extra_metadata}
-  layout: !MultiRowGridLayout
-    rows: ${_dims['row_widths_relative']}
-    row_heights: ${_dims['row_heights_relative']}
-    figure_size: ${_dims['figure_size']}
-    gap_mask: ${_dims['gap_mask']}
-    wspace: ${wspace}
-    hspace: ${hspace}
-
-plot_tasks:
-  - !each(_atomic) ${_atomics}:
-      - !deferred
-        plot_method: !panel_plot_method
-          atomic: ${_atomic}
-          FIG: ${FIG}
-          network: ${network}
-          diagram_canvas: ${diagram_canvas}
-          circuit_canvas: ${circuit_canvas}
-          diagram_aspect: ${diagram_aspect}
-          circuit_aspect: ${circuit_aspect}
-          slice_rescaler: ${_slice_rescaler}
-          slice_z_fmt: ${_slice_z_fmt}
-          slice_show_title: ${slice_show_title}
-          slice_title_pad: ${slice_title_pad}
-          slice_show_colorbar: ${slice_show_colorbar}
-          stack_zslices: ${stack_zslices}
-          stack_zrange: ${stack_zrange}
-          stack_n_slices: ${stack_n_slices}
-        plot_config: !panel_plot_config
-          atomic: ${_atomic}
+  subtitle: ${network_subtitle}
+  layout: !LayoutConstraints
+    direction: column
+    gap: 4
+  children:
+    - !build_per_network_row
+      panels:                 ${panels}
+      plot_data:              ${plot_data}
+      predicted_data:         ${predicted_data}
+      mvp_data:               ${mvp_data}
+      blurb_text:             ${blurb_text}
+      blurb_title:            ${blurb_title}
+      mvp_extras:             ${mvp_extras}
+      show_mvp_grid_overlay:  ${show_mvp_grid_overlay}
+      network:                ${network}
+      layout:                 ${layout}
+      row_height:             ${row_height}
+      kind_widths:            ${kind_widths}
+      rescaler:               ${rescaler}
+      slice_grid_kwargs:      ${_slice_grid_kwargs}
