@@ -170,172 +170,172 @@
 !define _slice_prefix:  "${_slice_args['input_names'][1]} ≈ "
 !define _slice_labels:  ${[format_z_label(float(v), _rescaler, prefix=_slice_prefix) for v in _slice_lat]}
 
-nworkers: 1
+!define _biocomp_fig: !BiocompPlotFigure
+  plot_config:
+    <<: !include file:$DIR/../common/plot_config_paper.yaml
+    <<{+<}:
+      rc_context:
+        axes.labelpad: 1
+        axes.ymargin: 10
+      callstack_params:
+        smooth_2d_params:
+          knn_grid_params: ${_shared_knn_grid}
+          vlim_quantiles: ${vlim_quantiles}
+          xaxis_labelpad: ${heatmap_xaxis_labelpad}
+          yaxis_labelpad: ${heatmap_yaxis_labelpad}
+        smooth_grad_magnitude_2d_params:
+          knn_grid_params: ${_shared_knn_grid}
+          vlim_quantiles: ${grad_vlim_quantiles}
+          space: ${space}
+          xaxis_labelpad: ${heatmap_xaxis_labelpad}
+          yaxis_labelpad: ${heatmap_yaxis_labelpad}
+          heatmap_params:
+            cmap: ${grad_cmap}
+        gradient_field_2d_params:
+          knn_grid_params: ${_shared_knn_grid}
+          space: ${space}
+          quiver_resolution:  ${arrows['resolution']}
+          normalize_arrows:   ${arrows['normalize_lengths']}
+          arrow_scale:        ${arrows['scale']}
+          arrow_width:        ${arrows['width']}
+          color_by:           fixed
+          fixed_color:        ${arrows['color']}
+          zero_dot_threshold: ${arrows['dot_threshold']}
+          zero_dot_size:      ${arrows['dot_size']}
+        smooth_1d_params:
+          knn_stats_params: ${_shared_knn_stats}
+          max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
+          xlims: ${_panel3_xlims}
+          vlims: ${diag_vlims}
+          show_legend: true
+          legend_kwargs:
+            loc: upper left
+            bbox_to_anchor: [1.02, 1.0]
+            borderaxespad: 0
+            frameon: false
+            fontsize: 7
 
-figures:
-  - !Figure
-    plot_config:
-      <<: !include file:$DIR/../common/plot_config_paper.yaml
-      <<{+<}:
-        rc_context:
-          axes.labelpad: 1
-          axes.ymargin: 10
-        callstack_params:
-          smooth_2d_params:
-            knn_grid_params: ${_shared_knn_grid}
-            vlim_quantiles: ${vlim_quantiles}
-            xaxis_labelpad: ${heatmap_xaxis_labelpad}
-            yaxis_labelpad: ${heatmap_yaxis_labelpad}
-          smooth_grad_magnitude_2d_params:
-            knn_grid_params: ${_shared_knn_grid}
-            vlim_quantiles: ${grad_vlim_quantiles}
-            space: ${space}
-            xaxis_labelpad: ${heatmap_xaxis_labelpad}
-            yaxis_labelpad: ${heatmap_yaxis_labelpad}
-            heatmap_params:
-              cmap: ${grad_cmap}
-          gradient_field_2d_params:
-            knn_grid_params: ${_shared_knn_grid}
-            space: ${space}
-            quiver_resolution:  ${arrows['resolution']}
-            normalize_arrows:   ${arrows['normalize_lengths']}
-            arrow_scale:        ${arrows['scale']}
-            arrow_width:        ${arrows['width']}
-            color_by:           fixed
-            fixed_color:        ${arrows['color']}
-            zero_dot_threshold: ${arrows['dot_threshold']}
-            zero_dot_size:      ${arrows['dot_size']}
-          smooth_1d_params:
-            knn_stats_params: ${_shared_knn_stats}
-            max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
-            xlims: ${_panel3_xlims}
-            vlims: ${diag_vlims}
-            show_legend: true
-            legend_kwargs:
-              loc: upper left
-              bbox_to_anchor: [1.02, 1.0]
-              borderaxespad: 0
-              frameon: false
-              fontsize: 7
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${output_file}
+    extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
+    title: ${title}
+    layout: !SimpleLayout
+      cols: 3
+      rows: 1
+      axes_size: ${figure_size}
+      wspace: 4
+      hspace: 2
 
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
-      title: ${title}
-      layout: !SimpleLayout
-        cols: 3
-        rows: 1
-        axes_size: ${figure_size}
-        wspace: 4
-        hspace: 2
+  plot_tasks:
+    # Panel 1: value heatmap + diagonal slice overlay
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 2
+          plot_data: ${D}
+          ax: ${FIG.flat_ax[0]}
+          xtitle: ${_xtitle}
+          ytitle: ${_ytitle}
+          vtitle: ${_vtitle}
 
-    plot_tasks:
-      # Panel 1: value heatmap + diagonal slice overlay
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            force_dim: 2
-            plot_data: ${D}
-            ax: ${FIG.flat_ax[0]}
-            xtitle: ${_xtitle}
-            ytitle: ${_ytitle}
-            vtitle: ${_vtitle}
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.plot_slice_overlay
+        kwargs:
+          ax: ${FIG.flat_ax[0]}
+          slice_axis: ${slice_axis}
+          slice_values_raw: ${_slice_values}
+          rescaler: ${_rescaler}
+          var_range_raw: ${_var_range}
+          colors: ${_slice_colors}
+          line_props: ${diag_overlay_props}
 
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.plot_slice_overlay
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            slice_axis: ${slice_axis}
-            slice_values_raw: ${_slice_values}
-            rescaler: ${_rescaler}
-            var_range_raw: ${_var_range}
-            colors: ${_slice_colors}
-            line_props: ${diag_overlay_props}
+    # Anchor markers on the value heatmap: vertical dashed lines at each
+    # anchor x1, color-matched to the panel-3 comparison curves.
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.plot_slice_overlay
+        kwargs:
+          ax: ${FIG.flat_ax[0]}
+          slice_axis: y
+          slice_values_raw: ${anchor_x_raw_values}
+          rescaler: ${_rescaler}
+          colors: ${_anchor_colors}
+          line_props: ${anchor_marker_props}
 
-      # Anchor markers on the value heatmap: vertical dashed lines at each
-      # anchor x1, color-matched to the panel-3 comparison curves.
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.plot_slice_overlay
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            slice_axis: y
-            slice_values_raw: ${anchor_x_raw_values}
-            rescaler: ${_rescaler}
-            colors: ${_anchor_colors}
-            line_props: ${anchor_marker_props}
+    # Panel 2: |∇y| heatmap + gradient arrows
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth_grad_magnitude_2d
+        kwargs:
+          X: ${_Xlat}
+          Y: ${_Ylat}
+          input_names: ${list(D.input_names)}
+          output_name: ${D.output_name}
+          rescaler: ${_rescaler}
+          ax: ${FIG.flat_ax[1]}
+          xtitle: ${_xtitle}
+          ytitle: ${_ytitle}
 
-      # Panel 2: |∇y| heatmap + gradient arrows
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth_grad_magnitude_2d
-          kwargs:
-            X: ${_Xlat}
-            Y: ${_Ylat}
-            input_names: ${list(D.input_names)}
-            output_name: ${D.output_name}
-            rescaler: ${_rescaler}
-            ax: ${FIG.flat_ax[1]}
-            xtitle: ${_xtitle}
-            ytitle: ${_ytitle}
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.gradient_field_2d
+        kwargs:
+          X: ${_Xlat}
+          Y: ${_Ylat}
+          input_names: ${list(D.input_names)}
+          output_name: ${D.output_name}
+          rescaler: ${_rescaler}
+          ax: ${FIG.flat_ax[1]}
 
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.gradient_field_2d
-          kwargs:
-            X: ${_Xlat}
-            Y: ${_Ylat}
-            input_names: ${list(D.input_names)}
-            output_name: ${D.output_name}
-            rescaler: ${_rescaler}
-            ax: ${FIG.flat_ax[1]}
+    # Panel 3: 1D slices (axis selected by ${slice_axis})
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth_1d
+        kwargs:
+          X: ${_slice_args['X']}
+          Y: ${_Ylat}
+          input_names: ${_slice_args['input_names']}
+          output_name: ${D.output_name}
+          rescaler: ${_rescaler}
+          ax: ${FIG.flat_ax[2]}
+          slices: ${_slice_args['slices_latent']}
+          colors: ${_slice_colors}
+          lineplot_props: "${[{**diag_line_props, 'label': lab} for lab in _slice_labels]}"
+          show_std: false
 
-      # Panel 3: 1D slices (axis selected by ${slice_axis})
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth_1d
-          kwargs:
-            X: ${_slice_args['X']}
-            Y: ${_Ylat}
-            input_names: ${_slice_args['input_names']}
-            output_name: ${D.output_name}
-            rescaler: ${_rescaler}
-            ax: ${FIG.flat_ax[2]}
-            slices: ${_slice_args['slices_latent']}
-            colors: ${_slice_colors}
-            lineplot_props: "${[{**diag_line_props, 'label': lab} for lab in _slice_labels]}"
-            show_std: false
+    # Panel 3 chord overlay: straight reference per curve
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.plot_slice_chords
+        kwargs:
+          ax: ${FIG.flat_ax[2]}
+          X: ${_slice_args['X']}
+          Y: ${_Ylat}
+          slices: ${_slice_args['slices_latent']}
+          xlims: ${_panel3_xlims}
+          colors: ${_slice_colors}
+          knn_stats_params: ${_shared_knn_stats}
+          chord_props: ${chord_props}
 
-      # Panel 3 chord overlay: straight reference per curve
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.plot_slice_chords
-          kwargs:
-            ax: ${FIG.flat_ax[2]}
-            X: ${_slice_args['X']}
-            Y: ${_Ylat}
-            slices: ${_slice_args['slices_latent']}
-            xlims: ${_panel3_xlims}
-            colors: ${_slice_colors}
-            knn_stats_params: ${_shared_knn_stats}
-            chord_props: ${chord_props}
+    # Panel 3 addition-vs-removal overlay (slice_axis="x" only).
+    # Solid green curves, one color per anchor (shared across slices).
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.plot_addition_vs_removal_overlay
+        kwargs:
+          ax: ${FIG.flat_ax[2]}
+          X_lat: ${_slice_args['X']}
+          Y_lat: ${_Ylat}
+          slice_values_raw: ${_slice_values}
+          anchor_raw_values: ${anchor_x_raw_values}
+          rescaler: ${_rescaler}
+          colors: ${_anchor_colors}
+          knn_stats_params: ${_shared_knn_stats}
+          max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
+          line_props: ${removal_overlay_props}
 
-      # Panel 3 addition-vs-removal overlay (slice_axis="x" only).
-      # Solid green curves, one color per anchor (shared across slices).
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.plot_addition_vs_removal_overlay
-          kwargs:
-            ax: ${FIG.flat_ax[2]}
-            X_lat: ${_slice_args['X']}
-            Y_lat: ${_Ylat}
-            slice_values_raw: ${_slice_values}
-            anchor_raw_values: ${anchor_x_raw_values}
-            rescaler: ${_rescaler}
-            colors: ${_anchor_colors}
-            knn_stats_params: ${_shared_knn_stats}
-            max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
-            line_props: ${removal_overlay_props}
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

@@ -22,6 +22,6 @@ jobs:
       name: ${f.replace('.yaml', '').split('/')[-1]}
       group: basic_sets
       run: >-
-        biocomp-plot +${plot_root}/dataset_plot.yaml
+        jeanplot +${plot_root}/dataset_plot.yaml
         ++dataset_file "${f}"
         ++output_dir "${output_root}/${f.replace('.yaml', '').split('/')[-1]}"

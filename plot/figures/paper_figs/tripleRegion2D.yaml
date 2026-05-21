@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces a triple region 2D prediction figure from the given model (as long as it's in the DB)...
 # -----------------------------------------
@@ -65,61 +67,64 @@
 !define all_predictions: ${predictor.get_data()}
 !define D_pred: ${all_predictions[0]}
 
-figures:
-  - !deferred:Figure
+!define D: ${D_pred}
+!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-tripleRegion2D.png
+!define title: null
+!define zslice: [0.12] # -> for new model
+!define vlims: [0.1, 0.45]
+!define xlims: [0.01, 0.6]
+!define ylims: [0.01, 0.6]
 
-    # !define D: ${D_pred}
-    # !define output_file: pred_bandpassTLBR2.pdf
-    # !define title: Bandpass TLBR Prediction
+!define _biocomp_fig: !deferred:BiocompPlotFigure
 
-    # !define D: ${D_train[0]}
-    !define D: ${D_pred}
-    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-tripleRegion2D.png
-    !define title: null
-    !define zslice: [0.12] # -> for new model
-    # !define zslice: [0.12] # → for data
-    !define vlims: [0.1, 0.45]
-    !define xlims: [0.01, 0.6]
-    !define ylims: [0.01, 0.6]
-    
-    plot_config:
-      <<{>+}: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-      callstack_params:
-        smooth_2d_params:
-          draw_colorbar: True
-          colorbar_params:
-            tick_props:
-              labelsize: 12
-            label_props:
-              size: 12
-      rc_context:
-        axes.labelsize: 12
-        axes.titlesize: 12
-        ytick.labelsize: 12
-        xtick.labelsize: 12
-    
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      title: null
-      layout: !SimpleLayout
-        cols: 1
-        rows: 1
-        wspace: 1.5
+  # !define D: ${D_pred}
+  # !define output_file: pred_bandpassTLBR2.pdf
+  # !define title: Bandpass TLBR Prediction
 
-    plot_tasks:
-      - !deferred
-        plot_config:
-          <<{>+}: !include file:$DIR/_base_style.yaml
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            force_dim: 2
-            zslice: ${zslice}
-            plot_data: ${D}
-            ax: ${FIG.flat_ax[0]}
-            title: "${title}"
-            xtitle: "$X_1$ (${D.input_names[0]})\n${D.metadata['pretty_inputs'][0]}"
-            ytitle: "$X_2$ (${D.input_names[1]})\n${D.metadata['pretty_inputs'][1]}"
-            vtitle: "${D.output_name}"
+  # !define D: ${D_train[0]}
+  # !define zslice: [0.12] # → for data
+
+  plot_config:
+    <<{>+}: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+    callstack_params:
+      smooth_2d_params:
+        draw_colorbar: True
+        colorbar_params:
+          tick_props:
+            labelsize: 12
+          label_props:
+            size: 12
+    rc_context:
+      axes.labelsize: 12
+      axes.titlesize: 12
+      ytick.labelsize: 12
+      xtick.labelsize: 12
+
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${output_file}
+    title: null
+    layout: !SimpleLayout
+      cols: 1
+      rows: 1
+      wspace: 1.5
+
+  plot_tasks:
+    - !deferred
+      plot_config:
+        <<{>+}: !include file:$DIR/_base_style.yaml
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 2
+          zslice: ${zslice}
+          plot_data: ${D}
+          ax: ${FIG.flat_ax[0]}
+          title: "${title}"
+          xtitle: "$X_1$ (${D.input_names[0]})\n${D.metadata['pretty_inputs'][0]}"
+          ytitle: "$X_2$ (${D.input_names[1]})\n${D.metadata['pretty_inputs'][1]}"
+          vtitle: "${D.output_name}"
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

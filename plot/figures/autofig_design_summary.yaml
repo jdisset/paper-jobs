@@ -1,114 +1,56 @@
 # Design summary: 4x2 grid of target, prediction, circuit, metrics, network diagram.
+# Caller binds `result: DesignResult`.
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
 
 !require result: "DesignResult from biocomptools.toollib.figuremakers.designutils"
 
-!set_default output_dir: ./figures
-
-# Extract extent for consistent axis limits (latent space)
 !define xlims: ${(result.lattice_extent[0], result.lattice_extent[1]) if result.lattice_extent else (0.0, 1.0)}
 !define ylims: ${(result.lattice_extent[2], result.lattice_extent[3]) if result.lattice_extent else (0.0, 1.0)}
 
-plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-nworkers: 1
-
-figures:
-  - !deferred::reroot=true:Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${result.recipe_hash}_summary.pdf
-      title: "${result.target_name} - Rank ${result.rank}"
-      layout: !SimpleLayout
-        cols: 2
-        rows: 4
-        axes_size: [5, 5]
-
-    plot_tasks:
-      # Row 1, Col 1: Original target (ground truth) - uses smooth with extent limits
-      - !deferred
-        !define D: ${result.gt_data}
-        !define axnum: 0
-        <<: !include pkg:biocomptools:configs/plots/tasks/auto
-        <<{+<}:
-          plot_method:
-            kwargs:
-              title: Original Target
-              draw_colorbar: true
-              xlims: ${xlims}
-              ylims: ${ylims}
-
-      # Row 1, Col 2: Target as seen during design - pixel-perfect lattice heatmap
-      - !deferred
-        plot_method:
-          func: biocomptools.toollib.figuremakers.designutils.render_lattice_heatmap
-          kwargs:
-            ax: ${FIG.flat_ax[1]}
-            result: ${result}
-            title: Design View (Lattice)
+!Figure
+output_file: ${result.recipe_hash}_summary.pdf
+subtitle: "${result.target_name} - Rank ${result.rank}"
+layout: !LayoutConstraints { direction: column, gap: 4 }
+children:
+  - !Container
+    layout: !LayoutConstraints { direction: row, gap: 4 }
+    children:
+      - !SmoothPanel2D
+        plot_data: ${NetworkPlotData(source=result.gt_data).jeanplot}
+        title: "Original Target"
+        xlims: ${xlims}
+        ylims: ${ylims}
+        draw_colorbar: true
+      - !LatticeHeatmapPanel
+        result: ${result}
+        title: "Design View (Lattice)"
+        draw_colorbar: false
+  - !Container
+    layout: !LayoutConstraints { direction: row, gap: 4 }
+    children:
+      - !SmoothPanel2D
+        plot_data: ${NetworkPredictedPlotData(source=result.pred_data).jeanplot}
+        title: "Prediction"
+        xlims: ${xlims}
+        ylims: ${ylims}
+        draw_colorbar: true
+      - !if ${result.exp_x_data is not None}:
+          then: !SmoothPanel2D
+            plot_data: ${NetworkPlotData(source=result.exp_x_data).jeanplot}
+            title: "Experimental X"
+            xlims: ${xlims}
+            ylims: ${ylims}
             draw_colorbar: false
-
-      # Row 2, Col 1: Full prediction - uses smooth with extent limits
-      - !deferred
-        !define D: ${result.pred_data}
-        !define _trigger: ${D.y}
-        !define axnum: 2
-        <<: !include pkg:biocomptools:configs/plots/tasks/auto
-        <<{+<}:
-          plot_method:
-            kwargs:
-              title: Prediction
-              draw_colorbar: true
-              colorbar_params:
-                position: [1.03, 0.10]
-                size: [0.03, 0.78]
-                tick_props:
-                  labelsize: 8
-                  pad: 2
-                  length: 3
-              xlims: ${xlims}
-              ylims: ${ylims}
-              vlims: [null, null]  # auto-scale color limits
-
-      # Row 2, Col 2: Experimental X Distribution (with null guard)
-      - !deferred
-        !if ${result.exp_x_data is not None}:
-          !define D: ${result.exp_x_data}
-          !define axnum: 3
-          <<: !include pkg:biocomptools:configs/plots/tasks/auto
-          <<{+<}:
-            plot_method:
-              kwargs:
-                title: "Experimental X"
-                draw_colorbar: false
-                xlims: ${xlims}
-                ylims: ${ylims}
-        !if ${result.exp_x_data is None}:
-          plot_method:
-            func: biocomptools.toollib.figuremakers.designutils.render_empty_panel
-            kwargs:
-              ax: ${FIG.flat_ax[3]}
-              text: "Experimental X: N/A"
-
-      # Row 3, Col 1: Circuit schematic
-      - !deferred
-        !define axnum: 4
-        !define network: ${result.network}
-        <<: !include file:$DIR/tasks/circuit
-
-      # Row 3, Col 2: Metrics panel
-      - !deferred
-        plot_method:
-          func: biocomptools.toollib.figuremakers.designutils.render_design_metrics
-          kwargs:
-            ax: ${FIG.flat_ax[5]}
-            result: ${result}
-
-      # Row 4: Network diagram (spanning full width)
-      - !deferred
-        plot_method:
-          func: biocomptools.toollib.figuremakers.designutils.render_network_diagram_full_width
-          kwargs:
-            fig: ${FIG.figure}
-            axes_to_remove: ${[FIG.flat_ax[6], FIG.flat_ax[7]]}
-            network: ${result.network}
-            title: "Network Diagram"
+          else: !ConstantTextPanel
+            text: "Experimental X: N/A"
+  - !Container
+    layout: !LayoutConstraints { direction: row, gap: 4 }
+    children:
+      - !CircuitPanel
+        network: ${result.network}
+      - !DesignMetricsPanel
+        result: ${result}
+  - !NetworkDiagramFullWidthPanel
+    network: ${result.network}
+    title: "Network Diagram"

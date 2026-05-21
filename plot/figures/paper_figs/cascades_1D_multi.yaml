@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces 1D cascade plots for two experiments overlaid
 # Uses bc_blues colormap for first experiment, bc_reds for second
@@ -117,92 +119,95 @@
 # !define colors_reds: ["#fc9272", "#fb6a4a", "#de2d26", "#a50f15"]
 !define colors_reds: ["#fc9272", "#a50f15"]
 
-figures:
-  - !deferred:Figure
 
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      title: null
-      layout: !SimpleLayout
-        cols: 2
-        rows: 1
+!define _biocomp_fig: !deferred:BiocompPlotFigure
 
-    plot_config:
-      <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${output_file}
+    title: null
+    layout: !SimpleLayout
+      cols: 2
+      rows: 1
 
-      rc_context:
-        # Figure dimensions and spacing
-        figure.figsize: ${[figure_width, figure_height]}
-        figure.subplot.hspace: 0.38
-        figure.subplot.wspace: 0.25
+  plot_config:
+    <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
 
-        # Consistent text sizes (configurable)
-        axes.labelsize: ${text_size}
-        axes.titlesize: ${text_size}
-        xtick.labelsize: ${text_size}
-        ytick.labelsize: ${text_size}
-        # set everything to black
-        xtick.color: black
-        ytick.color: black
-        axes.titlecolor: black
-        axes.labelcolor: black
-        axes.edgecolor: black
-        # Override matplotlib legend defaults
-        legend.loc: "upper left"
-        legend.frameon: true
-        legend.edgecolor: "black"
+    rc_context:
+      # Figure dimensions and spacing
+      figure.figsize: ${[figure_width, figure_height]}
+      figure.subplot.hspace: 0.38
+      figure.subplot.wspace: 0.25
 
-    plot_tasks:
-      # Plot task 1: First experiment with bc_blues colormap
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            force_dim: 1
-            plot_data: ${D1}
-            ax: ${FIG.flat_ax[0]}
-            # Manual 1D plot configuration for first dataset
-            slices: ${[[v, bias_value] for v in slice_values]}
-            vlims: [0.01, 0.6]
-            xlims: [0.01, 0.55]
-            knn_stats_params:
-              radius: 0.14
-            show_std: false
-            std_mode: 'errorbar'
-            res: 100
-            show_legend: false  # Disable legend for first plot to avoid conflicts
-            colors: ${colors_blues}
-            lineplot_props:
-              - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $1e4$"}
-              # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $4e4$"}
-              # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $2e5$"}
-              - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $3e5$"}
-            xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
-            ytitle: "${D1.output_name}"
+      # Consistent text sizes (configurable)
+      axes.labelsize: ${text_size}
+      axes.titlesize: ${text_size}
+      xtick.labelsize: ${text_size}
+      ytick.labelsize: ${text_size}
+      # set everything to black
+      xtick.color: black
+      ytick.color: black
+      axes.titlecolor: black
+      axes.labelcolor: black
+      axes.edgecolor: black
+      # Override matplotlib legend defaults
+      legend.loc: "upper left"
+      legend.frameon: true
+      legend.edgecolor: "black"
 
-      # Plot task 2: Second experiment with bc_reds colormap and dashed lines  
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            force_dim: 1
-            plot_data: ${D2}
-            ax: ${FIG.flat_ax[0]}
-            # Manual 1D plot configuration for second dataset
-            slices: ${[[v, bias_value] for v in slice_values]}
-            vlims: [0.01, 0.6]
-            xlims: [0.01, 0.55]
-            knn_stats_params:
-              radius: 0.14
-            show_std: false
-            std_mode: 'errorbar'
-            res: 100
-            show_legend: true  # Enable legend for final combined result
-            colors: ${colors_reds}
-            lineplot_props:
-              - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $1e4$"}
-              # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $4e4$"}
-              # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $2e5$"}
-              - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $3e5$"}
-            xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
+  plot_tasks:
+    # Plot task 1: First experiment with bc_blues colormap
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 1
+          plot_data: ${D1}
+          ax: ${FIG.flat_ax[0]}
+          # Manual 1D plot configuration for first dataset
+          slices: ${[[v, bias_value] for v in slice_values]}
+          vlims: [0.01, 0.6]
+          xlims: [0.01, 0.55]
+          knn_stats_params:
+            radius: 0.14
+          show_std: false
+          std_mode: 'errorbar'
+          res: 100
+          show_legend: false  # Disable legend for first plot to avoid conflicts
+          colors: ${colors_blues}
+          lineplot_props:
+            - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $1e4$"}
+            # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $4e4$"}
+            # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $2e5$"}
+            - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $3e5$"}
+          xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
+          ytitle: "${D1.output_name}"
+
+    # Plot task 2: Second experiment with bc_reds colormap and dashed lines  
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 1
+          plot_data: ${D2}
+          ax: ${FIG.flat_ax[0]}
+          # Manual 1D plot configuration for second dataset
+          slices: ${[[v, bias_value] for v in slice_values]}
+          vlims: [0.01, 0.6]
+          xlims: [0.01, 0.55]
+          knn_stats_params:
+            radius: 0.14
+          show_std: false
+          std_mode: 'errorbar'
+          res: 100
+          show_legend: true  # Enable legend for final combined result
+          colors: ${colors_reds}
+          lineplot_props:
+            - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $1e4$"}
+            # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $4e4$"}
+            # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $2e5$"}
+            - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $3e5$"}
+          xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

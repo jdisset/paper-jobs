@@ -1,84 +1,67 @@
 # Fig 1: 2D smooth heatmap of the CasE 5x matrix network
 #   2023-02-16_Matrix  recipe (R+CasE5x)+(L2CasER_Y+B)
 #
-# Reuses the matrix_single selector + biocomptools' 2D plot task + the
-# paper plot_config. Thin wrapper — tweak the knobs below.
-#
-# Example:
-#   biocomp-plot +paper-jobs/plot/fig1_matrix_heatmap.yaml
-#   biocomp-plot +paper-jobs/plot/fig1_matrix_heatmap.yaml ++xtitle="mKate2 (a.u.)"
+#   jeanplot +plot/fig1_matrix_heatmap.yaml
+#   jeanplot +plot/fig1_matrix_heatmap.yaml ++xtitle="mKate2 (a.u.)"
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
 <<(<): !include file:$DIR/../common/paper_latent.yaml
 
-# --- network selection (pinned to Fig 1's CasE 5x matrix) ---
-!set_default ern: case            # case | csy4 | pgu
-!set_default positive_uorfs: "2x"   # uORFs on the ERN-producing arm
-!set_default negative_uorfs: ""     # uORFs on the receiver arm
+!set_default ern: case
+!set_default positive_uorfs: "2x"
+!set_default negative_uorfs: ""
 !set_default xlims: [0, 0.6]
 !set_default ylims: [0, 0.6]
 !set_default vlim_quantiles: [0, 1]
 
-# --- plot knobs (tweak away) ---
 !set_default output_dir:
   default: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
   short: -o
 !set_default output_file: matrix_heatmap_${ern}_${positive_uorfs or 'none'}.pdf
 
 !set_default figure_size:
-  default: [3.5, 3.0]   # [w, h] inches, single panel
+  default: [3.5, 3.0]
   help: "figure size (inches)"
 !set_default grid_resolution:
-  default: 250          # smooth_2d knn grid resolution; bump for crisper output
+  default: 250
   help: "smooth_2d knn grid resolution"
 
-!set_default xtitle:
-  default: null          # null → pretty default from the network's input names
-  help: "x-axis label override"
-!set_default ytitle:
-  default: null
-  help: "y-axis label override"
-!set_default vtitle:
-  default: null          # null → D.output_name
-  help: "colorbar label override"
-!set_default title:
-  default: null
-  help: "figure title (null = none)"
+!set_default xtitle: null
+!set_default ytitle: null
+!set_default vtitle: null
+!set_default title: null
 
-# --- dataset (single network, comes through as D[0]) ---
 !define dataset: !DBSource
   content: !include file:$DIR/../data/special_sets/matrix_single.yaml
 !define D: ${filter_compatible(dataset.get_data())[0]}
 
-nworkers: 1
+!define _biocomp_fig: !BiocompPlotFigure
+  plot_config:
+    <<: !include file:$DIR/../common/plot_config_paper.yaml
+    <<{+<}:
+      callstack_params:
+        smooth_2d_params:
+          knn_grid_params:
+            grid_resolution: ${grid_resolution}
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${output_file}
+    title: ${title}
+    layout: !SimpleLayout
+      cols: 1
+      rows: 1
+      axes_size: ${figure_size}
+  plot_tasks:
+    - !deferred
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          force_dim: 2
+          plot_data: ${D}
+          ax: ${FIG.flat_ax[0]}
+          xtitle: ${xtitle if xtitle is not None else get_pretty_axis_label(0, D)}
+          ytitle: ${ytitle if ytitle is not None else get_pretty_axis_label(1, D)}
+          vtitle: ${vtitle if vtitle is not None else D.output_name}
 
-figures:
-  - !deferred::reroot=true:Figure
-    plot_config:
-      <<: !include file:$DIR/../common/plot_config_paper.yaml
-      <<{+<}:
-        callstack_params:
-          smooth_2d_params:
-            knn_grid_params:
-              grid_resolution: ${grid_resolution}
-
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      title: ${title}
-      layout: !SimpleLayout
-        cols: 1
-        rows: 1
-        axes_size: ${figure_size}
-
-    plot_tasks:
-      - !deferred
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            force_dim: 2
-            plot_data: ${D}
-            ax: ${FIG.flat_ax[0]}
-            xtitle: ${xtitle if xtitle is not None else get_pretty_axis_label(0, D)}
-            ytitle: ${ytitle if ytitle is not None else get_pretty_axis_label(1, D)}
-            vtitle: ${vtitle if vtitle is not None else D.output_name}
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

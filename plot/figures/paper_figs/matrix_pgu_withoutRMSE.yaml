@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 !set_default xp: ".*MatrixPgu"
 !set_default recipe: ".*"
 !set_default calib: ".*FINAL"
@@ -47,28 +49,29 @@
 !define trained_annotation: ${[u['uorf_values'] for u in uorf_info if u is not None and u['ern_name'].lower() == uorf_raw.lower()]}
 !define uorf: "${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}"
 
-nworkers: 1
 
-figures:
-  - !UORFMatrixFigure
-    figure_spec:
-      title: null
-      output_file: "${uorf}_matrix_prediction_${model_name}_${model_desc}_noRMSE.png"
-      output_dir: ${output_dir}
-    
-    plot_data: ${D}
-    
-    annotate: ${trained_annotation}
-    
-    show_individual_rmse: false
-    show_overall_rmse: false
-    
-    plot_config:
-      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    
-    grid_plotconfigs:
-      - plot_config:
-          callstack_params:
-            smooth_2d_params:
-              knn_grid_params:
-                grid_resolution: ${grid_resolution}
+!define _biocomp_fig: !UORFMatrixFigure
+  figure_spec:
+    title: null
+    output_file: "${uorf}_matrix_prediction_${model_name}_${model_desc}_noRMSE.png"
+    output_dir: ${output_dir}
+
+  plot_data: ${D}
+
+  annotate: ${trained_annotation}
+
+  show_individual_rmse: false
+  show_overall_rmse: false
+
+  plot_config:
+    <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+
+  grid_plotconfigs:
+    - plot_config:
+        callstack_params:
+          smooth_2d_params:
+            knn_grid_params:
+              grid_resolution: ${grid_resolution}
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

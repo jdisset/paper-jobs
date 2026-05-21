@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces a bandpass prediction figure from the given model (as long as it's in the DB)...
 # -----------------------------------------
@@ -54,24 +56,27 @@
 !define all_predictions: ${predictor.get_data()}
 !define D_pred: ${all_predictions[0]}
 
-figures:
-  - !deferred:Figure
+!define D: ${D_pred}
+!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+!define title: null
+!set_default iterslice: 0.5 # → for data
+!define zslice: ${[iterslice]}
+!define vlims: [0.1, 0.45]
+!define xlims: [0.01, 0.65]
+!define ylims: [0.01, 0.65]
+!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-bandpass-${iterslice}.png
 
-    # !define D: ${D_pred}
-    # !define output_file: pred_bandpassTLBR2.pdf
-    # !define title: Bandpass TLBR Prediction
+!define _biocomp_fig: !deferred:BiocompPlotFigure
 
-    # !define D: ${D_train[0]}
-    !define D: ${D_pred}
-    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-    !define title: null
+  # !define D: ${D_pred}
+  # !define output_file: pred_bandpassTLBR2.pdf
+  # !define title: Bandpass TLBR Prediction
+
+  # !define D: ${D_train[0]}
 
 
-    # !define zslice: [0.35] # -> for new model
-    !set_default iterslice: 0.5 # → for data
-    !define zslice: ${[iterslice]}
-    !define vlims: [0.1, 0.45]
-    !define xlims: [0.01, 0.65]
-    !define ylims: [0.01, 0.65]
-    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-bandpass-${iterslice}.png
-    <<{>+}: !include file:$DIR/_base_singlePlot
+  # !define zslice: [0.35] # -> for new model
+  <<{>+}: !include file:$DIR/_base_singlePlot
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces a 2D slice prediction plot from 3D triple region experiment
 # Supplementary Figure 18: Triple Region 3D Model Predictions (2D Visualization)
@@ -62,31 +64,34 @@
 !define all_predictions: ${predictor.get_data()}
 !define D_pred: ${all_predictions[0]}
 
-figures:
-  - !deferred:Figure
+!define D: ${D_pred}
+!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+!define title: null
+!define zslice: ${[iterslice]}
+!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-SUP18_tripleRegion3D_2Dslice-${rcp_name}-${iterslice}.png
+!define vlims: [0.05, null]
+!define xlims: [0.01, 0.6]
+!define ylims: [0.01, 0.6]
 
-    # Prediction plotting configuration
-    # Plot the model predictions (not raw training data)
-    !define D: ${D_pred}
-    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-    !define title: null
+!define _biocomp_fig: !deferred:BiocompPlotFigure
 
-    # Slicing parameters
-    # The zslice parameter determines which 2D slice of the 3D data to plot
-    # zslice is a value between 0.0 and 1.0 representing the position along the third axis
-    # Example: zslice=[0.35] means plot the 2D slice at 35% along the Z-axis
-    !define zslice: ${[iterslice]}
+  # Prediction plotting configuration
+  # Plot the model predictions (not raw training data)
 
-    # Output file naming includes model name, RMSE, recipe and slice information
-    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-SUP18_tripleRegion3D_2Dslice-${rcp_name}-${iterslice}.png
+  # Slicing parameters
+  # The zslice parameter determines which 2D slice of the 3D data to plot
+  # zslice is a value between 0.0 and 1.0 representing the position along the third axis
+  # Example: zslice=[0.35] means plot the 2D slice at 35% along the Z-axis
 
-    # Axis and value limits
-    # xlims and ylims define the plot boundaries (between 0.0 and 1.0)
-    # vlims define the colorbar value range
-    !define vlims: [0.05, null]
-    !define xlims: [0.01, 0.6]
-    !define ylims: [0.01, 0.6]
+  # Output file naming includes model name, RMSE, recipe and slice information
 
-    # Include base plotting configuration
-    # This inherits standard 2D plotting setup with colorbar and styling
-    <<{>+}: !include file:$DIR/_base_singlePlot.yaml
+  # Axis and value limits
+  # xlims and ylims define the plot boundaries (between 0.0 and 1.0)
+  # vlims define the colorbar value range
+
+  # Include base plotting configuration
+  # This inherits standard 2D plotting setup with colorbar and styling
+  <<{>+}: !include file:$DIR/_base_singlePlot.yaml
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}
