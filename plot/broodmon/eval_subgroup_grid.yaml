@@ -37,14 +37,14 @@
 parallelism: 12
 
 jobs:
-  # Each job shells out to `biocomp-plot` so PlotJob's loader context is
+  # Each job shells out to `jeanplot` so PlotJob's loader context is
   # available (helpers like `filter_compatible`, tags like
   # `!MeasuredVsPredictedData`). `!DraconExec`'s worker uses a bare loader
   # that lacks those symbols.
   #
   # Resume: each case writes `<dest>/.complete` on success; re-runs skip
   # marked cases. `rm <dest>/.complete` to force redo. `set -e` ensures
-  # the marker is never written when biocomp-plot exits non-zero.
+  # the marker is never written when jeanplot exits non-zero.
 
   # ── Ground truth: one job per subgroup ─────────────────────────────────
   - !each(sg) ${subgroups}:
@@ -62,7 +62,7 @@ jobs:
           echo "Already complete: $$MARKER (skipping)"
           exit 0
         fi
-        biocomp-plot \
+        jeanplot \
           "+${plot_root}/dataset.yaml" \
           "-d=${sg['dataset_file']}" \
           "-o=$$DEST" \
@@ -86,7 +86,7 @@ jobs:
           echo "Already complete: $$MARKER (skipping)"
           exit 0
         fi
-        biocomp-plot \
+        jeanplot \
           "+${plot_root}/dataset.yaml" \
           "-d=${p[1]['dataset_file']}" \
           "--model-path=${p[0]['path']}" \

@@ -1,3 +1,10 @@
+# Smooth voxel violin examples. Renders ONE figure per invocation; pick via
+# `++variant=pgu|case|l1|split`. Loop via broodmon for the full set.
+#
+#   jeanplot +plot/validation/smooth_voxel_examples.yaml ++variant=pgu
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+
 !set_default output_dir: ${getenv("HOME")}/smooth_voxel
 !set_default model_name: null
 !set_default model_path: null
@@ -8,98 +15,44 @@
 !set_default dataset_file_case: $DIR/../../train/matrices/basic_sets/CasE_uORFmatrix.yaml
 !set_default dataset_file_l1: $DIR/../../train/all_architectures/basic_sets/11_L1_uORFs.yaml
 
-nworkers: 1
+!set_default variant: pgu             # pgu | case | l1 | split
 
-figures:
-  - !Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: smooth_voxel_single_pgu_matrix.png
-      layout: !SimpleLayout
-        rows: 1
-        cols: 1
-        axes_size: [6.2, 6.2]
-    plot_tasks:
-      - !PlotTask
-        plot_method:
-          func: biocomptools.toollib.figuremakers.smoothvoxel.render_smooth_voxel_example
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            dataset_file: ${dataset_file_pgu}
-            mode: single
-            model_name: ${model_name}
-            model_path: ${model_path}
-            xlims: ${xlims}
-            ylims: ${ylims}
-            title: "Measured output distributions across mean levels (Pgu matrix)"
+!define _variants:
+  pgu:
+    dataset_file: ${dataset_file_pgu}
+    mode: single
+    output_file: smooth_voxel_single_pgu_matrix.png
+    title: "Measured output distributions across mean levels (Pgu matrix)"
+  case:
+    dataset_file: ${dataset_file_case}
+    mode: single
+    output_file: smooth_voxel_single_case_matrix.png
+    title: "Measured output distributions across mean levels (CasE matrix)"
+  l1:
+    dataset_file: ${dataset_file_l1}
+    mode: single
+    output_file: smooth_voxel_single_l1_uorfs.png
+    title: "Measured output distributions across mean levels (11_L1_uORFs)"
+  split:
+    dataset_file: ${dataset_file_l1}
+    mode: split
+    output_file: smooth_voxel_split_uorfs_pair.png
+    title: "Measured output distribution comparison across mean levels (11_L1_uORFs pair)"
 
-  - !Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: smooth_voxel_single_case_matrix.png
-      layout: !SimpleLayout
-        rows: 1
-        cols: 1
-        axes_size: [6.2, 6.2]
-    plot_tasks:
-      - !PlotTask
-        plot_method:
-          func: biocomptools.toollib.figuremakers.smoothvoxel.render_smooth_voxel_example
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            dataset_file: ${dataset_file_case}
-            mode: single
-            model_name: ${model_name}
-            model_path: ${model_path}
-            xlims: ${xlims}
-            ylims: ${ylims}
-            title: "Measured output distributions across mean levels (CasE matrix)"
+!define _v: ${_variants[variant]}
 
-  - !Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: smooth_voxel_single_l1_uorfs.png
-      layout: !SimpleLayout
-        rows: 1
-        cols: 1
-        axes_size: [6.2, 6.2]
-    plot_tasks:
-      - !PlotTask
-        plot_method:
-          func: biocomptools.toollib.figuremakers.smoothvoxel.render_smooth_voxel_example
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            dataset_file: ${dataset_file_l1}
-            mode: single
-            model_name: ${model_name}
-            model_path: ${model_path}
-            xlims: ${xlims}
-            ylims: ${ylims}
-            title: "Measured output distributions across mean levels (11_L1_uORFs)"
-
-  - !Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: smooth_voxel_split_uorfs_pair.png
-      layout: !SimpleLayout
-        rows: 1
-        cols: 1
-        axes_size: [6.2, 6.2]
-    plot_tasks:
-      - !PlotTask
-        plot_method:
-          func: biocomptools.toollib.figuremakers.smoothvoxel.render_smooth_voxel_example
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            dataset_file: ${dataset_file_l1}
-            mode: split
-            model_name: ${model_name}
-            model_path: ${model_path}
-            xlims: ${xlims}
-            ylims: ${ylims}
-            title: "Measured output distribution comparison across mean levels (11_L1_uORFs pair)"
-
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${_v['output_file']}
+  min_dimensions: !Size
+    width: 6.2
+    height: 6.2
+  children:
+    - !SmoothVoxelPanel
+      dataset_file: ${_v['dataset_file']}
+      mode: ${_v['mode']}
+      model_name: ${model_name}
+      model_path: ${model_path}
+      xlims: ${xlims}
+      ylims: ${ylims}
+      title: ${_v['title']}

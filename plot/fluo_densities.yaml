@@ -1,40 +1,42 @@
 # Fluorescence density distribution plot (KDE violins per channel).
+# Renders ONE network per invocation; sweep via `--network-index` + broodmon.
 #
-# Usage:
-#   biocomp-plot +plot/fluo_densities.yaml \
-#     ++dataset_file=/abs/path/to/networkset.yaml
+#   jeanplot +plot/fluo_densities.yaml \
+#     ++dataset_file=/abs/path/to/networkset.yaml ++network_index=0
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/fluo_densities
 !set_default logscale: true
+!set_default network_index: 0
 
-!define dbdata: !DBSource
+!define _dbdata: !DBSource
   content: !include file:${dataset_file}
-!define D: ${dbdata.get_data()}
+!define D: ${_dbdata.get_data()}
 
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+!define _plot_data: ${D[network_index]}
+!define _network_name: ${_plot_data.metadata.get('network_name', _plot_data.metadata.get('file_stem', 'unknown'))}
+!define _n_channels: ${_plot_data.x.shape[1] + _plot_data.y.shape[1]}
 
-nworkers: 1
+!define _biocomp_fig: !BiocompPlotFigure
+  figure_spec:
+    output_dir: ${output_dir}/${dataset_name}
+    output_file: ${_network_name}_fluo_densities.png
+    title: ${_network_name}
+    dpi: 300
+    layout: !SimpleLayout
+      cols: ${_n_channels}
+      axes_size: [1.5, 10]
+  plot_tasks:
+    - plot_method:
+        func: biocomp.plotutils.fluo_densities
+        kwargs:
+          plot_data: ${_plot_data}
+          ax: ${FIG.flat_ax}
+          logscale: ${logscale}
 
-figures:
-  !each(plot_data) ${D}:
-    - !deferred::reroot=true
-      !define plot_data: ${plot_data}
-      !define n_channels: ${plot_data.x.shape[1] + plot_data.y.shape[1]}
-      !define network_name: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-
-      figure_spec:
-        output_dir: ${output_dir}/${dataset_name}
-        output_file: ${network_name}_fluo_densities.png
-        title: ${network_name}
-        dpi: 300
-        layout: !SimpleLayout { cols: ${n_channels}, axes_size: [1.5, 10] }
-
-      plot_tasks:
-        - plot_method:
-            func: biocomp.plotutils.fluo_densities
-            kwargs:
-              plot_data: ${plot_data}
-              ax: ${FIG.flat_ax}
-              logscale: ${logscale}
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

@@ -1,6 +1,8 @@
 # Deferred matrix prediction template for use inside PlotLogger.
 # Runtime context (injected by PlotLogger): best_model, save_dir, step.
 # Caller must set: ern_name. Optional: trained_annotation, grid_resolution.
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+
 !set_default ern_name: Pgu
 !set_default trained_annotation: ${[]}
 !set_default grid_resolution: 32

@@ -1,14 +1,7 @@
-# Sampling defaults for deterministic / regression-only models.
-#
-# Layer into an entry point via:
-#   <<{+<}: !include file:defaults/deterministic.yaml
+# Sampling preset for deterministic / regression-only models.
+# Layer into an entry point with:
+#   +plot/defaults/deterministic.yaml
 
-# Scalar fields — kept for entry points that still read them directly.
-z_value: uniform
-disable_variational: true
-
-# Grouped form — wins over scalars when the entry point wires `sampling`
-# through to NetworkPrediction / BenchmarkData / RecipePredictionData.
-sampling: !PredictionSamplingConfig
+!define sampling: !PredictionSamplingConfig
   z_value: uniform
   disable_variational: true

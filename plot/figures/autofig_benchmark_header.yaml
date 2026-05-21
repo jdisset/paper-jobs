@@ -1,22 +1,13 @@
-!Figure
-# Header page for a benchmark PDF: model metadata + dataset summary.
+# Benchmark header: model metadata + aggregate metrics + per-item barplot.
+# Caller binds `bench: BenchmarkData`. Used as a child Container of a
+# composite benchmark Figure.
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
 
 !require bench: "BenchmarkData"
 
-!set_default output_dir: ./figures
-
-figure_spec:
-  output_dir: ${output_dir}
-  output_file: benchmark_header.png
-  layout: !SimpleLayout
-    cols: 1
-    rows: 1
-    axes_size: [16, 3]
-
-plot_tasks:
-  - !deferred
-    plot_method:
-      func: biocomptools.toollib.figuremakers.benchmarkutils.render_summary_header
-      kwargs:
-        ax: ${FIG.flat_ax[0]}
-        bench: ${bench}
+!BenchmarkHeaderPanel
+bench: ${bench}
+min_dimensions: !Size
+  width: 16.0
+  height: 3.0

@@ -1,11 +1,9 @@
-# uORF matrix figure. Switches between ground-truth only and model-prediction
-# mode via the `mode` parameter.
+# uORF matrix figure. Ground-truth only or model-prediction (9x9 matrix).
 #
-# Usage — ground truth only:
-#   biocomp-plot +plot/uorfmatrix.yaml ++ern_name=Pgu ++mode=truth
-#
-# Usage — model prediction (9x9 matrix):
-#   biocomp-plot +plot/uorfmatrix.yaml ++ern_name=Pgu ++model_name=my-model
+#   jeanplot +plot/uorfmatrix.yaml ++ern_name=Pgu ++mode=truth
+#   jeanplot +plot/uorfmatrix.yaml ++ern_name=Pgu ++model_name=my-model
+
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
 
 !require ern_name: "ERN (e.g. 'Pgu', 'Csy4', 'CasE')"
 
@@ -18,19 +16,15 @@
 !set_default show_overall_rmse: false
 !set_default output_file: null
 
-# The CasE matrix experiment drops 'CasE' from the xp name; everything else
-# appends the ERN name. That lookup is the only ERN-dependent branch.
 !define _ern_xp_name: ${ern_name if ern_name.lower() != 'case' else ''}
 
-# Ground-truth data is always required (defines the matrix grid + shape).
 !define _gt_src: !DBSource
-  input_order: [1, 0]          # matrix: x=ERN, y=mRNA
+  input_order: [1, 0]
   content:
     - experiment_name: !iRegex .*matrix${_ern_xp_name}
       calibration_name: !iRegex .*final.*
 !define gt_data: ${bundle_uorf_data(_gt_src.get_data())[0]}
 
-# Prediction branch: build a NetworkPrediction if mode == 'pred'.
 !define _model: ${ModelSelector(name=model_name).get_model() if model_name else None}
 !define _pred: !NetworkPrediction
   input_order: [[1, 0]]
@@ -41,7 +35,6 @@
     model: ${_model.absolute_path_to_model if _model else None}
 !define pred_data: ${_pred.get_data_lazy() if mode == 'pred' else gt_data}
 
-# Trained uORF annotations (pred mode only).
 !define _training_set: !NetworkSet
   content: ${_model.training_dataset.network_data_pairs if _model else []}
 !define _uorf_info: ${[extract_uorf_info(n) for n, _ in _training_set.get_networks_and_data()] if _model else []}
@@ -51,24 +44,26 @@
 !define _default_out: ${ern_name + '_matrix_' + mode + ('' if model_name is None else '-' + model_name) + '.pdf'}
 !define _out_file: ${output_file if output_file else _default_out}
 
-nworkers: 1
+!define _biocomp_fig: !UORFMatrixFigure
+  annotate: ${trained_annotation}
+  show_individual_rmse: ${show_individual_rmse}
+  show_overall_rmse: ${show_overall_rmse}
+  figure_spec:
+    title: ${_title}
+    output_file: ${_out_file}
+    output_dir: ${output_dir}
+    title_kwargs: { fontsize: 25, y: 1.01 }
+  plot_data: ${pred_data}
+  plot_config:
+    <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+  grid_plotconfigs:
+    - plot_config:
+        callstack_params:
+          smooth_2d_params:
+            knn_grid_params:
+              grid_resolution: ${grid_resolution}
 
-figures:
-  - !UORFMatrixFigure
-    annotate: ${trained_annotation}
-    show_individual_rmse: ${show_individual_rmse}
-    show_overall_rmse: ${show_overall_rmse}
-    figure_spec:
-      title: ${_title}
-      output_file: ${_out_file}
-      output_dir: ${output_dir}
-      title_kwargs: { fontsize: 25, y: 1.01 }
-    plot_data: ${pred_data}
-    plot_config:
-      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    grid_plotconfigs:
-      - plot_config:
-          callstack_params:
-            smooth_2d_params:
-              knn_grid_params:
-                grid_resolution: ${grid_resolution}
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}
+  output_dir: ${output_dir}
+  output_file: ${_out_file}

@@ -1,0 +1,6 @@
+# biocomp -> jeanplot panel vocabulary. Propagate via `<<(<): !include`.
+# Brings every public panel + the row composer into the document's tag
+# namespace, so downstream YAML can write `!CircuitPanel { ... }`,
+# `!MVPNetworkPanel { ... }`, `!build_per_network_row { ... }`, etc.
+
+!import biocomptools.jeanplot_panels:

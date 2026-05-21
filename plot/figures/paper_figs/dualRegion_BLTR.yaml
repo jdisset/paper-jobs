@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces a dual region BLTR prediction figure from the given model (as long as it's in the DB)...
 # -----------------------------------------
@@ -66,15 +68,17 @@
 !define all_predictions: ${predictor.get_data()}
 !define D_pred: ${all_predictions[0]}
 
-figures:
-  - 
-    !deferred:Figure
-    !define D: ${D_pred}
-    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-dualRegionBLTR.png
-    !define title: null
-    !define zslice: [0.34]
-    !define vlims: [0.045, 0.18]
-    !define xlims: [0.01, 0.65]
-    !define ylims: [0.01, 0.65]
-    <<{>+}: !include file:$DIR/_base_singlePlot
+!define D: ${D_pred}
+!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-dualRegionBLTR.png
+!define title: null
+!define zslice: [0.34]
+!define vlims: [0.045, 0.18]
+!define xlims: [0.01, 0.65]
+!define ylims: [0.01, 0.65]
+
+!define _biocomp_fig: !deferred:BiocompPlotFigure
+  <<{>+}: !include file:$DIR/_base_singlePlot
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

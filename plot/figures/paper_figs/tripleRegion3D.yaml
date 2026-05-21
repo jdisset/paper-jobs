@@ -1,3 +1,5 @@
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+
 # -----------------------------------------
 # Produces a triple region 3D prediction figure from the given model (as long as it's in the DB)...
 # -----------------------------------------
@@ -53,105 +55,108 @@
 !define all_predictions: ${predictor.get_data()}
 !define D_pred: ${all_predictions[0]}
 
-figures:
-  - !deferred:Figure
+!define D: ${D_pred}
+!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
+!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-tripleRegion3D.png
+!define title: null
+!define plotvars:
+!define threshold: 0.2
+!define nslices: 70
+!define opacity: 0.18
+!define angle: 45.0
+!define diag_coef: 0.5
+!define slices: ${linspace(plotvars['zlims'][0], plotvars['zlims'][1], int(nslices))}
 
-    !define D: ${D_pred}
-    !define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-    !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-tripleRegion3D.png
-    !define title: null
-    
-    # 3D plotting parameters
-    !define plotvars:
-      vlims: [0.02, 0.07]
-      zlims: [0.01, 0.6]
-      xlims: [0.01, 0.6]
-      ylims: [0.01, 0.6]
-    !define threshold: 0.2
-    !define nslices: 70
-    !define opacity: 0.18
-    !define angle: 45.0
-    !define diag_coef: 0.5
-    !define slices: ${linspace(plotvars['zlims'][0], plotvars['zlims'][1], int(nslices))}
-    
-    plot_config:
-      <<{+>}: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-      callstack_params:
-        smooth_3d_params:
-          draw_colorbar: false
-          show_inner_spines: false
-          show_slice_ticks: false
-          show_front_face_ticks: true
-          projection_angle: ${float(angle)}
-          projection_diag_coef: ${float(diag_coef)}
-          cube_edge_props:
-            bottom_right:
-              zaxis_title:
-                offset: [70, 0]
+!define _biocomp_fig: !deferred:BiocompPlotFigure
+
+
+  # 3D plotting parameters
+    vlims: [0.02, 0.07]
+    zlims: [0.01, 0.6]
+    xlims: [0.01, 0.6]
+    ylims: [0.01, 0.6]
+
+  plot_config:
+    <<{+>}: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+    callstack_params:
+      smooth_3d_params:
+        draw_colorbar: false
+        show_inner_spines: false
+        show_slice_ticks: false
+        show_front_face_ticks: true
+        projection_angle: ${float(angle)}
+        projection_diag_coef: ${float(diag_coef)}
+        cube_edge_props:
+          bottom_right:
+            zaxis_title:
+              offset: [70, 0]
+              props:
+                fontsize: 12
+                rotation: 45
+                ha: center
+                va: center
+                color: "#333333"
+            labels:
+              major:
                 props:
                   fontsize: 12
-                  rotation: 45
                   ha: center
                   va: center
                   color: "#333333"
-              labels:
-                major:
-                  props:
-                    fontsize: 12
-                    ha: center
-                    va: center
-                    color: "#333333"
-                slice:
-                  props:
-                    fontsize: 12
-                    ha: center
-                    va: center
-                    color: "#333333"
-          smooth_2d_params:
-            draw_colorbar: false
-            knn_grid_params:
-              grid_resolution: 80
-              is_density_plot: false
-              knn_stats_params:
-                k: 1000
-                min_points: 25
-                radius: 0.2
-            heatmap_params:
-              bad_color: "#FFFFFF00"
-              image_interpolation: "bilinear"
-              opacity: ${float(opacity)}
-              show_image: True
-              clip_to_lowest_contour: True
-              contours:
-                - ${float(threshold)}
-              contours_linewidth: 0.2
-      rc_context:
-        axes.labelsize: 12
-        axes.titlesize: 12
-        ytick.labelsize: 12
-        xtick.labelsize: 12
-        font.size: 12
-    
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: ${output_file}
-      title: null
-      layout: !SimpleLayout
-        cols: 1
-        rows: 1
+              slice:
+                props:
+                  fontsize: 12
+                  ha: center
+                  va: center
+                  color: "#333333"
+        smooth_2d_params:
+          draw_colorbar: false
+          knn_grid_params:
+            grid_resolution: 80
+            is_density_plot: false
+            knn_stats_params:
+              k: 1000
+              min_points: 25
+              radius: 0.2
+          heatmap_params:
+            bad_color: "#FFFFFF00"
+            image_interpolation: "bilinear"
+            opacity: ${float(opacity)}
+            show_image: True
+            clip_to_lowest_contour: True
+            contours:
+              - ${float(threshold)}
+            contours_linewidth: 0.2
+    rc_context:
+      axes.labelsize: 12
+      axes.titlesize: 12
+      ytick.labelsize: 12
+      xtick.labelsize: 12
+      font.size: 12
 
-    plot_tasks:
-      - !deferred
-        plot_config:
-          <<{+>}: !include file:$DIR/_base_style.yaml
-        plot_method:
-          func: biocomp.plotutils.smooth
-          kwargs:
-            plot_data: ${D}
-            zslices: ${[slices]}
-            ax: ${FIG.flat_ax}
-            title: "${title}"
-            xtitle: "$X_1$ (${D.input_names[0]})\n${D.metadata['pretty_inputs'][0]}"
-            ytitle: "$X_2$ (${D.input_names[1]})\n${D.metadata['pretty_inputs'][1]}"
-            ztitle: "$X_3$ (${D.input_names[2]})\n${D.metadata['pretty_inputs'][2]}"
-            vtitle: "${D.output_name}"
+  figure_spec:
+    output_dir: ${output_dir}
+    output_file: ${output_file}
+    title: null
+    layout: !SimpleLayout
+      cols: 1
+      rows: 1
+
+  plot_tasks:
+    - !deferred
+      plot_config:
+        <<{+>}: !include file:$DIR/_base_style.yaml
+      plot_method:
+        func: biocomp.plotutils.smooth
+        kwargs:
+          plot_data: ${D}
+          zslices: ${[slices]}
+          ax: ${FIG.flat_ax}
+          title: "${title}"
+          xtitle: "$X_1$ (${D.input_names[0]})\n${D.metadata['pretty_inputs'][0]}"
+          ytitle: "$X_2$ (${D.input_names[1]})\n${D.metadata['pretty_inputs'][1]}"
+          ztitle: "$X_3$ (${D.input_names[2]})\n${D.metadata['pretty_inputs'][2]}"
+          vtitle: "${D.output_name}"
+
+figure: !BiocompFigureAdapter
+  biocomp_figure: ${_biocomp_fig}

@@ -1,34 +1,26 @@
-# Multi-network benchmark PDF: header + aggregate scatter + one row per network.
+# Multi-network benchmark PDF: header + one row per network.
 #
-# Usage:
-#   biocomp-plot +plot/benchmark_summary.yaml \
-#     ++model_name=my-model \
-#     ++dataset_file=/abs/path/to/networkset.yaml \
-#     [+plot/defaults/distribution.yaml]    # optional preset
-#
-# Provide exactly one of model_name / model_path.
+#   jeanplot +plot/benchmark_summary.yaml \
+#     ++model_name=my-model ++dataset_file=/abs/path/to/networkset.yaml \
+#     [+plot/defaults/distribution.yaml]
 
-!require dataset_file: "path to a YAML file defining a NetworkSet or CleanupFilter"
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/benchmark_summaries
 !set_default model_path: null
 !set_default model_name: null
 !set_default max_items: null
 
-# Per-network row layout. 'default' = 3D z-slice stacks; 'slices' = 3×3 2D slice grid.
-!set_default row: default
-!define _row_template: ${'figures/autofig_benchmark_row_slices.yaml' if row == 'slices' else 'figures/autofig_benchmark_row.yaml'}
+!set_default row: default            # default | slices
 
-# Sampling knobs (override via +plot/defaults/distribution.yaml).
 !set_default z_value: uniform
 !set_default z_normal_mean: 0.5
 !set_default z_normal_std: 0.2
 !set_default z_normal_clip: true
 !set_default disable_variational: true
 
-plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-
-# BenchmarkData loads the model, the dataset, and runs predictions itself.
 !define bench: !BenchmarkData
   model_path: ${model_path}
   model_name: ${model_name}
@@ -41,42 +33,53 @@ plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
   disable_variational: ${disable_variational}
 
 !define _out: ${output_dir}/${bench.model_signature}
+!define _is_slices: ${row == 'slices'}
 
-nworkers: 1
-
-merge_spec: !MergeSpec
+figure: !Figure
   output_dir: ${_out}
   output_file: benchmark_summary_${bench.model_signature}_${bench.dataset_name}.pdf
-  mode: pages
-
-figures:
-  # Header page.
-  - !deferred::reroot=true
-    <<: !include file:figures/autofig_benchmark_header.yaml
-    <<{+<}:
-      figure_spec:
-        output_dir: ${_out}
-
-  # Aggregate measured-vs-predicted scatter.
-  - !deferred::reroot=true:Figure
-    plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    figure_spec:
-      output_dir: ${_out}
-      layout: !SimpleLayout { cols: 1, rows: 1, axes_size: [8, 8] }
-    plot_tasks:
-      - !deferred
-        plot_method:
-          func: biocomp.plotting.plotting_mvp.measured_vs_predicted
-          kwargs:
-            ax: ${FIG.flat_ax[0]}
-            measured: ${bench.all_measured}
-            predicted: ${bench.all_predicted}
-
-  # One row per network (3D stacks by default, 3×3 slices if ++row=slices).
-  - !each(item) ${bench.items}:
-      - !deferred::reroot=true
-        !define item: ${item}
-        <<: !include file:${_row_template}
-        <<{+<}:
-          figure_spec:
-            output_dir: ${_out}
+  layout: !LayoutConstraints { direction: column, gap: 6 }
+  children:
+    - !BenchmarkHeaderPanel
+      bench: ${bench}
+      min_dimensions: !Size { width: 16.0, height: 3.0 }
+    - !each(_item) ${bench.items}:
+        - !Container
+          layout: !LayoutConstraints { direction: row, gap: 4 }
+          children:
+            - !if ${_is_slices}:
+                then: !BenchmarkCircuitMergedLeftPanel
+                  network: ${_item.network}
+                else: !CircuitPanel
+                  network: ${_item.network}
+            - !if ${_is_slices}:
+                then: !BenchmarkSliceGridPanel
+                  plot_data: ${NetworkPlotData(source=_item.gt_data).jeanplot}
+                  rows: 3
+                  cols: 3
+                  title_text: "Ground Truth"
+                else: !SmoothPanel2D
+                  plot_data: ${NetworkPlotData(source=_item.gt_data).jeanplot}
+                  title: "Ground Truth"
+                  draw_colorbar: false
+            - !if ${_is_slices}:
+                then: !BenchmarkSliceGridPanel
+                  plot_data: ${NetworkPredictedPlotData(source=_item.pred_data).jeanplot}
+                  rows: 3
+                  cols: 3
+                  title_text: "Prediction"
+                else: !SmoothPanel2D
+                  plot_data: ${NetworkPredictedPlotData(source=_item.pred_data).jeanplot}
+                  title: "Prediction"
+                  draw_colorbar: false
+            - !if ${_is_slices}:
+                then: !BenchmarkMetricsMergedRightPanel
+                  item: ${_item}
+                  bench: ${bench}
+                else: !BenchmarkMetricsPanel
+                  item: ${_item}
+                  bench: ${bench}
+            - !if ${not _is_slices}:
+                then: !BenchmarkDistributionPanel
+                  item: ${_item}
+                  bench: ${bench}

@@ -1,66 +1,27 @@
-!Figure
-# Benchmark row: circuit | ground truth | prediction | metrics | distribution violin.
+# Benchmark row: circuit | ground truth | prediction | metrics | distribution.
+# Caller binds `item: BenchmarkItem`, `bench: BenchmarkData`.
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
 
 !require item: "BenchmarkItem for one network"
-!require bench: "BenchmarkData (parent) — supplies scale / calibration"
+!require bench: "BenchmarkData (parent)"
 
-!set_default output_dir: ./figures
-
-plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-
-figure_spec:
-  output_dir: ${output_dir}
-  output_file: benchmark_row.png
-  title: ${item.network_name}
-  layout: !SimpleLayout
-    cols: 5
-    rows: 1
-    axes_size: [5, 5]
-
-plot_tasks:
-  # Circuit schematic
-  - !deferred
-    !define axnum: 0
-    !define network: ${item.network}
-    <<: !include file:$DIR/tasks/circuit
-
-  # Ground truth
-  - !deferred
-    !define D: ${item.gt_data}
-    !define axnum: 1
-    <<: !include pkg:biocomptools:configs/plots/tasks/auto
-    <<{+<}:
-      plot_method:
-        kwargs:
-          title: Ground Truth
-          draw_colorbar: false
-
-  # Prediction
-  - !deferred
-    !define D: ${item.pred_data}
-    !define _trigger: ${D.y}
-    !define axnum: 2
-    <<: !include pkg:biocomptools:configs/plots/tasks/auto
-    <<{+<}:
-      plot_method:
-        kwargs:
-          title: Prediction
-          draw_colorbar: false
-
-  # Metrics panel
-  - !deferred
-    plot_method:
-      func: biocomptools.toollib.figuremakers.benchmarkutils.render_metrics_panel
-      kwargs:
-        ax: ${FIG.flat_ax[3]}
-        item: ${item}
-        bench: ${bench}
-
-  # Per-network distribution violin (measured vs predicted)
-  - !deferred
-    plot_method:
-      func: biocomptools.toollib.figuremakers.smoothvoxel.render_benchmark_distribution
-      kwargs:
-        ax: ${FIG.flat_ax[4]}
-        item: ${item}
-        bench: ${bench}
+!Container
+layout: !LayoutConstraints { direction: row, gap: 4 }
+children:
+  - !CircuitPanel
+    network: ${item.network}
+  - !SmoothPanel2D
+    plot_data: ${NetworkPlotData(source=item.gt_data).jeanplot}
+    title: "Ground Truth"
+    draw_colorbar: false
+  - !SmoothPanel2D
+    plot_data: ${NetworkPredictedPlotData(source=item.pred_data).jeanplot}
+    title: "Prediction"
+    draw_colorbar: false
+  - !BenchmarkMetricsPanel
+    item: ${item}
+    bench: ${bench}
+  - !BenchmarkDistributionPanel
+    item: ${item}
+    bench: ${bench}
