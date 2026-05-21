@@ -2,15 +2,13 @@
 # Use as a Figure.theme by selector-include:
 #   theme: !include file:$DIR/../common/plot_config_paper.yaml@rules
 
-<<(<): !include file:$DIR/paper_latent.yaml
-
 rules: !cascade:jstyle
   <<: !include pkg:jeanplot:resources/themes/plots.yaml@rules
   <<{+<}:
     SmoothPanel2D:
-      vlim_min_floor: ${vlim_min_floor}
-      vlim_min_range: ${vlim_min_range}
+      vlim_min_floor: 0.0
+      vlim_min_range: 0.1
     SmoothPanel3D:
       SmoothPanel2D:
-        vlim_min_floor: ${vlim_min_floor}
-        vlim_min_range: ${vlim_min_range}
+        vlim_min_floor: 0.0
+        vlim_min_range: 0.1

@@ -36,10 +36,7 @@
   dash_capstyle: round
   label: ${reference_label}
 
-!define reference_curve_fn:
-  !if ${draw_reference}:
-    then: !fn:biocomptools.toollib.figuremakers.latent_projection_density.relu_reference
-    else: null
+!define reference_curve_fn: ${relu_reference if draw_reference else None}
 
 !define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 
