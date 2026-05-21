@@ -1,0 +1,17 @@
+# Coarse view: 4 players (N, S, M, L). L collapses Lc + Lbl + Lbr.
+!GenViewConfig
+players: [N, S, M, L]
+labels:
+  N: "N: No Seq."
+  S: "S: Single ERN"
+  M: "M: Multi-ERN 1L"
+  L: "L: Multi-layer"
+topo_mapping:
+  N: N
+  S: S
+  M: M
+  Lc: L
+  Lbl: L
+  Lbr: L
+colormap: bc_multi
+color_step: 0.142857

@@ -1,0 +1,155 @@
+# `paper-jobs/analysis/generalization/`
+
+Generalization-study analysis: each model was trained on one *condition*
+(a subset of topology classes, e.g. `SMLc`) and evaluated against every
+subgroup. From those predictions we ask "which classes need which
+training classes to predict well?" — answered by Shapley values over
+players ∈ {N, S, M, Lc, Lbl, Lbr}.
+
+## Pipeline
+
+```
+            ┌──────────────────────────────────────────────┐
+predictions │ paper-jobs/plot/broodmon/                    │
+PDF tree ←──┤   eval_subgroup_grid.yaml                    │
+            │   one prediction PDF per (model, subgroup)   │
+            └──────────────────────────────────────────────┘
+                              │
+                              │  biocomp-extract-metrics +extract.yaml
+                              ▼
+                  ┌────────────────────────┐
+        metrics ─►│  data/metrics.csv      │  ← SSOT for every plot
+           CSV    └────────────────────────┘
+                              │
+                              │  biocomp-plot +plot.yaml
+                              ▼
+                  ┌────────────────────────┐
+       figures ──►│  figures_out/*.pdf     │  ← shapley_detail, _excl, _simple
+                  └────────────────────────┘
+```
+
+## Layout
+
+```
+analysis/generalization/
+├── README.md
+├── extract.yaml             ← biocomp-extract-metrics entry
+├── plot.yaml                ← biocomp-plot entry (all figure families)
+├── views/
+│   ├── coarse.yaml          ← 4 players: N, S, M, L
+│   ├── full.yaml            ← 5 players: S, M, Lc, Lbl, Lbr
+│   └── l_focused.yaml       ← NSM (atomic) + Lc/Lbl/Lbr
+├── figures/
+│   ├── shapley.yaml         ← !ShapleyDetailFigure fragment
+│   ├── heatmap.yaml         ← !HorizontalHeatmapFigure fragment
+│   └── heatmap_class.yaml   ← !ClassSummaryHeatmapFigure fragment
+└── data/
+    └── metrics.csv          ← extraction output (gitignored)
+```
+
+Python side (`biocomp-tools/biocomptools/toollib/analysis/generalization/`):
+
+| Module               | Purpose                                                            |
+|----------------------|--------------------------------------------------------------------|
+| `views.py`           | `GenViewConfig` + `parse_condition` (SSOT for class vocabulary)    |
+| `shapley_math.py`    | Pure `compute_shapley` + log/fold/percent helpers (no plotting)    |
+| `heatmap_math.py`    | Pivot/class-pivot builders + dev/log-fold helpers + col stats      |
+| `pivot_build.py`     | CSV → (pivot, net_meta, row_order)                                 |
+| `metrics_extract.py` | PDF walker + flat-CSV writer + `MetricsExtractJob` CLI             |
+| `shapley_figure.py`  | `ShapleyDetailFigure` Pydantic figuremaker                         |
+| `heatmap_figure.py`  | `HorizontalHeatmapFigure` + `ClassSummaryHeatmapFigure`            |
+| `_render.py`         | Shared pictogram/heatmap/figax-stub primitives (DRY)               |
+
+Each view × family × variant combination generates one figure. Defaults
+emit 27 figures (3 views × 9 variants).
+
+| Figure family            | Variants                                  |
+|--------------------------|-------------------------------------------|
+| `shapley_*`              | `detailed_main`, `detailed_excl`, `simple`|
+| `heatmap_*`              | `abs`, `dev_mean`, `dev_best`             |
+| `heatmap_class_*`        | `abs`, `devmean`, `devfull`               |
+
+## Quickstart
+
+### 1. Extract metrics from a prediction tree
+
+```bash
+biocomp-extract-metrics \
+  +paper-jobs/analysis/generalization/extract.yaml \
+  -i $BIOCOMP_ROOT/Plots/auto/eval_subgroup_grid/predictions \
+  -o paper-jobs/analysis/generalization/data/metrics.csv
+```
+
+Writes one row per prediction PDF found, with both identifier columns
+(`basic_set`, `condition`, `network_name`, `model_signature`,
+`experiment`, `loss_type`, …) and metric columns (`grid_nrmse`,
+`grid_rmse`, `grid_r_squared`, `kratio`, `excess_rmse_latent`,
+`bias_mag_latent`, …).
+
+### Kernel-anchored single-pair metrics
+
+Two columns derive directly from `model_rmse_latent` and
+`kernel_rmse_latent` and require no other model's predictions to be
+interpretable — they describe how a model compares to the kernel-smoothed
+noise floor on a *single* (model, network) pair:
+
+| Column | Formula | Interpretation |
+|---|---|---|
+| `excess_rmse_latent` | `model_rmse_latent − kernel_rmse_latent` | "Model adds X latent units of RMS error on top of the irreducible noise floor." Empirically the most noise-invariant within-model (median \|corr\| with `kernel_rmse_latent` ≈ 0.20, vs 0.59 for raw RMSE). |
+| `bias_mag_latent` | `√max(0, model_rmse_latent² − kernel_rmse_latent²)` | "RMS distance between the model's predicted surface and the kernel-smoothed predicted surface." Theoretically equal to model bias under orthogonal-noise decomposition. |
+
+Both can be negative (`excess_rmse_latent`) or zero (`bias_mag_latent`)
+when the model "beats" the kernel — that's estimation noise on the
+kernel RMSE, not skill; expect this for ≈ 0.2 % of rows.
+
+### 2. Generate figures
+
+```bash
+# All three views × {detailed, excl, simple} variants, regression loss
+biocomp-plot +paper-jobs/analysis/generalization/plot.yaml \
+  -o paper-jobs/analysis/generalization/figures_out
+
+# Just one variant, on the full view
+biocomp-plot +paper-jobs/analysis/generalization/plot.yaml \
+  ++views='{full: !include file:$DIR/views/full.yaml}' \
+  ++variants='[{style: detailed, variant: main}]'
+```
+
+Embedded metadata: each PDF gets a JSON `Subject` field carrying the
+exact view, players, marginal mode, and the resolved Shapley matrix —
+inspect with `pdfinfo` or `pikepdf`.
+
+## Customising knobs
+
+Per-family overrides:
+
+```bash
+biocomp-plot +plot.yaml \
+  ++shapley_overrides='{linthresh: 8, vmax_scale: 1.2}' \
+  ++heatmap_overrides='{vector_cells: true, symlog_linthresh: 0.1}'
+```
+
+Or skip families by emptying their variant list:
+
+```bash
+biocomp-plot +plot.yaml ++heatmap_variants='[]' ++class_variants='[]'
+```
+
+Switch metric (drives axis/colorbar labels via `metric_vocab`):
+
+```bash
+biocomp-plot +plot.yaml ++metric=grid_nrmse
+```
+
+## What was ported from the v1/v2 scripts?
+
+| Old (`paper_plots_v2.py`, 2300 lines) | New                                                       |
+|---------------------------------------|-----------------------------------------------------------|
+| Monolithic script                     | 8 focused modules + 5 YAML files                          |
+| Parquet built off-line                | CSV extracted directly from prediction PDF metadata       |
+| `_compute_shapley` (method)           | `shapley_math.compute_shapley` (pure function)            |
+| `_draw_shapley_detailed`              | `ShapleyDetailFigure._draw` (Pydantic figuremaker)        |
+| `generate_heatmaps`                   | `HorizontalHeatmapFigure` (abs / dev_mean / dev_best)     |
+| `generate_class_summary_heatmaps`     | `ClassSummaryHeatmapFigure` (abs / devmean / devfull)     |
+| View configs in one YAML              | Per-view YAML in `views/`                                 |
+| `paper-plots-v2 ...`                  | `biocomp-plot +plot.yaml`                                 |

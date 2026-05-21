@@ -12,7 +12,6 @@ _metadata:
 
 !biocomp.recipe.Recipe
 name: I_allern (CasE, Csy4)_mNeonGreen
-description:
 metadata:
 content:
 - name: cotx1

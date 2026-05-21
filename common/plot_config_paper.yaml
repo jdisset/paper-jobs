@@ -1,0 +1,13 @@
+# Paper-wide plot_config. `default_plotconf_v2` + cube-view overlay +
+# near-flat vlim protection. Include as `plot_config: <<: !include file:...`.
+<<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+<<{+<}:
+  callstack_params:
+    smooth_2d_params:
+      vlim_min_floor: ${vlim_min_floor}
+      vlim_min_range: ${vlim_min_range}
+    smooth_3d_params:
+      <<{+<}: !include pkg:biocomptools:configs/plot_config/cube_view_v1
+      smooth_2d_params:
+        vlim_min_floor: ${vlim_min_floor}
+        vlim_min_range: ${vlim_min_range}

@@ -1,0 +1,16 @@
+!set_default dataweight_1_Single_Matrix_CasE_no_uORFs: 0.325
+# Skip this dataset if weight is effectively zero
+!if ${dataweight_1_Single_Matrix_CasE_no_uORFs > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 1_Single_Matrix-CasE_no-uORFs
+      weight: ${dataweight_1_Single_Matrix_CasE_no_uORFs}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-02-16_Matrix
+            recipe_display_name: !iRegex \(R\+CasE0x\)\+\(L2CasER_Y\+B\)
+            calibration_name: !iRegex FINAL.*
+    
+  else:
+    <<: !NetworkSet
+      content: []

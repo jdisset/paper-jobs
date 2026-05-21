@@ -1,34 +1,7 @@
-# One figure per network in the dataset, rendered via autofig_dataset_row.
-#
-# Provides the shared `!each`-loop + per-row `!deferred` shape so callers
-# don't restate it. Callers must pre-populate a handful of per-row
-# !define'd names (plot_data, _stem, rows, _row_output_dir, _row_svg_dir)
-# before including this file, inside their own !each loop.
-#
-# Usage: include inside a `figures:` mapping, wrapping with your own
-# !each loop that binds the per-row names via !define:
-#
-#   figures:
-#     !each(d) ${list(zip(range(len(D)), D, iter_extra_a, iter_extra_b))}:
-#       - !deferred::reroot=true&clear_ctx=<...>
-#         !define _i: ${d[0]}
-#         !define plot_data: ${d[1]}
-#         !define _row_output_dir: <your output dir template>
-#         !define _row_svg_dir:    <your svg dir template>
-#         !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-#         !define rows: <rows-of-panels list expression>
-#         <<: !include file:$DIR/per_network_rows.yaml
-#
-# This file owns:
-#   - The autofig_dataset_row include
-#   - The figure_spec output_dir / output_file / extra_output_paths wiring
-#
-# Callers own:
-#   - The !each loop shape (what's zipped)
-#   - Which extra !define's pass through to the row template
-#   - The clear_ctx list on their !deferred (consumers know their scope)
-#   - Any additional sibling figures (e.g. global MVP scatter)
-
+# One figure per network, rendered via `autofig_dataset_row`. Callers
+# pre-bind `plot_data`, `_stem`, `rows`, `_row_output_dir`, `_row_svg_dir`
+# (and any extras) inside an `!each` + `!deferred` wrapper before
+# `<<: !include`-ing this file.
 <<: !include file:$DIR/autofig_dataset_row.yaml
 <<{+<}:
   figure_spec:

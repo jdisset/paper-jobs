@@ -1,0 +1,252 @@
+# Fig 1: all 1D slices of the CasE 5x matrix overlaid on a single axes.
+#
+# 3 mKate-fixed slices (lines along eBFP2)  in bc_greens
+# 3 eBFP2-fixed slices (lines along mKate)  in bc_reds
+#
+# Each line's slice value is shown in the legend in real-fluo units (via the
+# rescaler), matching the auto-figure 3D-slice style. No markers / no error
+# bars by default — pure lines.
+#
+# Example:
+#   biocomp-plot +paper-jobs/plot/fig1_matrix_slices.yaml
+#   biocomp-plot +paper-jobs/plot/fig1_matrix_slices.yaml \
+#       ++slice_values_mkate='[0.08, 0.3, 0.55]' ++slice_values_ebfp2='[0.05, 0.2, 0.45]'
+
+<<(<): !include file:$DIR/../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../common/paper_latent.yaml
+
+# --- network selection (pinned to Fig 1's CasE 5x matrix) ---
+!set_default ern: pgu
+!set_default positive_uorfs: "1x"
+!set_default negative_uorfs: ""
+
+!set_default max_centroid_offset_frac: 0.4
+
+# Which input column is mKate (R+CasE5x marker). The default matches the
+# 2023-02-16_Matrix natural extraction order: col 0 = mKate, col 1 = eBFP2.
+!set_default mkate_axis:
+  default: 0
+  help: "input column index (0 or 1) for mKate (ERN-producer side)"
+
+# --- slice values (latent space, in [0, ~0.65]) — three per side ---
+!set_default slice_values_mkate:
+  # default: [0.32, 0.48]
+  default: []
+  # default: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+  help: "mKate-fixed slice values in latent space (bc_greens lines)"
+!set_default slice_values_ebfp2:
+  # default: []
+  # default: [0.01, 0.1, 0.2, 0.3, 0.4]
+  default: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+  help: "eBFP2-fixed slice values in latent space (bc_reds lines)"
+
+# --- colormap sampling (cmaps registered in biocomp/config/biocomp_colors.yaml) ---
+!set_default cmap_mkate:
+  default: bc_blues
+  help: "colormap for mKate-fixed lines"
+!set_default cmap_ebfp2:
+  default: bc_reds
+  help: "colormap for eBFP2-fixed lines"
+!set_default cmap_sample_range:
+  default: [0.3, 0.95]
+  help: "[lo, hi] in [0,1] — where to sample each cmap; avoids near-white ends"
+
+# --- figure / axis knobs ---
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
+  short: -o
+!set_default output_file: matrix_slices_${ern}_${positive_uorfs or 'none'}.pdf
+!set_default output_svg:
+  default: false
+  help: "also write a sibling .svg next to the .pdf"
+
+!set_default figure_size:
+  default: [3.5, 3.0]   # [w, h] inches, single panel
+  help: "figure size (inches)"
+
+!set_default vlims_1d:
+  default: [0.0, 0.6]
+  help: "y-axis (output / fluo) limits"
+
+!set_default xtitle:
+  default: "varied input"
+  help: "x-axis label (single axes, shared by both line families)"
+!set_default ytitle:
+  default: null          # null → D.output_name
+  help: "y-axis label override"
+
+# --- dataset (single network) ---
+!define dataset: !DBSource
+  content: !include file:$DIR/../data/special_sets/matrix_single.yaml
+!define D: ${filter_compatible(dataset.get_data())[0]}
+!define _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+# smooth_1d expects latent X/Y (biocomp.plotutils.smooth wraps the rescale
+# itself; we're calling smooth_1d directly so rescale once up front).
+!define _Xlat: ${_rescaler.fwd(D.x)}
+!define _Ylat: ${_rescaler.fwd(D.y)}
+
+# Per-side X reordering: smooth_1d treats X[:, 0] as the line's x-axis,
+# X[:, 1:] as the slice axes.
+!define _ebfp2_axis: ${1 - mkate_axis}
+!define _X_mkate_slices: ${_Xlat[:, [_ebfp2_axis, mkate_axis]]}   # x = eBFP2, slice on mKate
+!define _X_ebfp2_slices: ${_Xlat[:, [mkate_axis, _ebfp2_axis]]}   # x = mKate, slice on eBFP2
+
+# Color sampling — 3 colors per family, in cmap_sample_range.
+!define _colors_mkate: ${get_cmap(cmap_mkate)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_mkate)))}
+!define _colors_ebfp2: ${get_cmap(cmap_ebfp2)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_ebfp2)))}
+
+# Slices need to be shape (N, 1) for 2D-input smooth_1d.
+!define _slices_mkate: ${[[v] for v in slice_values_mkate]}
+!define _slices_ebfp2: ${[[v] for v in slice_values_ebfp2]}
+
+# Legend labels: "<protein> ≈ <real fluo>". The prefix uses the network's
+# canonical protein name; the value goes through format_powers via format_z_label.
+!define _labels_mkate: ${[format_z_label(v, _rescaler, prefix=D.input_names[mkate_axis] + ' ≈ ') for v in slice_values_mkate]}
+!define _labels_ebfp2: ${[format_z_label(v, _rescaler, prefix=D.input_names[_ebfp2_axis] + ' ≈ ') for v in slice_values_ebfp2]}
+
+# Line styling: solid line, no markers, no error bars (kept as a dict so the
+# user can splash extra mpl kwargs in if needed).
+!set_default lineplot_props:
+  default: { marker: '', lw: 1.5 }
+  help: "matplotlib line kwargs applied to every line (e.g. lw, marker, linestyle)"
+!set_default show_std:
+  default: false
+  help: "draw knn-variance error bars / fill on each line"
+!set_default show_legend:
+  default: false
+  help: "draw the legend with one entry per line (real-fluo slice value)"
+# Default places the legend just outside the right edge with no border/frame.
+# Override with any mpl `ax.legend(**kwargs)` keys (loc, bbox_to_anchor,
+# frameon, edgecolor, fontsize, ncol, ...). Set to {} for mpl defaults.
+!set_default legend_kwargs:
+  default:
+    loc: upper left
+    bbox_to_anchor: [1.02, 1.0]
+    borderaxespad: 0
+    frameon: false
+  help: "kwargs forwarded to ax.legend(); default = outside-right, no frame"
+
+# head/tail log-linear fit overlays — fits log10(y) = a·log10(x) + b on the
+# first/last `*_fit_frac` of each slice's x range; extrapolated across the full
+# x range so head and tail fits cross. 0 disables either side.
+!set_default head_fit_frac:
+  default: 0.15
+  help: "fraction of x range used for head fit (0 disables)"
+!set_default tail_fit_frac:
+  default: 0.15
+  help: "fraction of x range used for tail fit (0 disables)"
+!set_default head_fit_props:
+  default: { linestyle: '--', linewidth: 0.5, alpha: 0.9 }
+  help: "mpl line kwargs for the head fit (color inherits slice color)"
+!set_default tail_fit_props:
+  default: { linestyle: '--', linewidth: 0.5, alpha: 0.9 }
+  help: "mpl line kwargs for the tail fit (color inherits slice color)"
+!set_default show_theta:
+  default: true
+  help: "label the raw-space angle at the head/tail fit intersection"
+!set_default theta_fmt:
+  default: "{:.0f}°"
+  help: "format string for theta annotation"
+!set_default theta_props:
+  default: { fontsize: 7, ha: left, va: center, xytext: [4, 0], textcoords: offset points }
+  help: "mpl ax.annotate kwargs for theta label (color inherits slice color)"
+!set_default show_slopes:
+  default: true
+  help: "annotate each head/tail fit with its raw-space slope α"
+!set_default slope_fmt:
+  default: "$\\alpha={:.1f}$"
+  help: "format string for slope annotations"
+!set_default slope_props:
+  default: { fontsize: 6 }
+  help: "mpl ax.annotate kwargs for slope labels (color/ha/offset inherit per-side defaults)"
+
+# --- knn kernel knobs (tweak in-place) ---
+# smooth_1d only consumes knn_stats_params (no grid query — it samples along x).
+#   k                : max neighbors per query
+#   radius           : fixed kernel cutoff in latent units
+#   sigma_in_radius  : radius ≈ this · σ ; bigger → narrower kernel in same support
+#   min_points       : NaN'd if fewer valid neighbors than this
+#   adaptive_sigma   : true → balloon estimator (per-query bw from k-th distance)
+#   max_radius       : hard cutoff under adaptive_sigma (else null)
+#   density_power    : α in dens^-α reweighting (needs `densities`); 0 disables
+!define _knn_stats_params:
+  k: 3000
+  radius: 0.05
+  sigma_in_radius: 3.0
+  min_points: 10
+  adaptive_sigma: false
+  max_radius: null
+  density_power: 0.0
+
+nworkers: 1
+
+figures:
+  - !Figure
+    plot_config:
+      <<: !include file:$DIR/../common/plot_config_paper.yaml
+      <<{+<}:
+        callstack_params:
+          smooth_1d_params:
+            knn_stats_params: ${_knn_stats_params}
+            max_centroid_offset_frac: ${max_centroid_offset_frac}
+            vlims: ${vlims_1d}
+            show_legend: ${show_legend}
+            legend_kwargs: ${legend_kwargs}
+            head_fit_frac: ${head_fit_frac}
+            head_fit_props: ${head_fit_props}
+            tail_fit_frac: ${tail_fit_frac}
+            tail_fit_props: ${tail_fit_props}
+            show_theta: ${show_theta}
+            theta_fmt: ${theta_fmt}
+            theta_props: ${theta_props}
+            show_slopes: ${show_slopes}
+            slope_fmt: ${slope_fmt}
+            slope_props: ${slope_props}
+
+    figure_spec:
+      output_dir: ${output_dir}
+      output_file: ${output_file}
+      extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
+      title: null
+      layout: !SimpleLayout
+        cols: 1
+        rows: 1
+        axes_size: ${figure_size}
+
+    plot_tasks:
+      # mKate-fixed slices: 3 bc_greens lines along eBFP2
+      - !deferred
+        plot_method:
+          func: biocomp.plotutils.smooth_1d
+          kwargs:
+            X: ${_X_mkate_slices}
+            Y: ${_Ylat}
+            input_names: ${[D.input_names[_ebfp2_axis], D.input_names[mkate_axis]]}
+            output_name: ${D.output_name}
+            rescaler: ${_rescaler}
+            ax: ${FIG.flat_ax[0]}
+            slices: ${_slices_mkate}
+            colors: ${_colors_mkate}
+            show_std: ${show_std}
+            lineplot_props: "${[{**lineplot_props, 'label': lab} for lab in _labels_mkate]}"
+            xtitle: ${xtitle}
+            ytitle: "${ytitle if ytitle is not None else D.output_name}"
+
+      # eBFP2-fixed slices: 3 bc_reds lines along mKate (same axes, second call)
+      - !deferred
+        plot_method:
+          func: biocomp.plotutils.smooth_1d
+          kwargs:
+            X: ${_X_ebfp2_slices}
+            Y: ${_Ylat}
+            input_names: ${[D.input_names[mkate_axis], D.input_names[_ebfp2_axis]]}
+            output_name: ${D.output_name}
+            rescaler: ${_rescaler}
+            ax: ${FIG.flat_ax[0]}
+            slices: ${_slices_ebfp2}
+            colors: ${_colors_ebfp2}
+            show_std: ${show_std}
+            lineplot_props: "${[{**lineplot_props, 'label': lab} for lab in _labels_ebfp2]}"
+            xtitle: ${xtitle}
+            ytitle: "${ytitle if ytitle is not None else D.output_name}"

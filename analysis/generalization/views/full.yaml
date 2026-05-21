@@ -1,0 +1,19 @@
+# Full view: 5 players (S, M, Lc, Lbl, Lbr). N omitted by default.
+!GenViewConfig
+players: [S, M, Lc, Lbl, Lbr]
+labels:
+  N: "N: No Seq."
+  S: "S: Single ERN"
+  M: "M: Multi-ERN 1L"
+  Lc: "Lc: Cascade"
+  Lbl: "Lbl: BP Left"
+  Lbr: "Lbr: BP Right"
+topo_mapping:
+  N: N
+  S: S
+  M: M
+  Lc: Lc
+  Lbl: Lbl
+  Lbr: Lbr
+colormap: bc_multi
+color_step: 0.1

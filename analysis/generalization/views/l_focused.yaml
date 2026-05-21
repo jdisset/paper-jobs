@@ -1,0 +1,19 @@
+# L-focused view: NSM (atomic) + Lc + Lbl + Lbr.
+!GenViewConfig
+players: [NSM, Lc, Lbl, Lbr]
+labels:
+  NSM: "NSM: Base"
+  Lc: "Lc: Cascade"
+  Lbl: "Lbl: BP Left"
+  Lbr: "Lbr: BP Right"
+topo_mapping:
+  N: NSM
+  S: NSM
+  M: NSM
+  Lc: Lc
+  Lbl: Lbl
+  Lbr: Lbr
+atom_members:
+  NSM: [N, S, M]
+colormap: bc_multi
+color_step: 0.142857

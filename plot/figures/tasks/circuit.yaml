@@ -1,10 +1,7 @@
-# Task to render a genetic circuit schematic
-# REQUIRED VARS: network (biocomp Network object), axnum (int)
+# Genetic-circuit schematic task. Caller binds: network, axnum (optional).
 !set_default axnum: null
-
 plot_method:
   func: biocomptools.toollib.figuremakers.geneticcircuit.render_circuit_to_ax
   kwargs:
     network: ${network}
     ax: ${FIG.flat_ax if axnum is None else FIG.flat_ax[axnum]}
-    # title: "Genetic Circuit"

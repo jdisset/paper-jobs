@@ -5,6 +5,10 @@ out/
 logs/
 command_logs/
 *.pdf.tmp
+*.pdf
+*.png
 *.log
 evaluate/scaling/figures
 evaluate/diagnostics
+analysis/generalization/figures_out
+special_study

@@ -1,0 +1,49 @@
+# Panel-selection vocabulary. Propagate via `<<(<): !include`.
+# Primary knob: `--mode`. Escape hatch: `++panels='[...]'`.
+
+!set_default _PANELS_BY_MODE:
+  default:
+    full:       [diagram, circuit, blurb, ground_truth, prediction, mvp_floor, mvp_row, mvp_global]
+    prediction: [diagram, circuit, blurb, prediction, mvp_floor, mvp_row]
+    data:       [diagram, circuit, ground_truth]
+    bare_data:  [ground_truth]
+    slices:     [ground_truth_slices, prediction_slices]
+    mvp:        [mvp_global]
+    bare:       []
+  hidden: true
+
+!set_default _LAYOUT_BY_MODE:
+  default: { slices: stacked }
+  hidden: true
+!set_default _ROW_HEIGHT_BY_MODE:
+  default: { slices: 9.0 }
+  hidden: true
+
+!set_default mode:
+  default: full
+  help: "panel bundle: full | prediction | data | bare_data | slices | mvp | bare"
+  short: -M
+
+# Scalar form so interpolation yields a real list (mapping form coerces to str).
+!set_default panels: ${_PANELS_BY_MODE[mode]}
+
+!set_default show_mvp_grid_overlay:
+  default: true
+  help: "overlay per-grid-cell (gt_mean, yhat_mean) on the MVP panel"
+!set_default mvp_lattice_res:
+  default: null
+  help: "MVP lattice resolution; null = raw scatter"
+!set_default mvp_resample_per_experiment:
+  default: 100000
+  help: "subsample cap per network when lattice_res is null"
+
+!set_default _PRED_PANELS:
+  default: [prediction, prediction_slices, mvp_row, mvp_floor, mvp_global]
+  hidden: true
+!set_default _ROW_PANELS:
+  default: [diagram, circuit, blurb, ground_truth, prediction, mvp_row, mvp_floor, ground_truth_slices, prediction_slices]
+  hidden: true
+
+!set_default _needs_pred:     ${any(p in panels for p in _PRED_PANELS)}
+!set_default _has_row:        ${any(p in panels for p in _ROW_PANELS)}
+!set_default show_mvp_global: ${'mvp_global' in panels}

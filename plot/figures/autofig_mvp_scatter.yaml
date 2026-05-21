@@ -1,13 +1,6 @@
 !Figure
-# Across-dataset measured-vs-predicted scatter (single axes figure).
-#
-# REQUIRED context (from entry file):
-#   mvp_global — MeasuredVsPredictedData aggregating all networks in the
-#                dataset (passed through a single NetworkPrediction).
-#
-# Shares `mvp_params` with the row template so e.g. enabling violins
-# with `++mvp_params="{show_violins: true}"` affects both the per-network
-# and the global scatter uniformly.
+# Across-dataset measured-vs-predicted scatter. Caller binds `mvp_global`
+# (a `MeasuredVsPredictedData` aggregating all networks).
 
 !require mvp_global: "MeasuredVsPredictedData across the full dataset"
 
@@ -15,8 +8,6 @@
 !set_default mvp_height: 6.0
 !set_default extra_output_paths: ${[]}
 !set_default title: "Measured vs Predicted"
-# Caller-provided figure metadata. dataset_prediction.yaml passes the
-# aggregate-shape build_figure_metadata result here.
 !set_default extra_metadata: ${ {} }
 
 plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2

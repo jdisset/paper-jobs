@@ -1,24 +1,9 @@
-# Task: measured-vs-predicted scatter on a single ax.
-#
-# Calls `measured_vs_predicted` directly via the @configurable path —
-# defaults live in `plot_config.callstack_params.measured_vs_predicted_params`
-# (canonical: `pkg:biocomptools:configs/plot_config/default_plotconf_v2`).
-# Per-job overrides go through the standard layered plot_config pattern.
-#
-# REQUIRED VARS (from caller scope):
-#   panel  — dict with at least {mvp_data: MeasuredVsPredictedData};
-#            optional {title: str, extra_metrics: dict, noise_floor: float,
-#            show_grid_overlay: bool}.
+# Measured-vs-predicted scatter on a single axis. Caller binds:
+#   panel  — dict with `mvp_data` (MeasuredVsPredictedData); optional
+#            {title, extra_metrics, noise_floor, show_grid_overlay}.
 #   axnum  — index into FIG.flat_ax for this panel's axis.
-#
-# When `panel['show_grid_overlay']` is True (default), the per-grid-cell
-# (gt_mean, yhat_mean) crosses from the upstream cube-view kernel are
-# overlaid on top of the density. Set False to suppress.
-
 !define _mvp: ${panel['mvp_data']}
 !define _show_grid: ${panel.get('show_grid_overlay', True)}
-# Marginal "model − kernel" strip is disabled (`kernel_predicted: null`).
-# The `excess` metric in the stats box carries the model-vs-kernel summary.
 
 plot_method:
   func: biocomp.plotting.plotting_mvp.measured_vs_predicted

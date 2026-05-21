@@ -1,41 +1,29 @@
-# Shared vocabulary of plotting primitives for paper-jobs.
-#
-# Pull into an entry point via:
-#   <<(<): !include file:$DIR/../common/plot_vocab.yaml
-#
-# Exposed tags (as Dracon templates in the including file):
-#
-#   !load_model   { model_name?, model_path? }    -> BiocompModel
-#   !load_dataset { dataset_file }                -> list[PlotData]
-#   !load_pred    { model, D, [sampling knobs] }  -> NetworkPrediction
-#   !PaperModel   { slug }                        -> path str to a paper model pickle
-#   !as_bool      { value }                       -> bool (coerce CLI str/bool)
-#   !force_eval   { head, tail }                  -> tail (after forcing head)
+# Plotting primitives. Propagate via `<<(<): !include`.
+# Exposed templates (usable as YAML tags or callable in `${...}`):
+#   !load_model     { model_name?, model_path? }       -> BiocompModel
+#   !load_dataset   { dataset_file }                   -> list[PlotData]
+#   !load_pred      { model, D, [sampling knobs] }     -> NetworkPrediction
+#   !PaperModel     { slug }                           -> paper model pickle path
+#   !as_bool        { value }                          -> bool
+#   !force_eval     { head, tail }                     -> tail (after touching head)
+#   !per_network_mvp { pred, D, ... }                  -> list[MeasuredVsPredictedData]
 
-# Capture vocab's own directory so !PaperModel resolves paper-jobs/models/
-# independently of the caller's $DIR.
 !define _vocab_dir: $DIR
 
-# load_model — resolve a BiocompModel from a DB name or a pickle path.
-# Exactly one of model_name / model_path must be set.
 !define load_model: !fn
   !set_default model_name: null
   !set_default model_path: null
   !fn : ${BiocompModel.resolve(name=model_name, path=model_path)}
 
-# load_dataset — materialize a list[PlotData] from a NetworkSet YAML.
 !define load_dataset: !fn
   !require dataset_file: "path to a NetworkSet / CleanupFilter YAML"
   !define _src: !DBSource
     content: !include file:${dataset_file}
   !fn : ${_src.get_data()}
 
-# load_pred — build a NetworkPrediction from a loaded model and a dataset.
-# Transition state: scalar sampling kwargs stay for back-compat; a `sampling`
-# group (!PredictionSamplingConfig) wins over scalars when supplied.
 !define load_pred: !fn
-  !require model: "a loaded BiocompModel instance"
-  !require D: "list[PlotData] (e.g. from load_dataset)"
+  !require model: "a loaded BiocompModel"
+  !require D: "list[PlotData]"
   !set_default input_order: null
   !set_default max_evals: 250000
   !set_default seed: 0
@@ -64,33 +52,24 @@
       model: ${model}
       network: ${[d.metadata['built_network'] for d in D]}
 
-# as_bool — coerce a CLI-supplied value to bool. CLI passes strings; Python
-# callers pass bools. Accepts true/True/"true"/"1"/"yes"/"y"/"on" as truthy.
+# Coerce CLI string/bool to bool. Truthy: true/1/yes/y/on (case-insensitive).
 !define as_bool: !fn
   !require value: "CLI value to coerce"
   !fn : ${value if isinstance(value, bool) else str(value).lower() in ('true', '1', 'yes', 'y', 'on')}
 
-# force_eval — return `tail` after forcing `head` to evaluate. Used to sequence
-# lazy ${...} dependencies (e.g. touch .y to populate stats cache, then read
-# stats). Names the "tuple-indexing" trick.
+# Returns `tail` after touching `head` — used to sequence lazy ${...} deps.
 !define force_eval: !fn
   !require head: "expression whose evaluation is required first"
   !require tail: "value to return after `head` has been evaluated"
   !fn : ${tail}
 
-# PaperModel — resolve a paper model pickle path by slug.
-#   slug="designer"   -> <paper-jobs>/models/designer.pickle
-#   slug="<COND>"     -> <paper-jobs>/models/generalization/<COND>.bestmodel.pickle
-# where <COND> is a v3b_classweight condition code (e.g. SN, SMN, SMLcLblLbrN,
-# SMLcLblN, SMLcLbrN — see paper-jobs/train/generalization/README.md).
+# Resolve a paper-model pickle path by slug. "designer" → models/designer.pickle,
+# else → models/generalization/<slug>.bestmodel.pickle.
 !define PaperModel: !fn
-  !require slug: "model slug — 'designer' or a v3b_classweight condition code"
+  !require slug: "'designer' or a v3b_classweight condition code"
   !fn : ${_vocab_dir + '/../models/designer.pickle' if slug == 'designer' else _vocab_dir + '/../models/generalization/' + slug + '.bestmodel.pickle'}
 
-# per_network_mvp — list[MeasuredVsPredictedData], one per network in D, all
-# sharing the same parent `pred` so its internal predict cache is populated
-# once and reused. Wrapped in a `!fn` template so the !each iteration runs
-# lazily at first access (when D is realized), not at compose time.
+# One MVP per network, sharing the parent pred's prediction cache.
 !define per_network_mvp: !fn
   !require pred: "a loaded NetworkPrediction"
   !require D: "list[PlotData]"

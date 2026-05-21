@@ -1,0 +1,108 @@
+# Generalization analysis figures. Run `+extract.yaml` first to populate
+# `data/metrics.csv`. Variants compose across views × figure families.
+#
+# Independent metric per family:
+#   ++shapley_metric=grid_nrmse   ++heatmap_metric=kratio   ++class_metric=kratio
+# Defaults: all three follow `metric`.
+
+!set_default df_path: $DIR/data/metrics.csv
+!set_default output_dir: $DIR/figures_out
+!set_default loss_filter: regression
+# !set_default metric: excess_rmse_latent
+!set_default metric: bias_mag_latent
+!set_default output_svg: false
+
+!set_default shapley_metric: ${metric}
+!set_default heatmap_metric: ${metric}
+!set_default class_metric: ${metric}
+
+!set_default views:
+  coarse: !include file:$DIR/views/coarse.yaml
+  full: !include file:$DIR/views/full.yaml
+  l_focused: !include file:$DIR/views/l_focused.yaml
+
+!set_default metric_vocab:
+  ratio_rmse:
+    short: RMSE Ratio
+    label: "Model/Kernel RMSE Ratio"
+    shapley_colorbar: "RMSE ratio improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % RMSE ratio change (model-vs-kernel, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
+  grid_nrmse:
+    short: nRMSE
+    label: "Grid nRMSE"
+    shapley_colorbar: "nRMSE improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % nRMSE change from adding row to baseline coalition ({loss_type} loss, {view} view)"
+  kratio:
+    short: kratio
+    label: "Model/Kernel RMSE"
+    shapley_colorbar: "kratio improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % kratio change (model-vs-kernel RMSE ratio, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
+  excess_rmse_latent:
+    short: ΔRMSE
+    label: "Excess RMSE vs Kernel"
+    shapley_colorbar: "ΔRMSE improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % ΔRMSE change (model − kernel RMSE in latent space, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
+  bias_mag_latent:
+    short: bias
+    label: "Model-vs-Kernel Bias Magnitude"
+    shapley_colorbar: "Bias-magnitude improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % √(MSE_m − MSE_k) change (model-vs-kernel-surface RMS, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
+
+!define _shap_mv: ${metric_vocab.get(shapley_metric, {})}
+!define _heat_mv: ${metric_vocab.get(heatmap_metric, {})}
+!define _cls_mv:  ${metric_vocab.get(class_metric, {})}
+
+!set_default shapley_variants:
+  - { style: detailed, variant: main }
+  - { style: detailed, variant: excl }
+  - { style: simple, variant: main, exclude_players: [N] }
+
+!set_default heatmap_variants: [abs, dev_mean, dev_best]
+!set_default class_variants:   [abs, devmean, devfull]
+
+# Per-family metric-vocabulary scalars — flat context vars rather than dict-
+# bundled "overrides", because `<<{+<}: ${interpolated_dict}` inside a nested
+# tagged Pydantic model silently drops sibling field assignments. See
+# `dracon/bugs/each-define-leaks-iteration-scope-into-nested-typed-model.md`.
+!set_default shapley_colorbar_label: ${_shap_mv.get('shapley_colorbar', '')}
+!set_default shapley_subtitle_template: ${_shap_mv.get('shapley_subtitle', '')}
+!set_default heatmap_metric_short: ${_heat_mv.get('short', heatmap_metric)}
+!set_default heatmap_metric_label: ${_heat_mv.get('label', heatmap_metric)}
+!set_default class_metric_short: ${_cls_mv.get('short', class_metric)}
+!set_default class_metric_label: ${_cls_mv.get('label', class_metric)}
+
+!define _shap_jobs: ${[dict(view_name=vn, view=vc, style=v.get('style', 'detailed'), variant=v.get('variant', 'main'), exclude_players=v.get('exclude_players', [])) for vn, vc in views.items() for v in shapley_variants]}
+!define _heat_jobs: ${[dict(view_name=vn, view=vc, data_mode=m) for vn, vc in views.items() for m in heatmap_variants]}
+!define _cls_jobs:  ${[dict(view_name=vn, view=vc, data_mode=m) for vn, vc in views.items() for m in class_variants]}
+
+nworkers: 8
+
+figures:
+  !each(job) ${_shap_jobs}:
+    - !define view: ${job['view']}
+      !define view_name: ${job['view_name']}
+      !define style: ${job['style']}
+      !define variant: ${job['variant']}
+      !define exclude_players: ${job['exclude_players']}
+      !define metric: ${shapley_metric}
+      !define colorbar_label: ${shapley_colorbar_label}
+      !define subtitle_template: ${shapley_subtitle_template}
+      <<: !include file:$DIR/figures/shapley.yaml
+
+  !each(job) ${_heat_jobs}:
+    - !define view: ${job['view']}
+      !define view_name: ${job['view_name']}
+      !define data_mode: ${job['data_mode']}
+      !define metric: ${heatmap_metric}
+      !define metric_short: ${heatmap_metric_short}
+      !define metric_label: ${heatmap_metric_label}
+      <<: !include file:$DIR/figures/heatmap.yaml
+
+  !each(job) ${_cls_jobs}:
+    - !define view: ${job['view']}
+      !define view_name: ${job['view_name']}
+      !define data_mode: ${job['data_mode']}
+      !define metric: ${class_metric}
+      !define metric_short: ${class_metric_short}
+      !define metric_label: ${class_metric_label}
+      <<: !include file:$DIR/figures/heatmap_class.yaml

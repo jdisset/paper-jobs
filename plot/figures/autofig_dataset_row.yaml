@@ -1,77 +1,32 @@
 !Figure
-# Multi-row figure: each row is an independent strip of panels.
-#
-# `rows` is a list of panel-list rows; each panel is a dict {kind, ...}.
-# Panel kinds: 'data' (1D/2D heatmap or 3D cube+slices), 'mvp' (scatter),
-# 'diagram' (network diagram), 'circuit' (genetic circuit). Add a new kind
-# by dropping `tasks/<kind>_panel.yaml` and (for multi-task kinds) extending
-# `expand_panel_atomics`.
-#
-# Each row is laid out independently via MultiRowGridLayout.subgridspec, so
-# rows do not share a column count or column widths.
-#
-# Required from caller: `rows`, `output_file`, `output_dir`.
-#
-# Heatmap axis limits / colorbars / styling come straight from the canonical
-# `default_plotconf_v2`. To override at the paper level, layer a plot-config
-# fragment via `+plot/defaults/<your_preset>.yaml` — do not re-declare them
-# here.
+# Multi-row panel figure. `rows` = list of rows, each row = list of panel
+# dicts. Atomic dispatch + per-task plot_config live in Python (see
+# `datasetsummary.panel_plot_method` / `panel_plot_config` registries —
+# adding a new kind = one entry, no YAML edits).
 
-# Propagated SSOT for slice/cube/vlim knobs (xlims, ylims, slice_grid,
-# stack_*, vlim_min_*). Mapping-body !set_defaults in paper_latent.yaml
-# fire in this file's compose scope, populating ${slice_grid} etc.
 <<(<): !include file:$DIR/../../common/paper_latent.yaml
 
 !require rows: "list of rows; each row is a list of panel descriptors"
 
-# Per-kind default cell widths (inches). For 'data', the value is a
-# {input_dim: width} mapping so 1D / 2D / 3D panels each get their natural
-# size (3D needs more room for the cube + slice grid). Other kinds take a
-# scalar. Override per-panel via panel['width'], or per-kind via
-# `++kind_widths.data.3=18.0` / `++kind_widths.mvp=6.0`.
 !set_default kind_widths:
-  data:
-    1: 5.0
-    2: 5.0
-    3: 12.0
+  data:  { 1: 5.0, 2: 5.0, 3: 12.0 }
   mvp: 5.0
   mvp_floor: 5.0
   diagram: 5.0
   circuit: 6.0
   blurb: 4.0
+  slices: 9.0
 
-# Per-row vertical sizing (inches). If `row_heights` is null, every row uses
-# `row_height`; otherwise its length must match `len(rows)`.
 !set_default row_height: 5.0
 !set_default row_heights: null
-
-# Uniform scale multiplier applied to the final figure size (in inches).
-# Layout ratios (relative widths / heights) are preserved. Use as a single
-# knob for "make the whole figure bigger/smaller" without retuning every
-# kind_widths / row_height entry.
 !set_default figure_scale:
   default: 0.75
   help: "uniform scale multiplier on figure size (inches)"
-
-# Layout gaps. wspace = horizontal gap between cells in a row, hspace =
-# vertical gap between rows. Both forwarded into the matplotlib gridspec
-# as fractions of average cell size.
 !set_default wspace: 0.0
 !set_default hspace: 0.0
 
-# Diagram / circuit canvas overrides (per-row defaults; panel descriptors
-# can override individually via panel['canvas_xlim'] / panel['canvas_ylim']).
-# Each maps `{xlim, ylim}` — null means auto-fit.
-!set_default circuit_canvas:
-  xlim: null
-  ylim: null
-!set_default diagram_canvas:
-  xlim: null
-  ylim: null
-
-# Aspect for diagram / circuit cells. "equal" preserves data aspect (may
-# leave whitespace bands); "auto" stretches content to fill the cell with
-# zero margins. Per-panel override via panel['aspect'].
+!set_default circuit_canvas: { xlim: null, ylim: null }
+!set_default diagram_canvas: { xlim: null, ylim: null }
 !set_default diagram_aspect:
   default: equal
   help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
@@ -79,23 +34,17 @@
   default: equal
   help: '"equal" (preserve aspect) or "auto" (stretch to fill cell)'
 
-# Slice/cube knobs come from the propagated paper_latent.yaml above.
-# Local-only layout knobs:
 !set_default slice_title_pad: 5.0
 !set_default slice_show_title: true
 !set_default slice_show_colorbar: true
-
+!set_default _slice_rescaler: null
+!set_default _slice_z_fmt: null
 !set_default slice_vgap_frac: 0.01
-# Horizontal gap between slice columns. Needs to fit the per-cell inset
-# colorbar protrusion (~11% of cell width); tighter packing wastes white
-# space, looser packing wastes data area.
 !set_default slice_hgap_frac: 0.16
-
-# Horizontal gap between the cube view and the slice grid.
 !set_default cube_slice_gap_frac: 0.12
 !set_default cube_frac_w:
   default: 0.45
-  help: "fraction of the data cell width taken by the cube (rest is the slice grid)"
+  help: "fraction of the data cell width taken by the cube"
 !set_default stack_flat_fill: null
 
 !set_default title_kwargs:
@@ -105,22 +54,11 @@
   va: bottom
   fontsize: 11
   wrap: true
-# Optional second line rendered as a separate fig.text so it can stay
-# non-bold while the main title remains bold via figure.titleweight rcParam.
-# Defaults to no subtitle; jobs that want one set `network_subtitle`.
-!set_default subtitle_kwargs:
-  fontweight: normal
-  fontsize: 9
+!set_default subtitle_kwargs: { fontweight: normal, fontsize: 9 }
 !set_default network_subtitle: null
 !set_default extra_output_paths: []
-
-# Embedded figure metadata. Entry files attach context (recipe, dataset,
-# model, metrics, ...) via `extra_metadata`; embedded into PDF/PNG `Subject`.
 !set_default extra_metadata: {}
 
-# ── Layout derivation ──────────────────────────────────────────────────────
-# All layout dimensions in one helper call (returns a dict with
-# row_widths_relative, row_heights_relative, figure_size).
 !define _dims: !layout_dimensions
   rows: ${rows}
   kind_widths: ${kind_widths}
@@ -128,8 +66,6 @@
   row_heights: ${row_heights}
   figure_scale: ${figure_scale}
 
-# Network derivation: prefer the first data panel's built_network. Used as
-# the fallback for diagram/circuit panels and as the figure title source.
 !define _all_panels: ${[p for row in rows for p in row]}
 !define _data_panels: ${[p for p in _all_panels if p['kind'] == 'data']}
 !assert ${len(_all_panels) > 0}: "rows must contain at least one panel"
@@ -138,9 +74,6 @@
 !set_default network: ${_first_data_meta.get('built_network', None)}
 !set_default network_name: ${_first_data_meta.get('network_name', _first_data_meta.get('file_stem', 'unknown'))}
 
-# Flat list of atomic plot tasks (one entry per `FIG.flat_ax` cell or sub-cell).
-# The slice/cube kwargs come from outer scope; any callable in the loader
-# context can be used as a YAML tag with mapping=kwargs.
 !define _atomics: !compose_atomics
   rows: ${rows}
   slice_grid: ${slice_grid}
@@ -151,18 +84,8 @@
   slice_vgap_frac: ${slice_vgap_frac}
   slice_hgap_frac: ${slice_hgap_frac}
 
-# Canonical plot_config layered with paper-specific smooth_2d floors.
 plot_config:
-  <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-  <<{+<}:
-    callstack_params:
-      smooth_2d_params:
-        vlim_min_floor: ${vlim_min_floor}
-        vlim_min_range: ${vlim_min_range}
-      smooth_3d_params:
-        vlims: [0, 0.7]
-        smooth_2d_params:
-          vlims: [0, 0.7]
+  <<: !include file:$DIR/../../common/plot_config_paper.yaml
 
 figure_spec:
   output_file: ${output_file}
@@ -184,71 +107,21 @@ figure_spec:
 plot_tasks:
   - !each(_atomic) ${_atomics}:
       - !deferred
-        !define atomic: ${_atomic}
-        !define panel: ${_atomic['panel']}
-        !define axnum: ${_atomic['axnum']}
-        # WORKAROUND: inline plot_method dispatch for *_panel kinds.
-        # The interpolated `<<: !include "file:.../tasks/${...}"` form
-        # silently drops the include's content when task_file is a bare
-        # name (no slash). Data atomics use `data/atomic_*` (slash), so
-        # they pass through the dynamic include path unaffected. Bug
-        # filed: dracon include returns empty mapping for bare-name
-        # paths inside !each + !deferred + interpolated `<<: !include`.
-        !if ${_atomic['task_file'] == 'diagram_panel'}:
-          plot_method:
-            func: biocomptools.toollib.figuremakers.networkdiagram.render_diagram_to_ax
-            kwargs:
-              ax: ${FIG.flat_ax[axnum]}
-              network: ${panel.get('network', network)}
-              title: ${panel.get('title', '')}
-              canvas_xlim: ${panel.get('canvas_xlim', diagram_canvas['xlim'])}
-              canvas_ylim: ${panel.get('canvas_ylim', diagram_canvas['ylim'])}
-              aspect: ${panel.get('aspect', diagram_aspect)}
-        !if ${_atomic['task_file'] == 'circuit_panel'}:
-          plot_method:
-            func: biocomptools.toollib.figuremakers.geneticcircuit.render_circuit_to_ax
-            kwargs:
-              ax: ${FIG.flat_ax[axnum]}
-              network: ${panel.get('network', network)}
-              title: ${panel.get('title', '')}
-              canvas_xlim: ${panel.get('canvas_xlim', circuit_canvas['xlim'])}
-              canvas_ylim: ${panel.get('canvas_ylim', circuit_canvas['ylim'])}
-              aspect: ${panel.get('aspect', circuit_aspect)}
-        !if ${_atomic['task_file'] == 'mvp_panel'}:
-          plot_method:
-            func: biocomp.plotting.plotting_mvp.measured_vs_predicted
-            kwargs:
-              ax: ${FIG.flat_ax[axnum]}
-              measured: ${panel['mvp_data'].measured}
-              predicted: ${panel['mvp_data'].predicted}
-              kernel_predicted: null
-              rescaler: ${panel['mvp_data'].rescaler}
-              title: ${panel.get('title', None)}
-              extra_metrics: ${panel.get('extra_metrics', None)}
-              noise_floor: ${panel.get('noise_floor', None)}
-              grid_measured: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', True) else None}
-              grid_predicted: ${panel['mvp_data'].grid_predicted if panel.get('show_grid_overlay', True) else None}
-              grid_weights: ${panel['mvp_data'].grid_weights if panel.get('show_grid_overlay', True) else None}
-        !if ${_atomic['task_file'] == 'mvp_floor_panel'}:
-          plot_method:
-            func: biocomp.plotting.plotting_mvp.noise_floor_panel
-            kwargs:
-              ax: ${FIG.flat_ax[axnum]}
-              measured: ${panel['mvp_data'].noise_floor_measured}
-              predicted: ${panel['mvp_data'].noise_floor_predicted}
-              rescaler: ${panel['mvp_data'].rescaler}
-              title: ${panel.get('title', 'Noise floor')}
-              extra_metrics: ${panel.get('extra_metrics', None)}
-              grid_measured: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', False) else None}
-              grid_predicted: ${panel['mvp_data'].grid_measured if panel.get('show_grid_overlay', False) else None}
-              grid_weights: ${panel['mvp_data'].grid_weights if panel.get('show_grid_overlay', False) else None}
-        !if ${_atomic['task_file'] == 'blurb_panel'}:
-          plot_method:
-            func: biocomptools.toollib.figuremakers.blurbpanel.render_blurb_to_ax
-            kwargs:
-              ax: ${FIG.flat_ax[axnum]}
-              text: ${panel.get('text', '')}
-              title: ${panel.get('title', None)}
-              fontsize: ${panel.get('fontsize', 9)}
-              title_kwargs: ${panel.get('title_kwargs', None)}
-        <<: !include "file:$DIR/tasks/${_atomic['task_file']}"
+        plot_method: !panel_plot_method
+          atomic: ${_atomic}
+          FIG: ${FIG}
+          network: ${network}
+          diagram_canvas: ${diagram_canvas}
+          circuit_canvas: ${circuit_canvas}
+          diagram_aspect: ${diagram_aspect}
+          circuit_aspect: ${circuit_aspect}
+          slice_rescaler: ${_slice_rescaler}
+          slice_z_fmt: ${_slice_z_fmt}
+          slice_show_title: ${slice_show_title}
+          slice_title_pad: ${slice_title_pad}
+          slice_show_colorbar: ${slice_show_colorbar}
+          stack_zslices: ${stack_zslices}
+          stack_zrange: ${stack_zrange}
+          stack_n_slices: ${stack_n_slices}
+        plot_config: !panel_plot_config
+          atomic: ${_atomic}

@@ -1,0 +1,17 @@
+# Walk a `predictions/` tree of biocomp-plot PDFs and extract embedded
+# metrics into a flat CSV. The CSV is the SSOT input for everything in
+# `plot.yaml` and any downstream notebook.
+#
+# Usage:
+#   biocomp-extract-metrics +paper-jobs/analysis/generalization/extract.yaml \
+#     -i /path/to/generalization_predictions/predictions \
+#     -o paper-jobs/analysis/generalization/data/metrics.csv
+#
+# Or pin defaults here and run without arguments.
+
+!set_default predictions_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/eval_subgroup_grid/predictions
+!set_default output: $DIR/data/metrics.csv
+
+predictions_root: ${predictions_root}
+output: ${output}
+quiet: false
