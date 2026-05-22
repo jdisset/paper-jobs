@@ -1,14 +1,36 @@
-# Paper-wide theme: jeanplot plots theme + near-flat vlim protection.
-# Use as a Figure.theme by selector-include:
+# Paper theme for biocomp jobs. Layers biocomp-domain defaults (rescaler,
+# shared KNN config) on top of jeanplot's publication-ready paper theme via
+# the `_body` extension hook. Cascade-fill: explicit per-panel values still win.
+#
+# Use as a Figure.theme via selector-include:
 #   theme: !include file:$DIR/../common/plot_config_paper.yaml@rules
 
-rules: !cascade:jstyle
-  <<: !include pkg:jeanplot:resources/themes/plots.yaml@rules
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!set_default _shared_knn_stats:
+  k: 4000
+  min_points: 5
+  radius: 0.06
+
+!set_default _shared_knn_grid:
+  max_centroid_offset_frac: 0.9
+  grid_resolution: 250
+  knn_stats_params: ${_shared_knn_stats}
+
+rules: !cascade:jstyle_fill
+  <<: !include pkg:jeanplot:resources/themes/paper.yaml@_body
   <<{+<}:
+    PlotPanel:
+      rescaler: ${_rescaler}
+
     SmoothPanel2D:
-      vlim_min_floor: 0.0
-      vlim_min_range: 0.1
-    SmoothPanel3D:
-      SmoothPanel2D:
-        vlim_min_floor: 0.0
-        vlim_min_range: 0.1
+      knn_grid_params: ${_shared_knn_grid}
+
+    SmoothGradMagnitudePanel2D:
+      knn_grid_params: ${_shared_knn_grid}
+
+    GradientFieldPanel2D:
+      knn_grid_params: ${_shared_knn_grid}
+
+    SmoothPanel1D:
+      knn_stats_params: ${_shared_knn_stats}

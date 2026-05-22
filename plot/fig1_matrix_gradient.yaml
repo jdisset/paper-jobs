@@ -1,69 +1,34 @@
-# Fig 1: three-panel matrix view (native jeanplot panels).
+# Fig 1: three-panel matrix view.
 #   Panel 1: value heatmap y(x1, x2) with slice paths overlaid.
-#   Panel 2: kernel-smoothed |∇y| heatmap + gradient arrows.
+#   Panel 2: kernel-smoothed |grad y| heatmap + gradient arrows.
 #   Panel 3: 1D slices through the surface along one of x / y / s / t.
-#            x | y are native fluo axes (activator | inhibitor).
-#            s = (x_pos − x_inh)/√2, t = (x_pos + x_inh)/√2 in RAW fluo.
-#            Overlapping curves ↔ 1D collapse along that axis;
-#            fanning / shape change ↔ genuine 2D dependence.
-#
-# All three panels share the same KNN kernel (single source of truth in
-# `_shared_knn_grid` / `_shared_knn_stats`). Panel-3 X / labels / overlay
-# geometry are dispatched from a single knob (`slice_axis`) via
-# `slice_panel_args` + `SliceOverlay`.
 #
 #   jeanplot +paper-jobs/plot/fig1_matrix_gradient.yaml ++slice_axis=t
 #   jeanplot +paper-jobs/plot/fig1_matrix_gradient.yaml ++slice_axis=y \
 #       ++slice_values_per_mode.y='[5e4,1.5e5,3e5]'
 
-<<(<): !include file:$DIR/../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../common/paper_latent.yaml
+<<(<): !include file:$DIR/../common/paper_figure.yaml
 
-# --- network selection ---
 !set_default ern: pgu
 !set_default positive_uorfs: "1w"
 !set_default negative_uorfs: ""
 
-# --- plotting envelope (overrides canonical [0.0, 0.65] for a tighter view) ---
 !set_default xlims: [0.05, 0.57]
 !set_default ylims: [0.05, 0.57]
 !set_default vlim_quantiles: [0, 1]
 !set_default grad_vlim_quantiles: [0.0, 0.99]
 
-# --- output ---
 !set_default output_dir:
   default: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
   short: -o
 !set_default output_file: matrix_gradient_${ern}_${positive_uorfs or 'none'}.svg
-!set_default output_svg: true
 
-# --- layout ---
-!set_default figure_size: [3, 2.5]
-!set_default grid_resolution: 350
-
-!set_default xtitle: null
-!set_default ytitle: null
-!set_default vtitle: null
-!set_default title:  null
-
-# --- gradient field (panel 2) ---
+# Panel-2 gradient knobs.
 !set_default space: latent
-!set_default grad_cmap: bc_reds
-!set_default arrows:
-  scale: 20
-  color: "#000"
-  resolution: 14
+!set_default arrows: { scale: 20, color: "#000", resolution: 14 }
 
-# --- panel 3 slice mode ---
-# slice_axis selects which axis varies in the 1D curve; the orthogonal axis
-# is held fixed. "x"/"y" slice in native fluo coords (activator/inhibitor),
-# "s"/"t" slice in the 45°-rotated frame (subtraction/sum).
-!set_default slice_axis: x   # x | y | s | t
-
-# All units are RAW fluo. Each per-mode entry holds slice values (the fixed
-# coord) and the displayed-axis range (the varying coord). Only the entry
-# matching slice_axis is used; the others stay as documented defaults you
-# can override per CLI: ++slice_values_per_mode.x='[1e5,2e5,4e5]'.
+# Panel-3 slice mode: x | y | s | t (native vs 45deg-rotated frame).
+!set_default slice_axis: x
 !set_default slice_values_per_mode:
   x: [1e+5, 2.5e+5, 6e+5]
   y: [5.0e+4, 1.4e+5, 3.1e+5]
@@ -74,9 +39,6 @@
   y: [0.0, 5.0e+5]
   s: [-3.0e+5, 3.0e+5]
   t: [0.0, 6.0e+5]
-
-# panel-3 styling
-# xlims of the displayed (varying) axis, in LATENT (rescaler-forward) units.
 !set_default xlims_per_mode:
   x: [0.0, 0.65]
   y: [0.0, 0.65]
@@ -84,49 +46,26 @@
   t: [0.0,  0.7]
 !set_default diag_vlims: [0, 0.6]
 !set_default diag_cmap:  bc_reds
-!set_default diag_max_centroid_offset_frac: 0.95
-!set_default diag_overlay_props:
-  default: { lw: 1.0, linestyle: '--', alpha: 0 }
-  help: "mpl line props for slice paths overlaid on the value heatmap; alpha:0 hides (default)"
-!set_default diag_line_props:
-  default: { lw: 1.5, marker: '' }
-  help: "mpl line props for panel-3 slice curves"
-
-# panel-3 chord overlay: straight reference per curve.
-!set_default chord_props:
-  default: { lw: 0.7, linestyle: '--', alpha: 0.6 }
-  help: "mpl line props for per-slice chord references; alpha:0 to hide"
-
-# Per-axis labelpad for heatmap panels (points).
-!set_default heatmap_xaxis_labelpad: null
 !set_default heatmap_yaxis_labelpad: -3
 
-# Panel-3 addition-vs-removal overlay (only meaningful in slice_axis="x").
 !set_default anchor_x_raw_values: []
 !set_default comparison_cmap: bc_greens
-!set_default removal_overlay_props:
-  default: { lw: 1.5, marker: '' }
-  help: "mpl line props for addition-vs-removal comparison curves (solid)"
-!set_default anchor_marker_props:
-  default: { lw: 1.0, linestyle: '--', alpha: 0 }
-  help: "mpl line props for vertical anchor markers on the value heatmap; alpha:0 hides (default)"
+!set_default removal_overlay_props: { lw: 1.5, marker: "" }
+!set_default anchor_marker_props: { lw: 1.0, linestyle: "--", alpha: 0 }
+!set_default diag_overlay_props:  { lw: 1.0, linestyle: "--", alpha: 0 }
 
-# --- KNN kernel (SSOT for all three panels) ---
-!define _shared_knn_stats:
-  k: 4000
-  min_points: 5
-  radius: 0.06
-
+# Override theme KNN: this figure renders at grid_resolution=350.
+!define _shared_knn_stats: { k: 4000, min_points: 5, radius: 0.06 }
 !define _shared_knn_grid:
   max_centroid_offset_frac: 0.9
-  grid_resolution: ${grid_resolution}
+  grid_resolution: 350
   knn_stats_params: ${_shared_knn_stats}
 
-# --- dataset + transforms ---
+# Dataset + per-network PlotData (latent-space). _rescaler comes from
+# paper_figure.yaml; the theme also wires it into PlotPanel.rescaler.
 !define dataset: !DBSource
   content: !include file:$DIR/../data/special_sets/matrix_single.yaml
 !define D: ${filter_compatible(dataset.get_data())[0]}
-!define _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 !define _Xlat: ${_rescaler.fwd(D.x)}
 !define _Ylat: ${_rescaler.fwd(D.y)}
 !define _pd: !PlotData
@@ -135,12 +74,7 @@
   input_names: ${list(D.input_names)}
   output_name: ${D.output_name}
 
-# --- pretty axis labels (computed once, reused on every heatmap panel) ---
-!define _xtitle: ${xtitle if xtitle is not None else get_pretty_axis_label(0, D)}
-!define _ytitle: ${ytitle if ytitle is not None else get_pretty_axis_label(1, D)}
-!define _vtitle: ${vtitle if vtitle is not None else D.output_name}
-
-# --- panel-3 slice geometry (mode-aware, one resolver) ---
+# Slice geometry (mode-aware, one resolver).
 !define _slice_values:  ${slice_values_per_mode[slice_axis]}
 !define _var_range:     ${var_range_per_mode[slice_axis]}
 !define _slice_args:    ${slice_panel_args(slice_axis, _Xlat, _rescaler, _slice_values, input_names=list(D.input_names))}
@@ -156,70 +90,50 @@
   input_names: ${_slice_args['input_names']}
   output_name: ${D.output_name}
 
-!define _panel_size: ${figure_size}
+!define _xtitle: ${get_pretty_axis_label(0, D)}
+!define _ytitle: ${get_pretty_axis_label(1, D)}
+!define _vtitle: ${D.output_name}
 
 figure: !Figure
   theme: !include file:$DIR/../common/plot_config_paper.yaml@rules
   output_dir: ${output_dir}
   output_file: ${output_file}
   extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
-  subtitle: ${title}
-  rc_context:
-    axes.labelpad: 1
-    axes.ymargin: 10
-  layout: !LayoutConstraints { direction: row, gap: 1.0 }
-  style:
-    padding: [0.1, 1.5, 0.6, 0.7]   # top, right, bottom, left — leaves room for y-label, x-label, legend
+  subtitle: ${subtitle}
+  layout: row gap=1.0
   children:
-    # Panel 1: value heatmap + slice paths + anchor markers
-    - !SmoothPanel2D
+    - !PaperValueHeatmap
       plot_data: ${_pd}
-      rescaler: ${_rescaler}
       xlims: ${xlims}
       ylims: ${ylims}
       vlim_quantiles: ${vlim_quantiles}
       xtitle: ${_xtitle}
       ytitle: ${_ytitle}
       vtitle: ${_vtitle}
-      xaxis_labelpad: ${heatmap_xaxis_labelpad}
       yaxis_labelpad: ${heatmap_yaxis_labelpad}
-      knn_grid_params: ${_shared_knn_grid}
-      heatmap_params:
-        cmap: bc_blues
-      min_dimensions: ${_panel_size}
-      children:
-        - !SliceOverlay
-          slice_axis: ${slice_axis}
-          slice_values_raw: ${_slice_values}
-          rescaler: ${_rescaler}
-          var_range_raw: ${_var_range}
-          colors: ${_slice_colors}
-          line_props: ${diag_overlay_props}
-        - !SliceOverlay
-          slice_axis: y
-          slice_values_raw: ${anchor_x_raw_values}
-          rescaler: ${_rescaler}
-          colors: ${_anchor_colors}
-          line_props: ${anchor_marker_props}
+      slice_overlay:
+        slice_axis: ${slice_axis}
+        slice_values_raw: ${_slice_values}
+        var_range_raw: ${_var_range}
+        colors: ${_slice_colors}
+        line_props: ${diag_overlay_props}
+      anchor_overlay:
+        slice_values_raw: ${anchor_x_raw_values}
+        colors: ${_anchor_colors}
+        line_props: ${anchor_marker_props}
 
-    # Panel 2: |∇y| heatmap + gradient arrows
     - !SmoothGradMagnitudePanel2D
       plot_data: ${_pd}
-      rescaler: ${_rescaler}
       space: ${space}
       xlims: ${xlims}
       ylims: ${ylims}
-      knn_grid_params: ${_shared_knn_grid}
-      heatmap_params:
-        cmap: ${grad_cmap}
       xtitle: ${_xtitle}
       ytitle: ${_ytitle}
-      min_dimensions: ${_panel_size}
+      knn_grid_params: ${_shared_knn_grid}
       children:
         - !GradientFieldPanel2D
           is_overlay: true
           plot_data: ${_pd}
-          rescaler: ${_rescaler}
           space: ${space}
           xlims: ${xlims}
           ylims: ${ylims}
@@ -228,42 +142,19 @@ figure: !Figure
           arrow_color: ${arrows['color']}
           knn_grid_params: ${_shared_knn_grid}
 
-    # Panel 3: 1D slices + chord overlay + addition-vs-removal overlay
-    - !SmoothPanel1D
+    - !PaperSliceColumn
       plot_data: ${_slice_pd}
-      rescaler: ${_rescaler}
-      xlims: ${_panel3_xlims}
-      vlims: ${diag_vlims}
       slices: ${_slice_args['slices_latent']}
       colors: ${_slice_colors}
-      lineplot_props: "${[{**diag_line_props, 'label': lab} for lab in _slice_labels]}"
-      show_std: false
-      show_legend: true
+      slice_labels: ${_slice_labels}
+      chord_X: ${_slice_args['X']}
+      chord_Y: ${_Ylat}
+      xlims: ${_panel3_xlims}
+      vlims: ${diag_vlims}
+      rescaler: ${_rescaler}
       knn_stats_params: ${_shared_knn_stats}
-      max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
-      legend_kwargs:
-        loc: upper left
-        bbox_to_anchor: [1.02, 1.0]
-        borderaxespad: 0
-        frameon: false
-        fontsize: 7
-      min_dimensions: ${_panel_size}
-      children:
-        - !SliceChordOverlay
-          X: ${_slice_args['X']}
-          Y: ${_Ylat}
-          slices: ${_slice_args['slices_latent']}
-          xlims: ${_panel3_xlims}
-          colors: ${_slice_colors}
-          knn_stats_params: ${_shared_knn_stats}
-          chord_props: ${chord_props}
-        - !AdditionVsRemovalOverlay
-          X_lat: ${_slice_args['X']}
-          Y_lat: ${_Ylat}
-          slice_values_raw: ${_slice_values}
-          anchor_raw_values: ${anchor_x_raw_values}
-          rescaler: ${_rescaler}
-          colors: ${_anchor_colors}
-          knn_stats_params: ${_shared_knn_stats}
-          max_centroid_offset_frac: ${diag_max_centroid_offset_frac}
-          line_props: ${removal_overlay_props}
+      addition_vs_removal:
+        slice_values_raw: ${_slice_values}
+        anchor_raw_values: ${anchor_x_raw_values}
+        colors: ${_anchor_colors}
+        line_props: ${removal_overlay_props}
