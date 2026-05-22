@@ -1,0 +1,23 @@
+title: "Figure 6 — Designed circuits"
+intro: >
+  Figure 6 of the manuscript demonstrates closed-loop design: given a target
+  spatial fluorescence pattern, the biocompiler inverts the trained model
+  into a buildable genetic recipe, which is then built and measured.
+  Three targets — the letters I, T, and M of "MIT".
+
+steps:
+  - caption: >
+      MIT "I" — a vertical band pattern. Compare target, designed circuit,
+      predicted output, and measured cellular response.
+    link: /design/mit_i
+
+  - caption: >
+      MIT "T" — a horizontal top + vertical center. The same scaffold
+      produces a structurally distinct design (the biocompiler searches
+      over circuit structure, not just parameters).
+    link: /design/mit_t
+
+  - caption: >
+      MIT "M" — the most complex design. Three-input (3D) target with a
+      hole at center. Rendered as a 3×3 z-slice grid.
+    link: /design/mit_m

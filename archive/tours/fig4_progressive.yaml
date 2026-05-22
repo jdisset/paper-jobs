@@ -1,0 +1,54 @@
+title: "Figure 4 — Progressive composition"
+intro: >
+  Five panels of the manuscript's Figure 4 tell a single story: as we expand
+  training data from one topology class to many, the same trained model
+  begins to predict architectures it has never seen. Each step picks the
+  paper's canonical (model × network) pair from the 63-cell generalization
+  grid.
+
+steps:
+  - caption: >
+      Starting point: a model trained on only single-ERN circuits (S) and
+      "no-sequestron" reference data (N) — i.e. one-node networks. Tested
+      on a 2-input single-ERN circuit, where it is essentially in-distribution.
+    link: /predictions/SN/2023-02-16_Matrix__R-CasE0x-L2CasER1w_Y-B
+
+  - caption: >
+      Same SN model, now asked to predict a multi-ERN, single-layer circuit
+      (M class — out of distribution). Predictions remain qualitatively
+      correct but lose dynamic range and sharpness — the model has never
+      seen a network with more than one ERN.
+    link: /predictions/SN/2023-10-31_ConstraintsV2_4__2ERN_sum_CasE_Csy4_1_1
+
+  - caption: >
+      Add multi-ERN data to training (SMN model). The same M-class network
+      is now predicted accurately, including its triple-region structure.
+      This is the "adding a class of data sharpens its sibling" effect.
+    link: /predictions/SMN/2023-10-31_ConstraintsV2_4__2ERN_sum_CasE_Csy4_1_1
+
+  - caption: >
+      SMN evaluated on a cascade (Lc) circuit — still out of distribution
+      (no multi-layer architectures in training). Single-layer training
+      transfers only partially to multi-layer composition.
+    link: /predictions/SMN/2023-10-01_Cascades_CCv4__1wCasER_Csy4
+
+  - caption: >
+      Right-bandpass generalization: SMLcLblN was trained on every class
+      except left-bandpass (Lbr). Asked to predict a held-out Lbr circuit
+      it has never seen the topology of, the model still recovers the
+      bandpass shape from its other learned components.
+    link: /predictions/SMLcLblN/2024-08-09_BPBRTL__BPBLTRv1_1
+
+  - caption: >
+      Symmetric left-bandpass generalization: SMLcLbrN trained on every
+      class except right-bandpass (Lbl), then asked to predict an Lbl
+      circuit. Again the model composes the prediction from learned
+      modules of single-ERN, multi-ERN, cascade and bandpass classes
+      it did see.
+    link: /predictions/SMLcLbrN/2023-10-10_Cascades_CCv4_2__BPv2_T12
+
+  - caption: >
+      The "everything" model: SMLcLblLbrN was trained on every class. This
+      is the canonical paper model and the reference prediction quality
+      ceiling for any held-out cell in the generalization grid.
+    link: /models/SMLcLblLbrN
