@@ -156,9 +156,7 @@
   input_names: ${_slice_args['input_names']}
   output_name: ${D.output_name}
 
-!define _panel_size: !Size
-  width:  ${figure_size[0]}
-  height: ${figure_size[1]}
+!define _panel_size: ${figure_size}
 
 figure: !Figure
   theme: !include file:$DIR/../common/plot_config_paper.yaml@rules
