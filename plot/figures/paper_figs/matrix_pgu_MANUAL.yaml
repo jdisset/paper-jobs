@@ -1,119 +1,55 @@
-<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+# Pgu uORF matrix prediction with hand-specified annotation points.
+#   jeanplot +plot/figures/paper_figs/matrix_pgu_MANUAL.yaml ++model_path=PATH
 
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
+
+!set_default model_name: null
+!set_default model_path: null
+!set_default model_desc: null
 !set_default xp: ".*MatrixPgu"
 !set_default recipe: ".*"
 !set_default calib: ".*FINAL"
 !set_default grid_resolution: 100
-!set_default output_dir: "${BIOCOMP_ROOT}/Plots/auto/paper_predictions/matrix_pgu"
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_pgu
+!set_default manual_annotations:
+  - [20, 20]
+  - [20, 30]
+  - [30, 20]
+  - [40, 40]
+  - [40, 30]
+  - [30, 40]
+  - [20, 40]
+  - [40, 20]
 
-# ==================================================================================
-# MODEL CONFIGURATION: Choose ONE of the three methods below
-# ==================================================================================
-
-# METHOD 1: Direct file path to model pickle (CURRENTLY ACTIVE)
-# Use this when you have a model file that's not registered in BIOCOMP_DB
-# !define abs_path: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Training/runs/01-matrices/20251029-boundingbox1pgu-007/training/quadrawinglyco-mechablengt-unexternumb.bestmodel.pickle'
-# !set_default model_name: "boundingBox1Pgu"  # Used for output filename
-# !set_default model_desc: boundingBox1Pgu    # Used for plot annotation
-
-# METHOD 2: Alternative direct file path examples (uncomment to use)
-# boundingBox1Pgu model (same as above, shown for reference)
-# !define abs_path: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Training/runs/01-matrices/20251029-boundingbox1pgu-007/training/quadrawinglyco-mechablengt-unexternumb.bestmodel.pickle'
-# !set_default model_name: "boundingBox1Pgu"
-# !set_default model_desc: boundingBox1Pgu
-# !define manual_annotations: ${[[x, y] for x in [0, 80] for y in [0, 5, 10, 20, 30, 40, 50, 60, 80]] + [[x, y] for x in [0, 5, 10, 20, 30, 40, 50, 60, 80] for y in [0, 80]]}
-
-# innerBox1Pgu model
-!define abs_path: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Training/runs/01-matrices/20251029-innerbox1pgu-007/training/declingwo-glutionallytherly-substanderess.bestmodel.pickle'
-!set_default model_name: "innerBox1Pgu"
-!set_default model_desc: innerBox1Pgu
-!define manual_annotations: [[20,20], [20,30], [30,20], [40,40], [40,30], [30,40], [20,40], [40,20]]
-
-# NOTE: When using direct file paths, we cannot access training_dataset for annotations
-# The model variable is left undefined, which will disable uORF annotations
-
-# 3cornerspgu model
-# !define abs_path: "/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Models/20250630-3cornerspgu-001/training/hetonizati-pancreamerali-weretterstie.bestmodel.pickle"
-# !set_default model_name: "3cornerspgu"
-# !set_default model_desc: "3 corners Pgu"
-
-# METHOD 3: Load from BIOCOMP_DB using ModelSelector (uncomment to use)
-# Use this when the model is registered in the database
-# !set_default model_name: performediale-infranchingless-ofthematicalistic
-# !set_default model_desc: null
-# !noconstruct mselect: !ModelSelector
-#   name: ${model_name}
-# !define model: ${construct(&/mselect).get_model()}
-# !define abs_path: ${model.absolute_path_to_model}
-
-# ==================================================================================
-
-
-# Load the full matrix data
-!noconstruct dbdata: !DBSource &data # leave input_order as default: [0, 1]
-  content:
-    - experiment_name: !Regex ${xp}
-      recipe_name: !Regex ${recipe}
-      calibration_name: !Regex ${calib}
-
-# Get the uORF combinations to annotate from the training dataset
-# NOTE: This only works with METHOD 3 (ModelSelector). With direct file paths (METHOD 1/2),
-# we must manually define the annotations based on the training set configuration.
-
-
-# trained_annotation will be defined after uorf_raw
-# !define tset_name: ${model.training_dataset_name}
-
-
-!define full_matrix_plot_data: ${bundle_uorf_data(construct(&data).get_data())[0]}
-
-!noconstruct prediction_data:
-  - !NetworkPrediction &pred
-    input_order: [[1, 0]]
-    predict_at: ${[d.x for d in full_matrix_plot_data]}
-    ground_truth: ${[d.y for d in full_matrix_plot_data]}
-    per_prediction_info: ${[d.metadata for d in full_matrix_plot_data]}
-    z_value: uniform
-    max_evals: 300000
-    network_model:
-      network: ${[d.metadata['built_network'] for d in full_matrix_plot_data]}
-      # model: ${model.absolute_path_to_model}
-      model: ${abs_path}
-
-!define D: ${construct(&pred).get_data_lazy()}
-
+!define _bundle: !matrix_predict
+  xp:         ${xp}
+  recipe:     ${recipe}
+  calib:      ${calib}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define D:        ${_bundle['D']}
 !define uorf_raw: ${str(D[0].metadata['network_info']['ern_names'][0])}
-# For manual annotations, directly use the annotation list instead of extracting from uorf_info
-!define trained_annotation: ${manual_annotations}
-!define uorf: "${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}"
-
-
-!define _biocomp_fig: !UORFMatrixFigure
-  figure_spec:
-    title: null
-    output_file: "${uorf}_matrix_prediction_${model_name}_${model_desc}.png"
-    output_dir: ${output_dir}
-
-  plot_data: ${D}
-
-  annotate: ${trained_annotation}
-
-  show_individual_rmse: true
-  show_overall_rmse: true
-  overall_rmse_fontsize: 16
-
-  rmse_fontsize: 12
-  rmse_prefix: "RMSE:\n"
-
-  plot_config:
-    <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-
-  grid_plotconfigs:
-    - plot_config:
-        callstack_params:
-          smooth_2d_params:
-            knn_grid_params:
-              grid_resolution: ${grid_resolution}
+!define uorf:     ${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}
 
 figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
+  biocomp_figure: !UORFMatrixFigure
+    figure_spec:
+      title: null
+      output_file: ${uorf}_matrix_prediction_${model_name}_${model_desc}.png
+      output_dir: ${output_dir}
+    plot_data: ${D}
+    annotate: ${manual_annotations}
+    show_individual_rmse: true
+    show_overall_rmse: true
+    overall_rmse_fontsize: 16
+    rmse_fontsize: 12
+    rmse_prefix: "RMSE:\n"
+    plot_config:
+      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
+    grid_plotconfigs:
+      - plot_config:
+          callstack_params:
+            smooth_2d_params:
+              knn_grid_params:
+                grid_resolution: ${grid_resolution}

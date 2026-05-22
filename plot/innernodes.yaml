@@ -4,6 +4,7 @@
 #   jeanplot +plot/innernodes.yaml ++model_path=/abs/path/to/model.pickle
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../common/paper_pipelines.yaml
 
 !set_default model_name: null
 !set_default model_path: null
@@ -12,14 +13,12 @@
 
 !define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
 
-!define _biocomp_fig: !InnerNodesFigure
-  figure_spec:
-    output_dir: ${output_dir}
-    output_file: inner_nodes_${model.signature}.pdf
-    title: 'Inner Nodes Analysis for "${model.signature}"'
-  model: ${model}
-  history_dir: "${Path(history_dir) if history_dir else None}"
-
 figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
   output_dir: ${output_dir}
+  biocomp_figure: !InnerNodesFigure
+    figure_spec:
+      output_dir: ${output_dir}
+      output_file: inner_nodes_${model.signature}.pdf
+      title: "Inner Nodes Analysis for ${model.signature}"
+    model: ${model}
+    history_dir: ${Path(history_dir) if history_dir else None}

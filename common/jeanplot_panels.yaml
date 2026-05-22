@@ -5,4 +5,4 @@
 
 !import biocomptools.jeanplot_panels:
 !import jeanplot.core.models: [Size, LayoutConstraints]
-!import jeanplot.panels: [Figure]
+!import jeanplot.panels: [Figure, CubeStackPanel, SmoothPanel1D, SmoothPanel2D, SmoothPanel3D]

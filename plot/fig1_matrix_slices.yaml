@@ -7,201 +7,85 @@
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
 <<(<): !include file:$DIR/../common/paper_latent.yaml
+<<(<): !include file:$DIR/../common/matrix_dataset.yaml
 
 !set_default ern: pgu
 !set_default positive_uorfs: "1x"
 !set_default negative_uorfs: ""
-
-!set_default max_centroid_offset_frac: 0.4
-
-!set_default mkate_axis:
-  default: 0
-  help: "input column index (0 or 1) for mKate (ERN-producer side)"
-
-!set_default slice_values_mkate:
-  default: []
-  help: "mKate-fixed slice values in latent space (bc_greens lines)"
-!set_default slice_values_ebfp2:
-  default: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
-  help: "eBFP2-fixed slice values in latent space (bc_reds lines)"
-
-!set_default cmap_mkate:
-  default: bc_blues
-  help: "colormap for mKate-fixed lines"
-!set_default cmap_ebfp2:
-  default: bc_reds
-  help: "colormap for eBFP2-fixed lines"
-!set_default cmap_sample_range:
-  default: [0.3, 0.95]
-  help: "[lo, hi] in [0,1] — cmap sample range"
-
-!set_default output_dir:
-  default: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
-  short: -o
+!set_default mkate_axis: 0
+!set_default slice_values_mkate: []
+!set_default slice_values_ebfp2: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+!set_default cmap_mkate: bc_blues
+!set_default cmap_ebfp2: bc_reds
+!set_default cmap_sample_range: [0.3, 0.95]
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
 !set_default output_file: matrix_slices_${ern}_${positive_uorfs or 'none'}.pdf
-!set_default output_svg:
-  default: false
-  help: "also write a sibling .svg next to the .pdf"
-
-!set_default figure_size:
-  default: [3.5, 3.0]
-  help: "figure size (inches)"
-
-!set_default vlims_1d:
-  default: [0.0, 0.6]
-  help: "y-axis (output / fluo) limits"
-
-!set_default xtitle:
-  default: "varied input"
-  help: "x-axis label"
-!set_default ytitle:
-  default: null
-  help: "y-axis label override"
-
-!define dataset: !DBSource
-  content: !include file:$DIR/../data/special_sets/matrix_single.yaml
-!define D: ${filter_compatible(dataset.get_data())[0]}
-!define _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
-
-!define _Xlat: ${_rescaler.fwd(D.x)}
-!define _Ylat: ${_rescaler.fwd(D.y)}
+!set_default vlims_1d: [0.0, 0.6]
+!set_default xlims: [0.0, 1.0]
+!set_default xtitle: "varied input"
+!set_default ytitle: null
+!set_default max_centroid_offset_frac: 0.4
+!set_default show_std: false
+!set_default show_legend: false
 
 !define _ebfp2_axis: ${1 - mkate_axis}
-!define _X_mkate_slices: ${_Xlat[:, [_ebfp2_axis, mkate_axis]]}
-!define _X_ebfp2_slices: ${_Xlat[:, [mkate_axis, _ebfp2_axis]]}
+!define _knn: { k: 3000, radius: 0.05, sigma_in_radius: 3.0, min_points: 10 }
 
-!define _colors_mkate: ${get_cmap(cmap_mkate)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_mkate)))}
-!define _colors_ebfp2: ${get_cmap(cmap_ebfp2)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_ebfp2)))}
+!define _pd_m: !PlotData
+  xval:        ${_Xlat[:, [_ebfp2_axis, mkate_axis]]}
+  yval:        ${_Ylat}
+  input_names: ${[D.input_names[_ebfp2_axis], D.input_names[mkate_axis]]}
+  output_name: ${D.output_name}
+!define _pd_e: !PlotData
+  xval:        ${_Xlat[:, [mkate_axis, _ebfp2_axis]]}
+  yval:        ${_Ylat}
+  input_names: ${[D.input_names[mkate_axis], D.input_names[_ebfp2_axis]]}
+  output_name: ${D.output_name}
 
-!define _slices_mkate: ${[[v] for v in slice_values_mkate]}
-!define _slices_ebfp2: ${[[v] for v in slice_values_ebfp2]}
+!define _colors_m: ${get_cmap(cmap_mkate)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_mkate)))}
+!define _colors_e: ${get_cmap(cmap_ebfp2)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_ebfp2)))}
 
-!define _labels_mkate: ${[format_z_label(v, _rescaler, prefix=D.input_names[mkate_axis] + ' ≈ ') for v in slice_values_mkate]}
-!define _labels_ebfp2: ${[format_z_label(v, _rescaler, prefix=D.input_names[_ebfp2_axis] + ' ≈ ') for v in slice_values_ebfp2]}
+!define _labels_m: ${[format_z_label(v, _rescaler, prefix=D.input_names[mkate_axis] + ' ≈ ') for v in slice_values_mkate]}
+!define _labels_e: ${[format_z_label(v, _rescaler, prefix=D.input_names[_ebfp2_axis] + ' ≈ ') for v in slice_values_ebfp2]}
 
-!set_default lineplot_props:
-  default: { marker: '', lw: 1.5 }
-  help: "matplotlib line kwargs"
-!set_default show_std:
-  default: false
-  help: "draw knn-variance error bars / fill"
-!set_default show_legend:
-  default: false
-  help: "draw the legend"
-!set_default legend_kwargs:
-  default:
-    loc: upper left
-    bbox_to_anchor: [1.02, 1.0]
-    borderaxespad: 0
-    frameon: false
-  help: "kwargs forwarded to ax.legend()"
-
-!set_default head_fit_frac:
-  default: 0.15
-  help: "fraction of x range for head fit (0 disables)"
-!set_default tail_fit_frac:
-  default: 0.15
-  help: "fraction of x range for tail fit (0 disables)"
-!set_default head_fit_props:
-  default: { linestyle: '--', linewidth: 0.5, alpha: 0.9 }
-  help: "mpl line kwargs for head fit"
-!set_default tail_fit_props:
-  default: { linestyle: '--', linewidth: 0.5, alpha: 0.9 }
-  help: "mpl line kwargs for tail fit"
-!set_default show_theta:
-  default: true
-  help: "label the raw-space angle at the fit intersection"
-!set_default theta_fmt:
-  default: "{:.0f}°"
-  help: "format string for theta annotation"
-!set_default theta_props:
-  default: { fontsize: 7, ha: left, va: center, xytext: [4, 0], textcoords: offset points }
-  help: "mpl ax.annotate kwargs for theta label"
-!set_default show_slopes:
-  default: true
-  help: "annotate each fit with its raw-space slope α"
-!set_default slope_fmt:
-  default: !raw "$\\alpha={:.1f}$"
-  help: "format string for slope annotations"
-!set_default slope_props:
-  default: { fontsize: 6 }
-  help: "mpl ax.annotate kwargs for slope labels"
-
-!define _knn_stats_params:
-  k: 3000
-  radius: 0.05
-  sigma_in_radius: 3.0
-  min_points: 10
-  adaptive_sigma: false
-  max_radius: null
-  density_power: 0.0
-
-!define _biocomp_fig: !BiocompPlotFigure
-  plot_config:
-    <<: !include file:$DIR/../common/plot_config_paper.yaml
-    <<{+<}:
-      callstack_params:
-        smooth_1d_params:
-          knn_stats_params: ${_knn_stats_params}
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${output_file}
+  layout: col
+  children:
+    - !SmoothPanel1D
+      plot_data: ${_pd_m}
+      rescaler:  ${_rescaler}
+      slices:    ${[[v] for v in slice_values_mkate]}
+      colors:    ${_colors_m}
+      knn_stats_params: ${_knn}
+      max_centroid_offset_frac: ${max_centroid_offset_frac}
+      vlims: ${vlims_1d}
+      xlims: ${xlims}
+      show_std:    ${show_std}
+      show_legend: ${show_legend}
+      lineplot_props:
+        !each(lab) ${_labels_m}:
+          - marker: ''
+            lw: 1.5
+            label: ${lab}
+      xtitle: ${xtitle}
+      ytitle: ${ytitle if ytitle is not None else D.output_name}
+      children:
+        - !SmoothPanel1D
+          is_overlay: true
+          plot_data: ${_pd_e}
+          rescaler:  ${_rescaler}
+          slices:    ${[[v] for v in slice_values_ebfp2]}
+          colors:    ${_colors_e}
+          knn_stats_params: ${_knn}
           max_centroid_offset_frac: ${max_centroid_offset_frac}
           vlims: ${vlims_1d}
-          show_legend: ${show_legend}
-          legend_kwargs: ${legend_kwargs}
-          head_fit_frac: ${head_fit_frac}
-          head_fit_props: ${head_fit_props}
-          tail_fit_frac: ${tail_fit_frac}
-          tail_fit_props: ${tail_fit_props}
-          show_theta: ${show_theta}
-          theta_fmt: ${theta_fmt}
-          theta_props: ${theta_props}
-          show_slopes: ${show_slopes}
-          slope_fmt: ${slope_fmt}
-          slope_props: ${slope_props}
-
-  figure_spec:
-    output_dir: ${output_dir}
-    output_file: ${output_file}
-    extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
-    title: null
-    layout: !SimpleLayout
-      cols: 1
-      rows: 1
-      axes_size: ${figure_size}
-
-  plot_tasks:
-    - !deferred
-      plot_method:
-        func: biocomp.plotutils.smooth_1d
-        kwargs:
-          X: ${_X_mkate_slices}
-          Y: ${_Ylat}
-          input_names: ${[D.input_names[_ebfp2_axis], D.input_names[mkate_axis]]}
-          output_name: ${D.output_name}
-          rescaler: ${_rescaler}
-          ax: ${FIG.flat_ax[0]}
-          slices: ${_slices_mkate}
-          colors: ${_colors_mkate}
-          show_std: ${show_std}
-          lineplot_props: "${[{**lineplot_props, 'label': lab} for lab in _labels_mkate]}"
-          xtitle: ${xtitle}
-          ytitle: "${ytitle if ytitle is not None else D.output_name}"
-
-    - !deferred
-      plot_method:
-        func: biocomp.plotutils.smooth_1d
-        kwargs:
-          X: ${_X_ebfp2_slices}
-          Y: ${_Ylat}
-          input_names: ${[D.input_names[mkate_axis], D.input_names[_ebfp2_axis]]}
-          output_name: ${D.output_name}
-          rescaler: ${_rescaler}
-          ax: ${FIG.flat_ax[0]}
-          slices: ${_slices_ebfp2}
-          colors: ${_colors_ebfp2}
-          show_std: ${show_std}
-          lineplot_props: "${[{**lineplot_props, 'label': lab} for lab in _labels_ebfp2]}"
-          xtitle: ${xtitle}
-          ytitle: "${ytitle if ytitle is not None else D.output_name}"
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
+          xlims: ${xlims}
+          show_std:    ${show_std}
+          show_legend: false
+          lineplot_props:
+            !each(lab) ${_labels_e}:
+              - marker: ''
+                lw: 1.5
+                label: ${lab}

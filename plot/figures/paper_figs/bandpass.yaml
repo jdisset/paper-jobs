@@ -1,82 +1,41 @@
+# Bandpass prediction figure (single 2D z-slice).
+#   jeanplot +plot/figures/paper_figs/bandpass.yaml ++model_path=PATH
+
 <<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
 
-# -----------------------------------------
-# Produces a bandpass prediction figure from the given model (as long as it's in the DB)...
-# -----------------------------------------
-# !! REQUIRED VARIABLES !!
-# - - - - - - - - - - - - - - - - - - - -
-# model_name: str
-# -----------------------------------------
-# OPTIONAL VARIABLES
-# - - - - - - - - - - - - - - - - - - - -
-!set_default output_dir: '/Users/georgwachter/MIT Dropbox/Georg Wachter/Biocomp_v2/Plots/auto/paper_predictions/bandpass'
-!set_default grid_resolution: 100
+!set_default model_name: null
+!set_default model_path: null
 !set_default model_desc: null
-# -----------------------------------------
-
-# CMD line: 
-# biocomp-plot +plot/auto_figures/paper_figs/bandpass.yaml ++model_name MODEL-NAME-HERE
-
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/bandpass
 !set_default xp_name: 2024-02-18_BPv4_BPv5
 !set_default rcp_name: BPv4_2
+!set_default iterslice: 0.5
+!set_default vlims: [0.1, 0.45]
+!set_default xlims: [0.01, 0.65]
+!set_default ylims: [0.01, 0.65]
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 
-# Load the model
-!noconstruct mselect: !ModelSelector
-  name: ${model_name}
-!define model: ${construct(&/mselect).get_model()}
-
-!noconstruct sources: &gt_sources
-  - !DBSource
-    content:
-      - experiment_name: ${xp_name}
-        recipe_name: ${rcp_name}
-        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
-
-# construct the ground truth data and put it in a variable as a list
-!define D_train: ${[construct(d).get_data()[0] for d in &gt_sources]}
-
-# now we generate the prediction data. technically we could make 3 different
-# predictors but that would be pretty innefficient. When you define a predictor
-# with multiple predict_at, ground_truth and network_models, the biocomp creates
-# a much more efficient single-pass predictor
-!noconstruct _: !NetworkPrediction &pred
-  predict_at: ${[d.x for d in D_train]}
-  ground_truth: ${[d.y for d in D_train]}
-  per_prediction_info: ${[d.metadata for d in D_train]}
-  input_order: [[0, 1, 2]]
-  z_value: uniform
-  max_evals: 300000
-  network_model:
-    network: ${[d.metadata['built_network'] for d in D_train]}
-    model: ${model.absolute_path_to_model}
-
-!define predictor: ${construct(&pred)} # Yay! we now have a predictor that we can get data from
-
-# the figure defined in 3_dualRegion_composite.yaml needs 3 variables named D1, D2 and D3
-!define all_predictions: ${predictor.get_data()}
-!define D_pred: ${all_predictions[0]}
-
-!define D: ${D_pred}
-!define _trigger_prediction: ${D.y} # trigger lazy evaluation to access rmse
-!define title: null
-!set_default iterslice: 0.5 # → for data
-!define zslice: ${[iterslice]}
-!define vlims: [0.1, 0.45]
-!define xlims: [0.01, 0.65]
-!define ylims: [0.01, 0.65]
+!define D: !paper_predict
+  xp_name:    ${xp_name}
+  rcp_name:   ${rcp_name}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define _pd: ${network_plot_data([D], rescaler=_rescaler)}
 !define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-bandpass-${iterslice}.png
 
-!define _biocomp_fig: !deferred:BiocompPlotFigure
-
-  # !define D: ${D_pred}
-  # !define output_file: pred_bandpassTLBR2.pdf
-  # !define title: Bandpass TLBR Prediction
-
-  # !define D: ${D_train[0]}
-
-
-  # !define zslice: [0.35] # -> for new model
-  <<{>+}: !include file:$DIR/_base_singlePlot
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
+figure: !Figure
+  output_dir:  ${output_dir}
+  output_file: ${output_file}
+  layout: col
+  children:
+    - !SmoothPanel2D
+      plot_data: ${_pd}
+      rescaler:  ${_rescaler}
+      zslice:    ${[iterslice]}
+      xlims:     ${xlims}
+      ylims:     ${ylims}
+      vlims:     ${vlims}
+      xtitle:    ${get_pretty_axis_label(0, D)}
+      ytitle:    ${get_pretty_axis_label(1, D)}
+      vtitle:    ${D.output_name}

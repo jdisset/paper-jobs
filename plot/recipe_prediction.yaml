@@ -7,6 +7,7 @@
 # Model resolution: model_name > model_path > $BIOCOMP_DESIGNER_MODEL.
 
 <<(<): !include file:$DIR/../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../common/paper_pipelines.yaml
 
 !require recipe_path: "path to a recipe YAML file"
 
@@ -15,36 +16,33 @@
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/recipe_predictions
 !set_default resolution: 50
 !set_default n_samples: 5000
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 
 !define _model_path: ${str(ModelSelector(name=model_name).get_model().absolute_path_to_model) if model_name else (model_path or getenv("BIOCOMP_DESIGNER_MODEL"))}
 
 !define data: !biocomptools.toollib.figuremakers.recipepredictutils.RecipePredictionData
   recipe_path: ${recipe_path}
-  model_path: ${_model_path}
-  resolution: ${resolution}
-  n_samples: ${n_samples}
+  model_path:  ${_model_path}
+  resolution:  ${resolution}
+  n_samples:   ${n_samples}
 
-!define _biocomp_fig: !deferred::reroot=true:BiocompPlotFigure
-  plot_config: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-  figure_spec:
-    output_dir: ${output_dir}
-    output_file: ${data.network_name}_uniform_vs_experimental.pdf
-    title: ${data.network_name}
-    layout: !SimpleLayout { cols: 2, axes_size: [5, 5] }
-  plot_tasks:
-    - !deferred
-      !define D: ${data.uniform_data}
-      !define axnum: 0
-      <<: !include pkg:biocomptools:configs/plots/tasks/auto
-      <<{+<}:
-        plot_method: { kwargs: { title: "Uniform X" } }
-    - !deferred
-      !define D: ${data.experimental_data}
-      !define axnum: 1
-      <<: !include pkg:biocomptools:configs/plots/tasks/auto
-      <<{+<}:
-        plot_method: { kwargs: { title: "Experimental X" } }
+!define _pd_u: ${network_plot_data([data.uniform_data], rescaler=_rescaler)}
+!define _pd_e: ${network_plot_data([data.experimental_data], rescaler=_rescaler)}
+!define _dim:  ${data.uniform_data.x.shape[1]}
 
-figure: !BiocompFigureAdapter
-  biocomp_figure: ${construct(_biocomp_fig)}
+!define _panel_cls: ${[SmoothPanel1D, SmoothPanel2D, SmoothPanel3D][_dim - 1]}
+
+figure: !Figure
   output_dir: ${output_dir}
+  output_file: ${data.network_name}_uniform_vs_experimental.pdf
+  subtitle: ${data.network_name}
+  layout: row gap=1.0
+  children:
+    - !$(_panel_cls)
+      plot_data: ${_pd_u}
+      rescaler:  ${_rescaler}
+      title: "Uniform X"
+    - !$(_panel_cls)
+      plot_data: ${_pd_e}
+      rescaler:  ${_rescaler}
+      title: "Experimental X"

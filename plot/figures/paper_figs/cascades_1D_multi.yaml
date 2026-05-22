@@ -1,213 +1,86 @@
+# 1D cascade slices overlaid for two experiments (bc_blues + bc_reds).
+#   jeanplot +plot/figures/paper_figs/cascades_1D_multi.yaml ++model_path=PATH
+
 <<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
 
-# -----------------------------------------
-# Produces 1D cascade plots for two experiments overlaid
-# Uses bc_blues colormap for first experiment, bc_reds for second
-# -----------------------------------------
-# OPTIONAL VARIABLES
-# - - - - - - - - - - - - - - - - - - - -
-!set_default output_dir: "${getenv('BIOCOMP_ROOT')}/Plots/auto/paper_predictions"
-# Model selector pattern like other paper_fig files
-!set_default model_name: tormentsanded-warderality-welligated
+!set_default model_name: null
+!set_default model_path: null
 !set_default model_desc: null
+!set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/auto/paper_predictions
+!set_default xp_name_1: 2023-10-01_Cascades_CCv4
+!set_default rcp_name_1: CascadePguCasE
+!set_default rcp_desc_1: CasE
+!set_default xp_name_2: 2023-10-10_Cascades_CCv4_2
+!set_default rcp_name_2: CascadeCasEPgu
+!set_default rcp_desc_2: Pgu
+!set_default slice_values: [0.14, 0.45]
+!set_default bias_value: 0.4
+!set_default bias_label: "2e5"
+!set_default vlims: [0.01, 0.6]
+!set_default xlims: [0.01, 0.55]
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 
-# Load the model using ModelSelector
-!noconstruct mselect: !ModelSelector
-  name: ${model_name}
-!define model: ${construct(&/mselect).get_model()}
-!set_default text_size: 14  # Consistent text size for all elements
-!set_default figure_width: 3.5    # Smaller figure width for relatively larger text
-!set_default figure_height: 3   # Smaller figure height for relatively larger text
-
-# Experiment 1 (will use bc_blues colormap)
-!set_default rcp_name_1: "CascadePguCasE"
-!set_default xp_name_1: "2023-10-01_Cascades_CCv4"
-!set_default rcp_desc_1: "CasE"
-
-# Experiment 2 (will use bc_reds colormap)
-# !set_default rcp_name_2: "CascadeCsy4Pgu"
-# !set_default xp_name_2: "2023-10-10_Cascades_CCv4_2"
-
-# Experiment 2 (alternate)
-!set_default rcp_name_2: "CascadeCasEPgu"
-!set_default xp_name_2: "2023-10-10_Cascades_CCv4_2"
-!set_default rcp_desc_2: "Pgu"
-
-# -----------------------------------------
-
-# CMD line:
-# biocomp-plot +plot/auto_figures/paper_figs/cascades_1D_multi.yaml
-
-# Data source 1: First experiment (bc_blues)
-!noconstruct sources_1: &data_sources_1
-  - !DBSource
-    content:
-      - experiment_name: ${xp_name_1}
-        recipe_name: ${rcp_name_1}
-        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
-
-# Data source 2: Second experiment (bc_reds)
-!noconstruct sources_2: &data_sources_2
-  - !DBSource
-    content:
-      - experiment_name: ${xp_name_2}
-        recipe_name: ${rcp_name_2}
-        calibration_name: !Regex .*[Ff][Ii][Nn][Aa][Ll].*
-
-# Construct the ground truth data for both experiments
-!define D_train_1: ${[construct(d).get_data()[0] for d in &data_sources_1]}
-!define D_train_2: ${[construct(d).get_data()[0] for d in &data_sources_2]}
-
-# Combine both experiments into a single list for unified prediction
-!define D_train_combined: ${D_train_1 + D_train_2}
-
-# Single NetworkPrediction for both experiments to avoid Device conflicts
-!noconstruct combined_prediction: !NetworkPrediction &pred_combined
-  predict_at: ${[d.x for d in D_train_combined]}
-  ground_truth: ${[d.y for d in D_train_combined]}
-  per_prediction_info: ${[d.metadata for d in D_train_combined]}
-  input_order: [[0, 1, 2]]
-  z_value: uniform
-  max_evals: 300000
-  network_model:
-    network: ${[d.metadata['built_network'] for d in D_train_combined]}
-    model: ${model.absolute_path_to_model}
-
-# Construct the combined prediction and extract results for both experiments
-!define combined_predictor: ${construct(&pred_combined)}
-!define all_combined_predictions: ${combined_predictor.get_data()}
-
-# Extract D1 (first experiment) and D2 (second experiment) by index
-!define D1: ${all_combined_predictions[0]}
-!define D2: ${all_combined_predictions[1]}
-
-# Trigger lazy evaluation to access RMSE stats for both experiments
-!define _trigger_predictions: ${[D1.y, D2.y]}
-
-# Extract RMSE values for filename
+!define D1: !paper_predict
+  xp_name:    ${xp_name_1}
+  rcp_name:   ${rcp_name_1}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define D2: !paper_predict
+  xp_name:    ${xp_name_2}
+  rcp_name:   ${rcp_name_2}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define _pd1: ${network_plot_data([D1], rescaler=_rescaler)}
+!define _pd2: ${network_plot_data([D2], rescaler=_rescaler)}
 !define rmse_1: ${str(round(D1.metadata['prediction_stats']['rmse'], 4))}
 !define rmse_2: ${str(round(D2.metadata['prediction_stats']['rmse'], 4))}
+!define output_file: ${rmse_1}-${rmse_2}-${model_name}-${model_desc}-cascades_multi_${rcp_name_1}_${rcp_name_2}_1D_bias-${bias_label}.png
+!define _slices: ${[[v, bias_value] for v in slice_values]}
 
-# For backward compatibility (D references D1)
-!define D: ${D1}
+!define labels_1:
+  - !raw "$X_2$ (${rcp_desc_1}) $\\approx $ $1e4$"
+  - !raw "$X_2$ (${rcp_desc_1}) $\\approx $ $3e5$"
+!define labels_2:
+  - !raw "$X_2$ (${rcp_desc_2}) $\\approx $ $1e4$"
+  - !raw "$X_2$ (${rcp_desc_2}) $\\approx $ $3e5$"
 
-!set_default bias_value: 0.4
-!set_default bias_label: "2e5"  # approximated from rescaler
-!set_default output_file: "${rmse_1}-${rmse_2}-${model_name}-${model_desc}-cascades_multi_${rcp_name_1}_${rcp_name_2}_1D_bias-${bias_label}.png"
-
-# Slice values for X_2 (varying parameter) - edit these to change which slices are plotted
-!set_default slice_values: [0.14, 0.45]
-
-# Legend labels with rescaler-transformed values
-# To regenerate legend_labels when slice_values change:
-# python -c "
-# from biocomp.datautils import CompressedSymLogRescaler
-# from biocomp.plotting.plotting_core import format_powers
-# rescaler = CompressedSymLogRescaler(input_range={'min': 500.0, 'max': 100000000.0}, low_end_compression=100.0, poly_region_threshold=300.0, poly_region_coef=0.4)
-# slice_vals = [0.3, 0.4, 0.5]  # <- UPDATE THIS
-# labels = [f'\"$X_2 \\\\approx $ {format_powers(rescaler.inv(v), n_decimals=0)}\"' for v in slice_vals]
-# print('[' + ', '.join(labels) + ']')
-# "
-!set_default legend_labels_1: ["$X_2 \\approx $ $1e4$", "$X_2 \\approx $ $4e4$", "$X_2 \\approx $ $2e5$", "$X_2 \\approx $ $3e5$"]
-!set_default legend_labels_2: ["$X_2 \\approx $ $1e4$", "$X_2 \\approx $ $4e4$", "$X_2 \\approx $ $2e5$", "$X_2 \\approx $ $3e5$"]
-
-# Define colors from colormaps for each dataset
-# bc_blues colors (manually defined hex values from the colormap)
-# !define colors_blues: ["#7fb3d3", "#5b9bd5", "#3182bd", "#08519c"]
-!define colors_blues: ["#7fb3d3", "#08519c"]
-# bc_reds colors (manually defined hex values from the colormap)  
-# !define colors_reds: ["#fc9272", "#fb6a4a", "#de2d26", "#a50f15"]
-!define colors_reds: ["#fc9272", "#a50f15"]
-
-
-!define _biocomp_fig: !deferred:BiocompPlotFigure
-
-  figure_spec:
-    output_dir: ${output_dir}
-    output_file: ${output_file}
-    title: null
-    layout: !SimpleLayout
-      cols: 2
-      rows: 1
-
-  plot_config:
-    <<: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-
-    rc_context:
-      # Figure dimensions and spacing
-      figure.figsize: ${[figure_width, figure_height]}
-      figure.subplot.hspace: 0.38
-      figure.subplot.wspace: 0.25
-
-      # Consistent text sizes (configurable)
-      axes.labelsize: ${text_size}
-      axes.titlesize: ${text_size}
-      xtick.labelsize: ${text_size}
-      ytick.labelsize: ${text_size}
-      # set everything to black
-      xtick.color: black
-      ytick.color: black
-      axes.titlecolor: black
-      axes.labelcolor: black
-      axes.edgecolor: black
-      # Override matplotlib legend defaults
-      legend.loc: "upper left"
-      legend.frameon: true
-      legend.edgecolor: "black"
-
-  plot_tasks:
-    # Plot task 1: First experiment with bc_blues colormap
-    - !deferred
-      plot_method:
-        func: biocomp.plotutils.smooth
-        kwargs:
-          force_dim: 1
-          plot_data: ${D1}
-          ax: ${FIG.flat_ax[0]}
-          # Manual 1D plot configuration for first dataset
-          slices: ${[[v, bias_value] for v in slice_values]}
-          vlims: [0.01, 0.6]
-          xlims: [0.01, 0.55]
-          knn_stats_params:
-            radius: 0.14
-          show_std: false
-          std_mode: 'errorbar'
-          res: 100
-          show_legend: false  # Disable legend for first plot to avoid conflicts
-          colors: ${colors_blues}
+figure: !Figure
+  output_dir:  ${output_dir}
+  output_file: ${output_file}
+  layout: col
+  children:
+    - !SmoothPanel1D
+      plot_data: ${_pd1}
+      rescaler:  ${_rescaler}
+      slices:    ${_slices}
+      xlims:     ${xlims}
+      vlims:     ${vlims}
+      knn_stats_params: { radius: 0.14 }
+      show_std:    false
+      show_legend: true
+      colors:      ["#7fb3d3", "#08519c"]
+      lineplot_props:
+        !each(lab) ${labels_1}:
+          - marker: null
+            lw: 3.0
+            label: ${lab}
+      xtitle: !raw "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
+      ytitle: ${D1.output_name}
+      children:
+        - !SmoothPanel1D
+          is_overlay: true
+          plot_data: ${_pd2}
+          rescaler:  ${_rescaler}
+          slices:    ${_slices}
+          xlims:     ${xlims}
+          vlims:     ${vlims}
+          knn_stats_params: { radius: 0.14 }
+          show_std:    false
+          show_legend: false
+          colors:      ["#fc9272", "#a50f15"]
           lineplot_props:
-            - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $1e4$"}
-            # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $4e4$"}
-            # - {marker: null, lw: 3.0, label: "${rcp_name_1}: $X_2 \\approx $ $2e5$"}
-            - {marker: null, lw: 3.0, label: "$X_2$ (${rcp_desc_1}) $\\approx $ $3e5$"}
-          xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
-          ytitle: "${D1.output_name}"
-
-    # Plot task 2: Second experiment with bc_reds colormap and dashed lines  
-    - !deferred
-      plot_method:
-        func: biocomp.plotutils.smooth
-        kwargs:
-          force_dim: 1
-          plot_data: ${D2}
-          ax: ${FIG.flat_ax[0]}
-          # Manual 1D plot configuration for second dataset
-          slices: ${[[v, bias_value] for v in slice_values]}
-          vlims: [0.01, 0.6]
-          xlims: [0.01, 0.55]
-          knn_stats_params:
-            radius: 0.14
-          show_std: false
-          std_mode: 'errorbar'
-          res: 100
-          show_legend: true  # Enable legend for final combined result
-          colors: ${colors_reds}
-          lineplot_props:
-            - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $1e4$"}
-            # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $4e4$"}
-            # - {marker: null, lw: 3.0, linestyle: '--', label: "${rcp_name_2}: $X_2 \\approx $ $2e5$"}
-            - {marker: null, lw: 3.0, linestyle: '-', label: "$X_2$ (${rcp_desc_2}) $\\approx $ $3e5$"}
-          xtitle: "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
+            !each(lab) ${labels_2}:
+              - marker: null
+                lw: 3.0
+                label: ${lab}
