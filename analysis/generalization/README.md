@@ -106,13 +106,13 @@ kernel RMSE, not skill; expect this for ≈ 0.2 % of rows.
 
 ```bash
 # All three views × {detailed, excl, simple} variants, regression loss
-biocomp-plot +paper-jobs/analysis/generalization/plot.yaml \
-  -o paper-jobs/analysis/generalization/figures_out
+broodmon +paper-jobs/analysis/generalization/plot.yaml \
+  ++output_dir=paper-jobs/analysis/generalization/figures_out
 
-# Just one variant, on the full view
-biocomp-plot +paper-jobs/analysis/generalization/plot.yaml \
-  ++views='{full: !include file:$DIR/views/full.yaml}' \
-  ++variants='[{style: detailed, variant: main}]'
+# Single figure (any of the three fragments), bypassing broodmon
+jeanplot +paper-jobs/analysis/generalization/figures/shapley.yaml \
+  ++view='!include file:paper-jobs/analysis/generalization/views/full.yaml' \
+  ++view_name=full ++df_path=.../metrics.csv ++output_dir=...
 ```
 
 Embedded metadata: each PDF gets a JSON `Subject` field carrying the

@@ -1,25 +1,24 @@
 # Generalization analysis figures. Run `+extract.yaml` first to populate
 # `data/metrics.csv`. Variants compose across views × figure families.
 #
-# Independent metric per family:
+# Launch with:
+#   broodmon +paper-jobs/analysis/generalization/plot.yaml
+#
+# Per-family metric override:
 #   ++shapley_metric=grid_nrmse   ++heatmap_metric=kratio   ++class_metric=kratio
-# Defaults: all three follow `metric`.
 
 !set_default df_path: $DIR/data/metrics.csv
 !set_default output_dir: $DIR/figures_out
 !set_default loss_filter: regression
-# !set_default metric: excess_rmse_latent
 !set_default metric: bias_mag_latent
 !set_default output_svg: false
+!set_default parallelism: 4
 
 !set_default shapley_metric: ${metric}
 !set_default heatmap_metric: ${metric}
 !set_default class_metric: ${metric}
 
-!set_default views:
-  coarse: !include file:$DIR/views/coarse.yaml
-  full: !include file:$DIR/views/full.yaml
-  l_focused: !include file:$DIR/views/l_focused.yaml
+!set_default views_dir: $DIR/views
 
 !set_default metric_vocab:
   ratio_rmse:
@@ -55,15 +54,13 @@
 !set_default shapley_variants:
   - { style: detailed, variant: main }
   - { style: detailed, variant: excl }
-  - { style: simple, variant: main, exclude_players: [N] }
+  - { style: simple, variant: main, exclude_players: "[N]" }
 
 !set_default heatmap_variants: [abs, dev_mean, dev_best]
 !set_default class_variants:   [abs, devmean, devfull]
 
-# Per-family metric-vocabulary scalars — flat context vars rather than dict-
-# bundled "overrides", because `<<{+<}: ${interpolated_dict}` inside a nested
-# tagged Pydantic model silently drops sibling field assignments. See
-# `dracon/bugs/each-define-leaks-iteration-scope-into-nested-typed-model.md`.
+!set_default view_names: [coarse, full, l_focused]
+
 !set_default shapley_colorbar_label: ${_shap_mv.get('shapley_colorbar', '')}
 !set_default shapley_subtitle_template: ${_shap_mv.get('shapley_subtitle', '')}
 !set_default heatmap_metric_short: ${_heat_mv.get('short', heatmap_metric)}
@@ -71,38 +68,63 @@
 !set_default class_metric_short: ${_cls_mv.get('short', class_metric)}
 !set_default class_metric_label: ${_cls_mv.get('label', class_metric)}
 
-!define _shap_jobs: ${[dict(view_name=vn, view=vc, style=v.get('style', 'detailed'), variant=v.get('variant', 'main'), exclude_players=v.get('exclude_players', [])) for vn, vc in views.items() for v in shapley_variants]}
-!define _heat_jobs: ${[dict(view_name=vn, view=vc, data_mode=m) for vn, vc in views.items() for m in heatmap_variants]}
-!define _cls_jobs:  ${[dict(view_name=vn, view=vc, data_mode=m) for vn, vc in views.items() for m in class_variants]}
+!define _shap_jobs: ${[dict(view_name=vn, style=v.get('style', 'detailed'), variant=v.get('variant', 'main'), exclude_players=v.get('exclude_players', '[]')) for vn in view_names for v in shapley_variants]}
+!define _heat_jobs: ${[dict(view_name=vn, data_mode=m) for vn in view_names for m in heatmap_variants]}
+!define _cls_jobs:  ${[dict(view_name=vn, data_mode=m) for vn in view_names for m in class_variants]}
 
-nworkers: 8
+parallelism: ${parallelism}
+artifact_dir: ${output_dir}/_broodmon
 
-figures:
+jobs:
   !each(job) ${_shap_jobs}:
-    - !define view: ${job['view']}
-      !define view_name: ${job['view_name']}
-      !define style: ${job['style']}
-      !define variant: ${job['variant']}
-      !define exclude_players: ${job['exclude_players']}
-      !define metric: ${shapley_metric}
-      !define colorbar_label: ${shapley_colorbar_label}
-      !define subtitle_template: ${shapley_subtitle_template}
-      <<: !include file:$DIR/figures/shapley.yaml
+    - !Job
+      name: shapley_${job['view_name']}_${job['style']}_${job['variant']}
+      group: shapley
+      run: >-
+        jeanplot +$DIR/figures/shapley.yaml
+        ++view "!include file:${views_dir}/${job['view_name']}.yaml"
+        ++view_name "${job['view_name']}"
+        ++df_path "${df_path}"
+        ++output_dir "${output_dir}"
+        ++output_svg ${output_svg}
+        ++loss_filter "${loss_filter}"
+        ++metric "${shapley_metric}"
+        ++style "${job['style']}"
+        ++variant "${job['variant']}"
+        ++exclude_players "${job['exclude_players']}"
+        ++colorbar_label "${shapley_colorbar_label}"
+        ++subtitle_template "${shapley_subtitle_template}"
 
   !each(job) ${_heat_jobs}:
-    - !define view: ${job['view']}
-      !define view_name: ${job['view_name']}
-      !define data_mode: ${job['data_mode']}
-      !define metric: ${heatmap_metric}
-      !define metric_short: ${heatmap_metric_short}
-      !define metric_label: ${heatmap_metric_label}
-      <<: !include file:$DIR/figures/heatmap.yaml
+    - !Job
+      name: heatmap_${job['view_name']}_${job['data_mode']}
+      group: heatmap
+      run: >-
+        jeanplot +$DIR/figures/heatmap.yaml
+        ++view "!include file:${views_dir}/${job['view_name']}.yaml"
+        ++view_name "${job['view_name']}"
+        ++df_path "${df_path}"
+        ++output_dir "${output_dir}"
+        ++output_svg ${output_svg}
+        ++loss_filter "${loss_filter}"
+        ++metric "${heatmap_metric}"
+        ++data_mode "${job['data_mode']}"
+        ++metric_short "${heatmap_metric_short}"
+        ++metric_label "${heatmap_metric_label}"
 
   !each(job) ${_cls_jobs}:
-    - !define view: ${job['view']}
-      !define view_name: ${job['view_name']}
-      !define data_mode: ${job['data_mode']}
-      !define metric: ${class_metric}
-      !define metric_short: ${class_metric_short}
-      !define metric_label: ${class_metric_label}
-      <<: !include file:$DIR/figures/heatmap_class.yaml
+    - !Job
+      name: heatmap_class_${job['view_name']}_${job['data_mode']}
+      group: heatmap_class
+      run: >-
+        jeanplot +$DIR/figures/heatmap_class.yaml
+        ++view "!include file:${views_dir}/${job['view_name']}.yaml"
+        ++view_name "${job['view_name']}"
+        ++df_path "${df_path}"
+        ++output_dir "${output_dir}"
+        ++output_svg ${output_svg}
+        ++loss_filter "${loss_filter}"
+        ++metric "${class_metric}"
+        ++data_mode "${job['data_mode']}"
+        ++metric_short "${class_metric_short}"
+        ++metric_label "${class_metric_label}"

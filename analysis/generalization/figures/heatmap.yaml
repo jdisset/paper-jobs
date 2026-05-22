@@ -1,23 +1,30 @@
-!HorizontalHeatmapFigure
 !set_default data_mode: abs
 !set_default metric: kratio
 !set_default output_svg: true
 !set_default metric_short: ""
 !set_default metric_label: ""
 
+!import jeanplot.panels: [Figure]
+!import biocomptools.jeanplot_panels: [HorizontalHeatmapPanel]
+!import biocomptools.toollib.analysis.generalization.heatmap_figure: [HeatmapConfig]
+!import jeanplot.core.models: [Size]
+
 !define _file: ${'heatmap_' + data_mode + '_' + view_name + '_' + loss_filter + '.pdf'}
 !define _svgs: ${[output_dir + '/heatmap_' + data_mode + '_' + view_name + '_' + loss_filter + '.svg'] if output_svg else []}
 
-figure_spec:
-  output_file: ${_file}
+figure: !Figure
   output_dir: ${output_dir}
+  output_file: ${_file}
   extra_output_paths: ${_svgs}
-dataframe_path: ${df_path}
-view: ${view}
-view_name: ${view_name}
-loss_filter: ${loss_filter}
-metric: ${metric}
-data_mode: ${data_mode}
-heatmap_conf: !HeatmapConfig
-  metric_short: ${metric_short}
-  metric_label: ${metric_label}
+  children:
+    - !HorizontalHeatmapPanel
+      min_dimensions: !Size { width: 15.0, height: 5.5 }
+      dataframe_path: ${df_path}
+      view: ${view}
+      view_name: ${view_name}
+      loss_filter: ${loss_filter}
+      metric: ${metric}
+      data_mode: ${data_mode}
+      heatmap_conf: !HeatmapConfig
+        metric_short: ${metric_short}
+        metric_label: ${metric_label}
