@@ -21,10 +21,7 @@
 !import biocomptools.modelmodel: [BiocompModel, NetworkModel]
 !import biocomptools.toollib.networkprediction: [NetworkPrediction, PredictionSamplingConfig]
 !import biocomptools.toollib.figuremakers.measuredvspredicted: [MeasuredVsPredictedData]
-!import biocomptools.toollib.plot:
-  PlotConfig: PlotConfig
-  PlotTask: PlotTask
-  Figure: BiocompPlotFigure
+!import biocomptools.toollib.plot: [PlotConfig, PlotTask, BiocompPlotFigure]
 !import biocomp.plotutils: [FigureSpec, FigAx, SimpleLayout, GridLayout, MultiRowGridLayout, MergeSpec, diagonal_xy, diagonal_xy_raw, plot_diagonal_paths, slice_panel_args, plot_slice_overlay, IDENTITY_RESCALER]
 !import biocomptools.toollib.figuremakers.uorfmatrixfigure: [UORFMatrixFigure, bundle_uorf_data, get_uorf_values, extract_uorf_info]
 !import biocomptools.toollib.figuremakers.innernodes: [InnerNodesFigure, InnerNodesFigureSpec]
