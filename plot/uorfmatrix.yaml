@@ -16,6 +16,9 @@
 !set_default show_overall_rmse: false
 !set_default output_file: null
 
+!import biocomptools.jeanplot_panels: [UORFMatrixPanel]
+!import jeanplot.core.models: [Size]
+
 !define _ern_xp_name: ${ern_name if ern_name.lower() != 'case' else ''}
 
 !define _gt_src: !DBSource
@@ -44,26 +47,21 @@
 !define _default_out: ${ern_name + '_matrix_' + mode + ('' if model_name is None else '-' + model_name) + '.pdf'}
 !define _out_file: ${output_file if output_file else _default_out}
 
-!define _biocomp_fig: !UORFMatrixFigure
-  annotate: ${trained_annotation}
-  show_individual_rmse: ${show_individual_rmse}
-  show_overall_rmse: ${show_overall_rmse}
-  figure_spec:
-    title: ${_title}
-    output_file: ${_out_file}
-    output_dir: ${output_dir}
-    title_kwargs: { fontsize: 25, y: 1.01 }
-  plot_data: ${pred_data}
-  plot_config:
-    <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-  grid_plotconfigs:
-    - plot_config:
-        callstack_params:
-          smooth_2d_params:
-            knn_grid_params:
-              grid_resolution: ${grid_resolution}
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: ${_biocomp_fig}
+figure: !Figure
   output_dir: ${output_dir}
   output_file: ${_out_file}
+  title: ${_title}
+  title_kwargs: { fontsize: 25, y: 1.01 }
+  children:
+    - !UORFMatrixPanel
+      min_dimensions: !Size { width: 12.0, height: 12.0 }
+      plot_data: ${pred_data}
+      annotate: ${trained_annotation}
+      show_individual_rmse: ${show_individual_rmse}
+      show_overall_rmse: ${show_overall_rmse}
+      grid_plotconfigs:
+        - plot_config:
+            callstack_params:
+              smooth_2d_params:
+                knn_grid_params:
+                  grid_resolution: ${grid_resolution}

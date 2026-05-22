@@ -1,48 +1,7 @@
 # Csy4 uORF matrix prediction figure.
 #   jeanplot +plot/figures/paper_figs/matrix_csy4.yaml ++model_path=PATH
 
-<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
-
-!set_default model_name: null
-!set_default model_path: null
-!set_default model_desc: null
 !set_default xp: ".*MatrixCsy4"
-!set_default recipe: ".*"
-!set_default calib: ".*FINAL"
-!set_default grid_resolution: 100
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_csy4
 
-!define _bundle: !matrix_predict
-  xp:         ${xp}
-  recipe:     ${recipe}
-  calib:      ${calib}
-  model_name: ${model_name}
-  model_path: ${model_path}
-!define D:         ${_bundle['D']}
-!define uorf_info: ${_bundle['uorf_info']}
-!define uorf_raw:  ${str(D[0].metadata['network_info']['ern_names'][0])}
-!define uorf:      ${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}
-!define trained_annotation: ${[u['uorf_values'] for u in uorf_info if u is not None and u['ern_name'].lower() == uorf_raw.lower()]}
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: !UORFMatrixFigure
-    figure_spec:
-      title: null
-      output_file: ${uorf}_matrix_prediction_${model_name}_${model_desc}.png
-      output_dir: ${output_dir}
-    plot_data: ${D}
-    annotate: ${trained_annotation}
-    show_individual_rmse: true
-    show_overall_rmse: true
-    overall_rmse_fontsize: 16
-    rmse_fontsize: 12
-    rmse_prefix: "RMSE:\n"
-    plot_config:
-      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    grid_plotconfigs:
-      - plot_config:
-          callstack_params:
-            smooth_2d_params:
-              knn_grid_params:
-                grid_resolution: ${grid_resolution}
+<<: !include file:$DIR/_matrix_base.yaml

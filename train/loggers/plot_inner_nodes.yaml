@@ -2,11 +2,12 @@
 jobs:
   - !deferred
     figures:
-      - !deferred:InnerNodesFigure
-        model: ${best_model}
-        embedding_trajectories: ${embedding_trajectories}
-        figure_spec: !InnerNodesFigureSpec
-          dpi: 300
-          title: "Inner Nodes and Embeddings at step ${step}"
-          output_dir: ${save_dir}/plots/inner_nodes
-          output_file: "inner_nodes_${str(step).zfill(4)}.png"
+      - !deferred:Figure
+        output_dir: ${save_dir}/plots/inner_nodes
+        output_file: "inner_nodes_${str(step).zfill(4)}.png"
+        title: "Inner Nodes and Embeddings at step ${step}"
+        dpi: 300
+        children:
+          - !InnerNodesPanel
+            model: ${best_model}
+            embedding_trajectories: ${embedding_trajectories}

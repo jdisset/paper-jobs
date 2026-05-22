@@ -1,0 +1,62 @@
+# Shared base for paper uORF-matrix prediction figures. Per-ERN files set
+# `xp`, `output_dir`, and override annotation/RMSE knobs if needed.
+#
+# Consumer responsibilities (one level up):
+#   - xp:          regex selecting the matrix experiment
+#   - output_dir:  destination folder
+#   - file_suffix: appended before extension on output file (default "")
+#   - annotate:    list of (uorf_a, uorf_b) cells to outline
+#   - show_individual_rmse / show_overall_rmse
+
+<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
+
+!set_default model_name: null
+!set_default model_path: null
+!set_default model_desc: null
+!set_default recipe: ".*"
+!set_default calib: ".*FINAL"
+!set_default grid_resolution: 100
+!set_default file_suffix: ""
+!set_default annotate: []
+!set_default show_individual_rmse: true
+!set_default show_overall_rmse: true
+!set_default overall_rmse_fontsize: 16
+!set_default rmse_fontsize: 12
+!set_default rmse_prefix: "RMSE:\n"
+
+!import biocomptools.jeanplot_panels: [UORFMatrixPanel]
+!import jeanplot.core.models: [Size]
+
+!define _bundle: !matrix_predict
+  xp:         ${xp}
+  recipe:     ${recipe}
+  calib:      ${calib}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define D:         ${_bundle['D']}
+!define uorf_info: ${_bundle['uorf_info']}
+!define uorf_raw:  ${str(D[0].metadata['network_info']['ern_names'][0])}
+!define uorf:      ${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}
+!define trained_annotation: ${[u['uorf_values'] for u in uorf_info if u is not None and u['ern_name'].lower() == uorf_raw.lower()]}
+!define _annotate: ${annotate if annotate else trained_annotation}
+
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${uorf}_matrix_prediction_${model_name}_${model_desc}${file_suffix}.png
+  children:
+    - !UORFMatrixPanel
+      min_dimensions: !Size { width: 12.0, height: 12.0 }
+      plot_data: ${D}
+      annotate: ${_annotate}
+      show_individual_rmse: ${show_individual_rmse}
+      show_overall_rmse: ${show_overall_rmse}
+      overall_rmse_fontsize: ${overall_rmse_fontsize}
+      rmse_fontsize: ${rmse_fontsize}
+      rmse_prefix: ${rmse_prefix}
+      grid_plotconfigs:
+        - plot_config:
+            callstack_params:
+              smooth_2d_params:
+                knn_grid_params:
+                  grid_resolution: ${grid_resolution}

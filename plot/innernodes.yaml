@@ -11,14 +11,17 @@
 !set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/Figures/data/
 !set_default history_dir: null
 
+!import biocomptools.jeanplot_panels: [InnerNodesPanel]
+!import jeanplot.core.models: [Size]
+
 !define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
 
-figure: !BiocompFigureAdapter
+figure: !Figure
   output_dir: ${output_dir}
-  biocomp_figure: !InnerNodesFigure
-    figure_spec:
-      output_dir: ${output_dir}
-      output_file: inner_nodes_${model.signature}.pdf
-      title: "Inner Nodes Analysis for ${model.signature}"
-    model: ${model}
-    history_dir: ${Path(history_dir) if history_dir else None}
+  output_file: inner_nodes_${model.signature}.pdf
+  title: "Inner Nodes Analysis for ${model.signature}"
+  children:
+    - !InnerNodesPanel
+      min_dimensions: !Size { width: 20.0, height: 15.0 }
+      model: ${model}
+      history_dir: ${Path(history_dir) if history_dir else None}

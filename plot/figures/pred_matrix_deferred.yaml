@@ -7,6 +7,9 @@
 !set_default trained_annotation: ${[]}
 !set_default grid_resolution: 32
 
+!import biocomptools.jeanplot_panels: [UORFMatrixPanel]
+!import jeanplot.core.models: [Size]
+
 !define xp_lookup: "${{ 'pgu': '.*MatrixPgu', 'case': '2023-02-16_Matrix', 'csy4': '.*MatrixCsy4' }}"
 !define xp_pattern: "${xp_lookup.get(ern_name.lower(), '.*Matrix' + ern_name)}"
 !define matrix_output_dir: "${str(save_dir) + '/matrix_eval' if save_dir else 'matrix_eval'}"
@@ -36,23 +39,21 @@ parallel_mode: none
 device: cpu
 
 figures:
-  - !UORFMatrixFigure
-    figure_spec:
-      title: "${ern_name} matrix prediction (step ${step})"
-      output_file: "${ern_name}_matrix_prediction.pdf"
-      output_dir: ${matrix_output_dir}
-      title_kwargs:
-        fontsize: 25
-        y: 1.01
-    plot_data: ${D}
-    annotate: ${trained_annotation}
-    show_individual_rmse: true
-    show_overall_rmse: true
-    plot_config:
-      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    grid_plotconfigs:
-      - plot_config:
-          callstack_params:
-            smooth_2d_params:
-              knn_grid_params:
-                grid_resolution: ${grid_resolution}
+  - !Figure
+    output_dir: ${matrix_output_dir}
+    output_file: "${ern_name}_matrix_prediction.pdf"
+    title: "${ern_name} matrix prediction (step ${step})"
+    title_kwargs: { fontsize: 25, y: 1.01 }
+    children:
+      - !UORFMatrixPanel
+        min_dimensions: !Size { width: 12.0, height: 12.0 }
+        plot_data: ${D}
+        annotate: ${trained_annotation}
+        show_individual_rmse: true
+        show_overall_rmse: true
+        grid_plotconfigs:
+          - plot_config:
+              callstack_params:
+                smooth_2d_params:
+                  knn_grid_params:
+                    grid_resolution: ${grid_resolution}

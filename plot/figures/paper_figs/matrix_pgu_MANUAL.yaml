@@ -1,18 +1,9 @@
 # Pgu uORF matrix prediction with hand-specified annotation points.
 #   jeanplot +plot/figures/paper_figs/matrix_pgu_MANUAL.yaml ++model_path=PATH
 
-<<(<): !include file:$DIR/../../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
-
-!set_default model_name: null
-!set_default model_path: null
-!set_default model_desc: null
 !set_default xp: ".*MatrixPgu"
-!set_default recipe: ".*"
-!set_default calib: ".*FINAL"
-!set_default grid_resolution: 100
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_pgu
-!set_default manual_annotations:
+!set_default annotate:
   - [20, 20]
   - [20, 30]
   - [30, 20]
@@ -22,34 +13,4 @@
   - [20, 40]
   - [40, 20]
 
-!define _bundle: !matrix_predict
-  xp:         ${xp}
-  recipe:     ${recipe}
-  calib:      ${calib}
-  model_name: ${model_name}
-  model_path: ${model_path}
-!define D:        ${_bundle['D']}
-!define uorf_raw: ${str(D[0].metadata['network_info']['ern_names'][0])}
-!define uorf:     ${{'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw)}
-
-figure: !BiocompFigureAdapter
-  biocomp_figure: !UORFMatrixFigure
-    figure_spec:
-      title: null
-      output_file: ${uorf}_matrix_prediction_${model_name}_${model_desc}.png
-      output_dir: ${output_dir}
-    plot_data: ${D}
-    annotate: ${manual_annotations}
-    show_individual_rmse: true
-    show_overall_rmse: true
-    overall_rmse_fontsize: 16
-    rmse_fontsize: 12
-    rmse_prefix: "RMSE:\n"
-    plot_config:
-      <<{+>}[~>]: !include pkg:biocomptools:configs/plot_config/default_plotconf_v2
-    grid_plotconfigs:
-      - plot_config:
-          callstack_params:
-            smooth_2d_params:
-              knn_grid_params:
-                grid_resolution: ${grid_resolution}
+<<: !include file:$DIR/_matrix_base.yaml
