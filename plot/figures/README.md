@@ -41,7 +41,7 @@ each carrying `task_file`, `axnum`, `subax_role`, `subax_spec`.
 |------|---------|----------|
 | `tasks/diagram_panel.yaml` | Network diagram on a single ax (`render_diagram_to_ax`) | `panel.kind == 'diagram'` |
 | `tasks/circuit_panel.yaml` | Genetic circuit on a single ax (`render_circuit_to_ax`) | `panel.kind == 'circuit'` |
-| `tasks/mvp_panel.yaml` | Measured-vs-predicted scatter on a single ax via SSOT `biocomp.plotting.plotting_mvp.measured_vs_predicted` | `panel.kind == 'mvp'` |
+| `tasks/mvp_panel.yaml` | Measured-vs-predicted scatter on a single ax via SSOT `jeanplot.plots.mvp.measured_vs_predicted` | `panel.kind == 'mvp'` |
 | `tasks/data/atomic_1d.yaml` | 1D histogram (full cell) | `data` panel, dim=1 |
 | `tasks/data/atomic_2d.yaml` | 2D smooth heatmap (full cell) | `data` panel, dim=2 |
 | `tasks/data/atomic_cube.yaml` | 3D cube view on the cube sub-axis | `data` panel, dim=3 |
