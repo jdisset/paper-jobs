@@ -1,0 +1,95 @@
+# Two-input projection density base (cf. ern_diff_density / tu_sum_density).
+# A specialization file sets the slot vars via `!set_default` BEFORE
+# `<<(<): !include`-ing this file.
+#
+# Slots (specialization provides via `!set_default` BEFORE the include,
+# plus `!define reference_curve_fn` AFTER the include):
+#   projection            : "diff" | "sum"
+#   x_axis_symmetric      : bool
+#   xtitle, ytitle        : str
+#   reference_curve_fn    : callable or None  (set via !define in specialization
+#                           where ${relu_reference}/${identity_reference} are
+#                           in scope)
+#
+# Knobs (all !set_default — CLI-overridable; specialization can pin):
+#   dataset_file, output_dir, output_file,
+#   xlims, ylims, mode, grid_resolution, max_centroid_offset_frac,
+#   figure_size, histogram_res, x1_idx, x2_idx,
+#   reference_color, reference_lw, reference_alpha, reference_dashes,
+#   reference_label, draw_reference
+
+<<(<): !include file:$DIR/plot_vocab.yaml
+
+!set_default dataset_file:
+  default: null
+  help: "path to NetworkSet / CleanupFilter YAML"
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/two_input_density
+  short: -o
+!set_default output_file: null
+
+# Slot defaults — specializations !set_default-override these.
+!set_default projection:       null
+!set_default x_axis_symmetric: false
+!set_default xtitle:           ""
+!set_default ytitle:           ""
+!set_default reference_kind:   null
+
+!set_default x1_idx: 0
+!set_default x2_idx: 1
+!set_default mode:   knn
+!set_default grid_resolution:          400
+!set_default max_centroid_offset_frac: 1.0
+!set_default histogram_res:            200
+!set_default figure_size: [4.0, 4.0]
+!set_default xlims: [0, 1]
+!set_default ylims: [0, 1]
+
+!set_default draw_reference:    true
+!set_default reference_color:   "#333333"
+!set_default reference_lw:      1.0
+!set_default reference_alpha:   0.7
+!set_default reference_dashes:  [5, 5]
+!set_default reference_label:   null
+
+!define reference_style:
+  color: ${reference_color}
+  lw: ${reference_lw}
+  alpha: ${reference_alpha}
+  dashes: ${reference_dashes}
+  dash_capstyle: round
+  label: ${reference_label}
+
+# `reference_curve_fn` is set by the specialization file (after `<<(<):`
+# includes this base) since the relu_reference/identity_reference vocab
+# names live in plot_vocab's scope rather than the base scope.
+
+!define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+
+!define projection_data: !TwoInputProjectionData
+  plot_data_list: ${D}
+  rescaler: ${rescaler}
+  projection: ${projection}
+  project_in_raw_space: true
+  x1_idx: ${x1_idx}
+  x2_idx: ${x2_idx}
+  mode: ${mode}
+  grid_resolution: ${grid_resolution}
+  max_centroid_offset_frac: ${max_centroid_offset_frac}
+
+!define dataset_name:        ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+!define default_output_file: "${dataset_name}_${projection}_density_${mode}.svg"
+!define final_output_file:   ${output_file if output_file is not None else default_output_file}
+!define n_points:    ${projection_data.plot_data.metadata['n_points']}
+!define n_raw:       ${projection_data.plot_data.metadata['n_raw_points']}
+!define n_networks:  ${projection_data.plot_data.metadata['n_networks']}
+!define title: "${dataset_name}  (mode=${mode}, ${n_points} pts from ${n_raw} raw / ${n_networks} networks)"
+
+# Note: the `figure: !include ...two_input_density_figure.yaml` line lives
+# in the specialization file, not here — its `${reference_curve_fn}` slot
+# must resolve in a scope that has the relu/identity reference functions
+# (which sit in plot_vocab's scope).

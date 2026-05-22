@@ -68,40 +68,30 @@
           line_props: ${spec['line_props']}
 
 # 2D value heatmap + optional slice-path overlay + optional anchor overlay.
+# Theme cascade (plot_config_paper / paper / plots) fills xlims/ylims/vlims/
+# vlim_quantiles/knn_grid_params/rescaler from globals — only forward what the
+# theme doesn't bind. To override per-call, set the matching global context var.
 !define PaperValueHeatmap: !fn
   !require plot_data: "2D PlotData"
-  !set_default rescaler: null
-  !set_default xlims: null
-  !set_default ylims: null
-  !set_default vlims: null
-  !set_default vlim_quantiles: [0, 1]
   !set_default xtitle: null
   !set_default ytitle: null
   !set_default vtitle: null
   !set_default xaxis_labelpad: null
   !set_default yaxis_labelpad: null
-  !set_default knn_grid_params: null
   !set_default slice_overlay: null
   !set_default anchor_overlay: null
   !fn : !SmoothPanel2D
     plot_data: ${plot_data}
-    rescaler: ${rescaler}
-    xlims: ${xlims}
-    ylims: ${ylims}
-    vlims: ${vlims}
-    vlim_quantiles: ${vlim_quantiles}
     xtitle: ${xtitle}
     ytitle: ${ytitle}
     vtitle: ${vtitle}
     xaxis_labelpad: ${xaxis_labelpad}
     yaxis_labelpad: ${yaxis_labelpad}
-    knn_grid_params: ${knn_grid_params}
     children:
       !each(spec) ${opt_list(slice_overlay)}:
         - !SliceOverlay
           slice_axis: ${spec['slice_axis']}
           slice_values_raw: ${spec['slice_values_raw']}
-          rescaler: ${rescaler}
           var_range_raw: ${spec['var_range_raw']}
           colors: ${spec['colors']}
           line_props: ${spec['line_props']}
@@ -109,6 +99,5 @@
         - !SliceOverlay
           slice_axis: y
           slice_values_raw: ${spec['slice_values_raw']}
-          rescaler: ${rescaler}
           colors: ${spec['colors']}
           line_props: ${spec['line_props']}

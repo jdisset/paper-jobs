@@ -12,9 +12,13 @@
   min_points: 5
   radius: 0.06
 
+!set_default grid_resolution:
+  default: 250
+  help: "knn grid resolution for smooth-heatmap panels"
+
 !set_default _shared_knn_grid:
   max_centroid_offset_frac: 0.9
-  grid_resolution: 250
+  grid_resolution: ${grid_resolution}
   knn_stats_params: ${_shared_knn_stats}
 
 rules: !cascade:jstyle_fill
@@ -31,6 +35,9 @@ rules: !cascade:jstyle_fill
 
     GradientFieldPanel2D:
       knn_grid_params: ${_shared_knn_grid}
+      # Disable the "below-threshold magnitudes render as dots" fallback —
+      # keep arrows everywhere, regardless of magnitude.
+      zero_dot_threshold: 0.0
 
     SmoothPanel1D:
       knn_stats_params: ${_shared_knn_stats}

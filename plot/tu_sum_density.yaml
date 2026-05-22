@@ -1,69 +1,29 @@
 # `y` vs `X1 + X2` density for additive 2-TU circuits. Companion to
 # `ern_diff_density.yaml`. Default dataset: `data/basic_sets/2_TU_addition.yaml`.
+#
+# Specialization of two_input_density_base.yaml.
 
-<<(<): !include file:$DIR/../common/plot_vocab.yaml
+!set_default projection:        sum
+!set_default x_axis_symmetric:  false
+!set_default xtitle:            !raw "$X_1 + X_2$ (fluorescence sum)"
+!set_default ytitle:            "output fluorescence (MEF)"
 
-!set_default dataset_file: paper-jobs/data/basic_sets/2_TU_addition.yaml
+!set_default dataset_file:              paper-jobs/data/basic_sets/2_TU_addition.yaml
+!set_default output_dir:                ${getenv("BIOCOMP_ROOT")}/Plots/tu_sum_density
+!set_default mode:                      knn
+!set_default grid_resolution:           400
+!set_default max_centroid_offset_frac:  1.0
+!set_default figure_size:               [4.0, 4.0]
+!set_default histogram_res:             300
+!set_default xlims:                     [-0.05, 0.8]
+!set_default ylims:                     [-0.05, 0.8]
+!set_default reference_color:           "#F49A4C"
+!set_default reference_lw:              2.5
+!set_default reference_alpha:           1
+!set_default reference_label:           !raw "$y = X_1 + X_2$"
 
-!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/tu_sum_density
-!set_default output_file: null
-!set_default x1_idx: 0
-!set_default x2_idx: 1
-!set_default xlims: [-0.05, 0.8]
-!set_default ylims: [-0.05, 0.8]
-!set_default mode: knn
-!set_default grid_resolution: 400
-!set_default max_centroid_offset_frac: 1.0
-!set_default figure_size: [4.0, 4.0]
-!set_default histogram_res: 300
+<<(<): !include file:$DIR/../common/two_input_density_base.yaml
 
-!set_default draw_reference: true
-!set_default reference_color: "#F49A4C"
-!set_default reference_lw: 2.5
-!set_default reference_alpha: 1
-!set_default reference_dashes: [5, 5]
-!set_default reference_label: !raw "$y = X_1 + X_2$"
-
-!define x_axis_symmetric: false
-!define xtitle: !raw "$X_1 + X_2$ (fluorescence sum)"
-!define ytitle: "output fluorescence (MEF)"
-
-!define reference_style:
-  color: ${reference_color}
-  lw: ${reference_lw}
-  alpha: ${reference_alpha}
-  dashes: ${reference_dashes}
-  dash_capstyle: round
-  label: ${reference_label}
-
-!define reference_curve_fn:
-  !if ${draw_reference}:
-    then: !fn:biocomptools.toollib.figuremakers.latent_projection_density.identity_reference
-    else: null
-
-!define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
-
-!define dbdata: !DBSource
-  content: !include file:${dataset_file}
-!define D: ${dbdata.get_data()}
-
-!define projection_data: !TwoInputProjectionData
-  plot_data_list: ${D}
-  rescaler: ${rescaler}
-  projection: sum
-  project_in_raw_space: true
-  x1_idx: ${x1_idx}
-  x2_idx: ${x2_idx}
-  mode: ${mode}
-  grid_resolution: ${grid_resolution}
-  max_centroid_offset_frac: ${max_centroid_offset_frac}
-
-!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
-!define default_output_file: "${dataset_name}_tu_sum_density_${mode}.svg"
-!define final_output_file: ${output_file if output_file is not None else default_output_file}
-!define n_points: ${projection_data.plot_data.metadata['n_points']}
-!define n_raw: ${projection_data.plot_data.metadata['n_raw_points']}
-!define n_networks: ${projection_data.plot_data.metadata['n_networks']}
-!define title: "${dataset_name}  (mode=${mode}, ${n_points} pts from ${n_raw} raw / ${n_networks} networks)"
+!define reference_curve_fn: ${identity_reference if draw_reference else None}
 
 figure: !include file:$DIR/figures/two_input_density_figure.yaml
