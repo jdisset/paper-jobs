@@ -4,3 +4,5 @@
 # `!MVPNetworkPanel { ... }`, `!build_per_network_row { ... }`, etc.
 
 !import biocomptools.jeanplot_panels:
+!import jeanplot.core.models: [Size, LayoutConstraints]
+!import jeanplot.panels: [Figure]
