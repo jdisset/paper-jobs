@@ -1,9 +1,11 @@
-# Bandpass TLBR 2D prediction figure (single z-slice).
+# Bandpass TLBR 2D figure (single z-slice). Modes: prediction | data.
 #   jeanplot +plot/figures/paper_figs/bandpass_TLBR.yaml ++model_path=PATH
+#   jeanplot +plot/figures/paper_figs/bandpass_TLBR.yaml ++mode=data
 
 <<(<): !include file:$DIR/../../../common/plot_vocab.yaml
 <<(<): !include file:$DIR/../../../common/paper_pipelines.yaml
 
+!set_default mode: prediction
 !set_default model_name: null
 !set_default model_path: null
 !set_default model_desc: null
@@ -21,8 +23,10 @@
   rcp_name:   ${rcp_name}
   model_name: ${model_name}
   model_path: ${model_path}
+  mode:       ${mode}
 !define _pd: ${network_plot_data([D], rescaler=_rescaler)}
-!define output_file: ${str(round(D.metadata['prediction_stats']['rmse'], 4))}-${model_name}-${model_desc}-${rcp_name}-${iterslice}.png
+!define _rmse: ${str(round(D.metadata.get('prediction_stats', {}).get('rmse', 0.0), 4))}
+!define output_file: ${mode}-${_rmse}-${model_name or 'nomodel'}-${model_desc or 'na'}-${rcp_name}-${iterslice}.png
 
 figure: !Figure
   output_dir:  ${output_dir}
