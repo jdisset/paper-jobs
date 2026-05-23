@@ -1,0 +1,34 @@
+# Fluorescence density distribution plot (KDE violins per channel).
+# Renders ONE network per invocation; sweep via `++network_index=` + broodmon.
+#
+#   jeanplot +plot/fluo_densities.yaml \
+#     ++dataset_file=/abs/path/to/networkset.yaml ++network_index=0
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
+
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/fluo_densities
+!set_default logscale: true
+!set_default network_index: 0
+
+!define D: ${load_paper_dataset(dataset_file)}
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+!define _pd: ${D[network_index]}
+!define _network_name: ${_pd.metadata.get('network_name', _pd.metadata.get('file_stem', 'unknown'))}
+!define _n_channels: ${_pd.x.shape[1] + _pd.y.shape[1]}
+!define _channels:   ${list(_pd.input_names) + (list(_pd.output_name) if isinstance(_pd.output_name, list) else [_pd.output_name])}
+!define _raw:        ${__import__('numpy').concatenate([_pd.x, _pd.y], axis=1)}
+
+figure: !Figure
+  output_dir: ${output_dir}/${dataset_name}
+  output_file: ${_network_name}_fluo_densities.png
+  subtitle: ${_network_name}
+  layout: col
+  children:
+    - !FluoDensitiesPanel
+      rawdata: ${_raw}
+      channel_names: ${_channels}
+      logscale: ${logscale}
+      n_inputs: ${_pd.x.shape[1]}

@@ -1,15 +1,21 @@
 __pycache__/
 *.pyc
 .DS_Store
-out/
-logs/
-command_logs/
 *.pdf.tmp
 *.pdf
 *.png
 *.log
+
+# Output dumps
+out/
+logs/
+command_logs/
+refactors/
+
+# Per-pipeline output dirs
 evaluate/scaling/figures
 evaluate/diagnostics
-analysis/generalization/figures_out
+figures/fig5/analysis/figures_out
+
+# Scratch / one-off scripts (kept locally, not version-controlled)
 special_study
-refactors/parity_results.md

@@ -1,0 +1,86 @@
+# 1D cascade slices overlaid for two experiments (bc_blues + bc_reds).
+#   jeanplot +figures/fig4/cascades_1D_multi.yaml ++model_path=PATH
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+
+!set_default model_name: null
+!set_default model_path: null
+!set_default model_desc: null
+!set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/auto/paper_predictions
+!set_default xp_name_1: 2023-10-01_Cascades_CCv4
+!set_default rcp_name_1: CascadePguCasE
+!set_default rcp_desc_1: CasE
+!set_default xp_name_2: 2023-10-10_Cascades_CCv4_2
+!set_default rcp_name_2: CascadeCasEPgu
+!set_default rcp_desc_2: Pgu
+!set_default slice_values: [0.14, 0.45]
+!set_default bias_value: 0.4
+!set_default bias_label: "2e5"
+!set_default vlims: [0.01, 0.6]
+!set_default xlims: [0.01, 0.55]
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define D1: !paper_predict
+  xp_name:    ${xp_name_1}
+  rcp_name:   ${rcp_name_1}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define D2: !paper_predict
+  xp_name:    ${xp_name_2}
+  rcp_name:   ${rcp_name_2}
+  model_name: ${model_name}
+  model_path: ${model_path}
+!define _pd1: ${network_plot_data([D1], rescaler=_rescaler)}
+!define _pd2: ${network_plot_data([D2], rescaler=_rescaler)}
+!define rmse_1: ${str(round(D1.metadata['prediction_stats']['rmse'], 4))}
+!define rmse_2: ${str(round(D2.metadata['prediction_stats']['rmse'], 4))}
+!define output_file: ${rmse_1}-${rmse_2}-${model_name}-${model_desc}-cascades_multi_${rcp_name_1}_${rcp_name_2}_1D_bias-${bias_label}.png
+!define _slices: ${[[v, bias_value] for v in slice_values]}
+
+!define labels_1:
+  - !raw "$X_2$ (${rcp_desc_1}) $\\approx $ $1e4$"
+  - !raw "$X_2$ (${rcp_desc_1}) $\\approx $ $3e5$"
+!define labels_2:
+  - !raw "$X_2$ (${rcp_desc_2}) $\\approx $ $1e4$"
+  - !raw "$X_2$ (${rcp_desc_2}) $\\approx $ $3e5$"
+
+figure: !Figure
+  output_dir:  ${output_dir}
+  output_file: ${output_file}
+  layout: col
+  children:
+    - !SmoothPanel1D
+      plot_data: ${_pd1}
+      rescaler:  ${_rescaler}
+      slices:    ${_slices}
+      xlims:     ${xlims}
+      vlims:     ${vlims}
+      knn_stats_params: { radius: 0.14 }
+      show_std:    false
+      show_legend: true
+      colors:      ["#7fb3d3", "#08519c"]
+      lineplot_props:
+        !each(lab) ${labels_1}:
+          - marker: null
+            lw: 3.0
+            label: ${lab}
+      xtitle: !raw "$X_1$ (${D1.input_names[0]}): ${rcp_desc_2}/${rcp_desc_1}"
+      ytitle: ${D1.output_name}
+      children:
+        - !SmoothPanel1D
+          is_overlay: true
+          plot_data: ${_pd2}
+          rescaler:  ${_rescaler}
+          slices:    ${_slices}
+          xlims:     ${xlims}
+          vlims:     ${vlims}
+          knn_stats_params: { radius: 0.14 }
+          show_std:    false
+          show_legend: false
+          colors:      ["#fc9272", "#a50f15"]
+          lineplot_props:
+            !each(lab) ${labels_2}:
+              - marker: null
+                lw: 3.0
+                label: ${lab}

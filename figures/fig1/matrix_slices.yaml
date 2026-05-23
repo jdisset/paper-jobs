@@ -1,0 +1,91 @@
+# Fig 1: all 1D slices of the CasE 5x matrix overlaid on a single axes.
+#
+#   jeanplot +plot/fig1_matrix_slices.yaml
+#   jeanplot +plot/fig1_matrix_slices.yaml \
+#     ++slice_values_mkate='[0.08, 0.3, 0.55]' \
+#     ++slice_values_ebfp2='[0.05, 0.2, 0.45]'
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/matrix_dataset.yaml
+
+!set_default ern: pgu
+!set_default positive_uorfs: "1x"
+!set_default negative_uorfs: ""
+!set_default mkate_axis: 0
+!set_default slice_values_mkate: []
+!set_default slice_values_ebfp2: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
+!set_default cmap_mkate: bc_blues
+!set_default cmap_ebfp2: bc_reds
+!set_default cmap_sample_range: [0.3, 0.95]
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/fig1
+!set_default output_file: matrix_slices_${ern}_${positive_uorfs or 'none'}.pdf
+!set_default vlims_1d: [0.0, 0.6]
+!set_default xlims: [0.0, 1.0]
+!set_default xtitle: "varied input"
+!set_default ytitle: null
+!set_default max_centroid_offset_frac: 0.4
+!set_default show_std: false
+!set_default show_legend: false
+
+!define _ebfp2_axis: ${1 - mkate_axis}
+!define _knn: { k: 3000, radius: 0.05, sigma_in_radius: 3.0, min_points: 10 }
+
+!define _pd_m: !PlotData
+  xval:        ${_Xlat[:, [_ebfp2_axis, mkate_axis]]}
+  yval:        ${_Ylat}
+  input_names: ${[D.input_names[_ebfp2_axis], D.input_names[mkate_axis]]}
+  output_name: ${D.output_name}
+!define _pd_e: !PlotData
+  xval:        ${_Xlat[:, [mkate_axis, _ebfp2_axis]]}
+  yval:        ${_Ylat}
+  input_names: ${[D.input_names[mkate_axis], D.input_names[_ebfp2_axis]]}
+  output_name: ${D.output_name}
+
+!define _colors_m: ${get_cmap(cmap_mkate)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_mkate)))}
+!define _colors_e: ${get_cmap(cmap_ebfp2)(linspace(cmap_sample_range[0], cmap_sample_range[1], len(slice_values_ebfp2)))}
+
+!define _labels_m: ${[format_z_label(v, _rescaler, prefix=D.input_names[mkate_axis] + ' ≈ ') for v in slice_values_mkate]}
+!define _labels_e: ${[format_z_label(v, _rescaler, prefix=D.input_names[_ebfp2_axis] + ' ≈ ') for v in slice_values_ebfp2]}
+
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: ${output_file}
+  layout: col
+  children:
+    - !SmoothPanel1D
+      plot_data: ${_pd_m}
+      rescaler:  ${_rescaler}
+      slices:    ${[[v] for v in slice_values_mkate]}
+      colors:    ${_colors_m}
+      knn_stats_params: ${_knn}
+      max_centroid_offset_frac: ${max_centroid_offset_frac}
+      vlims: ${vlims_1d}
+      xlims: ${xlims}
+      show_std:    ${show_std}
+      show_legend: ${show_legend}
+      lineplot_props:
+        !each(lab) ${_labels_m}:
+          - marker: ''
+            lw: 1.5
+            label: ${lab}
+      xtitle: ${xtitle}
+      ytitle: ${ytitle if ytitle is not None else D.output_name}
+      children:
+        - !SmoothPanel1D
+          is_overlay: true
+          plot_data: ${_pd_e}
+          rescaler:  ${_rescaler}
+          slices:    ${[[v] for v in slice_values_ebfp2]}
+          colors:    ${_colors_e}
+          knn_stats_params: ${_knn}
+          max_centroid_offset_frac: ${max_centroid_offset_frac}
+          vlims: ${vlims_1d}
+          xlims: ${xlims}
+          show_std:    ${show_std}
+          show_legend: false
+          lineplot_props:
+            !each(lab) ${_labels_e}:
+              - marker: ''
+                lw: 1.5
+                label: ${lab}

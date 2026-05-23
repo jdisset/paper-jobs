@@ -1,0 +1,10 @@
+# Fig 5 — measured-vs-predicted scatter for the NSML canonical forward model
+# across the paper's training dataset. Writes one PNG under `${output_dir}`.
+#
+#     biocomp-plot +evaluate/measured_vs_predicted.yaml
+
+!set_default dataset_file: "${DIR}/../../data/all_architectures/all_training_sets_v2.yaml"
+!set_default output_dir:   "${DIR}/../../out/mvp"
+
+<<{<+}(<): !include file:${DIR}/../../plot/entry/dataset_prediction.yaml
+<<{<+}:    !include file:${DIR}/../../plot/defaults/paper_nsml.yaml

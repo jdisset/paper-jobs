@@ -13,7 +13,7 @@
 #   --execution.parallelism=N    # defaults to 4
 
 !set_default training_group: all_architectures
-!set_default plot_root: $DIR/..
+!set_default plot_root: $DIR/../entry
 !set_default data_root: $DIR/../../data
 !set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/predictions
 

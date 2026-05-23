@@ -1,0 +1,7 @@
+# CasE uORF matrix prediction figure.
+#   jeanplot +figures/fig3/matrix_case.yaml ++model_path=PATH
+
+!set_default xp: "2023-02-16_Matrix"
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_case
+
+<<: !include file:$DIR/_matrix_base.yaml

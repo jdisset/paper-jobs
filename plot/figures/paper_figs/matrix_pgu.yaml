@@ -1,7 +1,0 @@
-# Pgu uORF matrix prediction figure.
-#   jeanplot +plot/figures/paper_figs/matrix_pgu.yaml ++model_path=PATH
-
-!set_default xp: ".*MatrixPgu"
-!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_pgu
-
-<<: !include file:$DIR/_matrix_base.yaml

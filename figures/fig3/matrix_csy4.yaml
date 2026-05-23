@@ -1,0 +1,7 @@
+# Csy4 uORF matrix prediction figure.
+#   jeanplot +figures/fig3/matrix_csy4.yaml ++model_path=PATH
+
+!set_default xp: ".*MatrixCsy4"
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_csy4
+
+<<: !include file:$DIR/_matrix_base.yaml

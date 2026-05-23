@@ -1,0 +1,59 @@
+# Paper design entry point.
+#
+# Concrete design jobs (mit_i.yaml / mit_t.yaml / mit_m.yaml) include this
+# file via `!include file:$DIR/tbase.yaml` → `!include file:$DIR/start.yaml`.
+#
+# Provides:
+#   - default paths (designer model, loggers)
+#   - target resolution (reads from `targets_file`, filters by `target_transform`)
+#   - scaffold resolution (reads from `architecture_file`, selects `@recipes`)
+
+!set_default runname: "run_${now('%Y-%m-%dT%H:%M:%S')}"
+!set_default xpname: design
+!set_default base_config: lattice
+
+# Target selection
+!set_default targets_file: $DIR/../../design/targets/MIT_T_sharp_only.yaml
+!set_default target_transform: nolog
+!set_default target_blur: 0.2
+!set_default target_latent_out_min: 0.025
+!set_default target_latent_out_max: 0.45
+!define target_latent_out: ${[float(target_latent_out_min), float(target_latent_out_max)]}
+!set_default target_latent_lims: [0.0, 0.6]
+
+# Scaffold architecture — concrete jobs set `architecture_file`.
+# `architecture_key` selects a named list from that file's `@recipes` anchor.
+!require architecture_file: "absolute path to an architectures/*.yaml file"
+!set_default architecture_key: recipes
+
+# Designer model. Paper-jobs ships a default at ../models/designer.pickle.
+# Override via ++model_path=... on the CLI.
+!set_default model_path: "${DIR}/../../models/designer.pickle"
+
+<<{<+}[<~](<): !include file:$DIR/../../design/design_configs/${base_config}.yaml
+
+model_name: ${model_path}
+
+metadata:
+  base_config: ${base_config}
+  targets_file: ${targets_file}
+  architecture_file: ${architecture_file}
+  model_path: ${model_path}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+loggers:
+  - !include file:$DIR/../../design/common/loggers/console.yaml
+  - !include file:$DIR/../../design/common/loggers/heatmap.yaml
+
+!define _raw_targets: !include file:${targets_file}
+!define all_targets: ${_raw_targets if isinstance(_raw_targets, list) else [_raw_targets]}
+!define target_filters:
+  log: ${[t for t in all_targets if t.transform_to_log_space]}
+  nolog: ${[t for t in all_targets if not t.transform_to_log_space]}
+  all: ${all_targets}
+
+targets: ${target_filters[target_transform]}
+
+scaffolds: !include file:${architecture_file}@${architecture_key}

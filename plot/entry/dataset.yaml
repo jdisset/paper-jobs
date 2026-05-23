@@ -1,0 +1,144 @@
+# Unified per-network dataset plot. Panels selected by `--mode` (or
+# `++panels=[...]`). See `paper-jobs/common/plot_modes.yaml` for the bundles.
+#
+# Renders ONE figure per invocation:
+#   - mode=mvp                  -> one global MVP scatter
+#   - any other mode            -> one per-network row, selected by
+#                                  `--network-index` (default 0).
+# To render every network in a dataset, iterate over `--network-index`
+# via broodmon (wave-4 launcher).
+#
+# Aliases: `dataset_plot.yaml` pins `--mode=data`,
+#          `dataset_prediction.yaml` pins `--mode=full`.
+
+<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/plot_modes.yaml
+
+!require dataset_file:
+  help: "path to NetworkSet / CleanupFilter YAML"
+  short: -d
+
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/${mode}
+  help: "base output dir; one subdir per (model_signature, dataset)"
+  short: -o
+!set_default model_name: { default: null, short: -m }
+!set_default model_path:
+  default: null
+  help: "absolute path to *.bestmodel.pickle (mutually exclusive with -m)"
+
+!set_default network_index:
+  default: 0
+  help: "which network in the dataset to render (per-network modes only)"
+  short: -n
+
+!set_default layout: ${_LAYOUT_BY_MODE.get(mode, 'row')}
+!set_default row_height: ${_ROW_HEIGHT_BY_MODE.get(mode, 5.0)}
+
+!set_default max_evals: 400000
+!set_default device: cpu
+!set_default input_order: null
+!set_default n_stats_workers: 4
+!set_default defer_stats_compute: false
+!set_default output_svg: false
+!set_default sampling: null
+
+!set_default model_blurb_title:
+  default: null
+  help: "optional title above the blurb panel"
+!set_default model_label:
+  default: null
+  help: "user-facing short name (defaults to model signature)"
+!set_default model_blurb_text:
+  default: |
+    # ${model_label or 'Model Info'}
+    - __hash:__ `${model.signature}`
+    - __final training loss:__ ${(f"{float(model.metadata['training_loss']):.4g}" if 'training_loss' in model.metadata else 'n/a')}
+  help: "markdown blurb; ${...} interpolation resolves per network"
+
+!define dataset: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${filter_compatible(dataset.get_data())}
+!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
+!define model:           ${_pipeline[0]}
+!define pred:            ${_pipeline[1]}
+!define prediction_data: ${_pipeline[2]}
+
+!define _model_meta: ${extract_model_metadata(model) if model is not None else None}
+!define _pred_meta:  ${extract_prediction_config(pred) if pred is not None else None}
+!define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+!define _slice_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
+!define _output_subdir: ${model.signature if model is not None else dataset_name}
+
+!define _i: ${network_index}
+!define plot_data: ${D[_i]}
+!define predicted_data: ${prediction_data[_i]}
+!define _mvp_data: ${maybe_build_mvp(pred, _i, panels, resample_per_experiment=mvp_resample_per_experiment, lattice_res=mvp_lattice_res)}
+!define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+!define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${dataset_name}
+!define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${dataset_name}
+!define _net: ${plot_data.metadata.get('network', {}) or {}}
+!define _bn:  ${plot_data.metadata.get('built_network')}
+!define _network: ${_bn}
+!define _network_name: ${smart_title(_net.get('short_name') or plot_data.metadata.get('file_stem', 'unknown'))}
+!define _network_subtitle: "n=${format(len(plot_data.x), ',')}  •  ${(_bn.metadata.get('cell_type') if _bn is not None else None) or '?'}"
+!define _stats: ${predicted_stats(predicted_data) if predicted_data is not None else {}}
+!define _blurb_text: ${model_blurb_text if (model is not None and 'blurb' in panels) else None}
+!define _mvp_extras: ${dict(kratio=_stats.get('kratio'), grid_rmse=_stats.get('grid_rmse'), grid_R2=_stats.get('grid_r_squared'))}
+!define _extra_metadata: ${build_figure_metadata(extra=dict(dataset_file=dataset_file, model_meta=_model_meta, pred_meta=_pred_meta, metrics=_stats))}
+
+!define _slice_grid_kwargs: ${dict(slice_grid=slice_grid, slice_zrange=slice_zrange, slice_zvalues=slice_zvalues, stack_zslices=stack_zslices, stack_zrange=stack_zrange, stack_n_slices=stack_n_slices, cube_frac_w=0.45, xlims=xlims, ylims=ylims, zlims=zlims, vlims=vlims)}
+
+!define mvp_global: !MeasuredVsPredictedData
+  predictions: ${[pred]}
+  lattice_res: ${mvp_lattice_res}
+  resample_per_experiment: ${mvp_resample_per_experiment}
+
+# Per-network row figure. Selected when the mode includes any per-row panel.
+!if ${_has_row}:
+  figure: !Figure
+    theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+    output_dir: ${_row_output_dir}
+    output_file: "${_stem}.pdf"
+    extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
+    metadata: ${_extra_metadata}
+    subtitle: ${_network_subtitle}
+    layout: !LayoutConstraints
+      direction: column
+      gap: 4
+    children:
+      - !build_per_network_row
+        panels:                 ${panels}
+        plot_data:              ${plot_data}
+        predicted_data:         ${predicted_data}
+        mvp_data:               ${_mvp_data}
+        blurb_text:             ${_blurb_text}
+        blurb_title:            ${model_blurb_title}
+        mvp_extras:             ${_mvp_extras}
+        show_mvp_grid_overlay:  ${show_mvp_grid_overlay}
+        network:                ${_network}
+        layout:                 ${layout}
+        row_height:             ${row_height}
+        rescaler:               ${_slice_rescaler}
+        slice_grid_kwargs:      ${_slice_grid_kwargs}
+
+# Global MVP figure (mvp mode only).
+!if ${show_mvp_global and not _has_row}:
+  figure: !Figure
+    theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+    output_dir: ${output_dir}/${_output_subdir}
+    output_file: "mvp_${dataset_name}.pdf"
+    extra_output_paths: ${[output_dir + '/' + _output_subdir + '/mvp_' + dataset_name + '.svg'] if output_svg else []}
+    metadata: ${_extra_metadata}
+    layout: !LayoutConstraints
+      direction: row
+    children:
+      - !MVPNetworkPanel
+        mvp_data: ${mvp_global}
+        mode: mvp
+        title: "Measured vs Predicted"
+        show_grid_overlay: ${show_mvp_grid_overlay}
+        min_dimensions: !Size { width: 6.0, height: 6.0 }

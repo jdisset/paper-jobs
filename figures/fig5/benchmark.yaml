@@ -1,0 +1,33 @@
+# Paper benchmark sweep — reproduces Fig 5 (and supplementary) quantitative
+# metrics for the paper's forward models against the `validated_designs`
+# dataset. Each job writes a benchmark PDF + numeric summary under
+# `${output_root}/benchmarks/<condition>/`.
+#
+#     broodmon +evaluate/benchmark.yaml
+#
+# The dataset YAML is expected to live in paper-jobs/data/benchmarks/; override
+# ++dataset_file=... to benchmark against something else.
+
+<<(<): !include file:$DIR/../../common/broodmon.yaml
+
+!set_default dataset_file: "${DIR}/../../data/benchmarks/validated_designs.yaml"
+!set_default output_root: "${DIR}/../../out"
+
+parallelism: 2
+artifact_dir: ${output_root}/benchmarks/_broodmon
+
+!define models:
+  - {name: nsml, path: "${DIR}/../../models/forward_nsml.bestmodel.pickle"}
+  - {name: ns,   path: "${DIR}/../../models/forward_ns.bestmodel.pickle"}
+  - {name: nsm,  path: "${DIR}/../../models/forward_nsm.bestmodel.pickle"}
+
+jobs:
+  !each(m) ${models}:
+    - !BiocompPlotJob
+      name: bench_${m.name}
+      group: benchmarks
+      config: ${DIR}/../../plot/entry/benchmark_summary.yaml
+      overrides:
+        model_path: ${m.path}
+        dataset_file: ${dataset_file}
+        output_dir: ${output_root}/benchmarks/${m.name}

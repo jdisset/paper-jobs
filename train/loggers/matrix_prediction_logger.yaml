@@ -4,4 +4,4 @@
 call_at: [-1]
 jobs:
   - !deferred
-    <<: !include file:$DIR/../../plot/figures/pred_matrix_deferred.yaml
+    <<: !include file:$DIR/../../plot/compose/pred_matrix_deferred.yaml

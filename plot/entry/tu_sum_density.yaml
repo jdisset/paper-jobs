@@ -1,0 +1,29 @@
+# `y` vs `X1 + X2` density for additive 2-TU circuits. Companion to
+# `ern_diff_density.yaml`. Default dataset: `data/basic_sets/2_TU_addition.yaml`.
+#
+# Specialization of two_input_density_base.yaml.
+
+!set_default projection:        sum
+!set_default x_axis_symmetric:  false
+!set_default xtitle:            !raw "$X_1 + X_2$ (fluorescence sum)"
+!set_default ytitle:            "output fluorescence (MEF)"
+
+!set_default dataset_file:              paper-jobs/data/basic_sets/2_TU_addition.yaml
+!set_default output_dir:                ${getenv("BIOCOMP_ROOT")}/Plots/tu_sum_density
+!set_default mode:                      knn
+!set_default grid_resolution:           400
+!set_default max_centroid_offset_frac:  1.0
+!set_default figure_size:               [4.0, 4.0]
+!set_default histogram_res:             300
+!set_default xlims:                     [-0.05, 0.8]
+!set_default ylims:                     [-0.05, 0.8]
+!set_default reference_color:           "#F49A4C"
+!set_default reference_lw:              2.5
+!set_default reference_alpha:           1
+!set_default reference_label:           !raw "$y = X_1 + X_2$"
+
+<<(<): !include file:$DIR/../../common/two_input_density_base.yaml
+
+!define reference_curve_fn: ${identity_reference if draw_reference else None}
+
+figure: !include file:$DIR/../compose/two_input_density_figure.yaml

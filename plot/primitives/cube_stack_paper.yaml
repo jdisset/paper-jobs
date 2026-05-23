@@ -1,0 +1,11 @@
+# Paper-default !CubeStackPanel body. Same pattern as smooth_2d_paper.yaml.
+
+<<(<): !include file:$DIR/../../common/paper_latent.yaml
+
+!CubeStackPanel
+  rescaler: ${_rescaler}
+  zslices:  ${[list(linspace(zlims[0], zlims[1], int(nslices)))]}
+  xlims:    ${xlims}
+  ylims:    ${ylims}
+  zlims:    ${zlims}
+  vlims:    ${vlims}
