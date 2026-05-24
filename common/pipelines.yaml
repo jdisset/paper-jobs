@@ -1,0 +1,14 @@
+# Paper-figure data pipelines from biocomptools.jeanplot_panels.pipelines.
+# Available tags: !load_paper_dataset, !network_plot_data, !paper_per_network_pds,
+# !opt_list, !paper_data, !paper_predict, !matrix_predict
+
+!import biocomptools.jeanplot_panels.pipelines:
+  [
+    load_paper_dataset,
+    network_plot_data,
+    paper_per_network_pds,
+    opt_list,
+    paper_data,
+    paper_predict,
+    matrix_predict,
+  ]

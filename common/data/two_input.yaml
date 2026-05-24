@@ -1,0 +1,63 @@
+# Two-input projection density base. Specializations !set_default the slot vars
+# (projection, x_axis_symmetric, xtitle, ytitle, reference_kind) BEFORE the include,
+# then !define `reference_curve_fn` AFTER (relu_reference/identity_reference scope).
+
+<<(<): !include file:$DIR/../vocab.yaml
+
+!require dataset_file: "path to NetworkSet / CleanupFilter YAML"
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/two_input_density
+  short: -o
+!set_default output_file: null
+
+!set_default projection: null
+!set_default x_axis_symmetric: false
+!set_default xtitle: ""
+!set_default ytitle: ""
+!set_default reference_kind: null
+
+!set_default x1_idx: 0
+!set_default x2_idx: 1
+!set_default mode: knn
+!set_default grid_resolution: 400
+!set_default max_centroid_offset_frac: 1.0
+!set_default histogram_res: 200
+!set_default figure_size: [4.0, 4.0]
+!set_default xlims: [0, 1]
+!set_default ylims: [0, 1]
+
+!set_default draw_reference: true
+!set_default reference_label: null
+
+!define reference_style:
+  color: "#333333"
+  lw: 1.0
+  alpha: 0.7
+  dashes: [5, 5]
+  dash_capstyle: round
+  label: ${reference_label}
+
+!define rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define dbdata: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${dbdata.get_data()}
+
+!define projection_data: !TwoInputProjectionData
+  plot_data_list: ${D}
+  rescaler: ${rescaler}
+  projection: ${projection}
+  project_in_raw_space: true
+  x1_idx: ${x1_idx}
+  x2_idx: ${x2_idx}
+  mode: ${mode}
+  grid_resolution: ${grid_resolution}
+  max_centroid_offset_frac: ${max_centroid_offset_frac}
+
+!define dataset_name: "${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}"
+!define _default_out: "${dataset_name}_${projection}_density_${mode}.svg"
+!define _out_file: "${output_file if output_file is not None else _default_out}"
+!define n_points: ${projection_data.plot_data.metadata['n_points']}
+!define n_raw: ${projection_data.plot_data.metadata['n_raw_points']}
+!define n_networks: ${projection_data.plot_data.metadata['n_networks']}
+!define title: "${dataset_name}  (mode=${mode}, ${n_points} pts from ${n_raw} raw / ${n_networks} networks)"

@@ -4,7 +4,7 @@
 #   jeanplot +plot/scaffold_circuitplot.yaml \
 #     ++architecture=two_and_one ++recipe_index=0 ++output_dir=/tmp/cp
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !set_default architecture: two_and_one
 !set_default recipe_index: 0
@@ -28,8 +28,8 @@ figure: !Figure
   subtitle: ${_recipe.name}
   children:
     - !if ${mode == 'circuit'}:
-        then: !CircuitPanel
+        then: !PaperCircuit
           network: ${_network}
     - !if ${mode == 'diagram'}:
-        then: !NetworkDiagramPanel
+        then: !PaperNetworkDiagram
           network: ${_network}

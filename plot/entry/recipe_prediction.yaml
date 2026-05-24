@@ -6,8 +6,8 @@
 #
 # Model resolution: model_name > model_path > $BIOCOMP_DESIGNER_MODEL.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
+<<(<): !include file:$DIR/../../common/pipelines.yaml
 
 !require recipe_path: "path to a recipe YAML file"
 

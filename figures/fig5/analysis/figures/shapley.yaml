@@ -1,14 +1,4 @@
-# Reusable Shapley-detail figure fragment.
-#
-# Consumer responsibilities (one level up):
-#   - !define df_path:     "/path/to/metrics.csv"
-#   - !define view:        a !GenViewConfig (composed from views/*.yaml)
-#   - !define view_name:   short string ('coarse' | 'full' | 'l_focused')
-#   - !define loss_filter: e.g. 'regression' (matches base_config head)
-#   - !define output_dir:  destination folder
-#   - !define style:       'detailed' | 'simple'   (default 'detailed')
-#   - !define variant:     'main' | 'excl'         (default 'main') — 'excl'
-#                          drops coalitions containing the target.
+# Reusable Shapley-detail fragment. Consumer sets df_path/view/view_name/loss_filter/output_dir.
 
 !set_default style: detailed
 !set_default variant: main
@@ -18,48 +8,26 @@
 !set_default colorbar_label: ""
 !set_default subtitle_template: ""
 
-# Color scale ------------------------------------------------------------
-!set_default norm_type: symlog
-!set_default linthresh: 1.0           # ± band kept linear; lower = more "log" near zero
-!set_default vmax_percentile: 90.0    # clip color extremes at this percentile of |values|
-!set_default vmax_scale: 1.1          # …then pad vmax by this factor
-!set_default heatmap_cmap: bc_blrd_r
-!set_default cmap_truncate: 0.95      # use middle X% of the cmap, avoid pure black/white ends
-
-# Main-grid layout -------------------------------------------------------
-!set_default height_ratios: [0.3, 5.0]
-!set_default width_ratios:  [5.0, 0.3]
-!set_default gridspec_hspace: 0.03
-!set_default gridspec_wspace: 0.03
-!set_default cell_margin: 0.06
-!set_default subcell_pad: 0.0
-!set_default show_diagonal: false
-!set_default subcell_order: by_value_r
-
-# Pairwise-tension panel
-!set_default show_tension: true
-!set_default tension_hspace: 0.4
-!set_default tension_height_ratio: 0.4
-!set_default tension_width_frac: 0.95
-!set_default tension_bar_width: 0.5
-
 !import jeanplot.panels: [Figure]
 !import biocomptools.jeanplot_panels: [ShapleyDetailPanel]
 !import biocomptools.toollib.analysis.generalization.shapley_figure: [ShapleyDetailConfig]
+!import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
 !import jeanplot.core.models: [Size]
 
 !define _exclude_target: ${variant == 'excl'}
-!define _base_name: ${'shapley_simple' if style == 'simple' else ('shapley_excl' if _exclude_target else 'shapley_detail')}
-!define _file: ${_base_name + '_' + view_name + '_' + loss_filter + '.pdf'}
-!define _svgs: ${[output_dir + '/' + _base_name + '_' + view_name + '_' + loss_filter + '.svg'] if output_svg else []}
+!define _base_name: "${'shapley_simple' if style == 'simple' else ('shapley_excl' if _exclude_target else 'shapley_detail')}"
+!define _stem: "${_base_name}_${view_name}_${loss_filter}"
+!define _svgs: "${[output_dir + '/' + _stem + '.svg'] if output_svg else []}"
 
 figure: !Figure
   output_dir: ${output_dir}
-  output_file: ${_file}
+  output_file: "${_stem}.pdf"
   extra_output_paths: ${_svgs}
   children:
     - !ShapleyDetailPanel
-      min_dimensions: !Size { width: 9.0, height: 9.0 }
+      min_dimensions: !Size
+        width: 9.0
+        height: 9.0
       dataframe_path: ${df_path}
       view: ${view}
       view_name: ${view_name}
@@ -72,22 +40,22 @@ figure: !Figure
         exclude_players: ${exclude_players}
         colorbar_label: ${colorbar_label}
         subtitle_template: ${subtitle_template}
-        norm_type: ${norm_type}
-        linthresh: ${linthresh}
-        vmax_percentile: ${vmax_percentile}
-        vmax_scale: ${vmax_scale}
-        heatmap_cmap: ${heatmap_cmap}
-        cmap_truncate: ${cmap_truncate}
-        height_ratios: ${height_ratios}
-        width_ratios: ${width_ratios}
-        gridspec_hspace: ${gridspec_hspace}
-        gridspec_wspace: ${gridspec_wspace}
-        cell_margin: ${cell_margin}
-        subcell_pad: ${subcell_pad}
-        show_diagonal: ${show_diagonal}
-        subcell_order: ${subcell_order}
-        show_tension: ${show_tension}
-        tension_hspace: ${tension_hspace}
-        tension_height_ratio: ${tension_height_ratio}
-        tension_width_frac: ${tension_width_frac}
-        tension_bar_width: ${tension_bar_width}
+        norm_type: symlog
+        linthresh: 1.0
+        vmax_percentile: 90.0
+        vmax_scale: 1.1
+        heatmap_cmap: bc_blrd_r
+        cmap_truncate: 0.95
+        height_ratios: [0.3, 5.0]
+        width_ratios: [5.0, 0.3]
+        gridspec_hspace: 0.03
+        gridspec_wspace: 0.03
+        cell_margin: 0.06
+        subcell_pad: 0.0
+        show_diagonal: false
+        subcell_order: by_value_r
+        show_tension: true
+        tension_hspace: 0.4
+        tension_height_ratio: 0.4
+        tension_width_frac: 0.95
+        tension_bar_width: 0.5

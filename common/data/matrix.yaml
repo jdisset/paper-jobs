@@ -1,0 +1,17 @@
+# Single-ERN 2D matrix dataset bundle. Exposes D, _Xlat, _Ylat, _pd.
+# Requires `_rescaler` in scope (skeleton supplies it).
+
+<<(<): !include file:$DIR/../vocab.yaml
+
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define dataset: !DBSource
+  content: !include file:$DIR/../../data/special_sets/matrix_single.yaml
+!define D:     ${filter_compatible(dataset.get_data())[0]}
+!define _Xlat: ${_rescaler.fwd(D.x)}
+!define _Ylat: ${_rescaler.fwd(D.y)}
+!define _pd: !PlotData
+  xval: ${_Xlat}
+  yval: ${_Ylat}
+  input_names: ${list(D.input_names)}
+  output_name: ${D.output_name}

@@ -17,7 +17,7 @@
 !set_default ylims:                     [-0.01, 0.5]
 !set_default reference_label:           !raw "$y = \\max(0, X_2 - X_1)$"
 
-<<(<): !include file:$DIR/../../common/two_input_density_base.yaml
+<<(<): !include file:$DIR/../../common/data/two_input.yaml
 
 !define reference_curve_fn: ${relu_reference if draw_reference else None}
 

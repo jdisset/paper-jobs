@@ -3,7 +3,7 @@
 #
 #   jeanplot +plot/validation/smooth_voxel_examples.yaml ++variant=pgu
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !set_default output_dir: ${getenv("HOME")}/smooth_voxel
 !set_default model_name: null

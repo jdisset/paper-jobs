@@ -1,7 +1,7 @@
 # Design summary: 4x2 grid of target, prediction, circuit, metrics, network diagram.
 # Caller binds `result: DesignResult`.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require result: "DesignResult from biocomptools.toollib.figuremakers.designutils"
 
@@ -30,7 +30,7 @@ children:
     layout: !LayoutConstraints { direction: row, gap: 4 }
     children:
       - !SmoothPanel2D
-        plot_data: ${NetworkPredictedPlotData(source=result.pred_data).jeanplot}
+        plot_data: ${NetworkPlotData(source=result.pred_data).jeanplot}
         title: "Prediction"
         xlims: ${xlims}
         ylims: ${ylims}
@@ -47,10 +47,10 @@ children:
   - !Container
     layout: !LayoutConstraints { direction: row, gap: 4 }
     children:
-      - !CircuitPanel
+      - !PaperCircuit
         network: ${result.network}
       - !DesignMetricsPanel
         result: ${result}
-  - !NetworkDiagramFullWidthPanel
+  - !PaperNetworkDiagram
     network: ${result.network}
     title: "Network Diagram"

@@ -22,7 +22,7 @@
 !set_default reference_alpha:           1
 !set_default reference_label:           !raw "$y = X_1 + X_2$"
 
-<<(<): !include file:$DIR/../../common/two_input_density_base.yaml
+<<(<): !include file:$DIR/../../common/data/two_input.yaml
 
 !define reference_curve_fn: ${identity_reference if draw_reference else None}
 

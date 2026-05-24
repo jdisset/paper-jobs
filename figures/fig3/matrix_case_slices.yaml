@@ -1,0 +1,6 @@
+# CasE uORF matrix, slice-cell variant (fig3 SI).
+#   jeanplot +figures/fig3/matrix_case_slices.yaml ++model_path=PATH
+
+!set_default xp: "2023-02-16_Matrix"
+
+<<: !include file:$DIR/_matrix_slices.yaml

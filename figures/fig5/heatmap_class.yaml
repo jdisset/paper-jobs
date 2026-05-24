@@ -1,0 +1,28 @@
+# Fig 5 — per-class error heatmap across all 63 generalization models.
+# Rows = topology classes (per the chosen view), columns = the 63 trained
+# conditions. Defaults to absolute bias-magnitude; switch to `devmean` /
+# `devfull` for deviation modes.
+#   jeanplot +figures/fig5/heatmap_class.yaml
+#   jeanplot +figures/fig5/heatmap_class.yaml ++data_mode=devmean
+
+!import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
+
+!set_default view_name:
+  default: full
+  help: "view: coarse | full | l_focused"
+!set_default data_mode:
+  default: abs
+  help: "abs | devmean | devfull"
+
+!set_default analysis_dir: ${DIR}/analysis
+!set_default df_path:      ${analysis_dir}/data/metrics.csv
+!set_default output_dir:   ${DIR}/out
+!set_default loss_filter:  regression
+!set_default metric:       bias_mag_latent
+
+!set_default view:         !include file:${analysis_dir}/views/${view_name}.yaml
+
+!set_default metric_short: bias
+!set_default metric_label: "Model-vs-Kernel Bias Magnitude"
+
+<<(<): !include file:${analysis_dir}/figures/heatmap_class.yaml

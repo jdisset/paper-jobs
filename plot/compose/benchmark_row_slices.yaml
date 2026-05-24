@@ -1,9 +1,7 @@
 # Benchmark row with 3x3 z-slices for 3D networks.
-# circuit (merged-left) | GT 3x3 slices | Pred 3x3 slices | metrics (merged-right)
-# Replacement for legacy `render_circuit_merged_left` / `render_slice_grid` /
-# `render_metrics_merged_right` calls — composes via jeanplot Containers.
+# circuit | GT 3x3 slices | Pred 3x3 slices | metrics
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require item: "BenchmarkItem for one network"
 !require bench: "BenchmarkData (parent)"
@@ -13,7 +11,7 @@
 !Container
 layout: !LayoutConstraints { direction: row, gap: 4 }
 children:
-  - !BenchmarkCircuitMergedLeftPanel
+  - !PaperCircuit
     network: ${item.network}
   - !BenchmarkSliceGridPanel
     plot_data: ${NetworkPlotData(source=item.gt_data).jeanplot}
@@ -22,11 +20,11 @@ children:
     zlims: ${zlims}
     title_text: "Ground Truth"
   - !BenchmarkSliceGridPanel
-    plot_data: ${NetworkPredictedPlotData(source=item.pred_data).jeanplot}
+    plot_data: ${NetworkPlotData(source=item.pred_data).jeanplot}
     rows: 3
     cols: 3
     zlims: ${zlims}
     title_text: "Prediction"
-  - !BenchmarkMetricsMergedRightPanel
+  - !BenchmarkMetricsPanel
     item: ${item}
     bench: ${bench}

@@ -1,31 +1,19 @@
-# uORF matrix figure. Ground-truth only or model-prediction (9x9 matrix).
-#
-#   jeanplot +plot/uorfmatrix.yaml ++ern_name=Pgu ++mode=truth
-#   jeanplot +plot/uorfmatrix.yaml ++ern_name=Pgu ++model_name=my-model
+# uORF matrix. Ground truth (mode=truth) or model prediction (mode=pred).
+#   jeanplot +figures/fig3/uorfmatrix.yaml ++ern_name=Pgu [++mode=pred ++model_name=...]
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}
 
-!require ern_name: "ERN (e.g. 'Pgu', 'Csy4', 'CasE')"
-
-!set_default mode: truth             # 'truth' | 'pred'
-!set_default model_name: null
-!set_default model_path: null
-!set_default output_dir: ./
+!require ern_name: "ERN ('Pgu' | 'Csy4' | 'CasE')"
+!set_default mode: truth
 !set_default grid_resolution: 100
-!set_default show_individual_rmse: false
-!set_default show_overall_rmse: false
-!set_default output_file: null
 
-!import biocomptools.jeanplot_panels: [UORFMatrixPanel]
-!import jeanplot.core.models: [Size]
-
-!define _ern_xp_name: ${ern_name if ern_name.lower() != 'case' else ''}
-
+!define _ern_xp: "${ern_name if ern_name.lower() != 'case' else ''}"
 !define _gt_src: !DBSource
   input_order: [1, 0]
   content:
-    - experiment_name: !iRegex .*matrix${_ern_xp_name}
-      calibration_name: !iRegex .*final.*
+    - experiment_name: !iRegex ".*matrix${_ern_xp}"
+      calibration_name: !iRegex ".*final.*"
 !define gt_data: ${bundle_uorf_data(_gt_src.get_data())[0]}
 
 !define _model: ${ModelSelector(name=model_name).get_model() if model_name else None}
@@ -40,25 +28,25 @@
 
 !define _training_set: !NetworkSet
   content: ${_model.training_dataset.network_data_pairs if _model else []}
-!define _uorf_info: ${[extract_uorf_info(n) for n, _ in _training_set.get_networks_and_data()] if _model else []}
-!define trained_annotation: ${[u['uorf_values'] for u in _uorf_info if u is not None and u['ern_name'].lower() == ern_name.lower()]}
+!define _uorf_info: "${[extract_uorf_info(n) for n, _ in _training_set.get_networks_and_data()] if _model else []}"
+!define trained_annotation: "${[u['uorf_values'] for u in _uorf_info if u is not None and u['ern_name'].lower() == ern_name.lower()]}"
 
-!define _title: ${'Measured uORF matrix (' + ern_name + ')' if mode == 'truth' else 'Predicted effect of uORF combinations on single-node ' + ern_name}
-!define _default_out: ${ern_name + '_matrix_' + mode + ('' if model_name is None else '-' + model_name) + '.pdf'}
-!define _out_file: ${output_file if output_file else _default_out}
+!define _title: "${'Measured uORF matrix (' + ern_name + ')' if mode == 'truth' else 'Predicted effect of uORF combinations on single-node ' + ern_name}"
+!set_default output_stem: "${ern_name}_matrix_${mode}${('-' + model_name) if model_name else ''}"
 
-figure: !Figure
-  output_dir: ${output_dir}
-  output_file: ${_out_file}
+figure: !PaperFigure
   title: ${_title}
-  title_kwargs: { fontsize: 25, y: 1.01 }
+  ext: pdf
+  extra_exts: []
   children:
     - !UORFMatrixPanel
-      min_dimensions: !Size { width: 12.0, height: 12.0 }
+      min_dimensions: !Size
+        width: 12.0
+        height: 12.0
       plot_data: ${pred_data}
       annotate: ${trained_annotation}
-      show_individual_rmse: ${show_individual_rmse}
-      show_overall_rmse: ${show_overall_rmse}
+      show_individual_rmse: false
+      show_overall_rmse: false
       grid_plotconfigs:
         - plot_config:
             callstack_params:

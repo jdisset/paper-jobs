@@ -4,7 +4,7 @@
 #     ++model_name=my-model ++dataset_file=/abs/path/to/networkset.yaml \
 #     [+plot/defaults/distribution.yaml]
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require dataset_file: "path to NetworkSet / CleanupFilter YAML"
 
@@ -47,11 +47,8 @@ figure: !Figure
         - !Container
           layout: !LayoutConstraints { direction: row, gap: 4 }
           children:
-            - !if ${_is_slices}:
-                then: !BenchmarkCircuitMergedLeftPanel
-                  network: ${_item.network}
-                else: !CircuitPanel
-                  network: ${_item.network}
+            - !PaperCircuit
+              network: ${_item.network}
             - !if ${_is_slices}:
                 then: !BenchmarkSliceGridPanel
                   plot_data: ${NetworkPlotData(source=_item.gt_data).jeanplot}
@@ -64,21 +61,17 @@ figure: !Figure
                   draw_colorbar: false
             - !if ${_is_slices}:
                 then: !BenchmarkSliceGridPanel
-                  plot_data: ${NetworkPredictedPlotData(source=_item.pred_data).jeanplot}
+                  plot_data: ${NetworkPlotData(source=_item.pred_data).jeanplot}
                   rows: 3
                   cols: 3
                   title_text: "Prediction"
                 else: !SmoothPanel2D
-                  plot_data: ${NetworkPredictedPlotData(source=_item.pred_data).jeanplot}
+                  plot_data: ${NetworkPlotData(source=_item.pred_data).jeanplot}
                   title: "Prediction"
                   draw_colorbar: false
-            - !if ${_is_slices}:
-                then: !BenchmarkMetricsMergedRightPanel
-                  item: ${_item}
-                  bench: ${bench}
-                else: !BenchmarkMetricsPanel
-                  item: ${_item}
-                  bench: ${bench}
+            - !BenchmarkMetricsPanel
+              item: ${_item}
+              bench: ${bench}
             - !if ${not _is_slices}:
                 then: !BenchmarkDistributionPanel
                   item: ${_item}

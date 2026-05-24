@@ -2,8 +2,8 @@
 #   mvp_global  -- a MeasuredVsPredictedData aggregating all networks.
 # Selector-extract `figure` after include and layer overrides on it.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
 
 !require mvp_global: "MeasuredVsPredictedData across the full dataset"
 
@@ -17,7 +17,7 @@
 !set_default show_mvp_grid_overlay: true
 
 figure: !Figure
-  theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+  theme: !include file:$DIR/../../common/theme.yaml@rules
   output_dir: ${output_dir}
   output_file: ${output_file}
   extra_output_paths: ${extra_output_paths}

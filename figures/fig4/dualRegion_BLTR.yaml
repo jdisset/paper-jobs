@@ -1,43 +1,19 @@
-# Dual-region BL-TR 2D figure (single z-slice). Modes: prediction | data.
-#   jeanplot +figures/fig4/dualRegion_BLTR.yaml ++model_path=PATH
-#   jeanplot +figures/fig4/dualRegion_BLTR.yaml ++mode=data
+# Dual-region BL-TR 2D — schematic + ground-truth + prediction + MVP.
+#   jeanplot +figures/fig4/dualRegion_BLTR.yaml
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+!import biocomptools.toollib.datasources: [DBSource]
+!import biocomptools.toollib.networkselector: [iRegex]
 
-!set_default mode: prediction
-!set_default model_name: null
-!set_default model_path: null
-!set_default model_desc: null
-!set_default output_dir: ./predictions
-!set_default iterslice: 0.34
-!set_default vlims: [0.045, 0.18]
-!set_default xlims: [0.01, 0.65]
-!set_default ylims: [0.01, 0.65]
-!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+!define dataset_name:  dualRegion_BLTR
+!define model_path:    ${DIR + '/../../models/generalization/SN.bestmodel.pickle'}
+!define vlims:         [0.045, 0.18]
+!define xlims:         [0.01, 0.65]
+!define ylims:         [0.01, 0.65]
 
-!define D: !paper_predict
-  xp_name:    2024-04-09_BPv7_recombCIR
-  rcp_name:   DRBLTRv1_3
-  model_name: ${model_name}
-  model_path: ${model_path}
-  mode:       ${mode}
-!define _pd: ${network_plot_data([D], rescaler=_rescaler)}
-!define _rmse: ${str(round(D.metadata.get('prediction_stats', {}).get('rmse', 0.0), 4))}
-!define output_file: ${mode}-${_rmse}-${model_name or 'nomodel'}-${model_desc or 'na'}-dualRegionBLTR.png
+<<(<): !include file:$DIR/_panel.yaml
 
-figure: !Figure
-  output_dir:  ${output_dir}
-  output_file: ${output_file}
-  layout: col
-  children:
-    - !SmoothPanel2D
-      plot_data: ${_pd}
-      rescaler:  ${_rescaler}
-      zslice:    ${[iterslice]}
-      xlims:     ${xlims}
-      ylims:     ${ylims}
-      vlims:     ${vlims}
-      xtitle:    ${get_pretty_axis_label(0, D)}
-      ytitle:    ${get_pretty_axis_label(1, D)}
-      vtitle:    ${D.output_name}
+!define dataset: !DBSource
+  content:
+    - experiment_name:  2024-04-09_BPv7_recombCIR
+      recipe_name:      DRBLTRv1_3
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

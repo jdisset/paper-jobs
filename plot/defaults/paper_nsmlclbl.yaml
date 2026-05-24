@@ -1,5 +1,5 @@
 # Paper Fig 4.f.1 — right-bandpass prediction model (SMLcLblN).
 # Trained on S+M+Lc+Lbl+N (left-bandpass); generalizes to right-bandpass (Lbr).
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 model_path: !PaperModel
   slug: SMLcLblN

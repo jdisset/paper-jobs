@@ -3,8 +3,8 @@
 #   [blurb_title], [mvp_extras], [network].
 # The row composer dispatches each panel kind to the right jeanplot Panel.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
 
 !require panels: "list of panel kinds (diagram | circuit | blurb | ground_truth | prediction | mvp_row | mvp_floor | mvp_global | ground_truth_slices | prediction_slices)"
 !require plot_data: "biocomp PlotData (ground truth)"
@@ -36,7 +36,7 @@
 !set_default network_subtitle: null
 
 figure: !Figure
-  theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+  theme: !include file:$DIR/../../common/theme.yaml@rules
   output_dir: ${output_dir}
   output_file: ${output_file}
   extra_output_paths: ${extra_output_paths}

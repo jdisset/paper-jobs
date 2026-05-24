@@ -1,27 +1,23 @@
-# Inner-node activations visualization for a trained model.
-#
-#   jeanplot +plot/innernodes.yaml ++model_name=my-model
-#   jeanplot +plot/innernodes.yaml ++model_path=/abs/path/to/model.pickle
+# Inner-node activations for the canonical "model trained on everything"
+# (SMLcLblLbrN — all six topology classes). Override via ++model_path=... or
+# ++model_name=... to inspect another model.
+#   jeanplot +figures/fig5/innernodes.yaml
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}
 
-!set_default model_name: null
-!set_default model_path: null
-!set_default output_dir: ${getenv('BIOCOMP_ROOT')}/Plots/Figures/data/
 !set_default history_dir: null
-
-!import biocomptools.jeanplot_panels: [InnerNodesPanel]
-!import jeanplot.core.models: [Size]
+!set_default model_path: !PaperModel { slug: SMLcLblLbrN }
 
 !define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
+!set_default output_stem: "inner_nodes_${model.signature}"
 
-figure: !Figure
-  output_dir: ${output_dir}
-  output_file: inner_nodes_${model.signature}.pdf
+figure: !PaperFigure
   title: "Inner Nodes Analysis for ${model.signature}"
   children:
     - !InnerNodesPanel
-      min_dimensions: !Size { width: 20.0, height: 15.0 }
+      min_dimensions: !Size
+        width: 20.0
+        height: 15.0
       model: ${model}
       history_dir: ${Path(history_dir) if history_dir else None}

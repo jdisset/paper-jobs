@@ -1,0 +1,31 @@
+# Parallel regen of all fig4 prediction figures.
+#   broodmon +figures/fig4/run.yaml
+#   broodmon +figures/fig4/run.yaml --execution.parallelism=8
+
+!set_default fig4_dir:    $DIR
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/full
+
+!define entries:
+  - dualRegion
+  - dualRegion_BLTR
+  - tripleRegion3D
+  - tripleRegion2D
+  - cascades
+  - bandpass
+  - bandpass_TLBR
+  - sup18_tripleRegion3D_2Dplot
+
+parallelism: 4
+artifact_dir: ${output_root}/_broodmon
+
+jobs:
+  !each(name) ${entries}:
+    - !Job
+      name: ${name}
+      group: fig4
+      run: !Cmd
+        bin: jeanplot
+        args:
+          - +${fig4_dir}/${name}.yaml
+          - -o
+          - ${output_root}

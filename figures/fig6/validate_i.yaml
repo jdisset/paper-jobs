@@ -1,0 +1,16 @@
+# Fig 6 — measured-vs-predicted for the selected "I" design.
+#
+# Data loaded directly from recipe YAML + calibrated parquet (no DB).
+# Paths are resolved relative to `$BIOCOMP_ROOT` (parquet) and the
+# paper-jobs tree (recipe), so the job is reproducible across hosts.
+
+!define dataset_name: mit_i
+!set_default _jstyle_overrides: {}
+!set_default model_path: "${DIR}/../../models/designer.pickle"
+!set_default output_dir: "${DIR}/../../design/selected_runs/validation_plots"
+
+!define dataset: !biocomptools.toollib.datasources.FileSource
+  recipe_file: "${DIR}/../../design/selected_runs/mit_i/assedtheyweredtheha-xenophistodd.yaml"
+  data_file: "${getenv('BIOCOMP_ROOT')}/Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/I_1.parquet"
+
+<<{<+}(<): !include file:${DIR}/../../plot/entry/dataset_prediction.yaml

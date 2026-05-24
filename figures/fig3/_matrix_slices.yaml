@@ -1,0 +1,20 @@
+# Slice-cell variant. Held values are raw fluo; panel rescales them.
+# `slice_xlims` / `slice_vlims` are pinned to the paper latent window
+# (override at the call site for ad-hoc renders).
+
+!set_default cell_kind: slices
+!set_default file_suffix: _slices
+!set_default show_individual_rmse: false
+!set_default output_dir: $DIR/out/SI
+!set_default ext: pdf
+!set_default extra_exts: [svg]
+!set_default slice_x_held_raw: [3.0e4, 2.5e5]
+!set_default slice_y_held_raw: [3.0e4, 2.5e5]
+!set_default slice_xlims: [0.01, 0.6]
+!set_default slice_vlims: [0.01, 0.6]
+!set_default slice_knn_stats_params:
+  k: 1000
+  min_points: 3
+  radius: 0.08
+
+<<: !include file:$DIR/_matrix_base.yaml

@@ -1,0 +1,43 @@
+!import jeanplot.gene.elements: [FluoMarker]
+!define _fluo_aliases:
+  mNeonGreen: mNGreen
+!assert ${FluoMarker.register_label_aliases(_fluo_aliases) is None}: "fluo aliases registered"
+
+rules: !cascade:jstyle_fill
+  <<: !include pkg:jeanplot:resources/themes/paper.yaml@_body
+  <<{+<}:
+    PlotPanel:
+      rescaler: ${_rescaler}
+
+    CircuitPanel:
+      orientation: row
+      style.padding.top: 0.0
+      style.padding.right: 0.0
+      style.padding.bottom: 0.0
+      style.padding.left: 0.0
+
+    SmoothPanel2D:
+      knn_grid_params: ${_shared_knn_grid}
+      style.padding.right: 0.4
+      yaxis_labelpad: -5
+
+    SmoothGradMagnitudePanel2D:
+      knn_grid_params: ${_shared_knn_grid}
+      style.padding.right: 0.4
+      yaxis_labelpad: -5
+
+    GradientFieldPanel2D:
+      knn_grid_params: ${_shared_knn_grid}
+      zero_dot_threshold: 0.0
+
+    SmoothPanel1D:
+      knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+      style.padding.right: 0.4
+      style.padding.left: 0.4
+      legend_kwargs:
+        loc: upper right
+        fontsize: 8
+        frameon: false
+      lineplot_props:
+        lw: 1.5
+        marker: ""

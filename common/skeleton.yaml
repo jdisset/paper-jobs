@@ -1,0 +1,53 @@
+# Paper-figure skeleton. Concrete figures:
+#   <<(<): !include file:$DIR/../../common/skeleton.yaml
+#   !define figure_dir: ${DIR}
+
+<<(<): !include file:$DIR/vocab.yaml
+<<(<): !include file:$DIR/pipelines.yaml
+
+!set_default output_dir:
+  default: ${figure_dir}/out
+  short: -o
+
+!set_default panel_width: 2.5
+!set_default panel_height: 2.0
+
+!set_default xlims:
+  default: [0, 0.65]
+  help: latent x-axis lims
+!set_default ylims:
+  default: [0, 0.65]
+  help: latent y-axis lims
+!set_default zlims:
+  default: [0, 0.65]
+  help: latent z-axis lims (3D)
+!set_default vlims:
+  default: [null, null]
+  help: color-axis lims; null = auto
+
+!set_default mode: prediction
+!set_default model_name: null
+!set_default model_path: null
+!set_default model_desc: null
+
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!set_default grid_resolution:
+  default: 250
+  help: knn grid resolution
+
+# Shared knn config. Base lives in `knn_defaults.yaml` (SSOT), pulled in as a
+# compose-time node tree. A downstream job declares `!set_default _knn_overrides:
+# {...}` BEFORE the skeleton include to deep-merge only the keys it changes.
+# Eager — no lazy resolution at render.
+!set_default _knn_overrides: {}
+
+!set_default _shared_knn_grid:
+  <<: !include file:$DIR/knn_defaults.yaml
+  grid_resolution: ${grid_resolution}
+  <<{+<}: !include var:_knn_overrides
+
+!define _panel_size: !Size
+  width: ${panel_width}
+  height: ${panel_height}
+!define _paper_theme: !include file:$DIR/theme.yaml@rules

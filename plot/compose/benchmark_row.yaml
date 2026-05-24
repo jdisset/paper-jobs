@@ -1,7 +1,7 @@
 # Benchmark row: circuit | ground truth | prediction | metrics | distribution.
 # Caller binds `item: BenchmarkItem`, `bench: BenchmarkData`.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require item: "BenchmarkItem for one network"
 !require bench: "BenchmarkData (parent)"
@@ -9,14 +9,14 @@
 !Container
 layout: !LayoutConstraints { direction: row, gap: 4 }
 children:
-  - !CircuitPanel
+  - !PaperCircuit
     network: ${item.network}
   - !SmoothPanel2D
     plot_data: ${NetworkPlotData(source=item.gt_data).jeanplot}
     title: "Ground Truth"
     draw_colorbar: false
   - !SmoothPanel2D
-    plot_data: ${NetworkPredictedPlotData(source=item.pred_data).jeanplot}
+    plot_data: ${NetworkPlotData(source=item.pred_data).jeanplot}
     title: "Prediction"
     draw_colorbar: false
   - !BenchmarkMetricsPanel

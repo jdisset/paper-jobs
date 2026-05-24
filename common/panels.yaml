@@ -1,0 +1,224 @@
+# Paper-domain panel aliases. Extra kwargs (anything not bound below) flow
+# through `__extras__` into the wrapped !Figure/!CircuitPanel/!SmoothPanel...
+
+# !Figure with paper output convention + theme. Needs `output_dir`, `output_stem`,
+# `_paper_theme` in scope (skeleton.yaml).
+!define PaperFigure: !fn
+  !require children: "figure children"
+  !set_default ext: pdf
+  !set_default extra_exts: [svg]
+  !set_default rc_context:
+    savefig.bbox: tight
+    savefig.pad_inches: 0.1
+  !fn : !Figure
+    theme: ${_paper_theme}
+    output_dir: ${output_dir}
+    output_file: "${output_stem}.${ext}"
+    extra_output_paths: "${[output_dir + '/' + output_stem + '.' + e for e in extra_exts]}"
+    rc_context: ${rc_context}
+    layout: col
+    children: ${children}
+    <<{<+}: ${__extras__}
+
+# Circuit diagram. `axis_tags` overrides auto-derived input labels.
+# Mathtext (`$X_{1}$`) avoids the Poppins-missing-subscript issue — matplotlib
+# renders these via its math font. Template built inside a ${...} so the literal
+# `$` characters don't trip dracon's interpolation parser.
+!define PaperCircuit: !fn
+  !require network: "biocomp Network"
+  !set_default auto_input_tags: true
+  !set_default axis_tags: null
+  !set_default show_tu_labels: false
+  !define _dollar: "${chr(36)}"
+  !define _auto: "${ {p: _dollar + 'X_{' + str(i+1) + '}' + _dollar for i, p in enumerate(network.get_inverted_input_proteins())} }"
+  !define _tags: "${axis_tags if axis_tags is not None else (_auto if auto_input_tags else None)}"
+  !fn : !CircuitPanel
+    network: ${network}
+    show_tu_labels: ${show_tu_labels}
+    axis_tags: ${_tags}
+    <<{<+}: ${__extras__}
+
+# Network graph diagram. Counterpart to !PaperCircuit for the network view.
+!define PaperNetworkDiagram: !fn
+  !require network: "biocomp Network"
+  !set_default simplified: true
+  !fn : !NetworkDiagramPanel
+    network: ${network}
+    simplified: ${simplified}
+    <<{<+}: ${__extras__}
+
+# Circuit and/or network-diagram panels for a Network. Returns a panel list
+# (drop into a Figure's `children`). `mode` is circuit | diagram | both.
+!define PaperNetworkView: !fn
+  !require network: "biocomp Network"
+  !set_default mode: both
+  !set_default circuit_size: !Size { width: 10.0, height: 3.0 }
+  !set_default diagram_size: !Size { width: 10.0, height: 3.0 }
+  !set_default bias_axis_tag: null
+  !fn :
+    !each(c) "${['c'] if mode in ('circuit', 'both') else []}":
+      - !PaperCircuit
+        network: ${network}
+        axes_size: ${circuit_size}
+        bias_axis_tag: ${bias_axis_tag}
+    !each(d) "${['d'] if mode in ('diagram', 'both') else []}":
+      - !PaperNetworkDiagram
+        network: ${network}
+        axes_size: ${diagram_size}
+
+# 2D heatmap of a biocomp DataSource. Auto-derives plot_data + titles from D.
+!define PaperSurface2D: !fn
+  !require D: "biocomp PlotData (single)"
+  !set_default rescaler: ${_rescaler}
+  !set_default zslice: null
+  !fn : !SmoothPanel2D
+    plot_data: ${network_plot_data([D], rescaler=rescaler)}
+    rescaler: ${rescaler}
+    zslice: "${[zslice] if zslice is not None else None}"
+    axes_size: ${_panel_size}
+    xtitle: ${get_pretty_axis_label(0, D)}
+    ytitle: ${get_pretty_axis_label(1, D)}
+    vtitle: ${D.output_name}
+    <<{<+}: ${__extras__}
+
+# 3D cube of a biocomp DataSource. Auto-derives plot_data, titles, zslices.
+!define PaperCube3D: !fn
+  !require D: "biocomp PlotData (single)"
+  !require zlims: "[z_min, z_max] latent"
+  !set_default rescaler: ${_rescaler}
+  !set_default nslices: 70
+  !fn : !CubeStackPanel
+    plot_data: ${network_plot_data([D], rescaler=rescaler)}
+    rescaler: ${rescaler}
+    zslices: "${[list(linspace(zlims[0], zlims[1], int(nslices)))]}"
+    zlims: ${zlims}
+    axes_size: ${_panel_size}
+    xtitle: ${get_pretty_axis_label(0, D)}
+    ytitle: ${get_pretty_axis_label(1, D)}
+    ztitle: ${get_pretty_axis_label(2, D)}
+    vtitle: ${D.output_name}
+    <<{<+}: ${__extras__}
+
+# 2D heatmap + optional slice + anchor overlays.
+!define PaperValueHeatmap: !fn
+  !require plot_data: "2D PlotData"
+  !set_default slice_overlay: null
+  !set_default anchor_overlay: null
+  !fn : !SmoothPanel2D
+    plot_data: ${plot_data}
+    children:
+      !each(spec) ${opt_list(slice_overlay)}:
+        - !SliceOverlay
+          slice_axis: ${spec['slice_axis']}
+          slice_values_raw: ${spec['slice_values_raw']}
+          var_range_raw: ${spec['var_range_raw']}
+          colors: ${spec['colors']}
+          line_props: ${spec['line_props']}
+      !each(spec) ${opt_list(anchor_overlay)}:
+        - !SliceOverlay
+          slice_axis: y
+          slice_values_raw: ${spec['slice_values_raw']}
+          colors: ${spec['colors']}
+          line_props: ${spec['line_props']}
+    <<{<+}: ${__extras__}
+
+# Multi-slice 1D column. `addition_vs_removal` and `show_chord` toggle overlays.
+!define PaperSliceColumn: !fn
+  !require plot_data: "1D slice PlotData"
+  !require slices: "list of slice points (latent)"
+  !require colors: "per-slice colors"
+  !require slice_labels: "per-slice legend labels"
+  !require chord_X: "X array for chord overlay"
+  !require chord_Y: "Y array for chord overlay (latent)"
+  !set_default xlims: null
+  !set_default rescaler: ${_rescaler}
+  !set_default knn_stats_params: null
+  !set_default max_centroid_offset_frac: 1
+  !set_default show_chord: true
+  !set_default chord_props:
+    lw: 0.7
+    linestyle: "--"
+    alpha: 0.6
+  !set_default line_props:
+    lw: 1.5
+    marker: ""
+  !set_default addition_vs_removal: null
+  !fn : !SmoothPanel1D
+    plot_data: ${plot_data}
+    rescaler: ${rescaler}
+    xlims: ${xlims}
+    slices: ${slices}
+    colors: ${colors}
+    lineplot_props: "${[{**line_props, 'label': lab} for lab in slice_labels]}"
+    show_std: false
+    show_legend: true
+    knn_stats_params: ${knn_stats_params}
+    max_centroid_offset_frac: ${max_centroid_offset_frac}
+    children:
+      !if ${show_chord}:
+        - !SliceChordOverlay
+          X: ${chord_X}
+          Y: ${chord_Y}
+          slices: ${slices}
+          xlims: ${xlims}
+          colors: ${colors}
+          chord_props: ${chord_props}
+          knn_stats_params: ${knn_stats_params}
+      !each(spec) ${opt_list(addition_vs_removal)}:
+        - !AdditionVsRemovalOverlay
+          X_lat: ${chord_X}
+          Y_lat: ${chord_Y}
+          slice_values_raw: ${spec['slice_values_raw']}
+          anchor_raw_values: ${spec['anchor_raw_values']}
+          rescaler: ${rescaler}
+          colors: ${spec['colors']}
+          knn_stats_params: ${knn_stats_params}
+          max_centroid_offset_frac: ${max_centroid_offset_frac}
+          line_props: ${spec['line_props']}
+    <<{<+}: ${__extras__}
+
+# Single-slice 1D panel with optional linearity-reference overlay.
+!define PaperSlicePanel: !fn
+  !require plot_data: "1D slice PlotData"
+  !require slice: "[x, y] held value for this slice (latent)"
+  !require color: "line color"
+  !require label: "legend label"
+  !set_default rescaler: ${_rescaler}
+  !set_default xlims: null
+  !set_default linref: null
+  !set_default linref_X: null
+  !set_default linref_Y: null
+  !set_default linref_head_frac: 0.1
+  !set_default linref_tail_frac: 0.1
+  !set_default knn_stats_params: {}
+  !fn : !SmoothPanel1D
+    plot_data: ${plot_data}
+    rescaler: ${rescaler}
+    slices: ${[slice]}
+    colors: ${[color]}
+    xlims: ${xlims}
+    show_std: false
+    knn_stats_params: ${knn_stats_params}
+    lineplot_props:
+      - lw: 1.5
+        marker: ""
+        label: ${label}
+    children:
+      !if ${linref}:
+        - !LinearityReferenceOverlay
+          X: ${linref_X}
+          Y: ${linref_Y}
+          slices: ${[slice]}
+          rescaler: ${rescaler}
+          xlims: ${xlims}
+          colors: ${[color]}
+          knn_stats_params: ${knn_stats_params}
+          head_frac: ${linref_head_frac}
+          tail_frac: ${linref_tail_frac}
+          head_props:
+            label: first 10% fit
+          tail_props:
+            label: last 10% fit
+          chord_props:
+            label: endpoint chord
+    <<{<+}: ${__extras__}

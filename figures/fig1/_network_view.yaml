@@ -1,0 +1,20 @@
+# Isolated network/circuit render against fig1's matrix data.
+#   jeanplot +figures/fig1/_network_view.yaml ++ern=pgu ++mode=circuit
+#
+# `mode` is circuit | diagram | both. Rendering lives in the common
+# !PaperNetworkView primitive (common/panels.yaml).
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:$DIR/../../common/data/matrix.yaml
+!define figure_dir: ${DIR}
+
+!set_default ern: pgu
+!set_default positive_uorfs: "1w"
+!set_default mode: both
+!set_default output_stem: "${mode}_${ern}_${positive_uorfs or 'none'}"
+
+figure: !PaperFigure
+  children: !PaperNetworkView
+    network: ${D.metadata['built_network']}
+    mode: ${mode}
+    bias_axis_tag: B

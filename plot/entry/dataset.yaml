@@ -11,13 +11,18 @@
 # Aliases: `dataset_plot.yaml` pins `--mode=data`,
 #          `dataset_prediction.yaml` pins `--mode=full`.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
 <<(<): !include file:$DIR/../../common/plot_modes.yaml
 
-!require dataset_file:
-  help: "path to NetworkSet / CleanupFilter YAML"
+!set_default dataset_file:
+  default: null
+  help: "path to NetworkSet / CleanupFilter YAML (omit when the entry !defines `dataset` inline)"
   short: -d
+
+!set_default dataset_name:
+  default: null
+  help: "output subdir name; defaults to dataset_file stem (or 'inline' when neither is set)"
 
 !set_default output_dir:
   default: ${getenv("BIOCOMP_ROOT")}/Plots/${mode}
@@ -44,6 +49,15 @@
 !set_default output_svg: false
 !set_default sampling: null
 
+# 3D slice-grid defaults (only consumed when the network is 3D). Null lets the
+# downstream panels pick sensible auto-values.
+!set_default slice_grid:     [3, 3]
+!set_default slice_zrange:   [0.05, 0.5]
+!set_default slice_zvalues:  null
+!set_default stack_zslices:  null
+!set_default stack_zrange:   [0.0, 0.6]
+!set_default stack_n_slices: 16
+
 !set_default model_blurb_title:
   default: null
   help: "optional title above the blurb panel"
@@ -57,10 +71,13 @@
     - __final training loss:__ ${(f"{float(model.metadata['training_loss']):.4g}" if 'training_loss' in model.metadata else 'n/a')}
   help: "markdown blurb; ${...} interpolation resolves per network"
 
-!define dataset: !DBSource
-  content: !include file:${dataset_file}
+# `dataset` is built from `dataset_file` by default; entries may override with
+# `!define dataset: !DBSource { ... inline ... }` after the include propagation.
+!if ${dataset_file is not None}:
+  !define dataset: !DBSource
+    content: !include file:${dataset_file}
 !define D: ${filter_compatible(dataset.get_data())}
-!define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
+!define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'inline')}
 
 !define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
 !define model:           ${_pipeline[0]}
@@ -71,15 +88,15 @@
 !define _pred_meta:  ${extract_prediction_config(pred) if pred is not None else None}
 !define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 !define _slice_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
-!define _output_subdir: ${model.signature if model is not None else dataset_name}
+!define _output_subdir: ${model.signature if model is not None else _resolved_dataset_name}
 
 !define _i: ${network_index}
 !define plot_data: ${D[_i]}
 !define predicted_data: ${prediction_data[_i]}
 !define _mvp_data: ${maybe_build_mvp(pred, _i, panels, resample_per_experiment=mvp_resample_per_experiment, lattice_res=mvp_lattice_res)}
 !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-!define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${dataset_name}
-!define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${dataset_name}
+!define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${_resolved_dataset_name}
+!define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${_resolved_dataset_name}
 !define _net: ${plot_data.metadata.get('network', {}) or {}}
 !define _bn:  ${plot_data.metadata.get('built_network')}
 !define _network: ${_bn}
@@ -100,7 +117,7 @@
 # Per-network row figure. Selected when the mode includes any per-row panel.
 !if ${_has_row}:
   figure: !Figure
-    theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+    theme: !include file:$DIR/../../common/theme.yaml@rules
     output_dir: ${_row_output_dir}
     output_file: "${_stem}.pdf"
     extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
@@ -128,10 +145,10 @@
 # Global MVP figure (mvp mode only).
 !if ${show_mvp_global and not _has_row}:
   figure: !Figure
-    theme: !include file:$DIR/../../common/plot_config_paper.yaml@rules
+    theme: !include file:$DIR/../../common/theme.yaml@rules
     output_dir: ${output_dir}/${_output_subdir}
-    output_file: "mvp_${dataset_name}.pdf"
-    extra_output_paths: ${[output_dir + '/' + _output_subdir + '/mvp_' + dataset_name + '.svg'] if output_svg else []}
+    output_file: "mvp_${_resolved_dataset_name}.pdf"
+    extra_output_paths: ${[output_dir + '/' + _output_subdir + '/mvp_' + _resolved_dataset_name + '.svg'] if output_svg else []}
     metadata: ${_extra_metadata}
     layout: !LayoutConstraints
       direction: row

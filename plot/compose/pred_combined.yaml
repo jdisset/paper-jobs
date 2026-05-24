@@ -1,6 +1,6 @@
 # Side-by-side ground-truth / prediction pair (2 columns).
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require ground_truth_data: "PlotData (ground truth for one network)"
 !require predicted_data: "PlotData (model prediction for the same network)"
@@ -19,5 +19,5 @@ children:
     plot_data: ${NetworkPlotData(source=ground_truth_data).jeanplot}
     title: "Ground Truth"
   - !SmoothPanel2D
-    plot_data: ${NetworkPredictedPlotData(source=predicted_data).jeanplot}
+    plot_data: ${NetworkPlotData(source=predicted_data).jeanplot}
     title: "Predictions (rmse: ${round(predicted_data.metadata['prediction_stats']['rmse'], 4)})"

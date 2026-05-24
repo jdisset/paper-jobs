@@ -1,0 +1,19 @@
+# 2-cotx linear addition bundle. Same shape as `matrix.yaml`: exposes
+# D, _Xlat, _Ylat, _pd. Selects the no-uORF 2uORFsum recipe -- two cotx
+# each carrying one marker + the shared mNeonGreen output at a 1:1 ratio,
+# so the output is a pure linear sum of the two cotx contributions.
+
+<<(<): !include file:$DIR/../vocab.yaml
+
+!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+
+!define dataset: !DBSource
+  content: !include file:$DIR/../../data/special_sets/2_TU_addition.yaml
+!define D:     ${filter_compatible(dataset.get_data())[0]}
+!define _Xlat: ${_rescaler.fwd(D.x)}
+!define _Ylat: ${_rescaler.fwd(D.y)}
+!define _pd: !PlotData
+  xval: ${_Xlat}
+  yval: ${_Ylat}
+  input_names: ${list(D.input_names)}
+  output_name: ${D.output_name}

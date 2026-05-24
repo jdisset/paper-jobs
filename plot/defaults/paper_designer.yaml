@@ -1,5 +1,5 @@
 # Paper Fig 6 designer model (tubatre-duodendrill-towellect).
 # Used to plot predictions from designs produced by design/mit_{i,t,m}.yaml.
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 model_path: !PaperModel
   slug: designer

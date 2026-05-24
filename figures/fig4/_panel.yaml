@@ -1,0 +1,11 @@
+# Fig4 panel skeleton — layers `dataset_prediction` (mode=full: schematic +
+# ground-truth + prediction + MVP). Each entry !defines BEFORE this include:
+#   model_path, dataset_name, vlims, xlims, ylims, [zlims, input_order]
+# and AFTER:
+#   dataset: !DBSource { ... inline (xp, recipe) selector ... }
+#
+# Entries also need `!import biocomptools.toollib.datasources: [DBSource]` and
+# `!import biocomptools.toollib.networkselector: [iRegex]` at the top — type
+# tags don't propagate reliably through multi-level `<<(<):` chains.
+
+<<(<): !include file:$DIR/../../plot/entry/dataset_prediction.yaml

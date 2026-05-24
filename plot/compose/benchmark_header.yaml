@@ -2,7 +2,7 @@
 # Caller binds `bench: BenchmarkData`. Used as a child Container of a
 # composite benchmark Figure.
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require bench: "BenchmarkData"
 

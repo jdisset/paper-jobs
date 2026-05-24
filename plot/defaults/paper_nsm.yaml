@@ -1,5 +1,5 @@
 # Paper Fig 4.e (cascade) — SMN model
 # (regression-layerinfo, generalization sweep, S+M+N classes).
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 model_path: !PaperModel
   slug: SMN

@@ -7,10 +7,10 @@
 #       ytitle:    ${get_pretty_axis_label(1, D)}
 #       vtitle:    ${D.output_name}
 #
-# Pulls vlims/xlims/ylims defaults from `common/paper_latent.yaml`. Override
+# Pulls vlims/xlims/ylims defaults from `common/skeleton.yaml`. Override
 # at the call site if a specific panel needs different limits.
 
-<<(<): !include file:$DIR/../../common/paper_latent.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
 
 !SmoothPanel2D
   rescaler: ${_rescaler}

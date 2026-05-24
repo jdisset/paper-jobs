@@ -1,0 +1,16 @@
+# Parametric SI entry: uORF matrix with slice-cell rendering.
+#   jeanplot +figures/fig3/matrix_slices.yaml ++ern_name=Pgu  ++model_path=PATH
+#   jeanplot +figures/fig3/matrix_slices.yaml ++ern_name=CasE ++model_path=PATH
+#   jeanplot +figures/fig3/matrix_slices.yaml ++ern_name=Csy4 ++model_path=PATH
+
+!require ern_name: "ERN ('Pgu', 'CasE', 'Csy4')"
+
+!define _xp_by_ern:
+  pgu:  ".*MatrixPgu"
+  case: "2023-02-16_Matrix"
+  csy4: ".*MatrixCsy4"
+
+!set_default xp: ${_xp_by_ern[ern_name.lower()]}
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_${ern_name.lower()}_slices
+
+<<: !include file:$DIR/_matrix_slices.yaml

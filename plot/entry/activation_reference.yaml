@@ -5,7 +5,7 @@
 #   jeanplot +plot/activation_reference.yaml
 #   jeanplot +plot/activation_reference.yaml ++activations="['relu','gelu']"
 
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
+<<(<): !include file:$DIR/../../common/vocab.yaml
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/activation_reference
 !set_default output_file: activation_reference.pdf
