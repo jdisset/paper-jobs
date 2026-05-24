@@ -1,10 +1,10 @@
-# `paper-jobs/analysis/generalization/`
+# `figures/fig5/analysis/` — generalization analysis pipeline
 
-Generalization-study analysis: each model was trained on one *condition*
-(a subset of topology classes, e.g. `SMLc`) and evaluated against every
-subgroup. From those predictions we ask "which classes need which
-training classes to predict well?" — answered by Shapley values over
-players ∈ {N, S, M, Lc, Lbl, Lbr}.
+Each generalization model was trained on one *condition* (a subset of
+topology classes, e.g. `SMLc`) and evaluated against every subgroup.
+From those predictions we ask "which classes need which training
+classes to predict well?" — answered by Shapley values over players ∈
+{N, S, M, Lc, Lbl, Lbr}.
 
 ## Pipeline
 
@@ -31,20 +31,22 @@ PDF tree ←──┤   eval_subgroup_grid.yaml                    │
 ## Layout
 
 ```
-analysis/generalization/
+figures/fig5/analysis/
 ├── README.md
-├── extract.yaml             ← biocomp-extract-metrics entry
-├── plot.yaml                ← biocomp-plot entry (all figure families)
+├── extract.yaml                       ← biocomp-extract-metrics entry
+├── plot.yaml                          ← biocomp-plot entry (all figure families)
+├── generalization_fold_change.yaml    ← reproducibility wrapper for the paper panel
 ├── views/
-│   ├── coarse.yaml          ← 4 players: N, S, M, L
-│   ├── full.yaml            ← 5 players: S, M, Lc, Lbl, Lbr
-│   └── l_focused.yaml       ← NSM (atomic) + Lc/Lbl/Lbr
+│   ├── coarse.yaml                    4 players: N, S, M, L
+│   ├── full.yaml                      5 players: S, M, Lc, Lbl, Lbr
+│   └── l_focused.yaml                 NSM (atomic) + Lc/Lbl/Lbr
 ├── figures/
-│   ├── shapley.yaml         ← !ShapleyDetailFigure fragment
-│   ├── heatmap.yaml         ← !HorizontalHeatmapFigure fragment
-│   └── heatmap_class.yaml   ← !ClassSummaryHeatmapFigure fragment
+│   ├── shapley.yaml                   !ShapleyDetailFigure fragment
+│   ├── heatmap.yaml                   !HorizontalHeatmapFigure fragment
+│   └── heatmap_class.yaml             !ClassSummaryHeatmapFigure fragment
+├── figures_out/                       rendered output (gitignored)
 └── data/
-    └── metrics.csv          ← extraction output (gitignored)
+    └── metrics.csv                    extraction output (gitignored)
 ```
 
 Python side (`biocomp-tools/biocomptools/toollib/analysis/generalization/`):
@@ -75,9 +77,9 @@ emit 27 figures (3 views × 9 variants).
 
 ```bash
 biocomp-extract-metrics \
-  +paper-jobs/analysis/generalization/extract.yaml \
+  +paper-jobs/figures/fig5/analysis/extract.yaml \
   -i $BIOCOMP_ROOT/Plots/auto/eval_subgroup_grid/predictions \
-  -o paper-jobs/analysis/generalization/data/metrics.csv
+  -o paper-jobs/figures/fig5/analysis/data/metrics.csv
 ```
 
 Writes one row per prediction PDF found, with both identifier columns
@@ -106,12 +108,12 @@ kernel RMSE, not skill; expect this for ≈ 0.2 % of rows.
 
 ```bash
 # All three views × {detailed, excl, simple} variants, regression loss
-broodmon +paper-jobs/analysis/generalization/plot.yaml \
-  ++output_dir=paper-jobs/analysis/generalization/figures_out
+broodmon +paper-jobs/figures/fig5/analysis/plot.yaml \
+  ++output_dir=paper-jobs/figures/fig5/analysis/figures_out
 
 # Single figure (any of the three fragments), bypassing broodmon
-jeanplot +paper-jobs/analysis/generalization/figures/shapley.yaml \
-  ++view='!include file:paper-jobs/analysis/generalization/views/full.yaml' \
+jeanplot +paper-jobs/figures/fig5/analysis/figures/shapley.yaml \
+  ++view='!include file:paper-jobs/figures/fig5/analysis/views/full.yaml' \
   ++view_name=full ++df_path=.../metrics.csv ++output_dir=...
 ```
 

@@ -4,9 +4,11 @@
 |---|---|
 | `measured_vs_predicted.yaml` | MVP scatter for the NSML model over the full paper training set |
 | `benchmark.yaml` | Multi-model benchmark sweep (NSML / NS / NSM) over `data/benchmarks/validated_designs.yaml` |
-| `innernodes.yaml` | Inner-node activation analysis |
+| `innernodes.yaml` | Inner-node activations for the canonical "model trained on everything" (SMLcLblLbrN) |
+| `shapley.yaml` | Single Shapley matrix figure (defaults: `full` view × `bias_mag_latent`) |
+| `heatmap_class.yaml` | Per-class error heatmap across all 63 generalization models |
 | `analysis/extract.yaml` | Extract per-condition metrics from generalization sweep models → `data/metrics.csv` |
-| `analysis/plot.yaml` | Render shapley + heatmap + heatmap_class figures from the extracted CSV |
+| `analysis/plot.yaml` | Render the full broodmon sweep (3 views × 9 variants = 27 figures) from the extracted CSV |
 | `analysis/generalization_fold_change.yaml` | Fold-change-from-mean heatmap |
 
 `analysis/` is a multi-step pipeline:

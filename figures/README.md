@@ -1,46 +1,56 @@
 # `paper-jobs/figures/` — manuscript figures, one dir per figure
 
 Each `fig{N}/` is a self-contained reproducibility surface for one
-figure of the paper. Files are entry points for `jeanplot` or
-`biocomp-plot` / `biocomp-design` runs; supporting recipes /
-architectures / data selectors live in their canonical sibling dirs
-(`data/`, `design/architectures/`, `models/`).
+figure of the paper. Files are entry points for `jeanplot` (or
+`biocomp-design` / `biocomp-plot` for the legacy fig6 jobs);
+supporting recipes / architectures / data selectors live in their
+canonical sibling dirs (`data/`, `design/architectures/`, `models/`).
 
 | Dir | Manuscript figure | Key entry points |
 |-----|-------------------|------------------|
-| `fig1/` | Fig 1 — building blocks (uORF matrix sub-panels) | `matrix_heatmap.yaml`, `matrix_gradient.yaml`, `matrix_slices.yaml` |
-| `fig3/` | Fig 3 — uORF tuning matrix (single-node) | `matrix_pgu.yaml`, `matrix_case.yaml`, `matrix_csy4.yaml`, `uorfmatrix.yaml` |
+| `fig1/` | Fig 1 — building blocks (ERN non-linearity) | `ern_nonlinear.yaml` |
+| `fig3/` | Fig 3 — uORF tuning matrix (single-node) | `matrix_{pgu,case,csy4}.yaml`, `uorfmatrix.yaml`, `matrix_*_slices.yaml` |
 | `fig4/` | Fig 4 — compositions (dual / triple / cascade / bandpass) | `dualRegion.yaml`, `tripleRegion3D.yaml`, `cascades.yaml`, `bandpass.yaml`, ... |
 | `fig5/` | Fig 5 — modules + generalization | `measured_vs_predicted.yaml`, `benchmark.yaml`, `innernodes.yaml`, `analysis/{extract,plot}.yaml` |
-| `fig6/` | Fig 6 — generative design | `design_mit_{i,m,t}.yaml`, `validate_it.yaml`, `validate_m.yaml` |
+| `fig6/` | Fig 6 — generative design | `design_mit_{i,m,t}.yaml`, `validate_{it,m}.yaml` |
 
 ## Composition
 
-Figure YAMLs are **entry points** — they pin a target dataset/recipe
-and inherit from the reusable plot library:
+Figure YAMLs are **entry points** — they pin model / dataset / mode
+and pull paper-wide vocab + skeleton:
 
 ```yaml
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml      # paper-wide vocab
-<<(<): !include file:$DIR/../../common/paper_pipelines.yaml  # paper_data, paper_predict
-# then either define your own !Figure inline, or merge in a composer:
-<<: !include file:$DIR/../../plot/compose/pred_combined.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml   # vocab + pipelines + panels + defaults + theme
+!define figure_dir: ${DIR}
+!set_default output_stem: my_figure
+
+# data
+!define D: !paper_predict       # or !paper_data
+  xp_name:    <experiment_regex>
+  rcp_name:   <recipe_regex>
+  model_path: ${model_path}
+  mode:       ${mode}
+
+# figure
+figure: !PaperFigure
+  children: [...]
 ```
 
-The single-figure entry points usually call one of:
-- `paper_data` / `paper_predict` (load PlotData with or without a model)
-- A panel preset from `plot/primitives/`
-- A multi-panel composer from `plot/compose/`
+See `common/README.md` for the full vocabulary.
 
 ## Running
 
-Each Fig YAML's first comment line is its CLI:
+Each Fig YAML's top comment lists its CLI; the canonical commands:
 
 ```bash
-jeanplot +figures/fig4/dualRegion.yaml ++model_path=models/generalization/SN.bestmodel.pickle
-jeanplot +figures/fig4/dualRegion.yaml ++mode=data
-biocomp-design +figures/fig6/design_mit_i.yaml
-biocomp-plot   +figures/fig6/validate_it.yaml
+jeanplot +figures/fig4/dualRegion.yaml                              # prediction (panel c)
+jeanplot +figures/fig4/dualRegion.yaml ++mode=data                  # data only (panel d)
+jeanplot +figures/fig4/dualRegion.yaml ++model_path=<alt>
+biocomp-design +figures/fig6/design_mit_i.yaml                      # design run
+biocomp-plot   +figures/fig6/validate_it.yaml                       # I+T validation
 ```
 
-The Fig 4 panels accept `++mode=prediction|data` — same YAML renders
-both the prediction (c/g) and experimental (d/h) rows.
+Most fig4 panels accept `++mode=prediction|data` — same YAML renders
+both the prediction (c/g) and experimental (d/h) rows by switching
+between `!paper_predict` (loads model + runs forward pass) and
+`!paper_data` (ground truth only, no model needed).

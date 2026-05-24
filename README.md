@@ -2,52 +2,51 @@
 
 Reproducible Dracon jobs for the **"Biomorphic Neural Networks for
 Neuromorphic Synthetic Biology"** manuscript (Disset et al., 2026).
-Each manuscript figure maps to a directory under `figures/`.
+Each manuscript figure has its own dir under `figures/`.
 
 This is a data + configuration repo, not a Python package. It depends
 on locally-installed companion projects:
 
-- [`biocomp`](https://github.com/...) — core ML framework (JAX-based BNNs)
-- [`biocomptools`](https://github.com/...) — training / plotting / design CLIs
-- [`jeanplot`](https://github.com/...) — figure-composition runtime
-- [`dracon`](https://github.com/...) — YAML composition engine
+- `biocomp` — core ML framework (JAX-based BNNs)
+- `biocomptools` — training / plotting / design CLIs
+- `jeanplot` — figure-composition runtime
+- `dracon` — YAML composition engine
 
 ## Layout
 
 ```
 paper-jobs/
-├── figures/             ← per-figure entry points (the front door)
-│   ├── fig1/            Fig 1 — building blocks
-│   ├── fig3/            Fig 3 — uORF tuning matrix
-│   ├── fig4/            Fig 4 — compositional circuits
-│   ├── fig5/            Fig 5 — modules + generalization
-│   └── fig6/            Fig 6 — generative design
-├── plot/                ← composable plot library
-│   ├── primitives/      single-panel YAMLs
-│   ├── compose/         multi-panel composers
-│   ├── entry/           multi-figure entry points
-│   ├── defaults/        preset bundles
-│   ├── broodmon/        parallel launchers
-│   ├── validation/      validation plots
-│   └── profile/         profiling configs
-├── common/              ← paper-wide vocab (!fn templates, panel imports, theme)
-├── data/                ← dataset YAMLs (DB-backed NetworkSet queries)
-├── models/              ← canonical trained model pickles
-├── train/               ← training entry points
-├── design/              ← scaffolds, targets, design configs, archived selected runs
-├── evaluate/            ← non-fig-mapped quantitative jobs (scaling study, ...)
-├── special_study/       ← scratch / one-off scripts (kept locally, not tracked)
-└── archive/             ← companion-site builder (browsable static archive)
+├── figures/            ← per-figure entry points (start here for any panel)
+│   ├── fig1/             building blocks (ERN non-linearity)
+│   ├── fig3/             uORF tuning matrix (single-node)
+│   ├── fig4/             compositional circuits (dual/triple/cascade/bandpass)
+│   ├── fig5/             modules + generalization (incl. analysis/)
+│   └── fig6/             generative design (MIT letters)
+├── plot/               ← reusable plot library
+│   ├── entry/            multi-figure entry points (dataset_plot, ...)
+│   ├── compose/          multi-panel composers (rows, mvp, pred-vs-gt)
+│   ├── primitives/       single-panel YAMLs (paper-default presets)
+│   ├── defaults/         CLI-layerable preset bundles
+│   ├── broodmon/         parallel batch launchers
+│   ├── validation/       validation-specific plots
+│   └── profile/          profiling configs
+├── common/             ← paper-wide vocab + skeleton + theme (see common/README.md)
+├── data/               ← NetworkSet selectors (DB-backed dataset YAMLs)
+├── models/             ← trained model pickles (~11 MB total in-repo)
+├── train/              ← training entry points (generalization sweep, etc.)
+├── design/             ← scaffolds, targets, design configs, selected-run archives
+├── evaluate/           ← non-figure-mapped studies (scaling, diagnostics)
+├── archive/            ← static-HTML companion-site builder
+└── out/                ← default output dir (gitignored)
 ```
 
 ## Reproducing a figure
 
 ```bash
-# Fig 4 dual-region prediction
-jeanplot +figures/fig4/dualRegion.yaml \
-  ++model_path=models/generalization/SN.bestmodel.pickle
+# Fig 4 dual-region prediction (panel c)
+jeanplot +figures/fig4/dualRegion.yaml
 
-# Same panel, experimental data only
+# Same panel, experimental data only (panel d) — no model needed
 jeanplot +figures/fig4/dualRegion.yaml ++mode=data
 
 # Fig 6 design + validation
@@ -58,7 +57,7 @@ biocomp-plot   +figures/fig6/validate_it.yaml
 broodmon       +figures/fig5/benchmark.yaml
 ```
 
-Each `figures/fig{N}/README.md` lists every entry point and its
+Each `figures/figN/README.md` lists every entry point and its
 manuscript subpanel role.
 
 ## Prerequisites
@@ -72,39 +71,35 @@ manuscript subpanel role.
    export BIOCOMP_SQLITE_DB_PATH=$BIOCOMP_ROOT/biocompdb.sqlite
    ```
    Plot jobs default-write under `$BIOCOMP_ROOT/Plots/...`; override
-   with `++output_dir=...`.
+   with `++output_dir=...`. Figure jobs (via `common/skeleton.yaml`)
+   default to `${figure_dir}/out`.
 
 ## Composing your own plot
 
-The `plot/` library is three-tiered — see `plot/README.md`. The typical
-recipe:
+Pull in `common/skeleton.yaml` and use the paper-domain panel aliases:
 
 ```yaml
-<<(<): !include file:$DIR/../../common/plot_vocab.yaml
-<<(<): !include file:$DIR/../../common/paper_pipelines.yaml
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}
+!set_default output_stem: my_panel
 
-!define D: !paper_predict      # or !paper_data for ground truth
-  xp_name:    <experiment>
-  rcp_name:   <recipe>
+!define D: !paper_predict      # or !paper_data for ground truth only
+  xp_name:    <experiment_regex>
+  rcp_name:   <recipe_regex>
   model_path: ${model_path}
   mode:       ${mode}          # prediction | data
 
-figure: !Figure
-  output_dir:  ${output_dir}
-  output_file: ${output_file}
+figure: !PaperFigure
   children:
-    - !SmoothPanel2D
-      plot_data: ${network_plot_data([D], rescaler=_rescaler)}
+    - !PaperSurface2D
+      D: ${D}
       vlims: ${vlims}
-      # ...
 ```
 
-Panel types (`!SmoothPanel2D`, `!CubeStackPanel`, `!CircuitPanel`,
-`!MVPNetworkPanel`, ...) are imported into the YAML namespace by
-`common/jeanplot_panels.yaml`. Data loaders (`!paper_data`,
-`!paper_predict`, `!network_plot_data`, `!load_paper_dataset`) are
-registered Python-side in `biocomptools.jeanplot_panels.pipelines` and
-exposed through `common/paper_pipelines.yaml`.
+See `common/README.md` for the vocabulary (`!PaperFigure`, `!PaperCircuit`,
+`!PaperSurface2D`, `!PaperCube3D`, `!paper_predict`, `!paper_data`, ...).
+For more elaborate compositions, layer in a composer from `plot/compose/`
+or an entry point from `plot/entry/` — see `plot/README.md`.
 
 ## Training from scratch
 
@@ -122,12 +117,15 @@ See `train/generalization/README.md` for layout and outputs.
 
 ## Provenance
 
+`biocomp-jobs/` (root CLAUDE.md) is the obsolete legacy job repo;
+everything we still use has been migrated here. Rough provenance:
+
 | Source | paper-jobs destination |
 |--------|------------------------|
 | `$BIOCOMP_ROOT/Training/raw/generalization_v3b_classweight/.../<DATE>-<COND>-000/training/*.bestmodel.pickle` | `models/generalization/<COND>.bestmodel.pickle` |
 | `$BIOCOMP_ROOT/Models/designers/tubatre-duodendrill-towellect/tubatre-duodendrill-towellect.pickle` | `models/designer.pickle` |
 | `biocomp-jobs/design/{tbase,start,mit_{i,t,m}_manual}.yaml` | `figures/fig6/{tbase,start,design_mit_{i,t,m}}.yaml` |
-| `biocomp-jobs/design/architectures/{common,I_allern,T_2_fully_unlocked,two_and_one_skip}.yaml` | `design/architectures/` |
-| `biocomp-jobs/plot/**` | `plot/{primitives,compose,entry}/**` |
+| `biocomp-jobs/design/architectures/...` | `design/architectures/` |
+| `biocomp-jobs/plot/**` | `plot/{entry,compose,primitives,...}/**` |
 | `biocomp-jobs/train/generalization/...` | `train/generalization/` |
 | `biocomp-jobs/train/all_architectures/{basic,composite,validation}_sets/**` | `data/{basic,composite,validation}_sets/**` |

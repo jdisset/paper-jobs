@@ -1,8 +1,8 @@
 # `plot/primitives/` — single-panel YAML presets
 
-Drop-in panel bodies pre-wired with paper defaults (vlims, xlims,
-ylims, rescaler). Drop into a `!Figure`'s `children:` list via
-`<<: !include`.
+Drop-in panel bodies pre-wired with paper defaults (`vlims`, `xlims`,
+`ylims`, `rescaler` — all from `common/skeleton.yaml`). Use inside a
+`!Figure`'s `children` via `<<: !include`.
 
 ```yaml
 figure: !Figure
@@ -19,10 +19,12 @@ figure: !Figure
 
 | File | Wraps | Defaults from |
 |------|-------|---------------|
-| `smooth_2d_paper.yaml` | `!SmoothPanel2D` | `common/paper_latent.yaml` (vlims/xlims/ylims) |
-| `cube_stack_paper.yaml` | `!CubeStackPanel` | `common/paper_latent.yaml` + `${nslices}` |
+| `smooth_2d_paper.yaml` | `!SmoothPanel2D` | `common/skeleton.yaml` (`vlims/xlims/ylims`, `_shared_knn_grid`) |
+| `cube_stack_paper.yaml` | `!CubeStackPanel` | `common/skeleton.yaml` + `${nslices}` |
 
-The seed set is intentionally small. Add more primitives here as the
-need recurs (rather than copying the same panel body into multiple
-figures). A primitive earns its place when it shows up in three or
-more figures with the same paper-default styling.
+The seed set is intentionally small. Most figures now use the
+higher-level `!PaperSurface2D` / `!PaperCube3D` aliases from
+`common/panels.yaml` (which also auto-derive `plot_data` and titles
+from a `D` `PlotData`). Add a primitive here only when the panel-body
+form keeps recurring across three or more figures with the same
+paper-default styling.

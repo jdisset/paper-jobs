@@ -17,5 +17,5 @@ Compose into entry points / figures via `<<: !include`.
 | `two_input_density.yaml` | 2-input density figure body. | `density_data` |
 
 Composers are pure templates — they declare what they need, then build
-a Figure. They do not load data themselves. Pair with `paper_data`,
-`paper_predict`, `load_paper_dataset` from `common/paper_pipelines.yaml`.
+a Figure. They do not load data themselves. Pair with `!paper_data`,
+`!paper_predict`, `!load_paper_dataset` from `common/pipelines.yaml`.

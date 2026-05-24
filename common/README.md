@@ -1,76 +1,94 @@
-# `paper-jobs/common/` — paper-wide vocabulary, latent SSOT, toggles
+# `paper-jobs/common/` — paper-wide vocab, skeleton, theme
 
-Three files, each a single-responsibility paper-wide source of truth.
-Entry yamls + figure templates pull from these via `<<(<): !include`
-(propagating include) or `!include file:...@selector` (subtree pick).
+Shared building blocks every figure / plot job pulls in. Each file is a
+single-responsibility SSOT; entry yamls compose them via
+`<<(<): !include` (propagating) or `!include file:...@selector`.
 
-## `plot_vocab.yaml` — vocabulary of plotting templates
+## What's in here
 
-Pull in via `<<(<): !include file:$DIR/../common/plot_vocab.yaml` to
-expose these `!fn` templates / `!define` callables to the entry yaml's
-scope:
+| File | Role |
+|---|---|
+| `vocab.yaml` | `!import` block — jeanplot panels, biocomptools datasources / figuremakers, numpy, matplotlib. Also defines `!PaperModel`. Pull in by itself for headless / non-figure jobs. |
+| `pipelines.yaml` | `!paper_data`, `!paper_predict`, `!matrix_predict`, `!load_paper_dataset`, `!network_plot_data`, `!opt_list` (from `biocomptools.jeanplot_panels.pipelines`). |
+| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`. Extras flow through `__extras__`. |
+| `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_knn_grid`, `_paper_theme`. **Most figures start here.** |
+| `theme.yaml` | `!cascade:jstyle_fill` rules layered on `jeanplot:resources/themes/paper.yaml@_body` — paper-specific padding, knn params, rescaler, etc. Selector-included by `skeleton.yaml`. |
+| `plot_modes.yaml` | `--mode` knob mapping (`full / prediction / data / bare_data / slices / mvp / bare`) to a panel list. Used by entry-point plot jobs. |
+| `broodmon.yaml` | Shared launcher vocab (`!CliValue` helper, defaults) for paper-jobs sweeps. |
+| `data/` | Tiny shared dataset YAMLs (matrix, two_input, two_tu_addition). |
 
-| Symbol | Inputs | Returns |
-|--------|--------|---------|
-| `load_model` | `model_name?`, `model_path?` | `BiocompModel` (DB-resolved or path-loaded) |
-| `load_dataset` | `dataset_file` | `list[PlotData]` from a NetworkSet YAML |
-| `load_pred` | `model`, `D`, sampling knobs | `NetworkPrediction` |
-| `PaperModel` | `slug` | path string to a paper model pickle (`designer` / `ns` / `nsm` / `nsml` / `nsmlclbl` / `nsmlclbr`) |
-| `as_bool` | `value` | coerce a CLI string to bool |
-| `force_eval` | `head`, `tail` | force `head` to evaluate, then return `tail` (lazy-dependency sequencing) |
-
-## `paper_latent.yaml` — paper-wide latent-space visual policy
-
-Value map of axes lims, vlims, and 3D slicing defaults. Consumed via
-selector-includes in `!set_default`:
+## Quickstart — a paper figure
 
 ```yaml
-!set_default xlims: !include file:$DIR/../common/paper_latent.yaml@xlims
-!set_default slice_grid: !include file:$DIR/../common/paper_latent.yaml@slice_grid
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}                # required by skeleton's output_dir default
+!set_default output_stem: my_figure
+
+# data + network
+!define D: !paper_predict
+  xp_name:    .*MyExperiment
+  rcp_name:   .*my_recipe
+  model_path: ${model_path}
+  mode:       ${mode}
+
+# figure
+figure: !PaperFigure
+  children:
+    - !PaperSurface2D
+      D: ${D}
+      vlims: ${vlims}
 ```
 
-| Key | Default | Meaning |
-|-----|---------|---------|
-| `xlims` / `ylims` / `zlims` | `[0, 0.65]` | Latent-space axes (canonical paper band). |
-| `vlims` | `[null, null]` | Auto-resolved via quantiles. |
-| `vlim_min_floor` | `-0.01` | Floor for near-flat slices. |
-| `vlim_min_range` | `0.10` | Minimum vlim range. |
-| `slice_grid` | `[3, 3]` | 3D side-slice grid shape `[R, C]`. |
-| `slice_zrange` | `[0.05, 0.5]` | Linspaced into `R*C` slice z-values. |
-| `slice_zvalues` | `null` | Explicit z-values (overrides). |
-| `stack_n_slices` | `16` | Cube view: internal slice plane count. |
-| `stack_zrange` | `[0.0, 0.6]` | Cube view: z-range. |
-| `stack_zslices` | `null` | Cube view: explicit z-values. |
-| `stack_vlim_quantiles` | `[0.01, 0.99]` | Cube view: per-slice quantile fallback. |
+Defaults from `skeleton.yaml` (`output_dir`, `xlims`, `ylims`, `vlims`,
+`mode`, `_rescaler`, `_shared_knn_grid`, …) are already in scope.
+`!PaperFigure` handles theme wiring + PDF/SVG twin output for you.
 
-Why selector-include rather than `<<(<): !include`: a `!set_default`
-inside an included file doesn't see same-file `!define`s through a
-propagating include — selector-include reads the value at instruction
-time so `${xlims}` interpolations resolve correctly.
+## Output convention — PDF primary + SVG extra
 
-## `plot_toggles.yaml` — paper-wide row column visibility
-
-Value map of `show_*` toggles. Consumed via selector-includes in
-`!set_default`:
+`!PaperFigure` writes `${output_dir}/${output_stem}.pdf` (primary) plus
+`${output_stem}.svg`. Override the extras list via `extra_exts:`:
 
 ```yaml
-!set_default show_circuit: !include file:$DIR/../common/plot_toggles.yaml@show_circuit
+figure: !PaperFigure
+  extra_exts: [svg, png]    # adds .svg AND .png
 ```
 
-| Key | Default | Meaning |
-|-----|---------|---------|
-| `show_circuit` | `true` | render the genetic circuit half of the schematic |
-| `show_diagram` | `true` | render the network-diagram half of the schematic |
-| `show_ground_truth` | `true` | render the ground-truth column |
-| `show_prediction` | `true` | render the prediction column |
-| `show_mvp_row` | `true` | render the per-network MVP scatter |
-| `show_mvp_global` | `true` | render the across-dataset MVP figure |
+CLI knobs:
 
-Override at CLI as `--show-circuit=false` (the dashed form is
-discovered when an entry yaml exposes the toggle via mapping-body
-`!set_default`).
+| Flag | Effect |
+|---|---|
+| `-o /path` / `--output-dir=/path` | write dir for all outputs |
+| `++output_stem=foo` | file stem (extensions still inferred) |
 
-## `broodmon.yaml`
+## Theming — where to tweak what
 
-Default values for broodmon sweep launchers. See
-`plot/broodmon/README.md` for usage.
+The cascade flows upstream→downstream→per-figure. Edit at the lowest
+scope that does the job.
+
+```
+jeanplot:resources/themes/paper.yaml          # upstream paper preset (@_body)
+   ↓ !cascade:jstyle_fill
+common/theme.yaml                              # paper-jobs biocomp overrides
+   ↓ piped through !PaperFigure(theme=...)
+figures/figN/<file>.yaml                       # per-figure overrides
+```
+
+`!cascade:jstyle_fill` only fills unset fields; explicit fields on a
+panel always win.
+
+| Change | Edit |
+|---|---|
+| One panel in one figure | the field on that panel in the figure YAML |
+| All paper figures (biocomp-specific) | `common/theme.yaml` |
+| All paper figures (generic style) | `jeanplot:resources/themes/paper.yaml` |
+| Default latent axes (`xlims/ylims/zlims`) | `common/skeleton.yaml` |
+| Mode → panel list | `common/plot_modes.yaml` |
+
+## Notes
+
+- `!PaperModel` resolves model slugs against `../models/`: `designer` →
+  `models/designer.pickle`; everything else → `models/generalization/<slug>.bestmodel.pickle`.
+- `--xlims/ --ylims/ --zlims/ --vlims` are auto-exposed as CLI flags by
+  the `!set_default` mapping form in `skeleton.yaml`.
+- Mode `--mode/-M` swaps the panel set; `++panels='[ground_truth]'` is
+  the escape hatch when no mode bundle fits.

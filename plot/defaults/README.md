@@ -1,10 +1,12 @@
 # `plot/defaults/` — preset parameter bundles
 
 Each file is a small mapping of overrides for the sampling /
-variational knobs that `dataset_prediction.yaml` exposes (defined
-in `paper-jobs/common/plot_vocab.yaml::load_pred`). Layer one into
-an entry-point job (or into a CLI invocation) instead of writing a
-new `*_default.yaml` wrapper.
+variational knobs that `dataset_prediction.yaml` exposes (the
+underlying `load_pred` pipeline is in
+`biocomptools.jeanplot_panels.pipelines`, surfaced as `!load_pred`
+via `common/pipelines.yaml`). Layer one into an entry-point job (or
+into a CLI invocation) instead of writing a new `*_default.yaml`
+wrapper.
 
 ## Available presets
 

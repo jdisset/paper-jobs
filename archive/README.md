@@ -23,17 +23,21 @@ idempotent: only stale/missing assets are re-emitted (mtime check).
 ```
 paper-jobs/archive/
 ├── build.py            top-level orchestrator (4 phases)
-├── extract.yaml         @dracon_program → data/index.json  (via biocomp-archive-extract)
-├── tours/               curated permalink sequences
+├── tours/              curated permalink sequences
 │   ├── fig4_progressive.yaml
 │   └── fig6_design.yaml
-├── site/                static frontend (Preact + htm, no build step)
+├── site/               static frontend (Preact + htm, no build step)
 │   ├── index.html
 │   ├── app.js
 │   ├── style.css
-│   └── vendor/          preact, preact-hooks, htm (vendored ESM)
-└── release.py           package archive_build/ for Zenodo + gh-pages
+│   └── vendor/         preact, preact-hooks, htm (vendored ESM)
+└── release.py          package archive_build/ for Zenodo + gh-pages
 ```
+
+Phases delegate to CLI entry points from `biocomptools.archive`:
+`biocomp-archive-extract` (extract), the `collect_static` /
+`render_pdf` modules (collect / render), and the static site under
+`site/`.
 
 Python helpers live in `biocomp-tools/biocomptools/archive/`:
 

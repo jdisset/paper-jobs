@@ -10,7 +10,7 @@ recipe artifacts in `design/selected_runs/mit_{i,t,m}/`.
 | `mit_i.yaml` | `2026-02-15_finaldesigns_I_1` | `2026-02-15_finaldesigns` | `Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/I_1.parquet` |
 | `mit_t.yaml` | `2026-02-15_finaldesigns_T_1` | `2026-02-15_finaldesigns` | `Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/T_1.parquet` |
 | `mit_m.yaml` | `2026-03-28_grant2_m_M_singlenode_export` | `2026-03-28_grant2_m` | `Experiments/2026-03-28_grant2_m/data/calibrated/final-YF5EKX7OBZ47Q/M_singlenode_export.parquet` |
-| `mit_it.yaml` | — | — | Union of `mit_i.yaml` + `mit_t.yaml` (2D designs) — dataset used by `evaluate/selected_designs.yaml` |
+| `mit_it.yaml` | — | — | Union of `mit_i.yaml` + `mit_t.yaml` (2D designs) — dataset used by `figures/fig6/validate_it.yaml` |
 | `mit_all.yaml` | — | — | Union of all three (I + T + M) — useful for training / bulk inclusion |
 
 ## Recipe-equivalence verification
@@ -48,11 +48,15 @@ per-CoTx ratios) corresponds to DB recipe
 Or as a plot-job dataset:
 
 ```bash
-biocomp-plot +plot/dataset_prediction.yaml \
+jeanplot +plot/entry/dataset_prediction.yaml \
   ++model_path=models/designer.pickle \
-  ++dataset_file=data/selected_designs/mit_i.yaml
+  -d data/selected_designs/mit_i.yaml
 ```
 
-Or use the bundled `evaluate/selected_designs.yaml` which renders all
-three letters with the designer model in one go (see that job for the
-canonical Fig 6 validation command).
+For the canonical Fig 6 validation render (with the designer model and
+the right input-axis convention), use:
+
+```bash
+biocomp-plot +figures/fig6/validate_it.yaml   # I and T (2D combined_pred)
+biocomp-plot +figures/fig6/validate_m.yaml    # M (3×3 z-slice grid)
+```
