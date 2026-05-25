@@ -36,10 +36,6 @@
   default: 250
   help: knn grid resolution
 
-# Shared knn config. Base lives in `knn_defaults.yaml` (SSOT), pulled in as a
-# compose-time node tree. A downstream job declares `!set_default _knn_overrides:
-# {...}` BEFORE the skeleton include to deep-merge only the keys it changes.
-# Eager — no lazy resolution at render.
 !set_default _knn_overrides: {}
 
 !set_default _shared_knn_grid:

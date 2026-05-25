@@ -23,6 +23,7 @@
     SliceChordOverlay,
     AdditionVsRemovalOverlay,
     LinearityReferenceOverlay,
+    Colorbar,
   ]
 !import biocomptools.jeanplot_panels:
   [

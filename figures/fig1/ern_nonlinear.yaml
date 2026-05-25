@@ -1,135 +1,24 @@
-# Fig 1 ERN-nonlinearity. Top row: heatmap | grad-arrows | overlaid slices.
-# Bottom row: per-slice linearity reference panels.
+# Fig 1 ERN non-linearity. Same layout as addition.yaml (heatmap | gradient |
+# combined x+y slice column) PLUS a bottom row of per-slice linearity panels
+# (the eBFP2 / x-bundle slices), via with_bottom_row.
 #   jeanplot +figures/fig1/ern_nonlinear.yaml ++ern={pgu|case|csy4}
+#   compare gradient estimator: ++gradient_method=finite_diff
 
-<<(<): !include file:$DIR/../../common/skeleton.yaml
-<<(<): !include file:$DIR/../../common/data/matrix.yaml
-!define figure_dir: ${DIR}
+!define data_substrate: ${DIR}/../../common/data/matrix.yaml
 
 !set_default ern: pgu
 !set_default positive_uorfs: "1w"
-!set_default slice_axis: x
 !set_default output_stem: "ern_nonlinear_${ern}_${positive_uorfs or 'none'}"
-
 !set_default xlims: [0.05, 0.57]
 !set_default ylims: [0.05, 0.57]
 !set_default grid_resolution: 350
-!set_default diag_vlims: [0, 0.6]
+!set_default with_bottom_row: true
 
-!define _slice_modes:
+!set_default _slice_specs:
   x:
-    values: [1.0e5, 2.5e5, 6.0e5]
-    var_range: [0, 5.0e5]
-    xlims: [0, 0.65]
+    values: [6e4, 1.5e5, 4e5]
+    # values: [1e4, 5e4, 2e5]
   y:
-    values: [5.0e4, 1.4e5, 3.1e5]
-    var_range: [0, 5.0e5]
-    xlims: [0, 0.65]
-  s:
-    values: [-1.5e5, 0, 1.5e5]
-    var_range: [-3.0e5, 3.0e5]
-    xlims: [-0.5, 0.5]
-  t:
-    values: [5.0e4, 1.4e5, 3.1e5]
-    var_range: [0, 6.0e5]
-    xlims: [0, 0.7]
-!define _mode: ${_slice_modes[slice_axis]}
+    values: [1e4, 4e4, 1.5e5]
 
-!define _slice_args: ${slice_panel_args(slice_axis, _Xlat, _rescaler, _mode['values'], input_names=list(D.input_names))}
-!define _slice_colors: ${get_cmap('bc_reds')(linspace(0.2, 0.85, len(_mode['values'])))}
-!define _slice_labels: "${[format_z_label(float(v), _rescaler, prefix=_slice_args['input_names'][1] + ' ≈ ') for v in _rescaler.fwd(array(_mode['values']))]}"
-!define _slice_pd: !PlotData
-  xval: ${_slice_args['X']}
-  yval: ${_Ylat}
-  input_names: ${_slice_args['input_names']}
-  output_name: ${D.output_name}
-
-!define _xtitle: ${get_pretty_axis_label(0, D)}
-!define _row_layout: !LayoutConstraints
-  direction: row
-  gap: 0.2
-  align_items: stretch
-  main_axis_weights: [1, 1, 1]
-
-figure: !PaperFigure
-  layout: col gap=0.2 align=center
-  children:
-    - !PaperCircuit
-      network: ${D.metadata['built_network']}
-      orientation: row
-      bias_axis_tag: B
-      axes_size: !Size
-        width: 10.0
-        height: 4.0
-
-    - !Container
-      layout: ${_row_layout}
-      debug: true
-      children:
-        - !PaperValueHeatmap
-          plot_data: ${_pd}
-          xtitle: ${_xtitle}
-          ytitle: ${get_pretty_axis_label(1, D)}
-          vtitle: ${D.output_name}
-          axes_size: ${_panel_size}
-          slice_overlay:
-            slice_axis: ${slice_axis}
-            slice_values_raw: ${_mode['values']}
-            var_range_raw: ${_mode['var_range']}
-            colors: ${_slice_colors}
-            line_props:
-              lw: 1.0
-              linestyle: "--"
-              alpha: 0
-
-        - !SmoothGradMagnitudePanel2D
-          plot_data: ${_pd}
-          space: latent
-          xtitle: ${_xtitle}
-          ytitle: ${get_pretty_axis_label(1, D)}
-          axes_size: ${_panel_size}
-          children:
-            - !GradientFieldPanel2D
-              is_overlay: true
-              plot_data: ${_pd}
-              space: latent
-              quiver_resolution: 14
-              arrow_scale: 20
-              color_by: fixed
-              fixed_color: "#000"
-
-        - !PaperSliceColumn
-          plot_data: ${_slice_pd}
-          slices: ${_slice_args['slices_latent']}
-          colors: ${_slice_colors}
-          slice_labels: ${_slice_labels}
-          chord_X: ${_slice_args['X']}
-          chord_Y: ${_Ylat}
-          xlims: ${_mode['xlims']}
-          vlims: ${diag_vlims}
-          axes_size: ${_panel_size}
-          xtitle: ${_xtitle}
-          knn_stats_params: ${_shared_knn_grid.knn_stats_params}
-          show_chord: false
-
-    - !Container
-      layout: ${_row_layout}
-      debug: true
-      children:
-        !each(i) ${range(len(_slice_args['slices_latent']))}:
-          - !PaperSlicePanel
-            debug: true
-            plot_data: ${_slice_pd}
-            slice: ${_slice_args['slices_latent'][i]}
-            color: ${_slice_colors[i]}
-            label: ${_slice_labels[i]}
-            title: ${_slice_labels[i]}
-            xtitle: ${_xtitle}
-            xlims: ${_mode['xlims']}
-            vlims: ${diag_vlims}
-            axes_size: ${_panel_size}
-            show_legend: ${i == 0}
-            knn_stats_params: ${_shared_knn_grid.knn_stats_params}
-            linref: true
-            linref_X: ${_slice_args['X']}
-            linref_Y: ${_Ylat}
+<<(<): !include file:$DIR/_slice_figure.yaml

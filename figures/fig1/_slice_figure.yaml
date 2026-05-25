@@ -1,0 +1,231 @@
+# Shared Fig-1 slice figure: circuit + [value heatmap | gradient (+colorbar) |
+# combined x+y slice column], plus an OPTIONAL bottom row of per-slice linearity
+# panels (the eBFP2 / x-bundle slices). Toggle with `with_bottom_row`.
+#
+# Dynamic-skeleton: `data_substrate` picks the dataset (matrix.yaml /
+# two_tu_addition.yaml); thin entry files pin it + the slice specs + lims.
+!set_default figure_dir: ${DIR}
+!require data_substrate: "path to a data substrate yaml (defines D, _Xlat, _Ylat, _pd)"
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:${data_substrate}
+
+!set_default diag_vlims: [0, 0.48]
+!set_default slice_xlims: [0.05, 0.6]
+!set_default grad_vlims: [0, 2.5]   # gradient-map color range; null = autoscale (0.99 quantile)
+!set_default with_bottom_row: false
+!set_default with_network_diagram: true
+!set_default debug_networks: false
+
+!define _knn_overrides:
+  max_centroid_offset_frac: 0.8
+  knn_stats_params:
+    k: 8000
+    min_points: 5
+    radius: 0.125
+    rebalance_centroids: 1
+    rebalance_values: 1
+   
+
+# Inset between the network-diagram panel border and the diagram. The base
+# PlotPanel theme reserves 0.5 bottom/left for axis labels the diagram never
+# draws; zero it here (CircuitPanel already zeroes its own). [top,right,bottom,left]
+!set_default network_padding: [0, 0, 0, 0]
+
+# gradient estimator: local_linear (smooth, default) | finite_diff (legacy, noisy).
+# Compare with: ++gradient_method=finite_diff
+!set_default gradient_method: local_linear
+
+# each axis: `values` (raw hold-levels) + optional `linestyle` ('-' default).
+!set_default _slice_specs:
+  x:
+    values: [5.0e3, 3.0e4, 1.5e5]
+  y:
+    values: [5.0e3, 3.0e4, 1.5e5]
+
+# Bundle all per-axis derived state in one place. Lazy: resolves on first
+# ${_x} / ${_y} access.
+!define slice_bundle: !fn
+  !require axis: "slice axis ('x' or 'y')"
+  !set_default cmap: bc_reds
+  !define spec:   ${_slice_specs[axis]}
+  !define args:   ${slice_panel_args(axis, _Xlat, _rescaler, spec['values'], input_names=list(D.input_names))}
+  !define colors: ${get_cmap(cmap)(linspace(0.2, 0.85, len(spec['values'])))}
+  !define labels: "${[format_z_label(float(v), _rescaler, prefix=args['input_names'][1] + ' ≈ ') for v in _rescaler.fwd(array(spec['values']))]}"
+  !fn :
+    axis:      ${axis}
+    spec:      ${spec}
+    args:      ${args}
+    colors:    ${colors}
+    labels:    ${labels}
+    linestyle: ${spec.get('linestyle', '-')}
+    plot_data: !PlotData
+      xval: ${args['X']}
+      yval: ${_Ylat}
+      input_names: ${args['input_names']}
+      output_name: ${D.output_name}
+
+!define _x: !slice_bundle { axis: x }
+!define _y: !slice_bundle { axis: y, cmap: bc_greens }
+
+!define _xtitle: ${get_pretty_axis_label(0, D)}
+!define _ytitle: ${get_pretty_axis_label(1, D)}
+
+!define _row_layout: !LayoutConstraints
+  direction: row
+  gap: 0.2
+  align_items: stretch
+  main_axis_weights: [1, 1, 1]
+
+# Smoothed slice curves for one bundle. `overlay=true` shares the parent's axes;
+# `legend=true` (paired with overlay) defers the single combined `ax.legend()` until
+# both layers have plotted, so it picks up handles from both. Extra kwargs flow to
+# the underlying SmoothPanel1D (used to attach the y-slice overlay as a child).
+!define SlicePanel: !fn
+  !require b:         "slice bundle (carries linestyle from its spec)"
+  !set_default overlay: false
+  !set_default legend:  false
+  !set_default legend_kwargs: null
+  !fn : !SmoothPanel1D
+    is_overlay: ${overlay}
+    plot_data: ${b['plot_data']}
+    rescaler: ${_rescaler}
+    slices: ${b['args']['slices_latent']}
+    colors: ${b['colors']}
+    xlims: ${slice_xlims}
+    vlims: ${diag_vlims}
+    axes_size: ${_panel_size}
+    show_std: false
+    show_legend: ${legend}
+    draw_xlabel: ${not overlay}
+    draw_ylabel: ${not overlay}
+    knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+    max_centroid_offset_frac: 1
+    xtitle: non-fixed input
+    legend_kwargs: ${legend_kwargs}
+    lineplot_props:
+      !each(lab) ${b['labels']}:
+        - lw: 1.5
+          marker: ''
+          linestyle: ${b['linestyle']}
+          label: ${lab}
+    <<{<+}: ${__extras__}
+
+!define _net_style:
+  !if ${debug_networks}:
+    then:
+      Text[style_class=layer_title]: { show: false }
+      Container: { debug: true }
+    else:
+      Text[style_class=layer_title]: { show: false }
+
+!define _circuit: !PaperCircuit
+  network: ${D.metadata['built_network']}
+  orientation: row
+  bias_axis_tag: B
+  aspect: equal   # preserve aspect -- never distort the gene parts
+  debug: ${debug_networks}
+  axes_size: !Size
+    width: 4.5
+
+# Compute-graph schematic next to the circuit (same header row). Toggle off
+# with `with_network_diagram: false`.
+!define _network: !NetworkDiagramPanel
+  network: ${D.metadata['built_network']}
+  aspect: equal   # preserve DAG aspect (auto distorts the multi-layer layout)
+  debug: ${debug_networks}
+  style_overrides: ${_net_style}
+  style: !BoxStyle { padding: "${network_padding}" }
+  axes_size: !Size
+    width: 4.5
+
+!define _header_row: !Container
+  layout: !LayoutConstraints
+    direction: row
+    gap: 0.15
+    align_items: center
+    main_axis_weights: [1, 1]
+  children:
+    - ${_circuit}
+    - ${_network}
+
+!define _header:
+  !if ${with_network_diagram}:
+    then: ${_header_row}
+    else: ${_circuit}
+
+!define _top_row: !Container
+  layout: ${_row_layout}
+  children:
+    - !PaperValueHeatmap
+      plot_data: ${_pd}
+      xtitle: ${_xtitle}
+      ytitle: ${_ytitle}
+      vtitle: ${D.output_name}
+      axes_size: ${_panel_size}
+
+    - !SmoothGradMagnitudePanel2D
+      plot_data: ${_pd}
+      space: latent
+      vlims: ${grad_vlims}
+      gradient_method: ${gradient_method}
+      xtitle: ${_xtitle}
+      ytitle: ${_ytitle}
+      axes_size: ${_panel_size}
+      children:
+        - !GradientFieldPanel2D
+          is_overlay: true
+          plot_data: ${_pd}
+          space: latent
+          gradient_method: ${gradient_method}
+          quiver_resolution: 14
+          arrow_scale: 20
+          color_by: fixed
+          fixed_color: "#000"
+        - !Colorbar
+          label: gradient
+          size: [0.035, 0.45]
+          position: [1.05, 0.28]
+
+    - !SlicePanel
+      b: ${_x}
+      children:
+        - !SlicePanel
+          b: ${_y}
+          overlay: true
+          legend: true
+          legend_kwargs:
+            bbox_to_anchor: [1.02, 1.0]
+            loc: upper left
+            frameon: false
+            fontsize: 8
+
+# Bottom row: per-slice linearity panels for the x bundle (held-eBFP2 slices).
+!define _bottom_row: !Container
+  layout: ${_row_layout}
+  children:
+    !each(i) ${range(len(_x['args']['slices_latent']))}:
+      - !PaperSlicePanel
+        plot_data: ${_x['plot_data']}
+        slice: ${_x['args']['slices_latent'][i]}
+        color: ${_x['colors'][i]}
+        label: ${_x['labels'][i]}
+        title: ${_x['labels'][i]}
+        xtitle: ${_xtitle}
+        xlims: ${slice_xlims}
+        vlims: ${diag_vlims}
+        axes_size: ${_panel_size}
+        show_legend: ${i == 0}
+        knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+        linref: true
+        linref_X: ${_x['args']['X']}
+        linref_Y: ${_Ylat}
+
+!define _rows:
+  !if ${with_bottom_row}:
+    then: ${[_header, _top_row, _bottom_row]}
+    else: ${[_header, _top_row]}
+
+figure: !PaperFigure
+  layout: col gap=0.2 align=center
+  children: ${_rows}

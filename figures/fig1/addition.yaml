@@ -1,151 +1,23 @@
-# Fig 1 linear addition baseline -- 2 cotx, one marker each + shared mNeonGreen
+# Fig 1 linear-addition baseline -- 2 cotx, one marker each + shared mNeonGreen
 # output at 1:1 within each cotx (no ERN, no uORF). Output = linear sum of cotx
-# contributions. Row: heatmap | gradient | combined x+y slice column.
+# contributions. Layout from _slice_figure.yaml, no bottom row.
 #   jeanplot +figures/fig1/addition.yaml
+#   compare gradient estimator: ++gradient_method=finite_diff
 
-# Local knn override — only the keys that change, deep-merged into the base.
-# Declared BEFORE the skeleton include so it's in scope at compose time.
-!set_default _knn_overrides:
-  knn_stats_params:
-    radius: 0.04
-    k: 2500
-
-<<(<): !include file:$DIR/../../common/skeleton.yaml
-<<(<): !include file:$DIR/../../common/data/two_tu_addition.yaml
-!define figure_dir: ${DIR}
+!define data_substrate: ${DIR}/../../common/data/two_tu_addition.yaml
 
 !set_default output_stem: addition
-
 !set_default xlims: [0.05, 0.6]
 !set_default ylims: [0.05, 0.6]
 !set_default grid_resolution: 250
-!set_default diag_vlims: [0, 0.6]
-!set_default slice_xlims: [0.05, 0.65]
+!set_default with_bottom_row: true
 
-# Per-axis slice spec -- SSOT for the slice panel.
 !set_default _slice_specs:
   x:
-    values: [5.0e3, 3.0e4, 1.5e5]
+    linestyle: '--'
+    values: [1e4, 4e4, 1.5e5]
   y:
-    values: [5.0e3, 3.0e4, 1.5e5]
+    linestyle: '--'
+    values: [1e4, 4e4, 1.5e5]
 
-# Bundle all per-axis derived state in one place. Lazy: resolves on first
-# ${_x} / ${_y} access.
-!define slice_bundle: !fn
-  !require axis: "slice axis ('x' or 'y')"
-  !define spec:   ${_slice_specs[axis]}
-  !define args:   ${slice_panel_args(axis, _Xlat, _rescaler, spec['values'], input_names=list(D.input_names))}
-  !define colors: ${get_cmap('bc_reds')(linspace(0.2, 0.85, len(spec['values'])))}
-  !define labels: "${[format_z_label(float(v), _rescaler, prefix=args['input_names'][1] + ' ≈ ') for v in _rescaler.fwd(array(spec['values']))]}"
-  !fn :
-    axis:   ${axis}
-    spec:   ${spec}
-    args:   ${args}
-    colors: ${colors}
-    labels: ${labels}
-    plot_data: !PlotData
-      xval: ${args['X']}
-      yval: ${_Ylat}
-      input_names: ${args['input_names']}
-      output_name: ${D.output_name}
-
-!define _x: !slice_bundle { axis: x }
-!define _y: !slice_bundle { axis: y }
-
-!define _xtitle: ${get_pretty_axis_label(0, D)}
-!define _ytitle: ${get_pretty_axis_label(1, D)}
-
-!define _row_layout: !LayoutConstraints
-  direction: row
-  gap: 0.2
-  align_items: stretch
-  main_axis_weights: [1, 1, 1]
-
-# Smoothed slice curves for one bundle. `overlay=true` makes the panel share its
-# parent's axes; `legend=true` (paired with overlay=true) defers the single
-# combined `ax.legend()` call until both layers have plotted -- so the legend
-# picks up handles from both. Extra kwargs flow through to the underlying
-# SmoothPanel1D (used here to attach the y-slice overlay as a child of the
-# x-slice parent).
-!define SlicePanel: !fn
-  !require b:         "slice bundle"
-  !require linestyle: "'-' or '--'"
-  !set_default overlay: false
-  !set_default legend:  false
-  !set_default legend_kwargs: null
-  !fn : !SmoothPanel1D
-    is_overlay: ${overlay}
-    plot_data: ${b['plot_data']}
-    rescaler: ${_rescaler}
-    slices: ${b['args']['slices_latent']}
-    colors: ${b['colors']}
-    xlims: ${slice_xlims}
-    vlims: ${diag_vlims}
-    axes_size: ${_panel_size}
-    show_std: false
-    show_legend: ${legend}
-    draw_xlabel: ${not overlay}
-    draw_ylabel: ${not overlay}
-    knn_stats_params: ${_shared_knn_grid.knn_stats_params}
-    max_centroid_offset_frac: 1
-    xtitle: input level (latent)
-    legend_kwargs: ${legend_kwargs}
-    lineplot_props:
-      !each(lab) ${b['labels']}:
-        - lw: 1.5
-          marker: ''
-          linestyle: ${linestyle}
-          label: ${lab}
-    <<{<+}: ${__extras__}
-
-figure: !PaperFigure
-  layout: col gap=0.2 align=center
-  children:
-    - !PaperCircuit
-      network: ${D.metadata['built_network']}
-      orientation: row
-      bias_axis_tag: B
-      axes_size: !Size
-        width: 10.0
-        height: 1.5
-
-    - !Container
-      layout: ${_row_layout}
-      children:
-        - !PaperValueHeatmap
-          plot_data: ${_pd}
-          xtitle: ${_xtitle}
-          ytitle: ${_ytitle}
-          vtitle: ${D.output_name}
-          axes_size: ${_panel_size}
-
-        - !SmoothGradMagnitudePanel2D
-          plot_data: ${_pd}
-          space: latent
-          xtitle: ${_xtitle}
-          ytitle: ${_ytitle}
-          axes_size: ${_panel_size}
-          children:
-            - !GradientFieldPanel2D
-              is_overlay: true
-              plot_data: ${_pd}
-              space: latent
-              quiver_resolution: 14
-              arrow_scale: 20
-              color_by: fixed
-              fixed_color: "#000"
-
-        - !SlicePanel
-          b: ${_x}
-          linestyle: '-'
-          children:
-            - !SlicePanel
-              b: ${_y}
-              linestyle: '--'
-              overlay: true
-              legend: true
-              legend_kwargs:
-                bbox_to_anchor: [1.02, 1.0]
-                loc: upper left
-                frameon: false
-                fontsize: 8
+<<(<): !include file:$DIR/_slice_figure.yaml

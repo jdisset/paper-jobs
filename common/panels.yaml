@@ -14,7 +14,11 @@
     theme: ${_paper_theme}
     output_dir: ${output_dir}
     output_file: "${output_stem}.${ext}"
-    extra_output_paths: "${[output_dir + '/' + output_stem + '.' + e for e in extra_exts]}"
+    # string-interp (recurses through nested ${figure_dir}); a python comprehension
+    # over `output_dir` would bind its un-recursed raw value and emit literal paths.
+    extra_output_paths:
+      !each(e) ${extra_exts}:
+        - "${output_dir}/${output_stem}.${e}"
     rc_context: ${rc_context}
     layout: col
     children: ${children}
