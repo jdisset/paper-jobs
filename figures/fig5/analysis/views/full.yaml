@@ -1,15 +1,15 @@
-# Full view: 5 players (S, M, Lc, Lbl, Lbr). N omitted by default.
+# Full view: 5 players (S, M, Lc, Lbl, Lbr). N is folded into S, so the
+# S player implicitly means N+S (topo_mapping N -> S).
 !GenViewConfig
 players: [S, M, Lc, Lbl, Lbr]
 labels:
-  N: "N: No Seq."
-  S: "S: Single ERN"
+  S: "S: No/Single ERN"
   M: "M: Multi-ERN 1L"
   Lc: "Lc: Cascade"
   Lbl: "Lbl: BP Left"
   Lbr: "Lbr: BP Right"
 topo_mapping:
-  N: N
+  N: S
   S: S
   M: M
   Lc: Lc

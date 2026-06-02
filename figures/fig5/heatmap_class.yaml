@@ -5,24 +5,16 @@
 #   jeanplot +figures/fig5/heatmap_class.yaml
 #   jeanplot +figures/fig5/heatmap_class.yaml ++data_mode=devmean
 
-!import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
+!set_default figure_dir: ${DIR}
+!define figure_kind: heatmap_class
 
-!set_default view_name:
-  default: full
-  help: "view: coarse | full | l_focused"
 !set_default data_mode:
   default: abs
   help: "abs | devmean | devfull"
 
-!set_default analysis_dir: ${DIR}/analysis
-!set_default df_path:      ${analysis_dir}/data/metrics.csv
-!set_default output_dir:   ${DIR}/out
-!set_default loss_filter:  regression
-!set_default metric:       bias_mag_latent
-
-!set_default view:         !include file:${analysis_dir}/views/${view_name}.yaml
-
 !set_default metric_short: bias
 !set_default metric_label: "Model-vs-Kernel Bias Magnitude"
 
-<<(<): !include file:${analysis_dir}/figures/heatmap_class.yaml
+# Shared generalization header (output_dir, view, analysis paths, metric, the
+# GenViewConfig vocab, and the figures/heatmap_class.yaml fragment include).
+<<(<): !include file:${figure_dir}/analysis/_gen_base.yaml

@@ -1,24 +1,23 @@
 # Fig 5 — Shapley matrix over the 63 generalization models.
-# Defaults to the 'full' 5-player view (S, M, Lc, Lbl, Lbr) and the
-# bias-magnitude metric. Override view/metric/variant via CLI.
+# Defaults to the 'full' 5-player view (S, M, Lc, Lbl, Lbr), the
+# bias-magnitude metric, and the exclude-target ('excl') detailed style.
+# Override view/metric/style/variant via CLI.
 #   jeanplot +figures/fig5/shapley.yaml
-#   jeanplot +figures/fig5/shapley.yaml ++view_name=coarse ++metric=grid_nrmse
+#   jeanplot +figures/fig5/shapley.yaml ++variant=main ++view_name=coarse ++metric=grid_nrmse
 
-!import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
+!set_default figure_dir: ${DIR}
+!define figure_kind: shapley
 
-!set_default view_name:
-  default: full
-  help: "shapley view: coarse | full | l_focused"
-
-!set_default analysis_dir: ${DIR}/analysis
-!set_default df_path:      ${analysis_dir}/data/metrics.csv
-!set_default output_dir:   ${DIR}/out
-!set_default loss_filter:  regression
-!set_default metric:       bias_mag_latent
-
-!set_default view:         !include file:${analysis_dir}/views/${view_name}.yaml
+!set_default style:
+  default: detailed
+  help: "shapley style: detailed | simple"
+!set_default variant:
+  default: excl
+  help: "shapley variant: main | excl (exclude target row from its own coalition)"
 
 !set_default colorbar_label: "Bias-magnitude improvement (symmetric %)"
 !set_default subtitle_template: "Each sub-cell = % √(MSE_m − MSE_k) change from adding row to baseline coalition ({loss_type} loss, {view} view)"
 
-<<(<): !include file:${analysis_dir}/figures/shapley.yaml
+# Shared generalization header (output_dir, view, analysis paths, metric, the
+# GenViewConfig vocab, and the figures/shapley.yaml fragment include).
+<<(<): !include file:${figure_dir}/analysis/_gen_base.yaml

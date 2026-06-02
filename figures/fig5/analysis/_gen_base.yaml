@@ -1,0 +1,27 @@
+# Shared generalization-figure header for the fig5 top-level jobs
+# (shapley.yaml, heatmap_class.yaml). Consumers set `figure_dir: ${DIR}`,
+# `figure_kind: <name>`, and any per-figure deltas, then `<<(<): !include`
+# this. It derives the analysis paths + view from its own location, exposes
+# the GenViewConfig vocab, and pulls in the matching `figures/<figure_kind>.yaml`
+# fragment (whose compose-time `!define`s see the consumer's deltas).
+
+!import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
+
+!require figure_kind: "figures/<figure_kind>.yaml fragment to render (shapley | heatmap_class)"
+
+!set_default output_dir:
+  default: ${figure_dir}/out
+  short: -o
+
+!set_default view_name:
+  default: full
+  help: "view: coarse | full | l_focused"
+
+!set_default analysis_dir: ${DIR}
+!set_default df_path:      ${analysis_dir}/data/metrics.csv
+!set_default loss_filter:  regression
+!set_default metric:       ermse_latent
+
+!set_default view: !include file:${analysis_dir}/views/${view_name}.yaml
+
+<<(<): !include file:${analysis_dir}/figures/${figure_kind}.yaml

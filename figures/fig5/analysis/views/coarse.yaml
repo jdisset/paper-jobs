@@ -1,13 +1,13 @@
-# Coarse view: 4 players (N, S, M, L). L collapses Lc + Lbl + Lbr.
+# Coarse view: 3 players (S, M, L). N is folded into S, so the S player
+# implicitly means N+S (topo_mapping N -> S). L collapses Lc + Lbl + Lbr.
 !GenViewConfig
-players: [N, S, M, L]
+players: [S, M, L]
 labels:
-  N: "N: No Seq."
-  S: "S: Single ERN"
+  S: "S: No/Single ERN"
   M: "M: Multi-ERN 1L"
   L: "L: Multi-layer"
 topo_mapping:
-  N: N
+  N: S
   S: S
   M: M
   Lc: L

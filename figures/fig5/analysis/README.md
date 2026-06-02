@@ -4,7 +4,8 @@ Each generalization model was trained on one *condition* (a subset of
 topology classes, e.g. `SMLc`) and evaluated against every subgroup.
 From those predictions we ask "which classes need which training
 classes to predict well?" — answered by Shapley values over players ∈
-{N, S, M, Lc, Lbl, Lbr}.
+{S, M, Lc, Lbl, Lbr}, where the S player folds in N (S ⇒ N+S) via each
+view's `topo_mapping`.
 
 ## Pipeline
 
@@ -37,8 +38,8 @@ figures/fig5/analysis/
 ├── plot.yaml                          ← biocomp-plot entry (all figure families)
 ├── generalization_fold_change.yaml    ← reproducibility wrapper for the paper panel
 ├── views/
-│   ├── coarse.yaml                    4 players: N, S, M, L
-│   ├── full.yaml                      5 players: S, M, Lc, Lbl, Lbr
+│   ├── coarse.yaml                    3 players: S (=N+S), M, L
+│   ├── full.yaml                      5 players: S (=N+S), M, Lc, Lbl, Lbr
 │   └── l_focused.yaml                 NSM (atomic) + Lc/Lbl/Lbr
 ├── figures/
 │   ├── shapley.yaml                   !ShapleyDetailFigure fragment
@@ -86,7 +87,7 @@ Writes one row per prediction PDF found, with both identifier columns
 (`basic_set`, `condition`, `network_name`, `model_signature`,
 `experiment`, `loss_type`, …) and metric columns (`grid_nrmse`,
 `grid_rmse`, `grid_r_squared`, `kratio`, `excess_rmse_latent`,
-`bias_mag_latent`, …).
+`ermse_latent`, …).
 
 ### Kernel-anchored single-pair metrics
 
@@ -97,11 +98,11 @@ noise floor on a *single* (model, network) pair:
 
 | Column | Formula | Interpretation |
 |---|---|---|
-| `excess_rmse_latent` | `model_rmse_latent − kernel_rmse_latent` | "Model adds X latent units of RMS error on top of the irreducible noise floor." Empirically the most noise-invariant within-model (median \|corr\| with `kernel_rmse_latent` ≈ 0.20, vs 0.59 for raw RMSE). |
-| `bias_mag_latent` | `√max(0, model_rmse_latent² − kernel_rmse_latent²)` | "RMS distance between the model's predicted surface and the kernel-smoothed predicted surface." Theoretically equal to model bias under orthogonal-noise decomposition. |
+| `excess_rmse_latent` | `mRMSE − kRMSE` | "Model adds X latent units of RMS error on top of the irreducible noise floor." Empirically the most noise-invariant within-model (median \|corr\| with `kernel_rmse_latent` ≈ 0.20, vs 0.59 for raw RMSE). |
+| `ermse_latent` (**eRMSE**) | `√max(0, mMSE − kMSE)` = `√max(0, mRMSE² − kRMSE²)` | "Model error above the kernel noise floor (kRMSE)." Noise-corrected, same units as RMSE. The canonical model-quality scalar; compares directly against **bioRMSE** (biological reproducibility, see `paper-jobs/data/replicates`). SSOT: `biocomp.metric_utils.ermse`. |
 
-Both can be negative (`excess_rmse_latent`) or zero (`bias_mag_latent`)
-when the model "beats" the kernel — that's estimation noise on the
+`excess_rmse_latent` can be negative, and `ermse_latent` is clamped to
+zero, when the model "beats" the kernel — that's estimation noise on the
 kernel RMSE, not skill; expect this for ≈ 0.2 % of rows.
 
 ### 2. Generate figures

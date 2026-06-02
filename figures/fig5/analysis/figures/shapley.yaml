@@ -7,6 +7,9 @@
 !set_default output_svg: true
 !set_default colorbar_label: ""
 !set_default subtitle_template: ""
+!set_default panel_size:
+  default: 18.0
+  help: "figure side length (inches); larger ⇒ relatively smaller text"
 
 !import jeanplot.panels: [Figure]
 !import biocomptools.jeanplot_panels: [ShapleyDetailPanel]
@@ -17,17 +20,21 @@
 !define _exclude_target: ${variant == 'excl'}
 !define _base_name: "${'shapley_simple' if style == 'simple' else ('shapley_excl' if _exclude_target else 'shapley_detail')}"
 !define _stem: "${_base_name}_${view_name}_${loss_filter}"
-!define _svgs: "${[output_dir + '/' + _stem + '.svg'] if output_svg else []}"
+!define _svg_path: "${output_dir}/${_stem}.svg"
+!define _svgs: ${[_svg_path] if output_svg else []}
 
 figure: !Figure
   output_dir: ${output_dir}
   output_file: "${_stem}.pdf"
   extra_output_paths: ${_svgs}
+  rc_context:
+    savefig.bbox: tight
+    savefig.pad_inches: 0.15
   children:
     - !ShapleyDetailPanel
       min_dimensions: !Size
-        width: 9.0
-        height: 9.0
+        width: ${panel_size}
+        height: ${panel_size}
       dataframe_path: ${df_path}
       view: ${view}
       view_name: ${view_name}
@@ -55,7 +62,9 @@ figure: !Figure
         show_diagonal: false
         subcell_order: by_value_r
         show_tension: true
-        tension_hspace: 0.4
+        tension_hspace: 0.9
         tension_height_ratio: 0.4
         tension_width_frac: 0.95
         tension_bar_width: 0.5
+        tension_title_y: -0.35
+        colorbar_y: 0.03

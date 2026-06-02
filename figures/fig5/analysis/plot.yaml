@@ -10,7 +10,7 @@
 !set_default df_path: $DIR/data/metrics.csv
 !set_default output_dir: $DIR/figures_out
 !set_default loss_filter: regression
-!set_default metric: bias_mag_latent
+!set_default metric: ermse_latent
 !set_default output_svg: false
 !set_default parallelism: 4
 
@@ -41,11 +41,11 @@
     label: "Excess RMSE vs Kernel"
     shapley_colorbar: "ΔRMSE improvement (symmetric %)"
     shapley_subtitle: "Each sub-cell = % ΔRMSE change (model − kernel RMSE in latent space, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
-  bias_mag_latent:
-    short: bias
-    label: "Model-vs-Kernel Bias Magnitude"
-    shapley_colorbar: "Bias-magnitude improvement (symmetric %)"
-    shapley_subtitle: "Each sub-cell = % √(MSE_m − MSE_k) change (model-vs-kernel-surface RMS, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
+  ermse_latent:
+    short: eRMSE
+    label: "Excess RMSE (model over noise floor)"
+    shapley_colorbar: "eRMSE improvement (symmetric %)"
+    shapley_subtitle: "Each sub-cell = % √(mMSE − kMSE) change (model error above the kernel noise floor, lower is better) from adding row to baseline coalition ({loss_type} loss, {view} view)"
 
 !define _shap_mv: ${metric_vocab.get(shapley_metric, {})}
 !define _heat_mv: ${metric_vocab.get(heatmap_metric, {})}

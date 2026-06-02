@@ -10,8 +10,10 @@
 !import biocomptools.toollib.analysis.generalization.views: [GenViewConfig]
 !import jeanplot.core.models: [Size]
 
-!define _file: ${'heatmap_' + data_mode + '_' + view_name + '_' + loss_filter + '.pdf'}
-!define _svgs: ${[output_dir + '/heatmap_' + data_mode + '_' + view_name + '_' + loss_filter + '.svg'] if output_svg else []}
+!define _stem: "heatmap_${data_mode}_${view_name}_${loss_filter}"
+!define _file: "${_stem}.pdf"
+!define _svg_path: "${output_dir}/${_stem}.svg"
+!define _svgs: ${[_svg_path] if output_svg else []}
 
 figure: !Figure
   output_dir: ${output_dir}

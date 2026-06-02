@@ -3,7 +3,7 @@
 # dataset. Each job writes a benchmark PDF + numeric summary under
 # `${output_root}/benchmarks/<condition>/`.
 #
-#     broodmon +evaluate/benchmark.yaml
+#     broodmon +figures/fig5/benchmark.yaml
 #
 # The dataset YAML is expected to live in paper-jobs/data/benchmarks/; override
 # ++dataset_file=... to benchmark against something else.
@@ -26,7 +26,7 @@ jobs:
     - !BiocompPlotJob
       name: bench_${m.name}
       group: benchmarks
-      config: ${DIR}/../../plot/entry/benchmark_summary.yaml
+      config: ${DIR}/../../plot/jobs/benchmark_summary.yaml
       overrides:
         model_path: ${m.path}
         dataset_file: ${dataset_file}
