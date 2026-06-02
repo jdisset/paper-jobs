@@ -1,18 +1,19 @@
 # `paper-jobs/figures/` — manuscript figures, one dir per figure
 
 Each `fig{N}/` is a self-contained reproducibility surface for one
-figure of the paper. Files are entry points for `jeanplot` (or
-`biocomp-design` / `biocomp-plot` for the legacy fig6 jobs);
-supporting recipes / architectures / data selectors live in their
-canonical sibling dirs (`data/`, `design/architectures/`, `models/`).
+figure of the paper. Plot figures are `jeanplot` entry points; fig6's
+design jobs use `biocomp-design`, and its validation jobs use `jeanplot`
+(not `biocomp-plot`, the legacy engine, which can't resolve jeanplot
+panel types). Supporting recipes / architectures / data selectors live
+in their canonical sibling dirs (`data/`, `design/architectures/`, `models/`).
 
 | Dir | Manuscript figure | Key entry points |
 |-----|-------------------|------------------|
-| `fig1/` | Fig 1 — building blocks (ERN non-linearity) | `ern_nonlinear.yaml` |
-| `fig3/` | Fig 3 — uORF tuning matrix (single-node) | `matrix_{pgu,case,csy4}.yaml`, `uorfmatrix.yaml`, `matrix_*_slices.yaml` |
+| `fig1/` | Fig 1 — building blocks | `uorf_titration.yaml` + `ratio_sweep.yaml` (d), `addition.yaml` (e), `ern_nonlinear.yaml` (f) |
+| `fig3/` | Fig 3 — uORF tuning matrix (a/b here; c via `fig5/innernodes.yaml`, d via `evaluate/scaling/`) | `matrix.yaml ++ern_name=Pgu\|CasE\|Csy4`, `matrix_slices.yaml`, `uorfmatrix.yaml` |
 | `fig4/` | Fig 4 — compositions (dual / triple / cascade / bandpass) | `dualRegion.yaml`, `tripleRegion3D.yaml`, `cascades.yaml`, `bandpass.yaml`, ... |
-| `fig5/` | Fig 5 — modules + generalization | `measured_vs_predicted.yaml`, `benchmark.yaml`, `innernodes.yaml`, `analysis/{extract,plot}.yaml` |
-| `fig6/` | Fig 6 — generative design | `design_mit_{i,m,t}.yaml`, `validate_{it,m}.yaml` |
+| `fig5/` | Fig 5 — modules + generalization | `innernodes.yaml`, `measured_vs_predicted.yaml`, `benchmark.yaml`, `shapley.yaml`, `analysis/{extract,plot}.yaml` |
+| `fig6/` | Fig 6 — generative design | `design_mit.yaml ++letter=i\|t\|m`, `validate_{i,t,m}.yaml` |
 
 ## Composition
 
@@ -44,13 +45,14 @@ Each Fig YAML's top comment lists its CLI; the canonical commands:
 
 ```bash
 jeanplot +figures/fig4/dualRegion.yaml                              # prediction (panel c)
-jeanplot +figures/fig4/dualRegion.yaml ++mode=data                  # data only (panel d)
+jeanplot +figures/fig4/dualRegion.yaml ++panels='[ground_truth]'   # data only (panel d)
 jeanplot +figures/fig4/dualRegion.yaml ++model_path=<alt>
-biocomp-design +figures/fig6/design_mit_i.yaml                      # design run
-biocomp-plot   +figures/fig6/validate_it.yaml                       # I+T validation
+biocomp-design +figures/fig6/design_mit.yaml ++letter=i            # design run
+jeanplot       +figures/fig6/validate_i.yaml                       # I validation
 ```
 
-Most fig4 panels accept `++mode=prediction|data` — same YAML renders
-both the prediction (c/g) and experimental (d/h) rows by switching
-between `!paper_predict` (loads model + runs forward pass) and
-`!paper_data` (ground truth only, no model needed).
+fig4 entries pin `mode=full` (via `plot/jobs/dataset_prediction.yaml`),
+which renders the schematic + ground-truth + prediction + MVP rows in one
+figure. `++mode=` is therefore not a live knob on those entries; select a
+narrower panel set with `++panels='[...]'`, or layer
+`+plot/jobs/dataset_plot.yaml` for a ground-truth-only render.
