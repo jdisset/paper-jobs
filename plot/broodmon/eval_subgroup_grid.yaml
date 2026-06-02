@@ -19,7 +19,7 @@
 #
 # Tune parallelism via `--parallelism N` (defaults to 4).
 
-!set_default plot_root: $DIR/../entry
+!set_default plot_root: $DIR/../jobs
 !set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/auto/eval_subgroup_grid
 
 !set_default device: cpu

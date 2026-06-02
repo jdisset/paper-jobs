@@ -1,6 +1,6 @@
 # Sampling preset for deterministic / regression-only models.
 # Layer into an entry point with:
-#   +plot/defaults/deterministic.yaml
+#   +plot/fragments/deterministic.yaml
 
 !define sampling: !PredictionSamplingConfig
   z_value: uniform

@@ -1,4 +1,4 @@
-# `plot/defaults/` — preset parameter bundles
+# `plot/fragments/` — preset parameter bundles
 
 Each file is a small mapping of overrides for the sampling /
 variational knobs that `dataset_prediction.yaml` exposes (the
@@ -23,7 +23,7 @@ wrapper.
 
 ```bash
 biocomp-plot +paper-jobs/plot/dataset_prediction.yaml \
-  +paper-jobs/plot/defaults/distribution.yaml \
+  +paper-jobs/plot/fragments/distribution.yaml \
   -d paper-jobs/data/basic_sets/1_Single_CasE_no_ratios.yaml \
   -m my-distributional-model
 ```

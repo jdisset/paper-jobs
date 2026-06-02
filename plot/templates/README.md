@@ -1,4 +1,4 @@
-# `plot/compose/` — multi-panel composers
+# `plot/templates/` — multi-panel composers
 
 Each YAML builds a single `!Figure` from a handful of declared inputs.
 Compose into entry points / figures via `<<: !include`.

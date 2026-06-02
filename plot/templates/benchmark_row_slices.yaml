@@ -1,27 +1,26 @@
-# Benchmark row: circuit | ground truth | prediction | metrics | distribution.
-# Caller binds `item: BenchmarkItem`, `bench: BenchmarkData`.
+# Benchmark row body with 3x3 z-slices for 3D networks.
+# circuit | GT 3x3 slices | Pred 3x3 slices | metrics.
+# Caller binds `item`, `bench`, then merges this into a row `!Container`.
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
 
 !require item: "BenchmarkItem for one network"
 !require bench: "BenchmarkData (parent)"
 
-!Container
 layout: !LayoutConstraints { direction: row, gap: 4 }
 children:
   - !PaperCircuit
     network: ${item.network}
-  - !SmoothPanel2D
+  - !BenchmarkSliceGridPanel
     plot_data: ${NetworkPlotData(source=item.gt_data).jeanplot}
-    title: "Ground Truth"
-    draw_colorbar: false
-  - !SmoothPanel2D
+    rows: 3
+    cols: 3
+    title_text: "Ground Truth"
+  - !BenchmarkSliceGridPanel
     plot_data: ${NetworkPlotData(source=item.pred_data).jeanplot}
-    title: "Prediction"
-    draw_colorbar: false
+    rows: 3
+    cols: 3
+    title_text: "Prediction"
   - !BenchmarkMetricsPanel
-    item: ${item}
-    bench: ${bench}
-  - !BenchmarkDistributionPanel
     item: ${item}
     bench: ${bench}

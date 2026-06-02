@@ -1,8 +1,8 @@
-# `plot/entry/` — multi-figure entry points
+# `plot/jobs/` — multi-figure entry points
 
 Reusable jobs that work against any dataset + model combination.
 Each accepts `--dataset-file` (and usually `--model-path`) plus
-optional preset bundles from `plot/defaults/`.
+optional preset bundles from `plot/fragments/`.
 
 | File | Purpose |
 |------|---------|

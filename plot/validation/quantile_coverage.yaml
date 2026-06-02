@@ -2,7 +2,7 @@
 #
 #   jeanplot +plot/validation/quantile_coverage.yaml \
 #     ++model_name=my-model ++dataset_file=/abs/path/to/networkset.yaml \
-#     [+plot/defaults/distribution.yaml]
+#     [+plot/fragments/distribution.yaml]
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
 

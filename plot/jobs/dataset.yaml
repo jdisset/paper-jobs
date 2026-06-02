@@ -12,7 +12,7 @@
 #          `dataset_prediction.yaml` pins `--mode=full`.
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
-<<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:$DIR/../../common/slice_grid.yaml   # pulls skeleton + the _slice_grid_kwargs bundle
 <<(<): !include file:$DIR/../../common/plot_modes.yaml
 
 !set_default dataset_file:
@@ -40,7 +40,11 @@
 
 !set_default layout: ${_LAYOUT_BY_MODE.get(mode, 'row')}
 !set_default row_height: ${_ROW_HEIGHT_BY_MODE.get(mode, 5.0)}
+!set_default kind_widths: null
 
+!set_default share_cube_contours:
+  default: false
+  help: "3D cubes only: clip the prediction cube at the ground-truth otsu iso-level (shared threshold) instead of its own"
 !set_default max_evals: 400000
 !set_default device: cpu
 !set_default input_order: null
@@ -49,24 +53,19 @@
 !set_default output_svg: false
 !set_default sampling: null
 
-# 3D slice-grid defaults (only consumed when the network is 3D). Null lets the
-# downstream panels pick sensible auto-values.
-!set_default slice_grid:     [3, 3]
-!set_default slice_zrange:   [0.05, 0.5]
-!set_default slice_zvalues:  null
-!set_default stack_zslices:  null
-!set_default stack_zrange:   [0.0, 0.6]
-!set_default stack_n_slices: 16
+# 3D slice-grid knobs + the `_slice_grid_kwargs` bundle come from
+# common/slice_grid.yaml (SSOT, included above).
 
 !set_default model_blurb_title:
   default: null
   help: "optional title above the blurb panel"
 !set_default model_label:
-  default: null
-  help: "user-facing short name (defaults to model signature)"
+  default: ${model_short_name(model)}
+  help: "user-facing short model name; auto-detected from metadata (training_set_file stem / run_name)"
 !set_default model_blurb_text:
   default: |
     # ${model_label or 'Model Info'}
+    - __model:__ `${model_short_name(model) or 'n/a'}`
     - __hash:__ `${model.signature}`
     - __final training loss:__ ${(f"{float(model.metadata['training_loss']):.4g}" if 'training_loss' in model.metadata else 'n/a')}
   help: "markdown blurb; ${...} interpolation resolves per network"
@@ -90,11 +89,17 @@
 !define _slice_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
 !define _output_subdir: ${model.signature if model is not None else _resolved_dataset_name}
 
+!set_default uniform_n: 100000
+!set_default uniform_panel_overrides: {}
+
 !define _i: ${network_index}
-!define plot_data: ${D[_i]}
+!define plot_data: ${reorder_plot_data_for_display(D[_i], input_order)}
 !define predicted_data: ${prediction_data[_i]}
+!define _uniform_pred_data: ${build_uniform_prediction(model, D, n=uniform_n, slice_z=(slice_zvalues[0] if slice_zvalues else None), panels=panels, input_order=input_order)}
+!define uniform_predicted_data: ${_uniform_pred_data[_i]}
 !define _mvp_data: ${maybe_build_mvp(pred, _i, panels, resample_per_experiment=mvp_resample_per_experiment, lattice_res=mvp_lattice_res)}
 !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+!define output_stem: ${_stem}
 !define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${_resolved_dataset_name}
 !define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${_resolved_dataset_name}
 !define _net: ${plot_data.metadata.get('network', {}) or {}}
@@ -107,19 +112,20 @@
 !define _mvp_extras: ${dict(kratio=_stats.get('kratio'), grid_rmse=_stats.get('grid_rmse'), grid_R2=_stats.get('grid_r_squared'))}
 !define _extra_metadata: ${build_figure_metadata(extra=dict(dataset_file=dataset_file, model_meta=_model_meta, pred_meta=_pred_meta, metrics=_stats))}
 
-!define _slice_grid_kwargs: ${dict(slice_grid=slice_grid, slice_zrange=slice_zrange, slice_zvalues=slice_zvalues, stack_zslices=stack_zslices, stack_zrange=stack_zrange, stack_n_slices=stack_n_slices, cube_frac_w=0.45, xlims=xlims, ylims=ylims, zlims=zlims, vlims=vlims)}
-
 !define mvp_global: !MeasuredVsPredictedData
   predictions: ${[pred]}
   lattice_res: ${mvp_lattice_res}
   resample_per_experiment: ${mvp_resample_per_experiment}
 
 # Per-network row figure. Selected when the mode includes any per-row panel.
+# !PaperFigure supplies the theme (late-included, so _theme_overrides flows
+# through) + rc_context; output/subtitle/metadata/layout flow through __extras__.
+# extra_exts=[] because the split pdf/ vs svg/ dir layout needs explicit paths.
 !if ${_has_row}:
-  figure: !Figure
-    theme: !include file:$DIR/../../common/theme.yaml@rules
+  figure: !PaperFigure
+    extra_exts: []
+    rc_context: {}        # keep the original loose bbox (don't impose tight-crop)
     output_dir: ${_row_output_dir}
-    output_file: "${_stem}.pdf"
     extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
     metadata: ${_extra_metadata}
     subtitle: ${_network_subtitle}
@@ -131,6 +137,8 @@
         panels:                 ${panels}
         plot_data:              ${plot_data}
         predicted_data:         ${predicted_data}
+        uniform_predicted_data: ${uniform_predicted_data}
+        uniform_panel_overrides: ${uniform_panel_overrides}
         mvp_data:               ${_mvp_data}
         blurb_text:             ${_blurb_text}
         blurb_title:            ${model_blurb_title}
@@ -138,24 +146,10 @@
         show_mvp_grid_overlay:  ${show_mvp_grid_overlay}
         network:                ${_network}
         layout:                 ${layout}
+        kind_widths:            ${kind_widths}
         row_height:             ${row_height}
         rescaler:               ${_slice_rescaler}
         slice_grid_kwargs:      ${_slice_grid_kwargs}
+        share_cube_contours:    ${share_cube_contours}
 
-# Global MVP figure (mvp mode only).
-!if ${show_mvp_global and not _has_row}:
-  figure: !Figure
-    theme: !include file:$DIR/../../common/theme.yaml@rules
-    output_dir: ${output_dir}/${_output_subdir}
-    output_file: "mvp_${_resolved_dataset_name}.pdf"
-    extra_output_paths: ${[output_dir + '/' + _output_subdir + '/mvp_' + _resolved_dataset_name + '.svg'] if output_svg else []}
-    metadata: ${_extra_metadata}
-    layout: !LayoutConstraints
-      direction: row
-    children:
-      - !MVPNetworkPanel
-        mvp_data: ${mvp_global}
-        mode: mvp
-        title: "Measured vs Predicted"
-        show_grid_overlay: ${show_mvp_grid_overlay}
-        min_dimensions: !Size { width: 6.0, height: 6.0 }
+# Global MVP scatter (mvp mode) lives in plot/templates/mvp_scatter.yaml.

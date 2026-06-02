@@ -1,6 +1,6 @@
 # Sampling preset for models trained with distributional prediction.
 # Layer into an entry point with:
-#   +plot/defaults/distribution.yaml
+#   +plot/fragments/distribution.yaml
 # or:
 #   <<{+<}: !include file:defaults/distribution.yaml
 

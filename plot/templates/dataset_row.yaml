@@ -4,7 +4,7 @@
 # The row composer dispatches each panel kind to the right jeanplot Panel.
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
-<<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:$DIR/../../common/slice_grid.yaml   # pulls skeleton + the _slice_grid_kwargs bundle
 
 !require panels: "list of panel kinds (diagram | circuit | blurb | ground_truth | prediction | mvp_row | mvp_floor | mvp_global | ground_truth_slices | prediction_slices)"
 !require plot_data: "biocomp PlotData (ground truth)"
@@ -21,22 +21,23 @@
 !set_default kind_widths: null
 !set_default rescaler: null
 
-!set_default _slice_grid_kwargs:
-  slice_grid: ${slice_grid}
-  slice_zrange: ${slice_zrange}
-  slice_zvalues: ${slice_zvalues}
-  zslices: ${stack_zslices}
-  cube_frac_w: 0.45
+# `_slice_grid_kwargs` (+ the slice/cube knobs it reads) come from
+# common/slice_grid.yaml (SSOT, included above).
 
 !set_default output_dir: "./"
 !set_default output_file: "row.pdf"
+!set_default output_stem: row
 !set_default extra_output_paths: []
 !set_default extra_metadata: {}
 !set_default network_name: null
 !set_default network_subtitle: null
 
-figure: !Figure
-  theme: !include file:$DIR/../../common/theme.yaml@rules
+# !PaperFigure supplies the theme (late-included → _theme_overrides flows
+# through) + rc_context; the caller-provided output_file / extra_output_paths /
+# metadata / subtitle / column layout flow through __extras__.
+figure: !PaperFigure
+  extra_exts: []
+  rc_context: {}        # keep the original loose bbox (don't impose tight-crop)
   output_dir: ${output_dir}
   output_file: ${output_file}
   extra_output_paths: ${extra_output_paths}

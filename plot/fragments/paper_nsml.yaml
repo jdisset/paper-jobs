@@ -1,7 +1,7 @@
 # Paper Fig 5 canonical model — SMLcLblLbrN (full topology coverage,
 # regression-layerinfo, generalization sweep). Layer on top of any plot entry point:
 #
-#   biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsml.yaml \
+#   biocomp-plot +plot/dataset_prediction.yaml +plot/fragments/paper_nsml.yaml \
 #     ++dataset_file=data/basic_sets/11_L1_uORFs.yaml
 <<(<): !include file:$DIR/../../common/vocab.yaml
 model_path: !PaperModel

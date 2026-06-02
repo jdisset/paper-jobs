@@ -2,7 +2,7 @@
 #
 #   jeanplot +plot/benchmark_summary.yaml \
 #     ++model_name=my-model ++dataset_file=/abs/path/to/networkset.yaml \
-#     [+plot/defaults/distribution.yaml]
+#     [+plot/fragments/distribution.yaml]
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
 
@@ -45,34 +45,8 @@ figure: !Figure
       min_dimensions: !Size { width: 16.0, height: 3.0 }
     - !each(_item) ${bench.items}:
         - !Container
-          layout: !LayoutConstraints { direction: row, gap: 4 }
-          children:
-            - !PaperCircuit
-              network: ${_item.network}
-            - !if ${_is_slices}:
-                then: !BenchmarkSliceGridPanel
-                  plot_data: ${NetworkPlotData(source=_item.gt_data).jeanplot}
-                  rows: 3
-                  cols: 3
-                  title_text: "Ground Truth"
-                else: !SmoothPanel2D
-                  plot_data: ${NetworkPlotData(source=_item.gt_data).jeanplot}
-                  title: "Ground Truth"
-                  draw_colorbar: false
-            - !if ${_is_slices}:
-                then: !BenchmarkSliceGridPanel
-                  plot_data: ${NetworkPlotData(source=_item.pred_data).jeanplot}
-                  rows: 3
-                  cols: 3
-                  title_text: "Prediction"
-                else: !SmoothPanel2D
-                  plot_data: ${NetworkPlotData(source=_item.pred_data).jeanplot}
-                  title: "Prediction"
-                  draw_colorbar: false
-            - !BenchmarkMetricsPanel
-              item: ${_item}
-              bench: ${bench}
-            - !if ${not _is_slices}:
-                then: !BenchmarkDistributionPanel
-                  item: ${_item}
-                  bench: ${bench}
+          !define item: ${_item}
+          <<{+<}:
+            !if ${_is_slices}:
+              then: !include file:$DIR/../templates/benchmark_row_slices.yaml
+              else: !include file:$DIR/../templates/benchmark_row.yaml

@@ -1,11 +1,12 @@
 # Shared !Figure fragment: 2-input latent-space density + dashed reference.
 # Outer scope must provide: projection_data, rescaler, reference_curve_fn,
 # reference_style, xlims, ylims, x_axis_symmetric, xtitle, ytitle,
-# output_dir, final_output_file, title, figure_size, histogram_res.
+# output_dir, _out_file, title, figure_size, histogram_res
+# (the `_out_file` slot is built by common/data/two_input.yaml).
 
 !Figure
 output_dir: ${output_dir}
-output_file: ${final_output_file}
+output_file: ${_out_file}
 subtitle: ${title}
 min_dimensions: !Size
   width: ${figure_size[0]}
