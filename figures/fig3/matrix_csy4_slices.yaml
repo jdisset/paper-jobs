@@ -1,6 +1,0 @@
-# Csy4 uORF matrix, slice-cell variant (fig3 SI).
-#   jeanplot +figures/fig3/matrix_csy4_slices.yaml ++model_path=PATH
-
-!set_default xp: ".*MatrixCsy4"
-
-<<: !include file:$DIR/_matrix_slices.yaml

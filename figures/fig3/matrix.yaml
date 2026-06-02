@@ -1,0 +1,10 @@
+# Parametric uORF matrix prediction figure (heatmap cells).
+#   jeanplot +figures/fig3/matrix.yaml ++ern_name=Pgu  ++model_path=PATH
+#   jeanplot +figures/fig3/matrix.yaml ++ern_name=CasE ++model_path=PATH
+#   jeanplot +figures/fig3/matrix.yaml ++ern_name=Csy4 ++model_path=PATH
+
+!require ern_name: "ERN ('Pgu', 'CasE', 'Csy4')"
+!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_${ern_name.lower()}
+
+# xp is resolved from ern_name inside _matrix_base via the shared ern_xp map.
+<<: !include file:$DIR/_matrix_base.yaml
