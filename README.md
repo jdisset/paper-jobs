@@ -23,10 +23,9 @@ paper-jobs/
 │   ├── fig5/             modules + generalization (incl. analysis/)
 │   └── fig6/             generative design (MIT letters)
 ├── plot/               ← reusable plot library
-│   ├── entry/            multi-figure entry points (dataset_plot, ...)
-│   ├── compose/          multi-panel composers (rows, mvp, pred-vs-gt)
-│   ├── primitives/       single-panel YAMLs (paper-default presets)
-│   ├── defaults/         CLI-layerable preset bundles
+│   ├── jobs/             runnable entry points (dataset, dataset_prediction, ...)
+│   ├── templates/        !fn / composer templates (rows, mvp, pred-vs-gt)
+│   ├── fragments/        CLI-layerable preset bundles (paper_ns, paper_nsml, ...)
 │   ├── broodmon/         parallel batch launchers
 │   ├── validation/       validation-specific plots
 │   └── profile/          profiling configs
@@ -46,12 +45,13 @@ paper-jobs/
 # Fig 4 dual-region prediction (panel c)
 jeanplot +figures/fig4/dualRegion.yaml
 
-# Same panel, experimental data only (panel d) — no model needed
-jeanplot +figures/fig4/dualRegion.yaml ++mode=data
+# Same dataset, experimental data only (panel d) — no model needed.
+# fig4 entries lock mode=full, so select the ground-truth panel directly:
+jeanplot +figures/fig4/dualRegion.yaml ++panels='[ground_truth]'
 
-# Fig 6 design + validation
-biocomp-design +figures/fig6/design_mit_i.yaml
-biocomp-plot   +figures/fig6/validate_it.yaml
+# Fig 6 design + validation (one parametric job per stage; pick the letter)
+biocomp-design +figures/fig6/design_mit.yaml ++letter=i
+jeanplot       +figures/fig6/validate_i.yaml          # jeanplot, NOT biocomp-plot
 
 # Fig 5 benchmark sweep
 broodmon       +figures/fig5/benchmark.yaml
@@ -98,8 +98,8 @@ figure: !PaperFigure
 
 See `common/README.md` for the vocabulary (`!PaperFigure`, `!PaperCircuit`,
 `!PaperSurface2D`, `!PaperCube3D`, `!paper_predict`, `!paper_data`, ...).
-For more elaborate compositions, layer in a composer from `plot/compose/`
-or an entry point from `plot/entry/` — see `plot/README.md`.
+For more elaborate compositions, layer in a composer from `plot/templates/`
+or an entry point from `plot/jobs/` — see `plot/README.md`.
 
 ## Training from scratch
 
@@ -126,6 +126,6 @@ everything we still use has been migrated here. Rough provenance:
 | `$BIOCOMP_ROOT/Models/designers/tubatre-duodendrill-towellect/tubatre-duodendrill-towellect.pickle` | `models/designer.pickle` |
 | `biocomp-jobs/design/{tbase,start,mit_{i,t,m}_manual}.yaml` | `figures/fig6/{tbase,start,design_mit_{i,t,m}}.yaml` |
 | `biocomp-jobs/design/architectures/...` | `design/architectures/` |
-| `biocomp-jobs/plot/**` | `plot/{entry,compose,primitives,...}/**` |
+| `biocomp-jobs/plot/**` | `plot/{jobs,templates,fragments,...}/**` |
 | `biocomp-jobs/train/generalization/...` | `train/generalization/` |
 | `biocomp-jobs/train/all_architectures/{basic,composite,validation}_sets/**` | `data/{basic,composite,validation}_sets/**` |
