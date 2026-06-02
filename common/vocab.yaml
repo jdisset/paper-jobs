@@ -14,6 +14,7 @@
 !import jeanplot.panels:
   [
     SmoothPanel1D,
+    GridHistogramPanel,
     SmoothPanel2D,
     SmoothPanel3D,
     SmoothGradMagnitudePanel2D,
@@ -38,6 +39,7 @@
     BenchmarkDistributionPanel,
     DesignMetricsPanel,
     LatticeHeatmapPanel,
+    LatentProjectionHistogramPanel,
     NetworkPlotData,
     build_per_network_row,
   ]
@@ -86,9 +88,12 @@
 !import biocomptools.toollib.figuremakers.datasetsummary:
   [
     build_prediction_pipeline,
+    build_uniform_prediction,
+    reorder_plot_data_for_display,
     filter_compatible,
     predicted_stats,
     extract_model_metadata,
+    model_short_name,
     extract_prediction_config,
     maybe_build_mvp,
     smart_title,
@@ -117,6 +122,12 @@
   get_cmap: get_cmap
 
 !define _vocab_dir: $DIR
+
+# basename without extension. SSOT for the `dataset_name` stem extraction
+# that was inlined in dataset.yaml / two_input.yaml / fluo_densities.yaml.
+!define path_stem: !fn
+  !require path: "a file path"
+  !fn : "${path.rsplit('/', 1)[-1].rsplit('.', 1)[0]}"
 
 # 'designer' → models/designer.pickle, else generalization/<slug>.bestmodel.pickle
 !define PaperModel: !fn

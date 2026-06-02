@@ -1,0 +1,24 @@
+# SSOT for the 3D slice / cube knobs and the `slice_grid_kwargs` bundle consumed
+# by build_per_network_row -> _build_data_panel / _build_slices_only_panel.
+# Only exercised when a network is 3D; downstream panels auto-pick when null.
+#
+# Pulls skeleton so xlims/ylims/zlims/vlims live in THIS file's scope (a lazy
+# resolves in its defining file's scope, so the bundle must see the axis lims
+# here, not via a sibling include in the consumer). Consumers include this in
+# place of skeleton.yaml:
+#   <<(<): !include file:$DIR/../../common/slice_grid.yaml
+#
+# Replaces the three divergent copies that previously lived in dataset.yaml,
+# dataset_row.yaml and special_study/arpe19_cho/recipe_figure.yaml.
+
+<<(<): !include file:$DIR/skeleton.yaml
+
+!set_default slice_grid:     [3, 3]
+!set_default slice_zrange:   [0.05, 0.5]
+!set_default slice_zvalues:  null
+!set_default stack_zslices:  null
+!set_default stack_zrange:   [0.0, 0.6]
+!set_default stack_n_slices: 16
+!set_default cube_frac_w:    0.45
+
+!define _slice_grid_kwargs: ${dict(slice_grid=slice_grid, slice_zrange=slice_zrange, slice_zvalues=slice_zvalues, stack_zslices=stack_zslices, stack_zrange=stack_zrange, stack_n_slices=stack_n_slices, cube_frac_w=cube_frac_w, xlims=xlims, ylims=ylims, zlims=zlims, vlims=vlims)}

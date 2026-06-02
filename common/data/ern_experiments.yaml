@@ -1,0 +1,14 @@
+# SSOT: ERN name -> matrix-experiment-name regex.
+# Was duplicated across fig3/_matrix_base (per-ERN `xp`), fig3/matrix_slices
+# (`_xp_by_ern`), fig3/uorfmatrix (`_ern_xp`), and plot/templates/pred_matrix_deferred
+# (`xp_lookup`). Propagate via `<<(<): !include`, then use `${ern_xp(name)}`.
+
+!define ERN_XP:
+  pgu:  ".*MatrixPgu"
+  case: "2023-02-16_Matrix"
+  csy4: ".*MatrixCsy4"
+
+# name (any case) -> regex; fallback ".*Matrix<Name>" for unlisted ERNs.
+!define ern_xp: !fn
+  !require name: "ERN name (Pgu | CasE | Csy4)"
+  !fn : "${ERN_XP.get(name.lower(), '.*Matrix' + name)}"

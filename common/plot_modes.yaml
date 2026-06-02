@@ -3,7 +3,7 @@
 
 !set_default _PANELS_BY_MODE:
   default:
-    full:       [diagram, circuit, blurb, ground_truth, prediction, mvp_floor, mvp_row, mvp_global]
+    full:       [diagram, circuit, blurb, ground_truth, prediction, mvp_floor, mvp_row]
     prediction: [diagram, circuit, blurb, prediction, mvp_floor, mvp_row]
     data:       [diagram, circuit, ground_truth]
     bare_data:  [ground_truth]
