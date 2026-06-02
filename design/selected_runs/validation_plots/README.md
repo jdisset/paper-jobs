@@ -8,8 +8,9 @@ Two layouts, one per job — both produced by figure entry points under
 `figures/fig6/`:
 
 - **I and T** (effectively 2D designs) → `*_combined_pred.pdf`:
-  side-by-side ground truth / prediction heatmaps, rendered by
-  `figures/fig6/validate_it.yaml`.
+  side-by-side ground truth / prediction heatmaps. The archived PDFs
+  came from a combined `validate_it` job; that job is now split into the
+  per-letter `figures/fig6/validate_i.yaml` and `validate_t.yaml`.
 - **M** (3-input design) → `*_pred_slices.pdf`: top grid = measured,
   bottom grid = predicted, each a 3 × 3 matrix of 2D z-slices across
   the mMaroon1 axis. Rendered by `figures/fig6/validate_m.yaml`. Axes
@@ -31,19 +32,20 @@ a different model lands in a sibling directory.
 
 ## Regenerating
 
-```bash
-biocomp-plot +figures/fig6/validate_it.yaml   # I and T (2D combined_pred)
-biocomp-plot +figures/fig6/validate_m.yaml    # M (3D z-slice grid)
-```
-
-Each job bundles the designer model, its matching dataset selector(s)
-in `data/selected_designs/`, and this output directory. To regenerate
-I or T alone:
+These are `jeanplot` figures (not `biocomp-plot`, the legacy engine, which
+can't resolve jeanplot panel types). One job per letter:
 
 ```bash
-biocomp-plot +figures/fig6/validate_it.yaml \
-  ++dataset_file=data/selected_designs/mit_i.yaml
+jeanplot +figures/fig6/validate_i.yaml   # I (2D)
+jeanplot +figures/fig6/validate_t.yaml   # T (2D)
+jeanplot +figures/fig6/validate_m.yaml   # M (z-slice grid)
 ```
+
+Each job bundles the designer model and this output directory. The jobs are
+DB-free: each pins its calibrated parquet directly via `data_file`
+(`FileSource`), so there is no `++dataset_file=` selector to override; to
+validate a different build, swap `recipe_file` / `data_file` in the per-letter
+YAML.
 
 ## Provenance
 

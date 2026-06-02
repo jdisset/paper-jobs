@@ -21,12 +21,12 @@ Combinations are concatenations of those codes (e.g. `SN`, `SMLcLblLbrN`).
 - `paper-jobs/plot/broodmon/eval_topology_classes.yaml` — cross-product evaluation against all classes.
 - `paper-jobs/plot/broodmon/eval_topology_subsets.yaml` — per-subset evaluation.
 - `paper-jobs/plot/profile/{dim_sample_pred,heavy_s_pred,s30_pred}.yaml` — profiling configs.
-- `paper-jobs/plot/defaults/paper_{ns,nsm,nsml,nsmlclbl,nsmlclbr}.yaml` — Fig 4 / Fig 5 panel presets, each pinning one condition. Resolution is via the `!PaperModel` template in `paper-jobs/common/vocab.yaml`.
+- `paper-jobs/plot/fragments/paper_{ns,nsm,nsml,nsmlclbl,nsmlclbr}.yaml` — Fig 4 / Fig 5 panel presets, each pinning one condition. Resolution is via the `!PaperModel` template in `paper-jobs/common/vocab.yaml`.
 
 ## Direct use
 
 ```bash
-jeanplot +plot/entry/dataset_prediction.yaml \
+jeanplot +plot/jobs/dataset_prediction.yaml \
   ++model_path=paper-jobs/models/generalization/SMLcLblLbrN.bestmodel.pickle \
   -d data/basic_sets/11_L1_uORFs.yaml
 ```

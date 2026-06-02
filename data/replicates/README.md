@@ -40,10 +40,22 @@ broodmon +paper-jobs/special_study/replicate_metrics_broodmon.yaml
 
 Outputs land in `$BIOCOMP_ROOT/Plots/replicates/<gid>/`:
 
-- `sigma_repeat.yaml` — kernel params + per-pair σ_RMSE / σ_RRE +
-  biological / technical aggregates.
+- `sigma_repeat.yaml` — kernel params + per-pair σ_RMSE / σ_RRE / eRMSE +
+  biological / technical aggregates. Two headline numbers per kind:
+  - **cell-noise** (`cell_noise`, kRMSE) = `sqrt(mean kMSE)`, the pooled
+    kernel self-fit floor: irreducible within-dataset measurement noise.
+  - **rep-noise** (`ermse_pooled`, bioRMSE) = `sqrt(max(0, mean xMSE −
+    mean kMSE))` over biological pairs: excess of a replicate's kernel
+    predicting another, above the target's own cell-noise. Same scale and
+    formula as model eRMSE, so the two compare directly.
 - `sigma_repeat_grid.{pdf,svg}` — N×N pair-MVP grid; cell `(i, j)` is the
-  scatter of (run_j.Y, kernel_i(run_j.X)) with σ_RMSE / σ_RRE annotated.
+  scatter of (run_j.Y, kernel_i(run_j.X)) with eRMSE / σ_RRE annotated.
+
+## Summary table across groups
+
+`biocomptools.toollib.replicate_metrics.write_summary(metadata, plots_dir)`
+reduces the per-group `sigma_repeat.yaml` files into one row per group
+(cell-noise + rep-noise), writing `summary.{md,csv}` under `plots_dir`.
 
 ## Per-run autoplots
 

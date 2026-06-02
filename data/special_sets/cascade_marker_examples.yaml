@@ -10,7 +10,7 @@
 #   paper-jobs/out/generalization_fold_change/diagnostics/cascade_marker_comparison.png
 #
 # Usage — feed into any biocomp-plot entry point that takes a `dataset_file`:
-#   biocomp-plot +plot/dataset_prediction.yaml +plot/defaults/paper_nsml.yaml \
+#   biocomp-plot +plot/dataset_prediction.yaml +plot/fragments/paper_nsml.yaml \
 #       ++dataset_file=data/special_sets/cascade_marker_examples.yaml
 
 !set_default dataweight_cascade_marker_examples: 1.0

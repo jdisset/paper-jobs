@@ -10,7 +10,7 @@ recipe artifacts in `design/selected_runs/mit_{i,t,m}/`.
 | `mit_i.yaml` | `2026-02-15_finaldesigns_I_1` | `2026-02-15_finaldesigns` | `Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/I_1.parquet` |
 | `mit_t.yaml` | `2026-02-15_finaldesigns_T_1` | `2026-02-15_finaldesigns` | `Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/T_1.parquet` |
 | `mit_m.yaml` | `2026-03-28_grant2_m_M_singlenode_export` | `2026-03-28_grant2_m` | `Experiments/2026-03-28_grant2_m/data/calibrated/final-YF5EKX7OBZ47Q/M_singlenode_export.parquet` |
-| `mit_it.yaml` | — | — | Union of `mit_i.yaml` + `mit_t.yaml` (2D designs) — dataset used by `figures/fig6/validate_it.yaml` |
+| `mit_it.yaml` | — | — | Union of `mit_i.yaml` + `mit_t.yaml` (2D designs). Standalone DB selector; not currently consumed by a fig6 job (the validate jobs load parquet directly, see below) |
 | `mit_all.yaml` | — | — | Union of all three (I + T + M) — useful for training / bulk inclusion |
 
 ## Recipe-equivalence verification
@@ -48,15 +48,21 @@ per-CoTx ratios) corresponds to DB recipe
 Or as a plot-job dataset:
 
 ```bash
-jeanplot +plot/entry/dataset_prediction.yaml \
+jeanplot +plot/jobs/dataset_prediction.yaml \
   ++model_path=models/designer.pickle \
   -d data/selected_designs/mit_i.yaml
 ```
 
-For the canonical Fig 6 validation render (with the designer model and
-the right input-axis convention), use:
+The canonical Fig 6 validation renders do **not** consume these DB
+selectors: `figures/fig6/validate_{i,t,m}.yaml` are DB-free and load the
+calibrated parquet directly via `FileSource` (with the designer model and
+the right input-axis convention). Run them with `jeanplot`:
 
 ```bash
-biocomp-plot +figures/fig6/validate_it.yaml   # I and T (2D combined_pred)
-biocomp-plot +figures/fig6/validate_m.yaml    # M (3×3 z-slice grid)
+jeanplot +figures/fig6/validate_i.yaml   # I (2D)
+jeanplot +figures/fig6/validate_t.yaml   # T (2D)
+jeanplot +figures/fig6/validate_m.yaml   # M (z-slice grid)
 ```
+
+The selectors here are for the DB-backed path instead (the
+`dataset_prediction` example above, training-set inclusion, bulk eval).
