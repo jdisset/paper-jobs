@@ -19,9 +19,11 @@ from pathlib import Path
 from typing import Annotated, Literal, Optional
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict
 
+from biocomp.metric_utils import ermse
 from dracon.commandline import Arg, make_program
 
 
@@ -41,8 +43,8 @@ class ScalingPlotConfig(BaseModel):
     random_stats: Annotated[str, Arg(help="path to random sweep stats.parquet")]
     handpicked_stats: Annotated[str, Arg(help="path to handpicked stats.parquet")]
     metric: Annotated[
-        Literal["rmse", "grid_rmse", "grid_nrmse", "data_nrmse"],
-        Arg(help="column to plot"),
+        Literal["rmse", "grid_rmse", "grid_nrmse", "data_nrmse", "eRMSE"],
+        Arg(help="column to plot ('eRMSE' = sqrt(mMSE - kMSE), pooled over cells)"),
     ] = "rmse"
     unseen_only: Annotated[bool, Arg(help="aggregate only over held-out matrix points")] = False
 
@@ -170,12 +172,27 @@ class ScalingPlotConfig(BaseModel):
                 }))
 
     # ── helpers ───────────────────────────────────────────────────────────────
-    def _per_run_mean(self, df: pd.DataFrame) -> pd.DataFrame:
+    def _per_run_value(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Per (run_name, k) scalar 'value'. For eRMSE, pool model/kernel in MSE
+        space across the run's matrix cells then sqrt(max(0, mMSE - kMSE)) once
+        (the biocomp.metric_utils.ermse aggregation contract). Otherwise mean the
+        metric column over cells."""
         sub = df[df["was_trained"] == False] if self.unseen_only else df  # noqa: E712
+        if self.metric == "eRMSE":
+            for col in ("model_rmse_latent", "kernel_rmse_latent"):
+                assert col in sub.columns, (
+                    f"eRMSE needs '{col}'; re-extract with the updated extract_stats.py."
+                )
+            rows = []
+            for (run, k), r in sub.groupby(["run_name", "k"]):
+                mmse = float(np.nanmean(r["model_rmse_latent"].to_numpy() ** 2))
+                kmse = float(np.nanmean(r["kernel_rmse_latent"].to_numpy() ** 2))
+                rows.append({"run_name": run, "k": int(k), "value": ermse(mmse, kmse)})
+            return pd.DataFrame(rows)
         return sub.groupby(["run_name", "k"], as_index=False)[self.metric].mean().rename(columns={self.metric: "value"})
 
     def _aggregate_random(self, df: pd.DataFrame):
-        per_run = self._per_run_mean(df)
+        per_run = self._per_run_value(df)
         agg = per_run.groupby("k").agg(
             mean=("value", "mean"),
             std=("value", "std"),
@@ -188,8 +205,7 @@ class ScalingPlotConfig(BaseModel):
     def _aggregate_handpicked(self, df: Optional[pd.DataFrame]):
         if df is None or not len(df):
             return None
-        per = self._per_run_mean(df)
-        per = per.rename(columns={})  # explicit no-op for clarity
+        per = self._per_run_value(df)
         per = per.groupby("run_name", as_index=False).agg(
             k=("k", "first"), value=("value", "mean"),
         )

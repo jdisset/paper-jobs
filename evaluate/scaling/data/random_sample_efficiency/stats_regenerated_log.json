@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-06-01 22:17:10",
+  "runs_dir": "/Users/jeandisset/Code/Weiss/biocompiler/paper-jobs/evaluate/scaling/models/random",
+  "ern": "Pgu",
+  "n_runs": 360,
+  "n_stat_rows": 29160,
+  "n_errors": 0,
+  "errors": [],
+  "elapsed_seconds": 13058.0
+}

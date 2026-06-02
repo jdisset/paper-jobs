@@ -134,6 +134,11 @@ def extract_one(run_dir: Path, matrix_data, *, override_label: Optional[str] = N
             "grid_kl_similarity": ps.get("grid_kl_similarity"),
             "grid_r_squared": ps.get("grid_r_squared"),
             "grid_gt_var": ps.get("grid_gt_var"),
+            # kernel-regression noise floor + excess (eRMSE = sqrt(mMSE - kMSE)),
+            # density-balanced subsample. SSOT: biocomp.metric_utils.ermse.
+            "model_rmse_latent": ps.get("model_rmse_latent"),
+            "kernel_rmse_latent": ps.get("kernel_rmse_latent"),
+            "ermse_latent": ps.get("ermse_latent"),
             "data_nrmse": ps.get("data_nrmse"),
             "noise_relative_error": ps.get("noise_relative_error"),
             "latent_mean": ps.get("latent_mean"),
