@@ -1,0 +1,30 @@
+# Network/circuit render for a single DB recipe, selected the same way as the
+# fig4 dataset jobs (experiment_name + recipe suffix + FINAL calibration).
+#   jeanplot +figures/fig1/_network_view_recipe.yaml \
+#       ++experiment_name=2023-11-17_PguConstraints1_BP_DR ++recipe_name=3Rv1_3
+#
+# `mode` is circuit | diagram | both. Rendering lives in !PaperNetworkView
+# (common/panels.yaml), same as _network_view.yaml; only the data source differs.
+
+!import biocomptools.toollib.networkselector: [iRegex]
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}
+
+!require experiment_name: "DB experiment name"
+!require recipe_name: "recipe suffix within the experiment"
+!set_default mode: both
+!set_default output_stem: "${recipe_name}_${mode}"
+
+!define dataset: !DBSource
+  content:
+    - experiment_name: ${experiment_name}
+      recipe_name: ${recipe_name}
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+!define D: ${filter_compatible(dataset.get_data())[0]}
+
+figure: !PaperFigure
+  children: !PaperNetworkView
+    network: ${D.metadata['built_network']}
+    mode: ${mode}
+    bias_axis_tag: B

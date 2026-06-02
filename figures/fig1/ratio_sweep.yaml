@@ -1,0 +1,11 @@
+# 1:r {eBFP2, mMaroon1} -- marker-vs-output density, one per transfection ratio.
+#   jeanplot +figures/fig1/ratio_sweep.yaml ++members='[2, 10, 50]'
+!set_default output_stem: ratio_sweep
+!set_default members: ["2", "5", "10", "20", "50"]
+!define family_xp: 2025-04-03_NoiseFloorV2-2c
+!define recipe_tmpl: ".*NoiseFloor_1_{tok}$"
+!define label_tmpl: "1:{tok}"
+!set_default family_output: mMaroon1
+!set_default family_calibration: ".*satfix.*"
+
+<<(<): !include file:$DIR/_family_figure.yaml

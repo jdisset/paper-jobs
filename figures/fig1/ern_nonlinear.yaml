@@ -17,7 +17,6 @@
 !set_default _slice_specs:
   x:
     values: [6e4, 1.5e5, 4e5]
-    # values: [1e4, 5e4, 2e5]
   y:
     values: [1e4, 4e4, 1.5e5]
 

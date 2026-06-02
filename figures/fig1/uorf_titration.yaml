@@ -1,0 +1,10 @@
+# 1:1 {mMaroon1, Nx_uORF + mNeonGreen} -- marker-vs-output density, one per uORF.
+#   jeanplot +figures/fig1/uorf_titration.yaml ++members='[0x, 1x, 4x, 8x]'
+!set_default output_stem: uorf_titration
+!set_default members: ["0x", "1x", "2x", "4x", "8x"]
+!define family_xp: 2024-12-01_uORFs
+!define recipe_tmpl: ".*uORF_{tok}$"
+!define label_tmpl: "{tok} uORF"
+!set_default family_output: mNeonGreen
+
+<<(<): !include file:$DIR/_family_figure.yaml

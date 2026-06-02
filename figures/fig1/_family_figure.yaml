@@ -1,0 +1,45 @@
+# Shared Fig-1 family figure: one 2D-histogram density subplot (marker vs output)
+# per token, in a row. Entries pin experiment, recipe/label templates, direction.
+!define panel_width: 1
+!define panel_height: 1
+!set_default figure_dir: ${DIR}
+!require members:     "ordered token list, e.g. [0x, 2x, 8x] (user-selected)"
+!require family_xp:   "experiment name"
+!require recipe_tmpl: "{tok} str.format recipe regex, e.g. '.*uORF_{tok}$'"
+!require label_tmpl:  "{tok} str.format subplot title, e.g. '{tok} uORF'"
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+
+!set_default family_output: null
+!set_default family_xlims: [0.0, 0.65]
+!set_default family_vlims: [0.0, 0.65]
+!set_default family_cmap: bc_blues
+!set_default family_calibration: ".*[Ff][Ii][Nn][Aa][Ll].*"
+
+!define _curves: ${family_members(family_xp, members, recipe_tmpl, output_name=family_output, rescaler=_rescaler, calibration_regex=family_calibration)}
+!define _labels: ${[label_tmpl.format(tok=m) for m in members]}
+
+# i==0 draws the shared output y-axis label; others share its scale.
+!define hist: !fn
+  !require i: "index into _curves / _labels"
+  !fn : !GridHistogramPanel
+    plot_data: ${_curves[i]}
+    title: "${_labels[i]}"
+    cmap: ${family_cmap}
+    xlims: ${family_xlims}
+    ylims: ${family_vlims}
+    draw_ylabel: ${i == 0}
+    draw_colorbar: false
+    axes_size: ${_panel_size}
+    <<{<+}: ${__extras__}
+
+!define _row: !Container
+  layout: !LayoutConstraints { direction: row, gap: 0.2, align_items: stretch }
+  children:
+    !each(i) ${range(len(members))}:
+      - !hist { i: "${i}" }
+
+figure: !PaperFigure
+  layout: col gap=0.2 align=center
+  children:
+    - ${_row}
