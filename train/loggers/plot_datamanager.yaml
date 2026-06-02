@@ -18,4 +18,4 @@ jobs:
         - !deferred::reroot=true&clear_ctx=training_dataset&clear_ctx=all_ground_truth_data&clear_ctx=base_predictor&clear_ctx=predictor&clear_ctx=all_predicted_data&clear_ctx=best_model&clear_ctx=training_set&clear_ctx=training_program&clear_ctx=xbatches&clear_ctx=ybatches
           !define ground_truth_data: ${d[0]} # required by autofig_pred_combined
           !define predicted_data: ${d[1]} # required by autofig_pred_combined
-          <<: !include file:$DIR/../../plot/compose/pred_combined.yaml
+          <<: !include file:$DIR/../../plot/templates/pred_combined.yaml
