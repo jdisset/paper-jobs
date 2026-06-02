@@ -4,16 +4,14 @@
 !import biocomptools.toollib.datasources: [DBSource]
 !import biocomptools.toollib.networkselector: [iRegex]
 
-!define dataset_name:  bandpass_TLBR
-!define model_path:    ${DIR + '/../../models/generalization/SMLcLblN.bestmodel.pickle'}
-!define vlims:         [0.08, 0.13]
-!define xlims:         [0.01, 0.7]
-!define ylims:         [0.01, 0.7]
+!define dataset_name: bandpass_TLBR
+!define model_path: ${DIR + '/../../models/generalization/SMLcN.bestmodel.pickle'}
+!define input_order: ["mKO2", "eBFP2", "mMaroon1"]
 
 <<(<): !include file:$DIR/_panel.yaml
 
 !define dataset: !DBSource
   content:
-    - experiment_name:  2024-08-09_BPBRTL
-      recipe_name:      BPBLTRv1_10
+    - experiment_name: 2024-08-09_BPBRTL
+      recipe_name: BPBLTRv1_10
       calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

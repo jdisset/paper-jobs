@@ -2,7 +2,7 @@
 
 Each entry yaml renders **one** combined figure containing schematic +
 ground-truth + prediction + per-network MVP (`mode=full` from
-`plot/entry/dataset_prediction.yaml`). The correct model is pinned per
+`plot/jobs/dataset_prediction.yaml`). The correct model is pinned per
 entry; no `++model_path=` needed on the CLI.
 
 | Entry point | Subpanel | Pinned model |
@@ -37,7 +37,7 @@ written under `$BIOCOMP_ROOT/Plots/full/<model_signature>/pdf/<dataset_name>/`
 
 ## How this is wired
 
-Each entry composes on `plot/entry/dataset_prediction.yaml` via the local
+Each entry composes on `plot/jobs/dataset_prediction.yaml` via the local
 `_panel.yaml` skeleton. The entry !defines the (experiment, recipe)
 selector as an inline `!DBSource` and the per-panel `vlims/xlims/ylims/...`;
 everything else (figure layout, panel styles, MVP, schematic, blurb) flows
@@ -51,5 +51,5 @@ from the shared primitive.
   them later if a 1D mode is added upstream.
 - **Mode is locked to `full`** by `dataset_prediction.yaml`. For a
   ground-truth-only render of the same dataset, layer
-  `+plot/entry/dataset_plot.yaml` separately (or set
+  `+plot/jobs/dataset_plot.yaml` separately (or set
   `++panels='[ground_truth]'`).

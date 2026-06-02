@@ -6,6 +6,7 @@
 
 !define dataset_name:  cascades
 !define model_path:    ${DIR + '/../../models/generalization/SMN.bestmodel.pickle'}
+!define input_order:   [[0, 1]]
 !define vlims:         [0.10, 0.56]
 !define xlims:         [0.06, 0.55]
 !define ylims:         [0.06, 0.55]

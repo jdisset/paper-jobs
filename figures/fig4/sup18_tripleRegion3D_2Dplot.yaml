@@ -7,6 +7,7 @@
 
 !define dataset_name:  sup18_tripleRegion3D_2Dslice
 !define model_path:    ${DIR + '/../../models/generalization/SN.bestmodel.pickle'}
+!define input_order:   [[0, 1, 2]]
 !define vlims:         [0.05, null]
 !define xlims:         [0.01, 0.6]
 !define ylims:         [0.01, 0.6]

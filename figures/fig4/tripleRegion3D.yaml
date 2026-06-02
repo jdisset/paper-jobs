@@ -7,7 +7,8 @@
 
 !define dataset_name:  tripleRegion3D
 !define model_path:    ${DIR + '/../../models/generalization/SN.bestmodel.pickle'}
-!define vlims:         [0.02, 0.07]
+!define input_order:   [[0, 1, 2]]
+!define vlims:         [0.0, 0.8]   # cube color scale; slices auto-scale independently
 !define xlims:         [0.01, 0.6]
 !define ylims:         [0.01, 0.6]
 !define zlims:         [0.01, 0.6]
