@@ -8,4 +8,26 @@
 # `!import biocomptools.toollib.networkselector: [iRegex]` at the top — type
 # tags don't propagate reliably through multi-level `<<(<):` chains.
 
-<<(<): !include file:$DIR/../../plot/entry/dataset_prediction.yaml
+!set_default vlims: [null, null]
+!set_default xlims: [0.01, 0.6]
+!set_default ylims: [0.01, 0.6]
+
+# Fig4 defaults: clip the prediction cube at the ground-truth iso-level.
+!define share_cube_contours: true
+
+# Splat smoothing profile for fig4 (slices AND the cube), spelled out explicitly.
+# Full resolved set = smooth_defaults.yaml deep-merged with the paper overrides
+# (radius 0.1->0.15, max_centroid_offset_frac 10->1). Skeleton's
+# `_shared_smooth_grid` deep-merges this onto smooth_defaults.yaml again, so restating
+# every key is a no-op merge -- it just surfaces the values here.
+# NOTE: this no longer tracks common/smooth_paper.yaml (the fig1 SSOT); edit here to
+# tune fig4 independently.
+!define _smooth_overrides:
+  max_centroid_offset_frac: 1
+  smooth_params:
+    radius: 0.15
+    min_points: 5
+    rebalance_centroids: 1
+    rebalance_values: 0
+
+<<(<): !include file:$DIR/../../plot/jobs/dataset_prediction.yaml

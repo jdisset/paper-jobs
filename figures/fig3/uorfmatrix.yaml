@@ -2,17 +2,17 @@
 #   jeanplot +figures/fig3/uorfmatrix.yaml ++ern_name=Pgu [++mode=pred ++model_name=...]
 
 <<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:$DIR/../../common/data/ern_experiments.yaml
 !define figure_dir: ${DIR}
 
 !require ern_name: "ERN ('Pgu' | 'Csy4' | 'CasE')"
 !set_default mode: truth
 !set_default grid_resolution: 100
 
-!define _ern_xp: "${ern_name if ern_name.lower() != 'case' else ''}"
 !define _gt_src: !DBSource
   input_order: [1, 0]
   content:
-    - experiment_name: !iRegex ".*matrix${_ern_xp}"
+    - experiment_name: !iRegex ${ern_xp(ern_name)}
       calibration_name: !iRegex ".*final.*"
 !define gt_data: ${bundle_uorf_data(_gt_src.get_data())[0]}
 
@@ -39,17 +39,9 @@ figure: !PaperFigure
   ext: pdf
   extra_exts: []
   children:
-    - !UORFMatrixPanel
-      min_dimensions: !Size
-        width: 12.0
-        height: 12.0
+    - !PaperUORFMatrix
       plot_data: ${pred_data}
+      grid_resolution: ${grid_resolution}
       annotate: ${trained_annotation}
       show_individual_rmse: false
       show_overall_rmse: false
-      grid_plotconfigs:
-        - plot_config:
-            callstack_params:
-              smooth_2d_params:
-                knn_grid_params:
-                  grid_resolution: ${grid_resolution}

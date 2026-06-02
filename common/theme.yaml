@@ -3,6 +3,17 @@
   mNeonGreen: mNGreen
 !assert ${FluoMarker.register_label_aliases(_fluo_aliases) is None}: "fluo aliases registered"
 
+# Per-figure theme escape hatch. A figure file that wants to push extra
+# panel-level rules (heatmap_params, colorbar_params, contour styling, ...)
+# without forking this theme sets:
+#   !define _theme_overrides:
+#     SmoothPanel2D:
+#       heatmap_params: { cmap: bc_reds, contours: [0.2, 0.4] }
+# The dict is deep-merged LAST so it wins over both the paper theme and the
+# biocomp-domain rules below. Mirrors the `_smooth_overrides` pattern in
+# skeleton.yaml.
+!set_default _theme_overrides: {}
+
 rules: !cascade:jstyle_fill
   <<: !include pkg:jeanplot:resources/themes/paper.yaml@_body
   <<{+<}:
@@ -10,28 +21,39 @@ rules: !cascade:jstyle_fill
       rescaler: ${_rescaler}
 
     CircuitPanel:
-      orientation: row
+      orientation: column
       style.padding.top: 0.0
       style.padding.right: 0.0
       style.padding.bottom: 0.0
       style.padding.left: 0.0
 
     SmoothPanel2D:
-      knn_grid_params: ${_shared_knn_grid}
+      smooth_grid_params: ${_shared_smooth_grid}
       style.padding.right: 0.4
       yaxis_labelpad: -5
 
+    # The 3x3 z-slice grid lives under a SmoothPanel3D; give it its own (lower)
+    # resolution. More specific than the bare SmoothPanel2D rule, so it wins.
+    SmoothPanel3D SmoothPanel2D:
+      smooth_grid_params: ${_slice_smooth_grid}
+
+    # 3D cube faces share the same smoothing as the 2D panels (jeanplot's paper theme
+    # styles the cube's cmap/contours but can't reach this paper-jobs var).
+    CubeStackPanel:
+      smooth_2d_params:
+        smooth_grid_params: ${_cube_smooth_grid}
+
     SmoothGradMagnitudePanel2D:
-      knn_grid_params: ${_shared_knn_grid}
+      smooth_grid_params: ${_shared_smooth_grid}
       style.padding.right: 0.4
       yaxis_labelpad: -5
 
     GradientFieldPanel2D:
-      knn_grid_params: ${_shared_knn_grid}
+      smooth_grid_params: ${_shared_smooth_grid}
       zero_dot_threshold: 0.0
 
     SmoothPanel1D:
-      knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+      smooth_params: ${_shared_smooth_grid.smooth_params}
       style.padding.right: 0.4
       style.padding.left: 0.4
       legend_kwargs:
@@ -41,3 +63,6 @@ rules: !cascade:jstyle_fill
       lineplot_props:
         lw: 1.5
         marker: ""
+
+  # User overrides — last-wins, deep-merge. See `_theme_overrides` above.
+  <<{+<}: !include var:_theme_overrides

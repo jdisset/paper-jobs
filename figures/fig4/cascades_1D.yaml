@@ -33,7 +33,7 @@ figure: !PaperFigure
       slices: "${[[v, bias_value] for v in slice_values]}"
       xlims: ${xlims}
       vlims: ${vlims}
-      knn_stats_params:
+      smooth_params:
         radius: 0.14
       show_std: false
       show_legend: true

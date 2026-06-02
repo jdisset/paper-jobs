@@ -1,16 +1,34 @@
-# Fig 6 — measured-vs-predicted for the selected "T" design.
+# Fig 6 d/e — "T" design validation.
+#   jeanplot +figures/fig6/validate_t.yaml
 #
-# Data loaded directly from recipe YAML + calibrated parquet (no DB).
-# Paths are resolved relative to `$BIOCOMP_ROOT` (parquet) and the
-# paper-jobs tree (recipe), so the job is reproducible across hosts.
+# 2026-01-20 MIT T1 build. The finaldesigns T_1 pair (recipe
+# aurationallyan-pentandisen) lives under selected_runs/mit_t/ — swap
+# recipe_file/data_file to validate that build instead.
 
 !define dataset_name: mit_t
-!set_default _jstyle_overrides: {}
-!set_default model_path: "${DIR}/../../models/designer.pickle"
-!set_default output_dir: "${DIR}/../../design/selected_runs/validation_plots"
+!define recipe_file: "${getenv('BIOCOMP_ROOT')}/Experiments/2026-01-20_biocompiler MIT/recipes/T1_swapped.yaml"
+!define data_file:   "${getenv('BIOCOMP_ROOT')}/Experiments/2026-01-20_biocompiler MIT/data/calibrated/FINAL_satfix3-YF5EKX7OBZ47Q/T1.parquet"
 
-!define dataset: !biocomptools.toollib.datasources.FileSource
-  recipe_file: "${DIR}/../../design/selected_runs/mit_t/aurationallyan-pentandisen.yaml"
-  data_file: "${getenv('BIOCOMP_ROOT')}/Experiments/2026-02-15_finaldesigns/data/calibrated/finaldesigns_v1-YF5EKX7OBZ47Q/T_1.parquet"
+# axes + color
+!define axis_order: [eBFP2, mMaroon1, mKO2]
+!define xlims: [-0.02, 0.58]
+!define ylims: [-0.02, 0.58]
+!define vlim_quantiles: [0.05, 0.95]
+!define grid_resolution: 200
+# design-time target bias 0.457; ++bias_value=... to override
+!set_default bias_value: 0.45
 
-<<{<+}(<): !include file:${DIR}/../../plot/entry/dataset_prediction.yaml
+# per-letter smoothing delta (deep-merged onto validate's base profile)
+!define _smooth_delta:
+  max_centroid_offset_frac: 10
+  smooth_params:
+    k:                     15000
+    radius:                0.2
+    sigma_in_radius:       5.0
+    rebalance_values:      0.25
+    rebalance_values_mode: soft
+    weight_by_densities:   true
+    kdensity:              500
+    density_power:         0.5
+
+<<(<): !include file:$DIR/validate.yaml

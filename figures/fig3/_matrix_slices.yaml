@@ -12,8 +12,7 @@
 !set_default slice_y_held_raw: [3.0e4, 2.5e5]
 !set_default slice_xlims: [0.01, 0.6]
 !set_default slice_vlims: [0.01, 0.6]
-!set_default slice_knn_stats_params:
-  k: 1000
+!set_default slice_smooth_params:
   min_points: 3
   radius: 0.08
 

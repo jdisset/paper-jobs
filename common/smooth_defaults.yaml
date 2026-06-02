@@ -1,0 +1,11 @@
+# Canonical splat-smoothing defaults (SSOT). Pulled via `<<: !include` so a
+# downstream job's `<<{+<}: !include var:_smooth_overrides` deep-merge recurses
+# into `smooth_params`. Compose-time node tree, not an interpolated python dict.
+max_centroid_offset_frac: 10
+smooth_params:
+  min_points: 5
+  radius: 0.1
+  rebalance_centroids: 1
+  # <1.0: at exactly 1.0 the density cap collapses to the single sparsest point,
+  # amplifying isolated outliers (e.g. origin-corner debris) into a blob.
+  rebalance_values: 0.8

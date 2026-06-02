@@ -14,5 +14,5 @@ jobs:
               - plot_config:
                   callstack_params:
                     smooth_2d_params:
-                      knn_grid_params:
+                      smooth_grid_params:
                         grid_resolution: 100

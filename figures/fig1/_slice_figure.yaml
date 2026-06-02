@@ -17,20 +17,12 @@
 !set_default with_network_diagram: true
 !set_default debug_networks: false
 
-!define _knn_overrides:
-  max_centroid_offset_frac: 0.8
-  knn_stats_params:
-    k: 8000
-    min_points: 5
-    radius: 0.125
-    rebalance_centroids: 1
-    rebalance_values: 1
-   
+!define _smooth_overrides: !include file:$DIR/../../common/smooth_paper.yaml
 
 # Inset between the network-diagram panel border and the diagram. The base
 # PlotPanel theme reserves 0.5 bottom/left for axis labels the diagram never
 # draws; zero it here (CircuitPanel already zeroes its own). [top,right,bottom,left]
-!set_default network_padding: [0, 0, 0, 0]
+!define network_padding: [0, 0, 0, 0]
 
 # gradient estimator: local_linear (smooth, default) | finite_diff (legacy, noisy).
 # Compare with: ++gradient_method=finite_diff
@@ -99,7 +91,7 @@
     show_legend: ${legend}
     draw_xlabel: ${not overlay}
     draw_ylabel: ${not overlay}
-    knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+    smooth_params: ${_shared_smooth_grid.smooth_params}
     max_centroid_offset_frac: 1
     xtitle: non-fixed input
     legend_kwargs: ${legend_kwargs}
@@ -130,7 +122,7 @@
 
 # Compute-graph schematic next to the circuit (same header row). Toggle off
 # with `with_network_diagram: false`.
-!define _network: !NetworkDiagramPanel
+!define _network: !PaperNetworkDiagram
   network: ${D.metadata['built_network']}
   aspect: equal   # preserve DAG aspect (auto distorts the multi-layer layout)
   debug: ${debug_networks}
@@ -216,7 +208,7 @@
         vlims: ${diag_vlims}
         axes_size: ${_panel_size}
         show_legend: ${i == 0}
-        knn_stats_params: ${_shared_knn_grid.knn_stats_params}
+        smooth_params: ${_shared_smooth_grid.smooth_params}
         linref: true
         linref_X: ${_x['args']['X']}
         linref_Y: ${_Ylat}

@@ -18,7 +18,7 @@
 
 !set_default x1_idx: 0
 !set_default x2_idx: 1
-!set_default mode: knn
+!set_default mode: smooth
 !set_default grid_resolution: 400
 !set_default max_centroid_offset_frac: 1.0
 !set_default histogram_res: 200

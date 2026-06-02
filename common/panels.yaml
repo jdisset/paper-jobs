@@ -2,7 +2,10 @@
 # through `__extras__` into the wrapped !Figure/!CircuitPanel/!SmoothPanel...
 
 # !Figure with paper output convention + theme. Needs `output_dir`, `output_stem`,
-# `_paper_theme` in scope (skeleton.yaml).
+# `_rescaler`, `_shared_smooth_grid` in scope (skeleton.yaml). The theme is
+# late-included here (not read from a pre-built var) so a per-figure
+# `!define _theme_overrides` in the invoking file flows through theme.yaml's
+# `!include var:_theme_overrides` hook regardless of include order.
 !define PaperFigure: !fn
   !require children: "figure children"
   !set_default ext: pdf
@@ -11,7 +14,7 @@
     savefig.bbox: tight
     savefig.pad_inches: 0.1
   !fn : !Figure
-    theme: ${_paper_theme}
+    theme: !include file:$DIR/theme.yaml@rules
     output_dir: ${output_dir}
     output_file: "${output_stem}.${ext}"
     # string-interp (recurses through nested ${figure_dir}); a python comprehension
@@ -40,6 +43,27 @@
     network: ${network}
     show_tu_labels: ${show_tu_labels}
     axis_tags: ${_tags}
+    <<{<+}: ${__extras__}
+
+# uORF tuning matrix. Wraps !UORFMatrixPanel + the shared `min_dimensions` and
+# `grid_plotconfigs(grid_resolution)` boilerplate. Per-figure knobs (cell_kind,
+# show_*_rmse, slice_*, title, …) flow through `__extras__`. Used by fig3
+# (_matrix_base, uorfmatrix) and plot/templates/pred_matrix_deferred.
+!define PaperUORFMatrix: !fn
+  !require plot_data: "list of matrix PlotData (one per uORF cell)"
+  !set_default annotate: []
+  !set_default grid_resolution: 100
+  !set_default panel_size: !Size { width: 12.0, height: 12.0 }
+  !fn : !UORFMatrixPanel
+    plot_data: ${plot_data}
+    annotate: ${annotate}
+    min_dimensions: ${panel_size}
+    grid_plotconfigs:
+      - plot_config:
+          callstack_params:
+            smooth_2d_params:
+              smooth_grid_params:
+                grid_resolution: ${grid_resolution}
     <<{<+}: ${__extras__}
 
 # Network graph diagram. Counterpart to !PaperCircuit for the network view.
@@ -136,7 +160,7 @@
   !require chord_Y: "Y array for chord overlay (latent)"
   !set_default xlims: null
   !set_default rescaler: ${_rescaler}
-  !set_default knn_stats_params: null
+  !set_default smooth_params: null
   !set_default max_centroid_offset_frac: 1
   !set_default show_chord: true
   !set_default chord_props:
@@ -156,7 +180,7 @@
     lineplot_props: "${[{**line_props, 'label': lab} for lab in slice_labels]}"
     show_std: false
     show_legend: true
-    knn_stats_params: ${knn_stats_params}
+    smooth_params: ${smooth_params}
     max_centroid_offset_frac: ${max_centroid_offset_frac}
     children:
       !if ${show_chord}:
@@ -167,7 +191,7 @@
           xlims: ${xlims}
           colors: ${colors}
           chord_props: ${chord_props}
-          knn_stats_params: ${knn_stats_params}
+          smooth_params: ${smooth_params}
       !each(spec) ${opt_list(addition_vs_removal)}:
         - !AdditionVsRemovalOverlay
           X_lat: ${chord_X}
@@ -176,7 +200,7 @@
           anchor_raw_values: ${spec['anchor_raw_values']}
           rescaler: ${rescaler}
           colors: ${spec['colors']}
-          knn_stats_params: ${knn_stats_params}
+          smooth_params: ${smooth_params}
           max_centroid_offset_frac: ${max_centroid_offset_frac}
           line_props: ${spec['line_props']}
     <<{<+}: ${__extras__}
@@ -194,7 +218,7 @@
   !set_default linref_Y: null
   !set_default linref_head_frac: 0.1
   !set_default linref_tail_frac: 0.1
-  !set_default knn_stats_params: {}
+  !set_default smooth_params: {}
   !fn : !SmoothPanel1D
     plot_data: ${plot_data}
     rescaler: ${rescaler}
@@ -202,7 +226,7 @@
     colors: ${[color]}
     xlims: ${xlims}
     show_std: false
-    knn_stats_params: ${knn_stats_params}
+    smooth_params: ${smooth_params}
     lineplot_props:
       - lw: 1.5
         marker: ""
@@ -216,7 +240,7 @@
           rescaler: ${rescaler}
           xlims: ${xlims}
           colors: ${[color]}
-          knn_stats_params: ${knn_stats_params}
+          smooth_params: ${smooth_params}
           head_frac: ${linref_head_frac}
           tail_frac: ${linref_tail_frac}
           head_props:

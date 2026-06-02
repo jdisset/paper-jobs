@@ -8,14 +8,15 @@ single-responsibility SSOT; entry yamls compose them via
 
 | File | Role |
 |---|---|
-| `vocab.yaml` | `!import` block — jeanplot panels, biocomptools datasources / figuremakers, numpy, matplotlib. Also defines `!PaperModel`. Pull in by itself for headless / non-figure jobs. |
+| `vocab.yaml` | `!import` block — jeanplot panels, biocomptools datasources / figuremakers, numpy, matplotlib. Defines `!PaperModel` and `!path_stem` (basename-without-ext helper). Pull in by itself for headless / non-figure jobs. |
 | `pipelines.yaml` | `!paper_data`, `!paper_predict`, `!matrix_predict`, `!load_paper_dataset`, `!network_plot_data`, `!opt_list` (from `biocomptools.jeanplot_panels.pipelines`). |
-| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`. Extras flow through `__extras__`. |
-| `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_knn_grid`, `_paper_theme`. **Most figures start here.** |
-| `theme.yaml` | `!cascade:jstyle_fill` rules layered on `jeanplot:resources/themes/paper.yaml@_body` — paper-specific padding, knn params, rescaler, etc. Selector-included by `skeleton.yaml`. |
+| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperUORFMatrix`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`. Extras flow through `__extras__`. `!PaperFigure` **late-includes** `theme.yaml@rules` itself (not via a pre-built var), so a per-figure `!define _theme_overrides` flows through regardless of include order. |
+| `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_smooth_grid`. **Most figures start here.** |
+| `slice_grid.yaml` | SSOT for the 3D slice/cube knobs (`slice_grid`, `slice_zrange`, `stack_*`, `cube_frac_w`) + the single `_slice_grid_kwargs` bundle consumed by `build_per_network_row`. Pulls skeleton (so the bundle sees the axis lims). Included **in place of** skeleton by `dataset.yaml` / `dataset_row.yaml` / the arpe19_cho study. |
+| `theme.yaml` | `!cascade:jstyle_fill` rules layered on `jeanplot:resources/themes/paper.yaml@_body` — paper-specific padding, smooth params, rescaler, etc. Deep-merges `_theme_overrides` last (per-figure hook). Late-included by `!PaperFigure`. |
 | `plot_modes.yaml` | `--mode` knob mapping (`full / prediction / data / bare_data / slices / mvp / bare`) to a panel list. Used by entry-point plot jobs. |
 | `broodmon.yaml` | Shared launcher vocab (`!CliValue` helper, defaults) for paper-jobs sweeps. |
-| `data/` | Tiny shared dataset YAMLs (matrix, two_input, two_tu_addition). |
+| `data/` | Tiny shared dataset YAMLs (matrix, two_input, two_tu_addition) + `ern_experiments.yaml` (SSOT ERN→matrix-experiment regex map: `ERN_XP` mapping + `!ern_xp` resolver). |
 
 ## Quickstart — a paper figure
 
@@ -40,7 +41,9 @@ figure: !PaperFigure
 ```
 
 Defaults from `skeleton.yaml` (`output_dir`, `xlims`, `ylims`, `vlims`,
-`mode`, `_rescaler`, `_shared_knn_grid`, …) are already in scope.
+`mode`, `_rescaler`, `_shared_smooth_grid`, …) are already in scope. Need the
+3D slice/cube knobs + `_slice_grid_kwargs` too? Include `slice_grid.yaml`
+instead of `skeleton.yaml` (it pulls skeleton transitively).
 `!PaperFigure` handles theme wiring + PDF/SVG twin output for you.
 
 ## Output convention — PDF primary + SVG extra

@@ -4,13 +4,7 @@
 #   jeanplot +figures/fig3/matrix_slices.yaml ++ern_name=Csy4 ++model_path=PATH
 
 !require ern_name: "ERN ('Pgu', 'CasE', 'Csy4')"
-
-!define _xp_by_ern:
-  pgu:  ".*MatrixPgu"
-  case: "2023-02-16_Matrix"
-  csy4: ".*MatrixCsy4"
-
-!set_default xp: ${_xp_by_ern[ern_name.lower()]}
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/auto/paper_predictions/matrix_${ern_name.lower()}_slices
 
+# xp is resolved from ern_name inside _matrix_base via the shared ern_xp map.
 <<: !include file:$DIR/_matrix_slices.yaml

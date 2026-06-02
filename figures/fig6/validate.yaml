@@ -1,0 +1,150 @@
+# Fig 6 d/e — shared measured-vs-predicted base.
+# Not a runnable entry by itself. Each thin per-letter file (validate_i.yaml,
+# validate_t.yaml, validate_m.yaml) pins `recipe_file` / `data_file` /
+# `dataset_name` (+ axis order + per-letter smoothing/lims deltas) and includes this.
+# DB-free: loads recipe YAML + calibrated parquet directly via FileSource.
+
+!require recipe_file: "absolute path to the design recipe YAML"
+!require data_file:   "absolute path to the calibrated parquet"
+!require dataset_name: "output subdir name (e.g. mit_i)"
+
+!set_default figure_dir: ${DIR}
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+
+!set_default model_path: "${figure_dir}/../../models/designer.pickle"
+!set_default output_dir: "${figure_dir}/out"
+# Emit both PDF and SVG (matches fig1 convention via dataset.yaml's flag).
+!set_default output_svg: true
+# fig6's per-panel sizing — 3x3 inches by default (skeleton defaults to
+# 2.5x2.0). `panel_scale` is the uniform multiplier (++panel_scale=0.7 shrinks
+# the whole figure proportionally).
+!set_default panel_scale:  1.0
+!set_default panel_width:  ${3.0 * panel_scale}
+!set_default panel_height: ${3.0 * panel_scale}
+
+# Genuine CLI knobs the letters tune. Axis order (x, y by protein name) drives
+# the recipe's `input_axes` (native column anchor), so GT and prediction
+# reorder together. Do NOT use FileSource.input_order for this — it permutes the
+# array fed to the model and silently corrupts the prediction.
+!set_default axis_order: null
+!set_default xlims: [0.0, 0.65]
+!set_default ylims: [0.0, 0.65]
+# vlims null = derive from data quantiles. Explicit vlims win.
+!set_default vlims: [null, null]
+!set_default vlim_quantiles: [0.02, 0.98]
+# Theme-consumed knobs (paper.yaml owns these — overriding them is the §3
+# exception). fig6 pins the panel canvas to panel_width/height (paper default
+# is 2.5x2.0) and lets the lower quantile drive the color floor (null, vs
+# paper's 0.0). These reach SmoothPanel2D directly through the theme cascade.
+!set_default paper_axes_size: [${panel_width}, ${panel_height}]
+!set_default vlim_min_floor: null
+!set_default vlim_min_range: 0.1
+!set_default paper_cmap_value: bc_blues
+# A bias is an input frozen at a value, so picking one = taking that z-slice. The
+# held group is promoted back to a real input (bias_as_input) and the standard
+# slice machinery renders that z-slice of BOTH GT + prediction. null = 2D view.
+!set_default bias_value: null
+!define _slicing: ${bias_value is not None}
+!set_default slice_grid: [1, 1]
+
+# Per-letter smoothing delta slot. validate's base smoothing profile below is deep-merged
+# with whatever the per-letter file puts here.
+!set_default _smooth_delta: {}
+
+# Extra clean prediction surface on a uniform hypercube (data-anchored
+# prediction inherits experiment-sampling clumpiness; this one doesn't).
+!set_default uniform_n: 100000
+!define uniform_panel_overrides:
+  vlims:          null
+  vlim_quantiles: null
+  vlim_min_floor: null
+  vlim_min_range: null
+
+!define _gt_kind:   ${'ground_truth_slices' if _slicing else 'ground_truth'}
+!define _pred_kind: ${'prediction_slices' if _slicing else 'prediction'}
+!set_default panels:
+  - diagram
+  - circuit
+  - blurb
+  - ${_gt_kind}
+  - ${_pred_kind}
+  - prediction_uniform
+  - mvp_floor
+  - mvp_row
+!define layout: row
+
+# Per-cell widths (panel_scale-driven; override singly for finer control).
+!set_default row_height: ${panel_height}
+!define kind_widths:
+  diagram:    ${4.0 * panel_scale}
+  circuit:    ${5.0 * panel_scale}
+  blurb:      ${3.0 * panel_scale}
+  data:       ${panel_width}
+  mvp:        ${panel_width}
+  mvp_floor:  ${panel_width}
+  slices:     ${panel_width}
+
+# KNN smoothing profile (today's resolved fig6 defaults, written directly).
+# Deep-merges into skeleton's `_shared_smooth_grid`; per-letter `_smooth_delta` wins.
+!define _smooth_overrides:
+  grid_resolution:          ${grid_resolution}
+  max_centroid_offset_frac: 1.0
+  is_density_plot:          false
+  smooth_params:
+    k:                        7000
+    radius:                   0.1
+    min_points:               5
+    sigma_in_radius:          3.0
+    rebalance_centroids:      1
+    rebalance_centroids_mode: hard
+    rebalance_values:         1
+    rebalance_values_mode:    smooth
+    weight_by_densities:      false
+    kdensity:                 50
+    density_power:            0.0
+    density_floor_q:          0.01
+    density_cap_q:            0.99
+  <<{+<}: !include var:_smooth_delta
+
+# Heatmap + colorbar styling (today's resolved fig6 defaults, written directly).
+# cmap reads the theme-shared `paper_cmap_value` knob.
+!define _theme_overrides:
+  SmoothPanel2D:
+    heatmap_params:
+      cmap:                   ${paper_cmap_value}
+      bad_color:              "#ffffff"
+      contours:               0
+      contours_color:         "k"
+      contours_linewidth:     0.5
+      contours_linestyle:     solid
+      contours_alpha:         1.0
+      clip_to_lowest_contour: false
+      opacity:                1.0
+      transparent_below:      null
+      transparent_above:      null
+      image_interpolation:    null
+      show_image:             true
+    colorbar_params:
+      size:     [0.06, 0.85]
+      position: [1.05, 0.075]
+      tick_props:
+        labelsize: 9
+        pad:       3
+        length:    4
+
+# `dataset.yaml` only auto-builds a DBSource when `dataset_file` is set; we leave
+# it null and inject a FileSource. `input_axes` anchors the network's native
+# input order so GT and prediction agree. When slicing, the held bias group is
+# promoted to a real input so the z dimension exists.
+!define dataset: !biocomptools.toollib.datasources.FileSource
+  recipe_file:   ${recipe_file}
+  data_file:     ${data_file}
+  input_axes:    ${axis_order}
+  bias_as_input: ${_slicing}
+
+# Default = 2D combined view (mode=full). With bias_value set, switch to the
+# standard z-slice machinery and pin a single slice at that value.
+!define mode: ${'slices' if _slicing else 'full'}
+!define slice_zvalues: ${[float(bias_value)] if _slicing else None}
+
+<<{<+}(<): !include file:${figure_dir}/../../plot/jobs/dataset.yaml

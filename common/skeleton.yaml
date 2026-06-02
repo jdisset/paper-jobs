@@ -9,8 +9,11 @@
   default: ${figure_dir}/out
   short: -o
 
-!set_default panel_width: 2.5
-!set_default panel_height: 2.0
+!set_default panel_scale:
+  default: 1.0
+  help: "uniform multiplier on per-panel sizes (panel_width / panel_height defaults follow this)"
+!set_default panel_width:  ${2.5 * panel_scale}
+!set_default panel_height: ${2.0 * panel_scale}
 
 !set_default xlims:
   default: [0, 0.65]
@@ -34,16 +37,44 @@
 
 !set_default grid_resolution:
   default: 250
-  help: knn grid resolution
+  help: splat grid resolution
 
-!set_default _knn_overrides: {}
+!set_default _smooth_overrides: {}
 
-!set_default _shared_knn_grid:
-  <<: !include file:$DIR/knn_defaults.yaml
+!set_default _shared_smooth_grid:
+  <<: !include file:$DIR/smooth_defaults.yaml
   grid_resolution: ${grid_resolution}
-  <<{+<}: !include var:_knn_overrides
+  <<{+<}: !include var:_smooth_overrides
+
+# Cube faces are small projected insets imshow-rasterised into skewed
+# parallelograms; their KNN grid is heavily upsampled on display, so the full
+# slice-grid resolution is wasted. Capping at 100 is visually lossless (verified
+# by image diff on the 3D cube figures) and ~2x faster, since the cube is ~64%
+# of a 3D figure's KNN work. Figures needing a sharper cube override upward.
+!set_default cube_grid_resolution:
+  default: ${min(grid_resolution, 100)}
+  help: splat grid resolution for 3D cube faces (capped at 100; small projected insets)
+
+!set_default _cube_smooth_grid:
+  <<: !include file:$DIR/smooth_defaults.yaml
+  grid_resolution: ${cube_grid_resolution}
+  <<{+<}: !include var:_smooth_overrides
+
+# The 3x3 z-slice grid inside a 3D panel. The KNN field is gaussian-smoothed at
+# ~sigma=radius/3, so it carries no structure finer than that bandwidth; a grid
+# far above the Nyquist rate of the smoothing kernel is wasted. 180 is visually
+# lossless (verified by image diff incl. the support-boundary edge) and the
+# slices are ~37% of a 3D figure's KNN work. Figures wanting sharper slices
+# override upward.
+!set_default slice_grid_resolution:
+  default: ${min(grid_resolution, 180)}
+  help: splat grid resolution for the 3D panel's z-slice grid (capped at 180)
+
+!set_default _slice_smooth_grid:
+  <<: !include file:$DIR/smooth_defaults.yaml
+  grid_resolution: ${slice_grid_resolution}
+  <<{+<}: !include var:_smooth_overrides
 
 !define _panel_size: !Size
   width: ${panel_width}
   height: ${panel_height}
-!define _paper_theme: !include file:$DIR/theme.yaml@rules

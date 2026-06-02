@@ -45,7 +45,7 @@ figure: !PaperFigure
       slices: ${_slices}
       xlims: ${xlims}
       vlims: ${vlims}
-      knn_stats_params:
+      smooth_params:
         radius: 0.14
       show_std: false
       show_legend: true
@@ -64,7 +64,7 @@ figure: !PaperFigure
           slices: ${_slices}
           xlims: ${xlims}
           vlims: ${vlims}
-          knn_stats_params:
+          smooth_params:
             radius: 0.14
           show_std: false
           show_legend: false

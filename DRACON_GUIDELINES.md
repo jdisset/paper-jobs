@@ -6,6 +6,31 @@ names reusable building blocks, and composes those blocks with Dracon's native
 mechanisms: `!include`, `!fn`, `!pipe`, `!each`, `!deferred`, selectors, and
 layered merge operators.
 
+## The layering spine (v2)
+
+> Full doctrine + per-figure migration recipes: `refactors/plot_layer_v2/SPEC.md`.
+
+A figure layers **deltas** onto shared building blocks via deep-merge — it does
+not re-declare a flat wall of `!set_default`s that it then re-nests by hand.
+
+- **`<<{+<}:` is the spine.** Recursive deep-merge, new-wins, keeps unspecified
+  siblings. Override one nested leaf (`smooth_params: {radius: 0.15}`) and every
+  sibling field is preserved. This is the single mechanism for "override a
+  nested param".
+- **Three override scopes, one mechanism each.** By panel *type* across all
+  figures → `common/theme.yaml` cascade. Per *figure* (incl. type-nested, e.g.
+  the smooth-2d faces inside a 3D cube) → one `_theme_overrides` / `_smooth_overrides`
+  delta block. Per *subplot instance* → the template's `__extras__` pass-through.
+- **`!set_default` = genuine CLI knob only.** If nobody tunes it from the CLI,
+  it is not a `!set_default`: constants are plain merged keys, derived values are
+  `!define`. The exception: overriding a *canonical config's existing* flat knobs
+  (e.g. `design_configs/base.yaml`'s loss weights) is fine — that flat surface is
+  a real owned interface. Inventing a *new* flat surface to re-nest yourself
+  (the old `fig6/validate.yaml`) is the antipattern.
+- **Roles:** *template* (a `!fn` constructor, layerable via `__extras__`),
+  *fragment* (an includable mapping merged via `<<{+<}:`), *job* (a runnable
+  file). Thin jobs, shared templates/fragments.
+
 ## Design Goals
 
 - Make entrypoints small. They should choose datasets, models, outputs, and
@@ -31,7 +56,7 @@ layered merge operators.
   panels with layout.
 - `plot/figures/tasks/*.yaml`: one plot task per fragment. A task should accept
   a small context and do exactly one rendering job.
-- `plot/defaults/*.yaml`: optional presets that layer cleanly on top of an
+- `plot/fragments/*.yaml`: optional presets that layer cleanly on top of an
   entrypoint.
 - `*/broodmon/*.yaml` or `*.broodmon.yaml`: Broodmon execution plans. They
   should compose job vocabulary from `common/broodmon.yaml` and shared data

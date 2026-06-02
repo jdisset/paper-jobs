@@ -1,7 +1,15 @@
-# Base for uORF-matrix prediction figures. Per-ERN files set `xp` + `output_dir`.
+# Base for uORF-matrix prediction figures. Entry files set `ern_name` + `output_dir`.
 
 <<(<): !include file:$DIR/../../common/skeleton.yaml
+<<(<): !include file:$DIR/../../common/data/ern_experiments.yaml
 !define figure_dir: ${DIR}
+
+# xp (matrix experiment regex) resolves from ern_name via the shared ern_xp map.
+# Resolving it HERE (not in the thin entry) keeps ern_xp in this file's own
+# post-skeleton scope — a `!set_default xp: ${ern_xp(...)}` in the entry does not
+# propagate into this base's `<<: !include` scope (composition NameError).
+!set_default ern_name: null
+!set_default xp: ${ern_xp(ern_name) if ern_name else '.*Matrix'}
 
 !set_default recipe: ".*"
 !set_default calib: ".*FINAL"
@@ -21,7 +29,7 @@
 # a 2-elem list (per-entry null falls back to the auto value).
 !set_default slice_xlims: null
 !set_default slice_vlims: null
-!set_default slice_knn_stats_params: {}
+!set_default slice_smooth_params: {}
 
 !define _bundle: !matrix_predict
   xp: ${xp}
@@ -46,11 +54,9 @@ figure: !PaperFigure
   ext: ${ext}
   extra_exts: ${extra_exts}
   children:
-    - !UORFMatrixPanel
-      min_dimensions: !Size
-        width: 12.0
-        height: 12.0
+    - !PaperUORFMatrix
       plot_data: ${D}
+      grid_resolution: ${grid_resolution}
       annotate: ${_annotate}
       cell_kind: ${cell_kind}
       show_individual_rmse: ${show_individual_rmse}
@@ -65,14 +71,8 @@ figure: !PaperFigure
       slice_cmap_range: [0.35, 0.9]
       slice_xlims: ${slice_xlims}
       slice_vlims: ${slice_vlims}
-      slice_knn_stats_params: ${slice_knn_stats_params}
+      slice_smooth_params: ${slice_smooth_params}
       slice_lineplot_props:
         lw: 1.2
         marker: ""
       slice_res: 200
-      grid_plotconfigs:
-        - plot_config:
-            callstack_params:
-              smooth_2d_params:
-                knn_grid_params:
-                  grid_resolution: ${grid_resolution}
