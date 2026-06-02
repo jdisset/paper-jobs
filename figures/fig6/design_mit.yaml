@@ -1,0 +1,59 @@
+# Paper Fig 6 — MIT letter designs (panels a/c/f).
+#
+# One parametric job for all three letters. Select with `++letter=t|m|i`:
+#
+#     biocomp-design +$DIR/design_mit.yaml ++letter=t [++model_path=...]
+#
+# Each letter pins its scaffold, target, schedule (epochs/replicates), and the
+# two loss weights that genuinely differ between topologies (w_simse,
+# w_contrast). The shared schedule + the weights identical across letters
+# (w_rmse, w_zncc, lncc_kernel, ...) live in tbase.yaml.
+#
+# T  — T_2_fully_unlocked (uORFs, ratios, bias unlocked); target MIT_T_sharp.
+# M  — two_and_one_skip (2+1 with skip, all 3 ERNs); target MIT_M_sharp.
+#      Reruns are stochastic; published artifacts under selected_runs/mit_m/.
+# I  — I_allern (CasE, Csy4) with uORFs/ratios/bias unlocked; target MIT_I_sharp.
+
+!set_default letter:
+  default: t
+  help: "MIT letter to design: t | m | i"
+
+!define _LETTER: ${letter.upper()}
+!define _by_letter:
+  t:
+    architecture: T_2_fully_unlocked
+    n_epochs:     20
+    n_replicates: 8
+    w_simse:      0.05
+    w_contrast:   0.2
+    swap_axes_duplicate: false
+  m:
+    architecture: two_and_one_skip
+    n_epochs:     30
+    n_replicates: 4
+    w_simse:      0.1
+    w_contrast:   0.07
+    swap_axes_duplicate: true
+  i:
+    architecture: I_allern
+    n_epochs:     30
+    n_replicates: 5
+    w_simse:      0.1
+    w_contrast:   0.12
+    swap_axes_duplicate: true
+!define _cfg: ${_by_letter[letter]}
+
+!set_default xpname:            mit_${letter}
+!set_default targets_file:      $DIR/../../design/targets/MIT_${_LETTER}_sharp_only.yaml
+!set_default architecture_file: ${DIR + '/../../design/architectures/' + _cfg['architecture'] + '.yaml'}
+
+!set_default n_epochs:     ${_cfg['n_epochs']}
+!set_default n_replicates: ${_cfg['n_replicates']}
+
+# Per-topology loss weights (the rest are shared via tbase).
+!set_default w_simse:    ${_cfg['w_simse']}
+!set_default w_contrast: ${_cfg['w_contrast']}
+
+swap_axes_duplicate: ${_cfg['swap_axes_duplicate']}
+
+<<{>+}: !include file:$DIR/tbase.yaml
