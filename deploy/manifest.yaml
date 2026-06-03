@@ -1,0 +1,76 @@
+# SSOT for deploying the biocompiler stack to the GPU training server (roy).
+# Consumed by sync.py. Plain YAML on purpose: deploy tooling must bootstrap with
+# zero biocomp/dracon dependencies, so it still works when the thing it deploys is
+# broken. The ONLY runtime dep is PyYAML (present in any biocomp env).
+#
+#   paper-jobs/deploy/roy preflight    # check ssh + env + GPU + DB are healthy
+#   paper-jobs/deploy/roy sync         # rsync every repo, reinstall on pkg change
+#   paper-jobs/deploy/roy check        # prove imports + GPU + a dataset resolve
+#   paper-jobs/deploy/roy run -- broodmon +paper-jobs/train/generalization/run.yaml
+
+remote:
+  host: roy                                  # ssh alias (see ~/.ssh/config)
+  root: /home/jean/Code/biocompiler          # all repos live here as editable installs
+  conda_sh: ~/miniconda3/etc/profile.d/conda.sh
+  conda_env: py311
+  # Exported before every remote command. roy's BIOCOMP_* vars live in its ~/.zshrc,
+  # which a non-login ssh shell does NOT source -- so we set them explicitly here.
+  # This is the SSOT for the remote training environment.
+  env:
+    BIOCOMP_ROOT: "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2"
+    BIOCOMP_SQLITE_DB_PATH: "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2/biocomp_newnet.sqlite"
+    BIOCOMP_PARTS_DB: "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2/parts-db"
+    BIOCOMP_TRAINING_OUTPUT_PATH: "/home/jean/MIT Dropbox/Jean Disset/Biocomp_v2/Training/raw"
+    JAX_COMPILATION_CACHE_DIR: /home/jean/Code/biocompiler/.jax_cache
+    DRACON_EVAL_ENGINE: eval
+
+# Each repo's working tree is pushed into <remote.root>/<dest>. `local` is resolved
+# relative to THIS file's directory. NB the broodmon source dir is `broodmonv1`
+# (the other broodmon_* dirs in Weiss/ are stale decoys -- this is the installed one).
+repos:
+  - {name: dracon,        local: ../../../dracon,     dest: dracon}
+  - {name: calibrie,      local: ../../../calibrie,   dest: calibrie}
+  - {name: jeanplot,      local: ../../../jeanplot,   dest: jeanplot}
+  - {name: broodmon,      local: ../../../broodmonv1, dest: broodmon}
+  - {name: biocomp,       local: ../../biocomp,       dest: biocomp}
+  - {name: biocomp-tools, local: ../../biocomp-tools, dest: biocomp-tools}
+  - {name: paper-jobs,    local: ..,                  dest: paper-jobs}
+
+rsync:
+  # Never sent, never deleted on the remote (rsync honours --exclude under --delete,
+  # so remote-only outputs that match these patterns survive). SSOT for "not deployed".
+  exclude_global:
+    - .git/
+    - __pycache__/
+    - "*.pyc"
+    - "*.pyo"
+    - "*.egg-info/"
+    - __cache/
+    - .jax_cache/
+    - .pytest_cache/
+    - .ruff_cache/
+    - .mypy_cache/
+    - .DS_Store
+    - "._*"
+    - node_modules/
+    - .ipynb_checkpoints/
+    - .venv/
+    - venv/
+    - tmp/
+    - "*.log"
+    - "repomix-output.*"
+    - out/
+    - logs/
+    - command_logs/
+    - "*.png"
+    - "*.pdf"
+  # Heavy non-source trees, per repo (built UIs, example data, scratch).
+  exclude_per_repo:
+    biocomp-tools:
+      - tuner-ui/
+      - tuner_app_react/
+    calibrie:
+      - example_fcs_data/
+
+# A cheap dataset selector used by `check` to prove the remote DB + selectors resolve.
+check_dataset: paper-jobs/data/cell_types/arpe19_seed_singles.yaml

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Thin ergonomic wrapper around sync.py. Run from anywhere:
+#   paper-jobs/deploy/roy sync
+#   paper-jobs/deploy/roy run -- broodmon +paper-jobs/train/generalization/run.yaml
+# Uses whatever `python` is active (needs PyYAML -- present in any biocomp env).
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python "$here/sync.py" "$@"
