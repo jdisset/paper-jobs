@@ -47,17 +47,18 @@ not re-declare a flat wall of `!set_default`s that it then re-nests by hand.
 
 ## File Roles
 
-- `common/*.yaml`: shared vocabulary for jobs and cross-cutting Dracon tags.
+- `common/*.yaml`: shared vocabulary, skeleton, theme, and panel templates
+  (`panels.yaml` defines `!PaperFigure`, `!PaperSurface2D`, …). See `common/README.md`.
 - `data/**/*.yaml`: named data sets and paper-level collections. Lists should
   live here, not in job launchers.
-- `plot/*.yaml`: user-facing plotting entrypoints. These should mostly define
-  inputs, output paths, toggles, and call figure templates.
-- `plot/figures/*.yaml`: reusable figure skeletons such as rows, scatters, or
-  panels with layout.
-- `plot/figures/tasks/*.yaml`: one plot task per fragment. A task should accept
-  a small context and do exactly one rendering job.
+- `figures/figN/*.yaml`: per-figure entry points (run with `jeanplot`). Thin —
+  pick model/data/mode, layer per-figure deltas, delegate to common/ + plot/.
+- `plot/jobs/*.yaml`: reusable user-facing plotting entry points. Define inputs,
+  output paths, toggles, and call composer templates.
+- `plot/templates/*.yaml`: reusable figure/row composers (`!fn` constructors) that
+  own layout and row-level defaults given input data.
 - `plot/fragments/*.yaml`: optional presets that layer cleanly on top of an
-  entrypoint.
+  entry point via `<<{+<}:`.
 - `*/broodmon/*.yaml` or `*.broodmon.yaml`: Broodmon execution plans. They
   should compose job vocabulary from `common/broodmon.yaml` and shared data
   lists from `data/`.
@@ -136,7 +137,7 @@ Prefer named Dracon tags over repeated config shapes:
   !require config: "plot config path"
   !set_default overrides: {}
   !CliJob
-    executable: biocomp-plot
+    executable: jeanplot
     config: ${config}
     overrides: ${overrides}
 ```
@@ -250,8 +251,9 @@ Then the row template dispatches by kind:
 <<: !include "file:$DIR/tasks/${panel['kind']}_panel"
 ```
 
-Adding a new panel kind should normally mean adding
-`plot/figures/tasks/<kind>_panel.yaml`, not editing every plotting entrypoint.
+Adding a new panel kind should normally mean adding a panel template to
+`common/panels.yaml` (or a composer in `plot/templates/`) and wiring it into the
+`--mode` map in `common/plot_modes.yaml`, not editing every plotting entry point.
 
 ## Broodmon Patterns
 
