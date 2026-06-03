@@ -1,0 +1,64 @@
+# Cell-type transfer ladder — RUNG 1: embed-only adaptation.
+#
+# Warm-start the context-active HEK base, FREEZE the backbone (train_context_only),
+# and fit a 2D cell_type embedding for ARPE-19 and CHO on their single-ERN seeds. The
+# codebook is the only trainable tensor, so this measures how far a per-cell-type
+# embedding ALONE transfers a HEK-trained model to a new line. Held-out complex
+# circuits (data/cell_types/heldout_both.yaml) are predicted afterwards.
+#
+# The warm-start grows the codebook from the base's {HEK293FT} to the training set's
+# {HEK293FT, ARPE19, CHO} by value (run_training._prepare_init_params); the HEK row
+# keeps its reference value since no HEK data is in the batch.
+#
+#   biocomp-train +paper-jobs/train/cell_types/start.yaml ++seed=1
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "cell_types"
+!set_default rung: "rung1_embed_hek"
+!set_default training_set_file: "paper-jobs/data/cell_types/seeds_both.yaml"
+!set_default base_model: "paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle"
+
+# MUST match the warm-start backbone's architecture: SMLcLblLbrN (and so hek_base_ctx)
+# was trained with rate_dim=2 (see generalization/start.yaml). Warm-start overlays the
+# pretrained params onto THIS config's architecture, so a mismatch here is a shape error.
+!define rate_dim: 2
+
+# embed-only: freeze the HEK backbone, train only the cell_type codebook
+!set_default train_context_only: true
+
+# only a 2x|cell_types| codebook is trainable -> a short schedule converges
+!set_default nreplicates: 3
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 1024
+!set_default batch_size: 48
+!set_default seed: null
+
+!set_default xpname: cell_types
+!set_default runname: ${rung}
+
+init_from_model: ${base_model}
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  rung: ${rung}
+  training_set_file: ${training_set_file}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+training_set: !CleanupFilter
+  source_set: !include file:${training_set_file}
+
+save_all_steps: false
+save_all_replicates: true
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

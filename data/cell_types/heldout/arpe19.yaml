@@ -1,0 +1,3 @@
+# Eval-set wrapper: run_eval globs a DIRECTORY of selector yamls, so the held-out
+# selectors live here as thin includes (SSOT: the real selector is one level up).
+<<: !include file:$DIR/../arpe19_heldout_complex.yaml

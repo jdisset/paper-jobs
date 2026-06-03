@@ -9,6 +9,10 @@
 !set_default seed: null
 !set_default batch_size: 48
 
+# embed-only adaptation: freeze every shared backbone param and train ONLY the
+# context (cell_type) codebook. Used by the cell-type transfer ladder; default off.
+!set_default train_context_only: false
+
 # -- learning rate (on a cosine decay schedule):
 !set_default initial_learning_rate: 1e-4
 !set_default peak_learning_rate: 0.01
@@ -152,6 +156,7 @@ training_conf: !biocomp.train.TrainingConfig
   n_replicates: ${nreplicates}
   seed: ${seed}
   streaming_batches: ${streaming_batches}
+  train_context_only: ${train_context_only}
 
   keep_in_history:
     - loss

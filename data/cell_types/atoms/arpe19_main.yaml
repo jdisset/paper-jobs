@@ -1,0 +1,11 @@
+# 2026-05-25 ARPE-19 — the 12-circuit panel, final calibration.
+# Inputs eBFP2/mKO2/mMaroon1, output mNeonGreen. Architecture-matched to HEK
+# counterparts (same recipe display_names), so every circuit here has a HEK twin.
+# `cell_type: ARPE19` is stamped onto every built network's metadata (drives the
+# cell_type context embedding); without it these recipes default to HEK293FT.
+<<: !NetworkSet
+  name: arpe19_main
+  content:
+    - experiment_name: 2026-05-25_ARPE19
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19

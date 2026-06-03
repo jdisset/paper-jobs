@@ -1,0 +1,9 @@
+# 2026-05-25 CHO "Y" set — 3 single-ERN circuits with an eYFP reporter. Everything is
+# on the same absolute calibrated fluo scale, so the reporter is not a confound; these
+# count as ordinary CHO single-ERN data.
+<<: !NetworkSet
+  name: cho_Y
+  content:
+    - experiment_name: 2026-05-25_CHO_Y
+      calibration_name: !iRegex .*final.*
+      cell_type: CHO

@@ -1,0 +1,6 @@
+# All CHO data: 12-circuit main panel + 3 eYFP "Y" singles (15 circuits).
+<<: !NetworkSetUnion
+  name: cho_all
+  sets:
+    - !include file:$DIR/atoms/cho_main.yaml
+    - !include file:$DIR/atoms/cho_Y.yaml

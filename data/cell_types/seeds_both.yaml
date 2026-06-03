@@ -1,0 +1,9 @@
+# Combined few-shot seed for the cell-type transfer ladder: the ARPE-19 and CHO
+# single-ERN seeds (6 + 6 = 12 circuits). Rung 1 fits a per-cell-type embedding on
+# these with the HEK backbone frozen (train_context_only); the HEK row stays at its
+# reference because no HEK data is in the batch.
+<<: !NetworkSetUnion
+  name: seeds_both
+  sets:
+    - !include file:$DIR/arpe19_seed_singles.yaml
+    - !include file:$DIR/cho_seed_singles.yaml

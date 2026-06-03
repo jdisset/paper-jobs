@@ -1,0 +1,11 @@
+# 2026-05-25 CHO — the 12-circuit panel, final calibration.
+# Inputs eBFP2/mKO2/mMaroon1, output mNeonGreen. Architecture-matched to HEK
+# counterparts (same recipe display_names). ~3-4x more cells/circuit than ARPE-19.
+# `cell_type: CHO` is stamped onto every built network's metadata (drives the
+# cell_type context embedding); without it these recipes default to HEK293FT.
+<<: !NetworkSet
+  name: cho_main
+  content:
+    - experiment_name: 2026-05-25_CHO
+      calibration_name: !iRegex .*final.*
+      cell_type: CHO

@@ -1,0 +1,6 @@
+# All ARPE-19 data: 12-circuit main panel + 3 eYFP "Y" singles (15 circuits).
+<<: !NetworkSetUnion
+  name: arpe19_all
+  sets:
+    - !include file:$DIR/atoms/arpe19_main.yaml
+    - !include file:$DIR/atoms/arpe19_Y.yaml

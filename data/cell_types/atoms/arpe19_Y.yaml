@@ -1,0 +1,9 @@
+# 2026-05-25 ARPE-19 "Y" set — 3 single-ERN circuits with an eYFP reporter. Everything
+# is on the same absolute calibrated fluo scale, so the reporter is not a confound;
+# these count as ordinary ARPE-19 single-ERN data.
+<<: !NetworkSet
+  name: arpe19_Y
+  content:
+    - experiment_name: 2026-05-25_ARPE19_Y
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19
