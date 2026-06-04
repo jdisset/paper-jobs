@@ -1,7 +1,0 @@
-# Held-out evaluation set for cell-type transfer: every ARPE-19 circuit that is NOT a
-# seed single (2 cascades, 2 dual-region, 1 triple-region, 4 bandpass = 9 circuits).
-# SSOT: defined as (all) - (seed_singles), so editing the seed updates this complement.
-<<: !NetworkSetDifference
-  name: arpe19_heldout_complex
-  set1: !include file:$DIR/arpe19_all.yaml
-  set2: !include file:$DIR/arpe19_seed_singles.yaml

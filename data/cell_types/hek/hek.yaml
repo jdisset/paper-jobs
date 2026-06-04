@@ -1,0 +1,4 @@
+# Eval-set wrapper: run_eval globs a DIRECTORY of selector yamls. Used to ask whether a
+# backbone (HEK + line A) still predicts HEK as well as the pristine HEK base -- i.e. does
+# adding a second cell line compromise HEK. SSOT: thin alias of the HEK training corpus.
+<<: !include file:$DIR/../hek_full.yaml

@@ -1,0 +1,7 @@
+# Held-out eval set for line B (CHO): every CHO circuit NOT in the partial set
+# (10 circuits: 3 main-panel singles, 2 dual-region, 1 triple-region, 4 bandpass).
+# SSOT: defined as all − partial, so editing `cho_partial.yaml` updates this complement.
+<<: !NetworkSetDifference
+  name: cho_remaining
+  set1: !include file:$DIR/cho_all.yaml
+  set2: !include file:$DIR/cho_partial.yaml

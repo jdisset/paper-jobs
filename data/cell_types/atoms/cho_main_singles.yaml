@@ -1,8 +1,0 @@
-# The 3 single-ERN primitives (CasE/Csy4/PgU `*_out_1_1`) of the CHO main panel.
-<<: !NetworkSet
-  name: cho_main_singles
-  content:
-    - experiment_name: 2026-05-25_CHO
-      recipe_display_name: !iRegex .*_out_1_1
-      calibration_name: !iRegex .*final.*
-      cell_type: CHO

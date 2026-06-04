@@ -1,0 +1,5 @@
+# The HEK training corpus for the cell-type study: the full SMLcLblLbrN generalization
+# condition (class-balanced HEK, the same corpus the released HEK model was trained on).
+# HEK recipes default to cell_type HEK293FT, so the HEK codebook row is exercised without
+# explicit stamping. SSOT: a thin alias of the generalization condition.
+<<: !include file:$DIR/../../train/generalization/conditions/SMLcLblLbrN.yaml

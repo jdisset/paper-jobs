@@ -1,0 +1,4 @@
+# Eval-set wrapper: run_eval globs a DIRECTORY of selector yamls. The held-out (remaining)
+# selectors live here as thin includes (SSOT: the real selector is one level up). Drop in
+# both lines to eval both at once (zero-shot); use the line-B file alone for the headline.
+<<: !include file:$DIR/../cho_remaining.yaml

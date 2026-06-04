@@ -1,0 +1,31 @@
+# Level 2 — embed-only adaptation of the held-out line B.
+#
+# FREEZE the Level-2 backbone (HEK + full line A) and fit only line B's 2D cell_type
+# embedding on its 5-circuit partial set (3 _Y singles + 2 cascades). The codebook is the
+# only trainable tensor, so this measures how far a per-cell-type embedding ALONE carries
+# a backbone that has seen one cross-line contrast (A) to a brand-new line (B). The 10
+# held-out `${line_b}_remaining` circuits are predicted afterwards.
+#
+# Warm-start grows the codebook from the backbone's {HEK, A} to {HEK, A, B} by value; only
+# B's row gets gradient (no HEK/A data in the batch), so A's learned embedding is preserved.
+#
+#   biocomp-train +paper-jobs/train/cell_types/embed.yaml ++line_a=cho \
+#     ++init_from=<level-2 backbone .bestmodel.pickle> ++seed=1
+
+!set_default line_a: cho
+!define line_b: ${'arpe19' if line_a == 'cho' else 'cho'}
+
+!require init_from: "the Level-2 backbone .bestmodel.pickle to freeze + embed-adapt (++init_from=...)"
+!set_default train_context_only: true
+!set_default runname: ${'embed_' + line_b + '_on_' + line_a}
+
+# embed-only: only the 2x|cell_types| codebook trains -> a short schedule converges
+!set_default nreplicates: 3
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 1024
+
+training_set: !CleanupFilter
+  source_set: !include file:$DIR/../../data/cell_types/${line_b}_partial.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

@@ -1,8 +1,0 @@
-# The 3 single-ERN primitives (CasE/Csy4/PgU `*_out_1_1`) of the ARPE-19 main panel.
-<<: !NetworkSet
-  name: arpe19_main_singles
-  content:
-    - experiment_name: 2026-05-25_ARPE19
-      recipe_display_name: !iRegex .*_out_1_1
-      calibration_name: !iRegex .*final.*
-      cell_type: ARPE19

@@ -1,0 +1,9 @@
+# 2026-05-25 CHO cascades — the 2 two-ERN cascade circuits (CascadeCasECsy4,
+# CascadeCasEPgu). `^Cascade` matches exactly these two in the panel.
+<<: !NetworkSet
+  name: cho_cascades
+  content:
+    - experiment_name: 2026-05-25_CHO
+      recipe_display_name: !iRegex ^Cascade
+      calibration_name: !iRegex .*final.*
+      cell_type: CHO

@@ -1,0 +1,39 @@
+# Level 2 — shared backbone (HEK + the FULL "seen" non-HEK line A).
+#
+# Warm-start the context-active HEK base and train the FULL backbone (not embed-only) on
+# the HEK generalization corpus + ALL of line A. This teaches the backbone to be tunable
+# by cell_type via the HEK<->A contrast — the thing a HEK-only backbone never learned.
+# `embed.yaml` then FREEZES this backbone and fits line B's embedding on a few circuits;
+# the headline is whether B (never in any backbone) now adapts.
+#
+# line_a in {cho, arpe19}; line_b is the other (the held-out line, used only by embed/joint).
+# Line A is upweighted (line_a_weight) so its 15 circuits survive the hundreds of HEK ones.
+#
+#   biocomp-train +paper-jobs/train/cell_types/backbone.yaml ++line_a=cho ++seed=1
+
+!set_default line_a: cho
+!define line_b: ${'arpe19' if line_a == 'cho' else 'cho'}
+
+!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle"
+!set_default train_context_only: false
+!set_default line_a_weight: 0.15
+!set_default runname: ${'backbone_hek_' + line_a}
+
+# full-backbone budget (trains the whole backbone, not just a codebook)
+!set_default nbatches: 2048
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nreplicates: 3
+
+training_set: !CleanupFilter
+  source_set: !NetworkSetUnion
+    name: backbone_train
+    sets:
+      - !include file:$DIR/../../data/cell_types/hek_full.yaml
+      - !NetworkSetUnion
+        name: line_a_weighted
+        weight: ${line_a_weight}
+        sets:
+          - !include file:$DIR/../../data/cell_types/${line_a}_all.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

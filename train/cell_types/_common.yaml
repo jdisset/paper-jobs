@@ -1,0 +1,42 @@
+# Shared plumbing for the 3 cell-type transfer levels (backbone / embed / joint).
+# Each level file declares its own training_set + budget + warm-start, then merges this
+# in for the boilerplate. NO training_set here on purpose: the three levels have
+# structurally different training sets, so each owns its own (no merge ambiguity).
+#
+# Warm-start architecture is fixed: SMLcLblLbrN / hek_base_ctx were trained with
+# rate_dim=2, and every level warm-starts from that family, so a mismatch is a shape
+# error. `init_from` is the warm-start model (a per-level knob; no default here).
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "cell_types"
+!set_default xpname: cell_types
+!set_default seed: null
+!set_default batch_size: 48
+
+!define rate_dim: 2
+
+init_from_model: ${init_from}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+save_all_steps: false
+save_all_replicates: true
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  level: ${runname}
+  line_a: ${line_a}
+  line_b: ${line_b}
+  train_context_only: ${train_context_only}
+  init_from: ${init_from}
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

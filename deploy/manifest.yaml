@@ -73,4 +73,4 @@ rsync:
       - example_fcs_data/
 
 # A cheap dataset selector used by `check` to prove the remote DB + selectors resolve.
-check_dataset: paper-jobs/data/cell_types/arpe19_seed_singles.yaml
+check_dataset: paper-jobs/data/cell_types/arpe19_partial.yaml

@@ -1,8 +1,0 @@
-# Held-out complex circuits of both new cell types (9 + 9 = 18). Predicted with a
-# ladder model to measure cross-architecture generalization in under-represented
-# lines (the circuits never seen during the embed-only fit).
-<<: !NetworkSetUnion
-  name: heldout_both
-  sets:
-    - !include file:$DIR/arpe19_heldout_complex.yaml
-    - !include file:$DIR/cho_heldout_complex.yaml

@@ -1,0 +1,12 @@
+# Few-shot "partial" set for the held-out line B in the cell-type transfer study:
+# the 3 `_Y` single-ERN circuits (one of each ERN, varied uORFs) + the 2 cascades
+# (5 circuits). This is the ONLY ARPE-19 data the adaptation/joint levels see;
+# everything else of ARPE-19 is held out (-> arpe19_remaining).
+#
+# Composition is intentionally manual for now (3 _Y + 2 cascades). Later we can search
+# for the best minimal set — edit only this file and `remaining` follows (it's all − partial).
+<<: !NetworkSetUnion
+  name: arpe19_partial
+  sets:
+    - !include file:$DIR/atoms/arpe19_Y.yaml
+    - !include file:$DIR/atoms/arpe19_cascades.yaml

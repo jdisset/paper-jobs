@@ -1,43 +1,50 @@
 # Cell-type data selectors (ARPE-19 / CHO)
 
-`!NetworkSet` selectors for the 2026-05-25 cross-cell-type experiments. These are
-the canonical SSOT for the cell-type generalization / transfer study (the plotting
-copies under `special_study/arpe19_cho/datasets/` predate this dir and select the
-same rows; prefer these for training/eval/analysis).
+`!NetworkSet` selectors for the 2026-05-25 cross-cell-type experiments — the SSOT for
+the cell-type transfer study (`train/cell_types/`). Every circuit is HEK-architecture-
+matched: it shares a recipe `display_name` with a HEK experiment, so each ARPE-19/CHO
+circuit has a HEK twin and cell line is the only variable. The atoms stamp
+`cell_type: ARPE19|CHO` onto every built network (drives the `cell_type` context
+embedding); HEK recipes default to `HEK293FT`, so no stamping is needed there.
 
-All data are HEK-architecture-matched: every circuit here shares a recipe
-`display_name` with a HEK experiment, so each ARPE-19/CHO circuit has a HEK twin.
+Everything sits on the same absolute calibrated fluo scale, so the `_Y` set's eYFP
+reporter is **not** a confound — it counts as ordinary single-ERN data.
 
-## Files
+## Atoms (`atoms/`)
 
 | File | Rows | Content |
 |------|------|---------|
-| `atoms/arpe19_main.yaml` | 12 | `2026-05-25_ARPE19` panel (eBFP2/mKO2/mMaroon1 in, mNeonGreen out), final calib |
-| `atoms/arpe19_Y.yaml` | 3 | `2026-05-25_ARPE19_Y` single-ERN circuits, **eYFP reporter** (different channel) |
-| `atoms/cho_main.yaml` | 12 | `2026-05-25_CHO` panel, final calib |
-| `atoms/cho_Y.yaml` | 3 | `2026-05-25_CHO_Y` single-ERN circuits, eYFP reporter |
-| `arpe19_all.yaml` / `cho_all.yaml` | 15 | union(main, Y) |
-| `arpe19_seed_singles.yaml` / `cho_seed_singles.yaml` | 3 | the single-ERN primitives (`*_out_1_1`) of the main panel — the few-shot "seed" |
-| `arpe19_heldout_complex.yaml` / `cho_heldout_complex.yaml` | 9 | `main − seed_singles` (cascades, dual/triple-region, bandpass) — the held-out eval set |
+| `{arpe19,cho}_main.yaml` | 12 | the full `2026-05-25_{ARPE19,CHO}` panel (eBFP2/mKO2/mMaroon1 in, mNeonGreen out) |
+| `{arpe19,cho}_Y.yaml` | 3 | `*_Y` single-ERN circuits (one of each ERN, varied uORFs), eYFP reporter |
+| `{arpe19,cho}_cascades.yaml` | 2 | the 2 two-ERN cascades (`CascadeCasECsy4`, `CascadeCasEPgu`) |
 
-The 12-circuit main panel per cell type: 3 single ERN (CasE/Csy4/PgU), 2 cascade,
-2 dual-region, 1 triple-region, 4 bandpass. Same 12 architectures in ARPE-19 and CHO.
+The 12-circuit main panel per line: 3 single ERN (`*_out_1_1`), 2 cascade, 2 dual-region,
+1 triple-region, 4 bandpass. Same 12 architectures in ARPE-19 and CHO (+ 3 `_Y` = 15 total).
+
+## Study sets
+
+| File | Rows | Content |
+|------|------|---------|
+| `{arpe19,cho}_all.yaml` | 15 | `union(main, Y)` — the full line |
+| `{arpe19,cho}_partial.yaml` | 5 | `union(Y, cascades)` — the **few-shot set** seen for the held-out line B |
+| `{arpe19,cho}_remaining.yaml` | 10 | `all − partial` — the **held-out eval set** (3 main singles, 2 dual-region, 1 triple, 4 bandpass) |
+| `hek_full.yaml` | ~569 | alias of the `SMLcLblLbrN` generalization condition — the HEK training corpus |
+| `remaining/{arpe19,cho}.yaml` | — | thin wrappers so `biocomp-eval --eval-datasets` (globs a directory) can target the held-out sets |
+| `hek/hek.yaml` | ~569 | thin wrapper (eval dir) aliasing `hek_full`, for the HEK-regression check (`train/cell_types/eval_hek.sh`) |
 
 ## Split semantics (SSOT)
 
-`heldout_complex = (main) − (seed_singles)` via `!NetworkSetDifference`, so changing
-the seed regex in `*_seed_singles.yaml` automatically updates the held-out complement.
-The default seed is the 3 single-ERN circuits, mirroring the paper's existing
-simple→complex generalization narrative.
+`partial = Y + cascades` is the only line-B data the adapt/joint levels train on;
+`remaining = all − partial` (`!NetworkSetDifference`) is everything else, predicted as
+held-out. Editing `*_partial.yaml` automatically updates `remaining`. The partial
+composition is **manual for now** (3 `_Y` singles + 2 cascades — a deliberately small,
+architecturally-mixed few-shot set); later we can search for the best minimal set by
+editing only the partial file.
 
 ## Caveats
 
-- **No `cell_type` on the recipes.** These recipes carry no `cell_type` field, so a
-  built network defaults to `HEK293FT` (see `biocomp/biocomp/context.py`). Using these
-  as a genuine ARPE-19/CHO training signal requires injecting the cell line onto the
-  networks — selectors alone don't do it. See the transfer study plan.
-- **`_Y` reporter confound.** The `*_Y` sets use eYFP output, not the main panel's
-  mNeonGreen. Keep them out of the core embedding-learning comparison; use as a
-  supplementary seed/eval only.
 - Validate any selector against the live DB with
   `biocomp-check --dataset paper-jobs/data/cell_types/<file>.yaml`.
+- `weight` set on a `!NetworkSetUnion` / `Difference` / `Intersection` now overrides all
+  members (fixed 2026-06-03; previously silently ignored on set *operations*). The
+  training jobs use this to upweight the few non-HEK circuits.

@@ -1,0 +1,42 @@
+# Level 3 — joint training (HEK + full line A + line B's partial set).
+#
+# Warm-start the HEK base and train the FULL backbone on HEK + ALL of line A + line B's
+# 5-circuit partial set, all weights trainable. Predict the 10 held-out remaining-B
+# circuits. The Level-2-vs-Level-3 delta isolates the value of letting the backbone (not
+# just the embedding) adjust to the few line-B circuits: can circuit-specific cell-type
+# effects be learned that a single global embedding shift cannot capture?
+#
+#   biocomp-train +paper-jobs/train/cell_types/joint.yaml ++line_a=cho ++seed=1
+
+!set_default line_a: cho
+!define line_b: ${'arpe19' if line_a == 'cho' else 'cho'}
+
+!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle"
+!set_default train_context_only: false
+!set_default line_a_weight: 0.15
+!set_default line_b_weight: 0.15
+!set_default runname: ${'joint_' + line_a + '_' + line_b}
+
+# full-backbone budget
+!set_default nbatches: 2048
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nreplicates: 3
+
+training_set: !CleanupFilter
+  source_set: !NetworkSetUnion
+    name: joint_train
+    sets:
+      - !include file:$DIR/../../data/cell_types/hek_full.yaml
+      - !NetworkSetUnion
+        name: line_a_weighted
+        weight: ${line_a_weight}
+        sets:
+          - !include file:$DIR/../../data/cell_types/${line_a}_all.yaml
+      - !NetworkSetUnion
+        name: line_b_partial_weighted
+        weight: ${line_b_weight}
+        sets:
+          - !include file:$DIR/../../data/cell_types/${line_b}_partial.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

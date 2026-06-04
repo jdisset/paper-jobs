@@ -1,0 +1,9 @@
+# 2026-05-25 ARPE-19 cascades — the 2 two-ERN cascade circuits (CascadeCasECsy4,
+# CascadeCasEPgu). `^Cascade` matches exactly these two in the panel.
+<<: !NetworkSet
+  name: arpe19_cascades
+  content:
+    - experiment_name: 2026-05-25_ARPE19
+      recipe_display_name: !iRegex ^Cascade
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19
