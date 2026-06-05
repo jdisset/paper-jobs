@@ -189,10 +189,10 @@
       height: ${height * scale}
     <<{<+}: ${__extras__}
 
-# Metric pill badge (`label | value`). `kind` keys the theme palette
-# (common/theme.yaml `MetricBadgePanel[kind=...]` fills label/value colors); the
-# label auto-derives from kind. Used in the per-topology row's GT / prediction /
-# replicate cells (noise_floor / ermse / rep_noise).
+# Metric pill badge (`label | value`). Pure structure: `kind` selects the label and
+# the theme palette; ALL appearance (label/value colors, align, axes_size, the float
+# offset) is the `MetricBadgePanel` cascade in common/theme.yaml. Used in the per-
+# topology row's GT / prediction / replicate cells (noise_floor / ermse / rep_noise).
 !define _BADGE_LABELS:
   ermse: eRMSE
   noise_floor: noise floor
@@ -201,34 +201,19 @@
   !require kind: "ermse | noise_floor | rep_noise"
   !require value: "scalar metric value"
   !set_default label: null
-  !set_default width: 2.0
-  !set_default height: 0.32
   !fn : !MetricBadgePanel
     kind: ${kind}
     label: "${label if label is not None else _BADGE_LABELS.get(kind, kind)}"
     value: ${value}
-    axes_size: !Size
-      width: ${width}
-      height: ${height}
     <<{<+}: ${__extras__}
 
-# Centered one-line caption (model name, replicate count, table header label).
-# Reuses the existing ConstantTextPanel (no new panel).
+# Centered one-line caption (model name, replicate count, ...). Pure structure: just
+# the text + passthrough; appearance (color, fontsize, axes_size, float offset) is a
+# cascade rule keyed on the caller's `style_class` (e.g. `metric-caption` in theme.yaml).
 !define PaperCaption: !fn
   !require text: "caption text"
-  !set_default fontsize: 8.0
-  !set_default color: "#777777"
-  !set_default weight: normal
-  !set_default width: 2.0
-  !set_default height: 0.22
   !fn : !ConstantTextPanel
     text: ${text}
-    fontsize: ${fontsize}
-    color: ${color}
-    fontweight: ${weight}
-    axes_size: !Size
-      width: ${width}
-      height: ${height}
     <<{<+}: ${__extras__}
 
 # Horizontal booktabs rule spanning its cell width (table chrome).
@@ -245,33 +230,38 @@
       height: ${height}
     <<{<+}: ${__extras__}
 
-# A metric cell = the metric badge on TOP, the main panel below, an optional
-# caption under it. Badge-on-top + the table's top-aligned cells make the GT /
-# prediction surfaces line up across columns no matter how many badges/captions a
-# cell carries. Pure layout composer (no min==max pinning - lets layout flow).
-# `badge` is a pre-built !PaperBadge (or null); `caption` is text (or null).
+# A metric cell = the main panel, with the metric badge + an optional caption as
+# FLOATING overlays: `content` is the sole LAYOUT child (so the cell sizes to it and
+# columns stay aligned). The badge + caption are bare structure; the theme floats them
+# onto the content via an `attached_to` cascade rule (keyed on `metric-cell` /
+# `MetricBadgePanel` / `metric-caption`), so they draw on their OWN axes positioned
+# relative to the content but excluded from the layout flow. ALL appearance — placement
+# included — is the cascade in common/theme.yaml: `metric-cell` (the reserved caption
+# band = its `style.padding.bottom`), `MetricBadgePanel` (attach + top-left float
+# offset), and `metric-caption` (the caption's attach + color + below-float offset).
+# `badge_value` null = no badge; `caption` null = no caption.
 !define PaperMetricCell: !fn
   !require content: "the main panel/container (surface, replicate strip, ...)"
-  !set_default badge: null
+  !set_default badge_kind: null
+  !set_default badge_value: null
   !set_default caption: null
-  !set_default caption_color: "#777777"
-  !set_default gap: 0.06
-  # children built entirely from `!each` keys so the single-item sequences splice
-  # in source order (YAML can't mix a bare `- item` with `!each` keys here).
   !fn : !Container
+    style_class: [metric-cell]
     layout: !LayoutConstraints
       direction: column
-      gap: ${gap}
       align_items: center
+      justify_content: start
     children:
-      !each(_b) ${opt_list(badge)}:
-        - ${_b}
       !each(_m) ${opt_list(content)}:
         - ${_m}
+      !each(_v) ${opt_list(badge_value)}:
+        - !PaperBadge
+          kind: ${badge_kind}
+          value: ${_v}
       !each(_c) ${opt_list(caption) if caption is not None else []}:
         - !PaperCaption
           text: ${_c}
-          color: ${caption_color}
+          style_class: [metric-caption]
 
 # Per-topology TABLE. Stacks per-network row `Container`s into one jeanplot Table
 # (the column-alignment SSOT: every row's cell N shares column N's width). `rows` is

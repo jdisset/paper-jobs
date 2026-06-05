@@ -29,10 +29,9 @@ rules: !cascade:jstyle_fill
       grid_resolution: ${_shared_smooth_grid.grid_resolution}
       max_centroid_offset_frac: ${_shared_smooth_grid.max_centroid_offset_frac}
 
+    # padding.right is no longer hand-tuned for the colorbar: SmoothPanel2D auto-reserves
+    # the out-of-axes colorbar width (see `_colorbar_right_overflow` / `_right_overflow`).
     SmoothPanel2D:
-      style:
-        padding:
-          right: 0.4
       yaxis_labelpad: -5
       xlims: ${xlims}
       ylims: ${ylims}
@@ -53,10 +52,8 @@ rules: !cascade:jstyle_fill
       zlims: ${zlims}
       vlims: ${vlims}
 
+    # colorbar width auto-reserved (see SmoothPanel2D note above).
     SmoothGradMagnitudePanel2D:
-      style:
-        padding:
-          right: 0.4
       yaxis_labelpad: -5
 
     GradientFieldPanel2D:
@@ -75,14 +72,34 @@ rules: !cascade:jstyle_fill
         lw: 1.5
         marker: ""
 
-    # Metric-badge palette (SSOT). The panel keeps neutral-gray defaults; these
-    # per-kind rules fill the pill colors by jstyle cascade (kind selectors are
+    # ── Metric-cell chrome (SSOT). `PaperMetricCell` only wires the STRUCTURE (a
+    # `metric-cell` container with the content as its sole layout child + a bare badge /
+    # caption); EVERYTHING — including the `attached_to` float onto the content — is here. ─
+    #
+    # The badge floats over the surface's top-left corner; the caption floats centered
+    # just below the surface, into the reserved band. `attachment_offset` is the float
+    # placement (target-relative): `reference_relative` = fraction of the SURFACE, then
+    # `relative` = fraction of the badge/caption's OWN size, then `absolute` inches.
+    #
+    # Metric-badge palette: the per-kind rules fill the pill colors (kind selectors are
     # more specific than the bare rule, so they win). Edit hues here, nowhere else.
     MetricBadgePanel:
+      # theme-owned float: attach to my own metric-cell's content (the sole layout
+      # child = the one sibling with no attached_to; the badge/caption float). Resolves
+      # per row, surface OR replicate-strip container alike.
+      attached_to: "^[style_class=metric-cell] > [!attached_to]"
       outline: "#0C0C0C"
       text_color: "#101010"
       badge_height: 0.22   # pill height (inches)
       font_size: 7.5       # pill text size (pt)
+      align: left          # floated at the surface's top-left corner -> pill hugs the left edge
+      axes_size: !Size
+        width: 2.0
+        height: 0.32
+      attachment_offset: !Offset
+        reference_relative: [0.02, 0]   # inset from the surface's top-left
+        relative: [0.08, -0.5]   # inset from the surface's top-left
+        absolute: [0.0, 0.0]   # inset from the surface's top-left
     MetricBadgePanel[kind=ermse]:
       label_color: "#BCE6F2"
       value_color: "#ECF8FC"
@@ -92,6 +109,26 @@ rules: !cascade:jstyle_fill
     MetricBadgePanel[kind=rep_noise]:
       label_color: "#F8D2B8"
       value_color: "#FCEEE2"
+
+    # Reserved band under the surface (every metric cell, caption or not) so the
+    # floating caption is visible and all surfaces still line up across columns.
+    Container[style_class=metric-cell]:
+      style:
+        padding:
+          bottom: 0.24
+
+    # Model-name / replicate-count caption, floated centered just below the surface.
+    ConstantTextPanel[style_class=metric-caption]:
+      attached_to: "^[style_class=metric-cell] > [!attached_to]"
+      color: "#777777"
+      fontsize: 8.0
+      axes_size: !Size
+        width: 2.0
+        height: 0.22
+      attachment_offset: !Offset
+        reference_relative: [0.5, 1.0]
+        relative: [-0.5, 0.0]
+        absolute: [0.0, 0.04]
 
     # ── Per-topology TABLE chrome (the full hierarchy, all defaults HERE). ─────────
     # `build_topology_table` only assembles structure + tags the Table

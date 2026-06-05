@@ -123,7 +123,8 @@
       grid_kwargs: ${_slice_grid_kwargs}
       height: ${row_height}
       scale: ${panel_scale}
-    badge: !PaperBadge { kind: noise_floor, value: ${_noise_floor} }
+    badge_kind: noise_floor
+    badge_value: ${_noise_floor}
 !each(_pr) ${opt_list(predicted_data) if ('prediction' in panels and not with_badges) else []}:
   - !PaperSurface
     id: prediction
@@ -145,12 +146,14 @@
       height: ${row_height}
       scale: ${panel_scale}
       contour_reference: ${plot_data if share_cube_contours else None}
-    badge: !PaperBadge { kind: ermse, value: ${_ermse} }
+    badge_kind: ermse
+    badge_value: ${_ermse}
     caption: ${_model_caption}
 !each(_rp) ${opt_list(_rep_strip) if ('replicates' in panels and _rep_runs) else []}:
   - !PaperMetricCell
     content: ${_rp}
-    badge: !PaperBadge { kind: rep_noise, value: ${_rep_noise} }
+    badge_kind: rep_noise
+    badge_value: ${_rep_noise}
     caption: ${_rep_caption}
 !each(_gs) ${opt_list(plot_data) if 'ground_truth_slices' in panels else []}:
   - !PaperSliceGrid
