@@ -6,9 +6,9 @@
 # Requires stats.parquet re-extracted with model_rmse_latent / kernel_rmse_latent
 # (the updated extract_stats.py).
 #
-# Invocation:
+# Invocation (writes figures/fig3/out/scaling_ermse.{pdf,png}):
 #   uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml
-#   uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml ++unseen_only=true
+#   uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml --unseen-only true
 
 # regenerated parquet carries the model/kernel/ermse_latent columns (the frozen
 # stats.parquet predates them); promote it to stats.parquet to make canonical.
@@ -17,12 +17,13 @@ handpicked_stats: ${DIR}/../data/handpicked/stats.parquet
 metric: eRMSE
 unseen_only: false
 
-out_dir: ${DIR}/../figures
+# Fig 3 panel d: land in the figure's own output dir (gitignored).
+out_dir: ${DIR}/../../../figures/fig3/out
 out_basename: scaling_ermse
 
-# figure — 4:1 wide aspect
+# figure — wide aspect
 width: 12.0
-height: 3.0
+height: 2.7
 dpi: 300
 
 xlabel: number of ERN pairs trained on
@@ -30,19 +31,25 @@ ylabel: excess RMSE (latent units)
 title: null
 xscale: linear
 yscale: linear
+# ticks only where data exists (random ∪ handpicked k); no useless 0 tick
+xticks_from_data: true
 
-# random sweep — blue line + I-bar min/max
+# random sweep — mean line + shaded ±1 std band. Min/max is avoided: it widens
+# with the number of draws (not a floor), which is what made handpicked points
+# look paradoxical. Alternatives: random_error_mode=percentile (++random_percentiles)
+# for a distribution-free band, or =ci for a (narrow) CI on the mean.
 show_random: true
 random_color: "#4171A8"
 random_marker: o
 random_markersize: 5.0
 random_linewidth: 1.5
-random_error_mode: minmax
+random_error_mode: std
+random_band: false
+random_error_alpha: 0.4   # less-opaque blue std bars
 random_elinewidth: 1.2
 random_capsize: 4.0
 random_capthick: 1.2
-random_label: "random (mean, min–max)"
-random_band: false
+random_label: "random (mean ± std)"
 
 # handpicked — uniform orange X markers
 show_handpicked: true
@@ -51,13 +58,19 @@ handpicked_color: "#FF9560"
 handpicked_marker: x
 handpicked_size: 90.0
 handpicked_linewidth: 2.2
-handpicked_show_labels: false
+# name each cross via a dashed-grey leader to a label row along the top
+handpicked_show_labels: true
+handpicked_label_y: 0.92
+handpicked_label_fontsize: 8.0
+handpicked_leader_color: "0.6"
+handpicked_leader_lw: 0.7
 include_full_matrix: true
-handpicked_label: handpicked
+# crosses are named via leaders, so no separate legend entry for them
+handpicked_label: null
 
 # legend / grid
 show_legend: true
-legend_loc: best
+legend_loc: center right
 legend_fontsize: 9.0
 legend_frameon: false
 grid_x: false

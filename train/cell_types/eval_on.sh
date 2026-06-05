@@ -15,7 +15,7 @@ RUNS="$BASE/cell_types"
 SET=$1; shift
 DATA=paper-jobs/data/cell_types/$SET
 EVAL="$BASE/eval_$SET"
-BASEPK=${BASEPK:-paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle}
+BASEPK=${BASEPK:-paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle}
 
 evalone() {  # $1 label  $2 pickle
   echo ">>> eval $1 ($DEVICE): $2"

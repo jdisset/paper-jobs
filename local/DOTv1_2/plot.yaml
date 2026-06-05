@@ -1,0 +1,36 @@
+# Generic network + circuit + data plot of a LOCAL parquet + JSON5 recipe (no DB).
+#
+# Thin layer over the generic dataset job (plot/jobs/dataset.yaml): it only swaps
+# the data source. FileSource (parquet + recipe, no database) IS a DataSource, so
+# dataset.yaml's `!define D: ${filter_compatible(dataset.get_data())}` consumes it
+# exactly like a DBSource -- injected through the documented inline-`dataset`
+# extension point. mode=data => per-network row = [diagram, circuit, ground_truth].
+#
+#   jeanplot +paper-jobs/local/DOTv1_2/plot.yaml -o paper-jobs/local/DOTv1_2/out
+#   jeanplot +paper-jobs/local/DOTv1_2/plot.yaml ++network_index=1 -o .../out
+#   jeanplot +paper-jobs/local/DOTv1_2/plot.yaml ++input_order='[2,1,0]'   # display-only axis swap
+
+!import biocomptools.toollib.datasources: [FileSource]
+
+!set_default data_file:   ${DIR}/DOTv1_2-r2.parquet
+!set_default recipe_file: ${DIR}/DOTv1_2-r2.recipe.json5
+
+!define dataset: !FileSource
+  data_file:   ${data_file}
+  recipe_file: ${recipe_file}
+
+!define mode: data
+!define dataset_name: ${path_stem(data_file)}
+
+# Display-only axis swap: network inputs are [mKO2, eBFP2, mMaroon1]; [1,0,2] puts
+# eBFP2 on x and mKO2 on y (does NOT touch the data/model, only the plot axes).
+!define input_order: [1, 0, 2]
+!define xlims: [-0.05, 0.57]
+!define ylims: [-0.05, 0.57]
+
+# Give the network diagram + genetic circuit more room (inches at scale=1; both
+# still multiply by panel_scale). Bump these to taste.
+!define diagram_width: 3.6
+!define circuit_width: 4.8
+
+<<(<): !include file:$DIR/../../plot/jobs/dataset.yaml

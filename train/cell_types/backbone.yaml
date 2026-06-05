@@ -14,7 +14,7 @@
 !set_default line_a: cho
 !define line_b: ${'arpe19' if line_a == 'cho' else 'cho'}
 
-!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle"
+!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle"
 !set_default train_context_only: false
 !set_default line_a_weight: 0.15
 !set_default runname: ${'backbone_hek_' + line_a}

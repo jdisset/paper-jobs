@@ -7,7 +7,7 @@ Each manuscript figure has its own dir under `figures/`.
 This is a data + configuration repo, not a Python package. It depends
 on locally-installed companion projects:
 
-- `biocomp` — core ML framework (JAX-based BNNs)
+- `biocomp` — core ML framework (JAX-based BMNs)
 - `biocomptools` — training / plotting / design CLIs
 - `jeanplot` — figure-composition runtime
 - `dracon` — YAML composition engine

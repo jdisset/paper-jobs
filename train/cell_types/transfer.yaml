@@ -1,0 +1,35 @@
+# Transfer baseline M2 — HEK pretraining + a few-shot partial of ONE new line (and NO second
+# full line, unlike joint.yaml). "trained on full-HEK + partial-<line>": warm-start the
+# context-active HEK base and train the full backbone on HEK + <line>'s 5-circuit partial,
+# predict the 10 held-out remaining-<line> circuits. The transfer arm of the 3-way comparison
+# (vs scratch.yaml = partial only / no HEK, and the HEK base = HEK only / zero-shot).
+#
+#   biocomp-train +paper-jobs/train/cell_types/transfer.yaml ++line=arpe19 ++seed=1
+
+!set_default line: arpe19
+!define line_a: ${line}
+!define line_b: ${line}
+
+!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle"
+!set_default train_context_only: false
+!set_default line_weight: 0.15
+!set_default partial_set: ${line + '_partial'}
+!set_default runname: ${'transfer_hek_' + line}
+
+!set_default nbatches: 2048
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nreplicates: 3
+
+training_set: !CleanupFilter
+  source_set: !NetworkSetUnion
+    name: transfer_train
+    sets:
+      - !include file:$DIR/../../data/cell_types/hek_full.yaml
+      - !NetworkSetUnion
+        name: line_partial_weighted
+        weight: ${line_weight}
+        sets:
+          - !include file:$DIR/../../data/cell_types/${partial_set}.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

@@ -1,9 +1,20 @@
 # 2D cascade — schematic + ground-truth + prediction + MVP.
-#   jeanplot +figures/fig4/cascades.yaml
+#
+# SUPERSEDED for the fig4 cascade panel by `cascades_1D.yaml` (the 1D dose-response
+# slices the paper caption describes). This compact 2D row does NOT render the
+# CascadeCsy4Pgu network as-is: that network has 3 inputs (mKO2/1xiRFP720/eBFP2)
+# but `input_order: [[0,1]]` below assumes 2 → AssertionError. Kept for provenance;
+# `run.yaml` renders `cascades_1D` instead. Fix input_order to [[0,1,2]] to render
+# it as a 3D view if ever needed.
 
 !import biocomptools.toollib.datasources: [DBSource]
 !import biocomptools.toollib.networkselector: [iRegex]
 
+# Cascade model = SMN ("all single-layer data", the paper narrative). DO NOT pick
+# by eRMSE alone here: S has the lowest eRMSE (0.076 vs SMN 0.157) but is DEGENERATE
+# — it flatlines the X1 dose-response, fitting only the X2 baseline. SMN (and M)
+# capture the downward cascade repression; SMN matches the narrative, M is a closer
+# magnitude fit (eRMSE 0.131). See the fig4 cascade-model note in the decision table.
 !define dataset_name:  cascades
 !define model_path:    ${DIR + '/../../models/generalization/SMN.bestmodel.pickle'}
 !define input_order:   [[0, 1]]

@@ -1,4 +1,4 @@
-# All biological replicate groups (20 groups)
+# All biological replicate groups (21 groups)
 # Auto-generated from biocomp-devbook/claude/tmp/replicate_runs.csv.
 
 <<: !NetworkSetUnion
@@ -23,3 +23,4 @@
     - !include file:$DIR/selectors/018_dual_region_case_pgu_020620aa.yaml
     - !include file:$DIR/selectors/019_triple_region_csy4_case_pgu_csy4_4x_rec_case_3x_rec_pgu_1x_e_082d6304.yaml
     - !include file:$DIR/selectors/020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d.yaml
+    - !include file:$DIR/selectors/023_cascade_csy4_pgu_627039fc.yaml

@@ -1,0 +1,131 @@
+# One circuit's MEASURED data, as a single figure: the per-network row in
+# ground-truth mode ([diagram, circuit, ground_truth]) stacked on a per-channel
+# fluorescence distribution strip. The combined view of `dataset_plot.yaml` (row)
+# + `fluo_densities.yaml` (strip).
+#
+# Data source: EITHER a NetworkSet YAML (dataset_file) OR an (experiment, recipe)
+# pair resolved against the DB with the latest calibration. Renders ONE network
+# per invocation (--network-index).
+#
+#   jeanplot +plot/jobs/circuit_data.yaml ++experiment=2025-08-21_MIT1 ++recipe=DOTv1_1
+#   jeanplot +plot/jobs/circuit_data.yaml ++dataset_file=/abs/networkset.yaml ++network_index=0
+
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/circuit_data
+  help: "base output dir; one subdir per dataset"
+  short: -o
+
+# A finer z-stack than the slice_grid default reads better for single-circuit
+# inspection; set before the include so the bundle picks it up.
+!set_default stack_n_slices: 30
+
+<<(<): !include file:$DIR/../../common/slice_grid.yaml   # pulls skeleton + _slice_grid_kwargs bundle
+<<(<): !include file:$DIR/../../common/plot_modes.yaml
+!define figure_dir: ${DIR}
+
+# FluoDensitiesPanel is not in the shared vocab; pull it in explicitly.
+!import biocomptools.jeanplot_panels: [FluoDensitiesPanel]
+
+!set_default dataset_file: null
+!set_default experiment:   null
+!set_default recipe:       null
+!set_default calibration:
+  default: latest
+  help: "calibration to load: 'latest' (default) or an iRegex like v3_satfix"
+  short: -c
+!set_default network_index:
+  default: 0
+  help: "which recipe/network in the dataset to render"
+  short: -n
+# Display column order (does NOT touch the model/data; only permutes which input
+# maps to which plot axis). List of native column indices (or protein names) in
+# their new order, or "inv". e.g. [2,1,0] swaps input 0 and 2.
+!set_default input_order: null
+!set_default mode: data          # [diagram, circuit, ground_truth]
+!set_default logscale: true
+!set_default row_height: 2.2     # per-cell height (inches at scale=1); see common/panels.yaml widths
+!set_default output_svg: false
+# vertical gap between the data row and the fluo strip.
+!set_default fluo_gap: 2.0
+
+# D is injected (already-loaded) by PaperDatasetFigures / a sweep launcher;
+# standalone CLI runs fall back to loading it here (from a file, or experiment+recipe).
+!set_default D: ${load_figure_dataset(dataset_file, experiment, recipe, calibration)}
+!set_default dataset_name: ${path_stem(dataset_file) if dataset_file else (experiment + '_' + recipe if experiment and recipe else 'figure')}
+# ++network_index from the CLI can arrive as a string; coerce at the index.
+# reorder_plot_data_for_display applies input_order as a display-only column
+# permutation (same primitive as dataset.yaml); the fluo strip below reads the
+# reordered plot_data, so its channels track the surface axes.
+!define plot_data: ${reorder_plot_data_for_display(D[int(network_index)], input_order, int(network_index))}
+!define _network: ${plot_data.metadata.get('built_network')}
+!define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+# pdf + svg land together under one per-dataset subdir.
+!define output_stem: ${dataset_name}/${_stem}
+!define _subtitle: "${dataset_name}  •  ${_stem}  •  n=${format(len(plot_data.x), ',')}"
+
+# Fluo distribution inputs (same convention as plot/jobs/fluo_densities.yaml).
+!define _channels: ${list(plot_data.input_names) + (list(plot_data.output_name) if isinstance(plot_data.output_name, list) else [plot_data.output_name])}
+# `concatenate` comes from common/vocab.yaml's numpy import (asteval-safe in
+# broodmon workers, unlike __import__).
+!define _raw:      ${concatenate([plot_data.x, plot_data.y], axis=1)}
+
+figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
+  ext: pdf
+  extra_exts: ${['svg'] if output_svg else []}
+  # tight bbox so the lifted subtitle (y > 1) isn't clipped at the PDF margins.
+  rc_context:
+    savefig.bbox: tight
+    savefig.pad_inches: 0.25
+  subtitle: ${_subtitle}
+  subtitle_kwargs:
+    y: 1.04
+  layout: !LayoutConstraints
+    direction: column
+    gap: ${fluo_gap}
+    align_items: center
+  children:
+    # Network diagram + genetic circuit schematic + measured fluorescence
+    # surface, built from the same !Paper* aliases the dataset row uses. (The
+    # generic per_network_row fragment wants the full dataset-job context; this
+    # figure only needs three cells, so it composes them directly.)
+    - !Container
+      layout: !LayoutConstraints
+        direction: row
+        gap: 0.3
+        align_items: stretch
+      children:
+        - !PaperNetworkDiagram
+          network: ${_network}
+          axes_size: !Size
+            width: ${2.5 * panel_scale}
+            height: ${row_height * panel_scale}
+        - !PaperCircuit
+          network: ${_network}
+          input_order: ${input_order}
+          axes_size: !Size
+            width: ${3 * panel_scale}
+            height: ${row_height * panel_scale}
+        - !PaperSurface
+          id: ground_truth
+          plot_data: ${plot_data}
+          title: Ground Truth
+          rescaler: ${_rescaler}
+          height: ${row_height}
+          scale: ${panel_scale}
+    # Per-channel fluorescence distribution strip, sized to sit under the row.
+    - !FluoDensitiesPanel
+      rawdata:       ${_raw}
+      channel_names: ${_channels}
+      logscale:      ${logscale}
+      n_inputs:      ${plot_data.x.shape[1]}
+      show_summary:  false
+      axes_size: !Size
+        width: 8.0
+        height: 3.5
+      min_dimensions: !Size
+        width: 8.0
+        height: 3.5
+      max_dimensions: !Size
+        width: 8.0
+        height: 1000.0

@@ -1,0 +1,81 @@
+# Per-topology TABLE: a NetworkSet + one model -> one aligned !PaperTopologyTable
+# (header row of column labels + booktabs rules + one row per network, every column
+# pinned to a shared width so rows line up). Each row is the shared row body
+# (plot/templates/dataset_row.yaml - the same one dataset.yaml uses); the replicate
+# group + metric pills are derived per-network. `mode=table` (default) turns the
+# badges on; header labels/widths are SSOT in common/plot_modes.yaml.
+#
+#   jeanplot +plot/jobs/dataset_table.yaml -d data/basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml --model-path /abs/SN.bestmodel.pickle
+#   jeanplot +plot/jobs/dataset_table.yaml -d <set>.yaml --model-path /abs/SN.bestmodel.pickle ++header_weight=normal ++rule_lw=0.8
+
+<<(<): !include file:$DIR/../../common/vocab.yaml
+<<(<): !include file:$DIR/../../common/slice_grid.yaml   # skeleton + 3D slice knobs
+<<(<): !include file:$DIR/../../common/plot_modes.yaml
+
+!require dataset_file:
+  help: "NetworkSet / CleanupFilter YAML (one row per network)"
+  short: -d
+!set_default model_name:
+  default: null
+  short: -m
+!set_default model_path: null
+!set_default mode: table          # per-topology columns + metric pills
+!set_default input_order: null
+!set_default max_evals: 400000
+!set_default device: cpu
+!set_default n_stats_workers: 4
+!set_default defer_stats_compute: false
+!set_default sampling: null
+!set_default uniform_n: 100000
+!set_default dataset_name: null
+# Table chrome is a jstyle cascade — see `Table[style_class=topology-table]` in
+# common/theme.yaml. Tune that tree, or layer a delta via the `theme_overrides` knob
+# (`++theme_overrides='{"Table[style_class=topology-table]": {...}}'`).
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/tables
+  short: -o
+
+!define figure_dir: ${DIR}
+
+# Pipeline (shared across all rows; computed once).
+!define dataset: !DBSource
+  content: !include file:${dataset_file}
+!define D: ${filter_compatible(dataset.get_data())}
+!define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'table')}
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
+!define model:           ${_pipeline[0]}
+!define pred:            ${_pipeline[1]}
+!define prediction_data: ${_pipeline[2]}
+!define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+!define _row_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
+!define _output_subdir: ${model.signature if model is not None else _resolved_dataset_name}
+!define output_stem: ${_resolved_dataset_name}_table
+
+figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
+  output_dir: ${output_dir}/${_output_subdir}
+  output_file: "${output_stem}.pdf"
+  subtitle: "${_resolved_dataset_name}  •  ${len(D)} circuits  •  model ${normalize_model_name(model_short_name(model)) or '?'}"
+  subtitle_kwargs:
+    y: 0.995
+  # Reserve top room so the suptitle clears the header row.
+  style:
+    padding:
+      top: 0.45
+  # A single aligned !PaperTopologyTable: header (labels from the SSOT _COLUMN_LABELS,
+  # in canonical column order) + light grid + outer frame + one row per network. Each
+  # row is the shared SSOT row body (bind `network_index`, DIRECT-include
+  # dataset_row.yaml). The Table owns cross-row column alignment.
+  children:
+    - !PaperTopologyTable
+      headers: ${_table_headers}
+      column_widths: ${_table_widths}
+      rows:
+        !each(_idx) ${list(range(len(D)))}:
+          - !Container
+            !define:int network_index: ${_idx}
+            # DIRECT value-include (not `<<{+<}` merge): a merge-include shares one
+            # cached composition across all rows, so every row would resolve
+            # `network_index` to the final loop value and render the last network. A
+            # direct include is copied per site, so each row binds its own index.
+            children: !include file:$DIR/../templates/dataset_row.yaml

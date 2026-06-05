@@ -15,6 +15,7 @@ plot/
 ├── fragments/       CLI-layerable fragment bundles (paper_ns, paper_nsml, ...)
 ├── broodmon/        parallel batch launchers (cross-product sweeps)
 ├── validation/      validation-specific plots (quantile coverage, smooth voxel)
+├── replicates/      replicate-divergence ground-truth surfaces (per group)
 └── profile/         profiling configs (pyinstrument launchers)
 ```
 
@@ -39,7 +40,8 @@ Panel tags (`!SmoothPanel2D`, `!CubeStackPanel`, `!CircuitPanel`,
 panel aliases (`!PaperSurface2D`, `!PaperCube3D`, `!PaperCircuit`, ...)
 come in via `common/panels.yaml`. Pipeline helpers
 (`!paper_predict`, `!paper_data`, `!network_plot_data`,
-`!load_paper_dataset`, `!matrix_predict`) are Python-side in
+`!load_paper_dataset`, `!load_recipe_dataset`, `!load_figure_dataset`,
+`!matrix_predict`) are Python-side in
 `biocomptools.jeanplot_panels.pipelines` and exposed by
 `common/pipelines.yaml`.
 
@@ -48,10 +50,27 @@ come in via `common/panels.yaml`. Pipeline helpers
 - **templates/** — multi-panel templates. Each builds a full `!Figure` or row
   `!Container` given a small set of `!require`d inputs (`plot_data`,
   `predicted_data`, `mvp_data`, `item`+`bench`, ...). Templates, not loaders.
-- **jobs/** — user-facing reusable jobs: `dataset`,
-  `dataset_prediction`, `benchmark_summary`, `recipe_prediction`,
-  `fluo_densities`, `scaffold_circuitplot`, ...
-  Accept `--dataset-file`, `--model-path`.
+- **jobs/** — user-facing reusable jobs: `dataset`, `dataset_table`,
+  `dataset_prediction`, `dataset_plot`, `circuit_data`, `benchmark_summary`,
+  `recipe_prediction`, `fluo_densities`, `scaffold_circuitplot`, ...
+  Accept `--dataset-file` / `--model-path`, or address one circuit by
+  `++experiment/++recipe` (latest calibration).
+  - `dataset` renders **one** per-network row; `dataset_table` composes **one row per
+    network** of a NetworkSet into a single aligned `!PaperTopologyTable` — a header
+    row (column labels) + booktabs rules + one row per circuit, every column pinned to
+    a shared width so rows line up (2D heatmaps and wide 3D cube/slice columns coexist).
+    Both jobs share the row body `templates/dataset_row.yaml`. `--mode=table` (the
+    table job's default) turns on the per-column metric pills — noise floor (ground
+    truth), eRMSE + model name (prediction), rep noise (replicates strip). Header text
+    + widths are SSOT in `common/plot_modes.yaml`; chrome knobs (`--header-*`,
+    `--rule-lw`, `--col-gap`) on the job. See `common/README.md` → topology table.
+  - `design_summary` is the one **programmatic-only** job: it `!require result:`
+    (a `DesignResult`) and is composed by `biocomptools.run_design` with that
+    object injected into context (per kept design) — not runnable via the bare
+    `jeanplot` CLI. `summary_plot_job` in `figures/fig6/start.yaml` points design
+    runs at it; it composes `!PaperSurface2D` / `!LatticeHeatmapPanel` /
+    `!PaperCircuit` / `!PaperNetworkDiagram` on an identity rescaler (design data
+    is already latent).
 - **fragments/** — preset bundles. Layer on top of an entry point:
   `+plot/jobs/dataset_prediction.yaml +plot/fragments/paper_nsml.yaml`.
 - **broodmon/** — parallel-launcher YAMLs that fan an entry point across
@@ -65,10 +84,23 @@ jeanplot +plot/jobs/dataset_plot.yaml \
   -d data/basic_sets/1_Single_CasE_no_ratios.yaml \
   -o /tmp/data_only
 
+# one circuit by (experiment, recipe) — latest calibration, no dataset YAML
+# (circuit_data also stacks the per-channel fluorescence strip under the row)
+jeanplot +plot/jobs/circuit_data.yaml ++experiment=2025-08-21_MIT1 ++recipe=DOTv1_1
+
 # prediction render
 jeanplot +plot/jobs/dataset_prediction.yaml \
   -d data/basic_sets/11_L1_uORFs.yaml \
   --model-path=models/generalization/SMLcLblLbrN.bestmodel.pickle
+
+# per-topology TABLE — one row per network, metric pills + replicate strips
+jeanplot +plot/jobs/dataset_table.yaml \
+  -d data/basic_sets/4_Dual_Region_TLBR_no_uORFS_ratios.yaml \
+  --model-path=models/generalization/SN.bestmodel.pickle
+
+# single row with the table columns (badges) for one circuit
+jeanplot +plot/jobs/dataset.yaml ++experiment=2023-10-31_ConstraintsV2_4 ++recipe=DRv2_T2 \
+  --model-path=models/generalization/SN.bestmodel.pickle ++mode=table
 
 # parallel sweep
 broodmon +plot/broodmon/plot_all_basic_sets.yaml

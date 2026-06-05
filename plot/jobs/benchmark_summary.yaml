@@ -38,11 +38,15 @@
 figure: !Figure
   output_dir: ${_out}
   output_file: benchmark_summary_${bench.model_signature}_${bench.dataset_name}.pdf
-  layout: !LayoutConstraints { direction: column, gap: 6 }
+  layout: !LayoutConstraints
+    direction: column
+    gap: 6
   children:
     - !BenchmarkHeaderPanel
       bench: ${bench}
-      min_dimensions: !Size { width: 16.0, height: 3.0 }
+      min_dimensions: !Size
+        width: 16.0
+        height: 3.0
     - !each(_item) ${bench.items}:
         - !Container
           !define item: ${_item}

@@ -1,6 +1,6 @@
 # Generalization training sweep
 
-Trains 63 BNN models, one per non-empty subset of the six topology classes
+Trains 63 BMN models, one per non-empty subset of the six topology classes
 `{S, M, Lc, Lbl, Lbr, N}`. Each model is trained *exclusively* on the
 networks of its subset — no data leakage from held-out classes — so the
 resulting cross-product evaluation is a clean measure of generalization
@@ -55,3 +55,27 @@ biocomp-train +paper-jobs/train/generalization/start.yaml \
 
 The flat `models/generalization/` layout is what
 `paper-jobs/plot/broodmon/eval_topology_classes.yaml` reads from.
+
+## Training replicates (the released model is the *best* of 3)
+
+Every condition is trained **3 times** (`start.yaml`: `nreplicates: 3`,
+`save_all_replicates: true`). All three are kept under the run dir:
+
+```
+<run_dir>/training/replicates/rep_{0,1,2}.model.pickle
+```
+
+Each loads as a `BiocompModel`; its final loss is `model.metadata['training_loss']`
+(replicate index in `metadata['replicate_number']`). The released
+`models/generalization/<COND>.bestmodel.pickle` is the **lowest-training-loss
+replicate** for that condition — verified across all 63 conditions (the shipped
+file equals the best replicate in every case; reselection gains nothing). Training
+is highly reproducible: the 3 seeds land within ≈1e-4–1e-3 of each other for nearly
+every condition.
+
+Caveat: a few subsets are *systematically* hard, not unlucky — e.g. `SMLbrN`
+fails to converge across **all three** replicates (training loss ≈0.36, ~110× the
+63-condition median ≈0.003), so it cannot be rescued by picking a different seed.
+When selecting models by a held-out metric (e.g. eRMSE), exclude such non-converged
+outliers from the candidate set. To re-audit replicate losses across conditions:
+`biocomp-devbook/claude/tmp/find_best_replicates.py`.

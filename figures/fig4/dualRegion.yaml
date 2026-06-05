@@ -9,14 +9,13 @@
 !define dataset_name:  dualRegion
 !define model_path:    ${DIR + '/../../models/generalization/SN.bestmodel.pickle'}
 !define input_order:   [[0, 1]]
-!define vlims:         [0.08, 0.45]
-!define xlims:         [0.0, 1.0]
-!define ylims:         [0.0, 1.0]
 
 <<(<): !include file:$DIR/_panel.yaml
 
 !define dataset: !DBSource
   content:
+    # Original 2023-10-31 rep predicts best (eRMSE 0.075); the REPEATSv2 -r2 rep
+    # is much harder (0.164). Replicate spread is the rep-noise reported in SI.
     - experiment_name:  2023-10-31_ConstraintsV2_4
       recipe_name:      DRv2_T2
       calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -2,19 +2,23 @@
 # through `__extras__` into the wrapped !Figure/!CircuitPanel/!SmoothPanel...
 
 # !Figure with paper output convention + theme. Needs `output_dir`, `output_stem`,
-# `_rescaler`, `_shared_smooth_grid` in scope (skeleton.yaml). The theme is
-# late-included here (not read from a pre-built var) so a per-figure
-# `!define _theme_overrides` in the invoking file flows through theme.yaml's
-# `!include var:_theme_overrides` hook regardless of include order.
+# `_rescaler`, `_shared_smooth_grid` in scope (skeleton.yaml). `theme` is the paper BASE
+# cascade (theme.yaml@rules); per-figure deltas come in via `theme_overrides` (a real
+# !Figure attribute jeanplot deep-merges onto the theme at render — no magic var).
 !define PaperFigure: !fn
   !require children: "figure children"
   !set_default ext: pdf
   !set_default extra_exts: [svg]
+  # Per-figure jstyle deltas, deep-merged onto the theme at render (overrides win). Pass
+  # the skeleton `theme_overrides` knob, or inline a subtree:
+  #   figure: !PaperFigure { theme_overrides: { "Table[style_class=topology-table]": {...} } }
+  !set_default theme_overrides: null
   !set_default rc_context:
     savefig.bbox: tight
     savefig.pad_inches: 0.1
   !fn : !Figure
     theme: !include file:$DIR/theme.yaml@rules
+    theme_overrides: ${theme_overrides}
     output_dir: ${output_dir}
     output_file: "${output_stem}.${ext}"
     # string-interp (recurses through nested ${figure_dir}); a python comprehension
@@ -35,9 +39,11 @@
   !require network: "biocomp Network"
   !set_default auto_input_tags: true
   !set_default axis_tags: null
+  # Display input_order (same knob as the surfaces) so the X_i axis tags track the
+  # plotted axes; null = native order. circuit_axis_tags is the SSOT permutation.
+  !set_default input_order: null
   !set_default show_tu_labels: false
-  !define _dollar: "${chr(36)}"
-  !define _auto: "${ {p: _dollar + 'X_{' + str(i+1) + '}' + _dollar for i, p in enumerate(network.get_inverted_input_proteins())} }"
+  !define _auto: ${circuit_axis_tags(network, input_order)}
   !define _tags: "${axis_tags if axis_tags is not None else (_auto if auto_input_tags else None)}"
   !fn : !CircuitPanel
     network: ${network}
@@ -53,7 +59,9 @@
   !require plot_data: "list of matrix PlotData (one per uORF cell)"
   !set_default annotate: []
   !set_default grid_resolution: 100
-  !set_default panel_size: !Size { width: 12.0, height: 12.0 }
+  !set_default panel_size: !Size
+    width: 12.0
+    height: 12.0
   !fn : !UORFMatrixPanel
     plot_data: ${plot_data}
     annotate: ${annotate}
@@ -80,8 +88,12 @@
 !define PaperNetworkView: !fn
   !require network: "biocomp Network"
   !set_default mode: both
-  !set_default circuit_size: !Size { width: 10.0, height: 3.0 }
-  !set_default diagram_size: !Size { width: 10.0, height: 3.0 }
+  !set_default circuit_size: !Size
+    width: 10.0
+    height: 3.0
+  !set_default diagram_size: !Size
+    width: 10.0
+    height: 3.0
   !set_default bias_axis_tag: null
   !fn :
     !each(c) "${['c'] if mode in ('circuit', 'both') else []}":
@@ -107,6 +119,232 @@
     xtitle: ${get_pretty_axis_label(0, D)}
     ytitle: ${get_pretty_axis_label(1, D)}
     vtitle: ${D.output_name}
+    <<{<+}: ${__extras__}
+
+# Dim-auto measured/predicted surface from a biocomp PlotData (the per-network
+# dataset-row workhorse). Dispatches to SmoothPanel{1,2,3}D by data dim; caller
+# extras (title, zslice, draw_colorbar, ...) flow through __extras__. Axis lims
+# (xlims/ylims/zlims/vlims) are NOT passed here - they're owned by the theme
+# cascade, so per-surface tuning is a rule like `SmoothPanel2D[id=prediction]:
+# {vlims: ...}` or, for the 3D cube, `[id=prediction] CubeStackPanel: {vlims: ...}`.
+# `contour_reference` (3D only) clips the cube at that surface's otsu iso-level.
+# Widths are inches at scale=1 (× `scale`).
+!define PaperSurface: !fn
+  !require plot_data: "biocomp PlotData (single network)"
+  !set_default rescaler: ${_rescaler}
+  !set_default height: ${panel_height}
+  !set_default scale: 1.0   # uniform size multiplier (width AND height)
+  # per-dim cell width (inches at scale=1). 3D is a cube + RxC slice grid, so it's
+  # legitimately several times a 2D cell; SmoothPanel3D distributes this across its
+  # children so the cell honors it instead of ballooning to its natural size.
+  !set_default widths:
+    1: 2.0
+    2: 2.4
+    3: 6.5
+  !set_default contour_reference: null
+  !set_default grid_kwargs: {}   # 3D structural knobs (slice_grid/zrange/...); axis lims are theme-cascade-owned
+  !define _jpd: ${network_plot_data([plot_data], rescaler=rescaler)}
+  !define _dim: ${plot_data.x.shape[1]}
+  !define _size: !Size
+    width: ${widths[_dim] * scale}
+    height: ${height * scale}
+  !define _cref: ${network_plot_data([contour_reference], rescaler=rescaler) if contour_reference is not None else None}
+  !define _extra3d: ${ {'cube_contour_reference_plot_data': _cref} if (_dim == 3 and _cref is not None) else {} }
+  # grid_kwargs (the slice_grid bundle) is structural-only and 3D-only; axis lims
+  # come from the theme cascade (SmoothPanel2D / CubeStackPanel rules).
+  !define _struct: ${grid_kwargs if _dim == 3 else {}}
+  !define _kw: ${ {'rescaler': rescaler, 'axes_size': _size, **_extra3d, **_struct, **__extras__} }
+  !fn : ${auto_panel(_jpd, **_kw)}
+
+# Measured-vs-predicted scatter for one network. `mvp_mode` ∈ mvp | floor.
+!define PaperMVP: !fn
+  !require mvp_data: "MeasuredVsPredictedData"
+  !set_default mvp_mode: mvp
+  !set_default title: Measured vs Predicted
+  !set_default width: 2.4
+  !set_default height: ${panel_height}
+  !set_default scale: 1.0
+  !fn : !MVPNetworkPanel
+    mvp_data: ${mvp_data}
+    mode: ${mvp_mode}
+    title: ${title}
+    axes_size: !Size
+      width: ${width * scale}
+      height: ${height * scale}
+    <<{<+}: ${__extras__}
+
+# Markdown blurb cell (model metadata, notes). Width default matches the old
+# row-composer `blurb` kind width.
+!define PaperBlurb: !fn
+  !require text: "markdown body"
+  !set_default title: null
+  !set_default width: 1.8
+  !set_default height: ${panel_height}
+  !set_default scale: 1.0
+  !fn : !BlurbPanel
+    text: ${text}
+    title: ${title}
+    axes_size: !Size
+      width: ${width * scale}
+      height: ${height * scale}
+    <<{<+}: ${__extras__}
+
+# Metric pill badge (`label | value`). `kind` keys the theme palette
+# (common/theme.yaml `MetricBadgePanel[kind=...]` fills label/value colors); the
+# label auto-derives from kind. Used in the per-topology row's GT / prediction /
+# replicate cells (noise_floor / ermse / rep_noise).
+!define _BADGE_LABELS:
+  ermse: eRMSE
+  noise_floor: noise floor
+  rep_noise: rep noise
+!define PaperBadge: !fn
+  !require kind: "ermse | noise_floor | rep_noise"
+  !require value: "scalar metric value"
+  !set_default label: null
+  !set_default width: 2.0
+  !set_default height: 0.32
+  !fn : !MetricBadgePanel
+    kind: ${kind}
+    label: "${label if label is not None else _BADGE_LABELS.get(kind, kind)}"
+    value: ${value}
+    axes_size: !Size
+      width: ${width}
+      height: ${height}
+    <<{<+}: ${__extras__}
+
+# Centered one-line caption (model name, replicate count, table header label).
+# Reuses the existing ConstantTextPanel (no new panel).
+!define PaperCaption: !fn
+  !require text: "caption text"
+  !set_default fontsize: 8.0
+  !set_default color: "#777777"
+  !set_default weight: normal
+  !set_default width: 2.0
+  !set_default height: 0.22
+  !fn : !ConstantTextPanel
+    text: ${text}
+    fontsize: ${fontsize}
+    color: ${color}
+    fontweight: ${weight}
+    axes_size: !Size
+      width: ${width}
+      height: ${height}
+    <<{<+}: ${__extras__}
+
+# Horizontal booktabs rule spanning its cell width (table chrome).
+!define PaperRule: !fn
+  !set_default lw: 1.0
+  !set_default color: "#222222"
+  !set_default width: 10.0
+  !set_default height: 0.06
+  !fn : !RulePanel
+    lw: ${lw}
+    color: ${color}
+    axes_size: !Size
+      width: ${width}
+      height: ${height}
+    <<{<+}: ${__extras__}
+
+# A metric cell = the metric badge on TOP, the main panel below, an optional
+# caption under it. Badge-on-top + the table's top-aligned cells make the GT /
+# prediction surfaces line up across columns no matter how many badges/captions a
+# cell carries. Pure layout composer (no min==max pinning - lets layout flow).
+# `badge` is a pre-built !PaperBadge (or null); `caption` is text (or null).
+!define PaperMetricCell: !fn
+  !require content: "the main panel/container (surface, replicate strip, ...)"
+  !set_default badge: null
+  !set_default caption: null
+  !set_default caption_color: "#777777"
+  !set_default gap: 0.06
+  # children built entirely from `!each` keys so the single-item sequences splice
+  # in source order (YAML can't mix a bare `- item` with `!each` keys here).
+  !fn : !Container
+    layout: !LayoutConstraints
+      direction: column
+      gap: ${gap}
+      align_items: center
+    children:
+      !each(_b) ${opt_list(badge)}:
+        - ${_b}
+      !each(_m) ${opt_list(content)}:
+        - ${_m}
+      !each(_c) ${opt_list(caption) if caption is not None else []}:
+        - !PaperCaption
+          text: ${_c}
+          color: ${caption_color}
+
+# Per-topology TABLE. Stacks per-network row `Container`s into one jeanplot Table
+# (the column-alignment SSOT: every row's cell N shares column N's width). `rows` is
+# the list of row bodies (one row Container per network); `headers` / `column_widths`
+# are per-column in the SAME canonical order the row emits its cells. ALL chrome
+# (frame / grid / header band / dashed rows / rounded corners) is a **jstyle cascade**
+# keyed on the Table's `style_class: topology-table` — the SSOT hierarchy + defaults
+# live in `common/theme.yaml` (`Table[style_class=topology-table]`). Tune by layering
+# that tree (or the `theme_overrides` Figure attribute), not flat knobs.
+!define PaperTopologyTable: !fn
+  !require rows: "list of per-network row Containers"
+  !set_default headers: []
+  !set_default column_widths: []
+  !fn : ${build_topology_table(rows=rows, headers=headers, column_widths=column_widths)}
+
+# R×C grid of 2D z-slices through a 3D surface (the slices-only view, no cube).
+# Ports the old row-composer `_build_slices_only_panel`: explicit `slice_zvalues`
+# win, else `slice_grid[0]*slice_grid[1]` slices spaced across `slice_zrange`;
+# colorbar on the last column, x-label on the last row, y-label on the first.
+!define PaperSliceGrid: !fn
+  !require plot_data: "biocomp PlotData (single, 3D)"
+  !set_default rescaler: ${_rescaler}
+  !set_default slice_grid: [3, 3]
+  !set_default slice_zvalues: null
+  !set_default slice_zrange: [0.05, 0.4]
+  !set_default title: null
+  !set_default height: ${panel_height}
+  !set_default width: 5.5   # whole RxC grid (inches at scale=1); per-cell = width/cols
+  !set_default scale: 1.0
+  !define _jpd: ${network_plot_data([plot_data], rescaler=rescaler)}
+  !define _rows: ${slice_grid[0]}
+  !define _cols: ${slice_grid[1]}
+  !define _zs: ${slice_zvalues if slice_zvalues else list(linspace(slice_zrange[0], slice_zrange[-1], _rows * _cols))}
+  # Per-cell axes_size = grid size / counts, so the cells honor the grid's width
+  # instead of each keeping the 2.5in PlotPanel default (which makes a small grid
+  # overflow / a big one balloon). Mirror of SmoothPanel3D's child distribution.
+  !define _cell_w: ${(width * scale) / _cols}
+  !define _cell_h: ${(height * scale) / _rows}
+  # Plain Containers don't auto-derive min_dimensions from axes_size (only
+  # PlotPanels do), so pin both min and max - otherwise this cell collapses to
+  # zero width when it competes with fixed-size panels in a row (matches the old
+  # row-composer `_wrap_cell`, which also bounded the grid against ballooning).
+  !fn : !Container
+    min_dimensions: !Size
+      width: ${width * scale}
+      height: ${height * scale}
+    max_dimensions: !Size
+      width: ${width * scale}
+      height: ${height * scale}
+    layout: !LayoutConstraints
+      direction: column
+      gap: 0.05
+      align_items: stretch
+    children:
+      !each(r) ${list(range(_rows))}:
+        - !Container
+          layout: !LayoutConstraints
+            direction: row
+            gap: 0.05
+            align_items: stretch
+          children:
+            !each(c) ${list(range(_cols))}:
+              - !SmoothPanel2D
+                plot_data: ${_jpd}
+                rescaler: ${rescaler}
+                zslice: ${[_zs[r * _cols + c]]}
+                axes_size: !Size
+                  width: ${_cell_w}
+                  height: ${_cell_h}
+                title: ${(title + ' ' if title else '') + 'z=' + ('%.2f' % _zs[r * _cols + c])}
+                draw_colorbar: ${c == _cols - 1}
+                draw_xlabel: ${r == _rows - 1}
+                draw_ylabel: ${c == 0}
     <<{<+}: ${__extras__}
 
 # 3D cube of a biocomp DataSource. Auto-derives plot_data, titles, zslices.

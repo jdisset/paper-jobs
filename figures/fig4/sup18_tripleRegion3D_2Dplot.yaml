@@ -12,6 +12,7 @@
 !define xlims:         [0.01, 0.6]
 !define ylims:         [0.01, 0.6]
 !define zlims:         [0.01, 0.6]
+!define slice_grid:    [1, 1]       # single slice; must match slice_zvalues length
 !define slice_zvalues: [0.35]
 
 <<(<): !include file:$DIR/_panel.yaml

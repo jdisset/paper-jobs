@@ -17,16 +17,37 @@ not re-declare a flat wall of `!set_default`s that it then re-nests by hand.
   siblings. Override one nested leaf (`smooth_params: {radius: 0.15}`) and every
   sibling field is preserved. This is the single mechanism for "override a
   nested param".
-- **Three override scopes, one mechanism each.** By panel *type* across all
-  figures → `common/theme.yaml` cascade. Per *figure* (incl. type-nested, e.g.
-  the smooth-2d faces inside a 3D cube) → one `_theme_overrides` / `_smooth_overrides`
-  delta block. Per *subplot instance* → the template's `__extras__` pass-through.
-- **`!set_default` = genuine CLI knob only.** If nobody tunes it from the CLI,
-  it is not a `!set_default`: constants are plain merged keys, derived values are
-  `!define`. The exception: overriding a *canonical config's existing* flat knobs
+- **Three override scopes, one mechanism each.** By component *type / role*
+  across all figures → `common/theme.yaml` cascade, keyed by **type / `style_class`
+  / `id` selector** (`SmoothPanel2D[id=prediction]`, `Table[style_class=topology-table]
+  TableRow`, …). Per *figure* → the Figure's **`theme_overrides` attribute** (skeleton
+  knob → `!PaperFigure`, deep-merged onto the theme at render). Per *subplot instance*
+  → the template's `__extras__` pass-through.
+- **Styling AND parameters are data in the cascade tree, NOT knobs.** (Full jeanplot
+  doctrine: jeanplot/README.md "Everything is a selectable primitive".) Anything visual
+  *or parametric* — colors, borders, corner radius, *and* `smooth_grid_params`, `vlims`,
+  axis lims — is a jstyle rule in `theme.yaml`, keyed by selector.
+  A builder emits **structure only** (it tags components a `style_class`); the cascade
+  paints them. Never invent a flat `!set_default grid_lw / header_bg / …` surface and
+  thread it through a Python `build(**kwargs)` — that flattens a tree into N params and
+  loses the merge semantics. Look first: the component type probably already has a
+  `Table:` / `PlotPanel:` block in `jeanplot/resources/themes/default.yaml` to extend.
+- **Merge into a real attribute, not a magic `!define` reach-back.** Per-figure
+  theme deltas go into `Figure.theme_overrides` (a typed attribute jeanplot merges via
+  `merge_jstyle_rules`) — explicit path: skeleton knob → `!PaperFigure(theme_overrides=…)`
+  → render merge. Do **not** resurrect the old `!define _theme_overrides` + a deep-nested
+  `<<{+<}: !include var:_theme_overrides` hook reaching back into job scope; a value
+  travelling through a named attribute beats one a distant file secretly pulls.
+  (`_smooth_overrides` is different and legitimate: one shared smooth-params delta fanned
+  into the three resolution-variant smooth grids — a parametrized base, not an
+  unreachable late-included theme.)
+- **`!set_default` = genuine scalar CLI knob only** (a path, a count, a `--mode`,
+  a toggle). If nobody tunes it from the CLI it is not a `!set_default`: constants are
+  plain merged keys, derived values are `!define`, **visuals are cascade rules**. The
+  exception: overriding a *canonical config's existing* flat knobs
   (e.g. `design_configs/base.yaml`'s loss weights) is fine — that flat surface is
   a real owned interface. Inventing a *new* flat surface to re-nest yourself
-  (the old `fig6/validate.yaml`) is the antipattern.
+  (the old `fig6/validate.yaml`, the old `table_style.yaml`) is the antipattern.
 - **Roles:** *template* (a `!fn` constructor, layerable via `__extras__`),
   *fragment* (an includable mapping merged via `<<{+<}:`), *job* (a runnable
   file). Thin jobs, shared templates/fragments.

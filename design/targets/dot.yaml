@@ -1,0 +1,10 @@
+# Procedural dot target: a smooth radial bump centred at (dot_cx, dot_cy) with
+# extent `dot_radius`, in latent (input-space) coordinates over [dot_lo, dot_hi].
+# biocomp.design_targets.make_dot_target writes a temp SVG and returns the
+# SVGTarget pinned to that extent. Knobs come from design_dot.yaml / the CLI.
+!biocomp.design_targets.make_dot_target
+cx: ${dot_cx}
+cy: ${dot_cy}
+radius: ${dot_radius}
+lo: ${dot_lo}
+hi: ${dot_hi}

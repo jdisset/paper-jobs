@@ -6,7 +6,7 @@
 
 !define dataset_name:  tripleRegion2D
 !define model_path:    ${DIR + '/../../models/generalization/SN.bestmodel.pickle'}
-!define input_order:   [[0, 1]]
+# !define input_order:   [[0, 1]]
 !define vlims:         [0.1, 0.45]
 !define xlims:         [0.01, 0.6]
 !define ylims:         [0.01, 0.6]

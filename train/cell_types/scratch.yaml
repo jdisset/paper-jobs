@@ -1,0 +1,26 @@
+# Transfer baseline M1 — the few-shot partial of ONE line, trained FROM SCRATCH (no HEK).
+# "trained on partial-<line> only": no warm-start, fit a fresh backbone on just <line>'s
+# 5-circuit partial set, predict the 10 held-out remaining-<line> circuits. The HEK-free
+# floor of the 3-way transfer comparison (vs transfer.yaml = HEK + partial, and the HEK base
+# = HEK only, zero-shot). If HEK + partial beats this, HEK pretraining transferred.
+#
+#   biocomp-train +paper-jobs/train/cell_types/scratch.yaml ++line=arpe19 ++seed=1
+
+!set_default line: arpe19
+!define line_a: ${line}      # _common labels/metadata want both; one line here
+!define line_b: ${line}
+
+!set_default init_from: null          # FROM SCRATCH — the model never sees HEK
+!set_default train_context_only: false
+!set_default partial_set: ${line + '_partial'}
+!set_default runname: ${'scratch_' + line + '_partial'}
+
+!set_default nbatches: 2048
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nreplicates: 3
+
+training_set: !CleanupFilter
+  source_set: !include file:$DIR/../../data/cell_types/${partial_set}.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

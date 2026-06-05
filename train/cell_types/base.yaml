@@ -1,0 +1,26 @@
+# Level-0 foundation: a from-scratch, context-active HEK base. With the context KL now
+# always on, the cell_type embedding is regularized (anti-collapse + shrink-to-prior) from
+# the first step, so backbone/transfer/joint grow new cell lines onto a smooth, well-anchored
+# axis. Replaces the retrofitted `hek_base_ctx` (context bolted on AFTER a context-free
+# train, so its HEK row was never trained, let alone regularized).
+#
+#   biocomp-train +paper-jobs/train/cell_types/base.yaml ++seed=1
+#   # then copy the .bestmodel.pickle to paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle
+
+!define line_a: HEK293FT      # _common labels/metadata; this base is single-line (HEK)
+!define line_b: HEK293FT
+
+!set_default init_from: null          # FROM SCRATCH -- context active throughout; the KL shapes it
+!set_default train_context_only: false
+!set_default runname: hek_base_ctx_kl
+
+# full-corpus budget (matches the generalization train that produced the released HEK model)
+!set_default nbatches: 2048
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nreplicates: 3
+
+training_set: !CleanupFilter
+  source_set: !include file:$DIR/../../data/cell_types/hek_full.yaml
+
+<<{+>}[~>]: !include file:$DIR/_common.yaml

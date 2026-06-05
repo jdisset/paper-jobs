@@ -614,3 +614,24 @@ groups:
         recipe_name: '2024-12-23_REPEATSv1-r_BGRM_DRBLTRv1_m-r'
         calibration: '2024-12-23_REPEATSv1-r_BGRM_v1-6UIEMQG2HY3ZW'
         tech_idx_in_xp: 1
+  023_cascade_csy4_pgu_627039fc:
+    short_name: 'cascade Csy4->Pgu'
+    fingerprint: 627039fccd9ede716487
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-10_Cascades_CCv4_2_CascadeCsy4Pgu
+    runs:
+      - xp: 2023-10-10_Cascades_CCv4_2
+        raw_basename: 'CascadeCsy4Pgu'
+        recipe_name: '2023-10-10_Cascades_CCv4_2_CascadeCsy4Pgu'
+        calibration: '2023-10-10_Cascades_CCv4_2_FINAL-WWFEHXIVCSOA4'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'CascadeCsy4Pgu-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_CascadeCsy4Pgu-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0

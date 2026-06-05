@@ -3,14 +3,14 @@
 #   broodmon +figures/fig4/run.yaml --execution.parallelism=8
 
 !set_default fig4_dir:    $DIR
-!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/full
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Plots/compact
 
 !define entries:
   - dualRegion
   - dualRegion_BLTR
   - tripleRegion3D
   - tripleRegion2D
-  - cascades
+  - cascades_1D   # cascade panel = 1D dose-response slices (SMN); compact cascades.yaml is broken for the 3-input net
   - bandpass
   - bandpass_TLBR
   - sup18_tripleRegion3D_2Dplot

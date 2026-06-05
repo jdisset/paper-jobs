@@ -1,0 +1,71 @@
+# Per-design diagnostic summary, composed from paper panel primitives.
+#
+# Rendered by biocomptools.run_design after a design run (one per kept design).
+# The caller injects `result` (a DesignResult) and `output_dir`; everything else
+# recomposes the paper skeleton/theme, so the surfaces inherit the paper cmap,
+# rescaler (EBFP2: design gt/pred/exp data is raw experimental units), smoothing,
+# and axis lims for free.
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+
+!require result: "DesignResult (biocomptools.toollib.figuremakers.designutils)"
+
+!set_default output_stem: ${result.recipe_hash}_summary
+
+!define _sq: !Size
+  width: 3.0
+  height: 3.0
+
+# exp-X surface, or an "N/A" blurb when absent. Lazy !define + a single-line
+# predicate select: only the chosen branch constructs (a !if then/else here would
+# drop the panel's tag and yield a bare mapping).
+!define _exp_surface: !PaperSurface2D
+  D: ${result.exp_x_data}
+  axes_size: ${_sq}
+  title: Experimental X
+!define _exp_blurb: !PaperBlurb
+  text: "Experimental X: N/A"
+!define _exp_panel: ${_exp_surface if result.exp_x_data is not None else _exp_blurb}
+
+figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
+  extra_exts: []
+  children:
+    - !Container
+      layout: row gap=0.4
+      children:
+        - !PaperSurface2D
+          D: ${result.gt_data}
+          axes_size: ${_sq}
+          title: Original Target
+        - !LatticeHeatmapPanel
+          result: ${result}
+          cmap: bc_blues
+          draw_colorbar: true
+          axes_size: ${_sq}
+    - !Container
+      layout: row gap=0.4
+      children:
+        - !PaperSurface2D
+          D: ${result.pred_data}
+          axes_size: ${_sq}
+          title: Prediction
+        - ${_exp_panel}
+    - !Container
+      layout: row gap=0.4
+      children:
+        - !PaperCircuit
+          network: ${result.network}
+          title: Genetic Circuit
+          axes_size: !Size
+            width: 6.0
+            height: 3.0
+        - !DesignMetricsPanel
+          result: ${result}
+          axes_size: ${_sq}
+    - !PaperNetworkDiagram
+      network: ${result.network}
+      title: Network Diagram
+      axes_size: !Size
+        width: 10.4
+        height: 4.0

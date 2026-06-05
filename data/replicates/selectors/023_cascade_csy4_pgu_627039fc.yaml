@@ -1,0 +1,21 @@
+# Replicate group: cascade Csy4->Pgu
+# group_id: 023_cascade_csy4_pgu_627039fc
+# n_runs=2  n_xps=2
+
+!set_default dataweight_023_cascade_csy4_pgu_627039fc: 1.0
+!if ${dataweight_023_cascade_csy4_pgu_627039fc > 0}:
+  then:
+    <<: !CleanupFilter
+      name: 023_cascade_csy4_pgu_627039fc
+      weight: ${dataweight_023_cascade_csy4_pgu_627039fc}
+      source_set: !NetworkSet
+        content:
+          - experiment_name: 2023-10-10_Cascades_CCv4_2
+            recipe_name: !iRegex ^2023\-10\-10_Cascades_CCv4_2_CascadeCsy4Pgu$
+            calibration_name: !iRegex ^2023\-10\-10_Cascades_CCv4_2_FINAL\-WWFEHXIVCSOA4$
+          - experiment_name: 2025-12-19_REPEATSv2bgrm
+            recipe_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_CascadeCsy4Pgu\-r2$
+            calibration_name: !iRegex ^2025\-12\-19_REPEATSv2bgrm_FINAL\-HFBBZXGYHUJVK$
+  else:
+    <<: !NetworkSet
+      content: []

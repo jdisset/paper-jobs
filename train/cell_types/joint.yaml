@@ -11,10 +11,11 @@
 !set_default line_a: cho
 !define line_b: ${'arpe19' if line_a == 'cho' else 'cho'}
 
-!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle"
+!set_default init_from: "paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle"
 !set_default train_context_only: false
 !set_default line_a_weight: 0.15
 !set_default line_b_weight: 0.15
+!set_default partial_set: ${line_b + '_partial'}   # swap to test a richer partial (e.g. cho_partial_bp)
 !set_default runname: ${'joint_' + line_a + '_' + line_b}
 
 # full-backbone budget
@@ -37,6 +38,6 @@ training_set: !CleanupFilter
         name: line_b_partial_weighted
         weight: ${line_b_weight}
         sets:
-          - !include file:$DIR/../../data/cell_types/${line_b}_partial.yaml
+          - !include file:$DIR/../../data/cell_types/${partial_set}.yaml
 
 <<{+>}[~>]: !include file:$DIR/_common.yaml

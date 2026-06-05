@@ -15,12 +15,8 @@
 !set_default output_dir: "${figure_dir}/out"
 # Emit both PDF and SVG (matches fig1 convention via dataset.yaml's flag).
 !set_default output_svg: true
-# fig6's per-panel sizing — 3x3 inches by default (skeleton defaults to
-# 2.5x2.0). `panel_scale` is the uniform multiplier (++panel_scale=0.7 shrinks
-# the whole figure proportionally).
-!set_default panel_scale:  1.0
-!set_default panel_width:  ${3.0 * panel_scale}
-!set_default panel_height: ${3.0 * panel_scale}
+# fig6 uses the shared per-cell sizes (legible at panel_scale=1); `++panel_scale=N`
+# rescales the whole row uniformly if a letter wants bigger/smaller panels.
 
 # Genuine CLI knobs the letters tune. Axis order (x, y by protein name) drives
 # the recipe's `input_axes` (native column anchor), so GT and prediction
@@ -33,10 +29,9 @@
 !set_default vlims: [null, null]
 !set_default vlim_quantiles: [0.02, 0.98]
 # Theme-consumed knobs (paper.yaml owns these — overriding them is the §3
-# exception). fig6 pins the panel canvas to panel_width/height (paper default
-# is 2.5x2.0) and lets the lower quantile drive the color floor (null, vs
-# paper's 0.0). These reach SmoothPanel2D directly through the theme cascade.
-!set_default paper_axes_size: [${panel_width}, ${panel_height}]
+# exception). The lower quantile drives the color floor (null, vs paper's 0.0);
+# this reaches SmoothPanel2D directly through the theme cascade. (Slice-grid cell
+# sizes come from PaperSliceGrid now, not paper_axes_size.)
 !set_default vlim_min_floor: null
 !set_default vlim_min_range: 0.1
 !set_default paper_cmap_value: bc_blues
@@ -54,35 +49,15 @@
 # Extra clean prediction surface on a uniform hypercube (data-anchored
 # prediction inherits experiment-sampling clumpiness; this one doesn't).
 !set_default uniform_n: 100000
-!define uniform_panel_overrides:
-  vlims:          null
-  vlim_quantiles: null
-  vlim_min_floor: null
-  vlim_min_range: null
 
 !define _gt_kind:   ${'ground_truth_slices' if _slicing else 'ground_truth'}
 !define _pred_kind: ${'prediction_slices' if _slicing else 'prediction'}
-!set_default panels:
-  - diagram
-  - circuit
-  - blurb
-  - ${_gt_kind}
-  - ${_pred_kind}
-  - prediction_uniform
-  - mvp_floor
-  - mvp_row
+# Single expression -> a fully-resolved list of plain strings. A YAML sequence
+# with per-item ${...} leaves lazies in place, and the fragment's `'kind' in
+# panels` membership test does not deep-resolve them (plain strings match, lazies
+# never do), so computed kinds must be flattened here.
+!set_default panels: ${['diagram', 'circuit', 'blurb', _gt_kind, _pred_kind, 'prediction_uniform', 'mvp_floor', 'mvp_row']}
 !define layout: row
-
-# Per-cell widths (panel_scale-driven; override singly for finer control).
-!set_default row_height: ${panel_height}
-!define kind_widths:
-  diagram:    ${4.0 * panel_scale}
-  circuit:    ${5.0 * panel_scale}
-  blurb:      ${3.0 * panel_scale}
-  data:       ${panel_width}
-  mvp:        ${panel_width}
-  mvp_floor:  ${panel_width}
-  slices:     ${panel_width}
 
 # KNN smoothing profile (today's resolved fig6 defaults, written directly).
 # Deep-merges into skeleton's `_shared_smooth_grid`; per-letter `_smooth_delta` wins.
@@ -107,8 +82,9 @@
   <<{+<}: !include var:_smooth_delta
 
 # Heatmap + colorbar styling (today's resolved fig6 defaults, written directly).
-# cmap reads the theme-shared `paper_cmap_value` knob.
-!define _theme_overrides:
+# Layered onto the base theme at render via dataset.yaml's `!PaperFigure` →
+# `theme_overrides` attribute. cmap reads the theme-shared `paper_cmap_value` knob.
+!define theme_overrides:
   SmoothPanel2D:
     heatmap_params:
       cmap:                   ${paper_cmap_value}

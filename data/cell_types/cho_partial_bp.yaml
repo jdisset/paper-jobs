@@ -1,0 +1,11 @@
+# Partial-set-fix variant: the canonical CHO partial (3 `_Y` + 2 cascades) PLUS one complex
+# bandpass exemplar (BPBLTRv1_7). Used via `++partial_set=cho_partial_bp` on joint.yaml to test
+# whether seeing one complex circuit lets the held-out complex CHO circuits transfer (vs the
+# baseline partial that has no complex architecture). Eval the OTHER held-out complex circuits
+# (BPBLTRv1_10, 3Rv1_1, BPv3_3, BPv5_1, DRBLTRv1_3) on `remaining` and compare to joint_arpe19_cho.
+<<: !NetworkSetUnion
+  name: cho_partial_bp
+  sets:
+    - !include file:$DIR/atoms/cho_Y.yaml
+    - !include file:$DIR/atoms/cho_cascades.yaml
+    - !include file:$DIR/atoms/cho_bp_seed.yaml

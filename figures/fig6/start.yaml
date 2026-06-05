@@ -43,6 +43,9 @@ metadata:
 experiment_name: ${xpname}
 run_name_suffix: ${runname}
 
+# Per-design diagnostic summary, composed from paper panel primitives.
+summary_plot_job: "${DIR}/../../plot/jobs/design_summary.yaml"
+
 loggers:
   - !include file:$DIR/../../design/common/loggers/console.yaml
   - !include file:$DIR/../../design/common/loggers/heatmap.yaml

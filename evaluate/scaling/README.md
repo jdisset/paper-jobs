@@ -20,8 +20,9 @@ evaluate/scaling/
 │   │   ├── groundtruth.parquet        per-network ground-truth grids
 │   │   ├── Pgu_matrix_groundtruth.pdf
 │   │   └── extraction_log.json        provenance of the above (feb 2026 run on roy)
+│   │   └── stats_regenerated.parquet eRMSE-capable re-extraction (see note below)
 │   └── handpicked/
-│       ├── stats.parquet              9 scenarios × 81 networks (regenerated)
+│       ├── stats.parquet              9 scenarios × 81 networks (eRMSE columns incl.)
 │       └── stats_log.json             provenance of the handpicked eval
 ├── models/
 │   ├── random/            <run-id>/training/  (360 runs, k=1..64, ~30 reps/k)
@@ -35,6 +36,8 @@ evaluate/scaling/
 │   ├── extract_stats.py               regenerate stats.parquet from any runs dir
 │   ├── evaluate_handpicked.py         thin wrapper: handpicked → data/handpicked/stats.parquet
 │   ├── plot_scaling.py                the figure (random band + handpicked stars)
+│   ├── scaling_plot.yaml              RMSE/grid_rmse/... preset (with noise-floor line)
+│   ├── scaling_plot_ermse.yaml        eRMSE preset — the Fig 3d metric (see below)
 │   ├── sample_efficiency_pgu.broodmon.yaml   random-subset training sweep
 │   ├── named_matrix_scenarios.broodmon.yaml  handpicked-scenario training sweep
 │   ├── legacy_03_plot_gridrmse_per_matrix_model.py   (per-matrix DB barplot)
@@ -57,8 +60,59 @@ One row per `(run_name, network)` pair. Key columns:
 | `grid_rmse` | RMSE on the KNN-smoothed prediction grid vs ground-truth grid |
 | `grid_nrmse` | `grid_rmse / local_std` — noise-normalized |
 | `grid_snr`, `grid_kl`, `grid_r_squared`, `grid_gt_var` | other `enable_gridstats=True` outputs |
+| `model_rmse_latent` | mRMSE: model vs data on the density-balanced subsample |
+| `kernel_rmse_latent` | kRMSE: data vs its own KNN kernel-regression = the noise floor |
+| `ermse_latent` | per-cell eRMSE = `sqrt(max(0, mMSE − kMSE))` (`biocomp.metric_utils.ermse`) |
 | `data_nrmse`, `noise_relative_error` | NRE-style metrics |
 | `latent_{mean,std,min,max}` | summary of predicted values |
+
+The `model/kernel/ermse_latent` columns were added after the original Feb-2026
+extraction. `extract_stats.py` now persists them; the frozen
+`random_sample_efficiency/stats.parquet` predates them, so the eRMSE plot reads
+`stats_regenerated.parquet` (a full 360-run re-extraction). Promote
+`stats_regenerated.parquet` → `stats.parquet` to make it canonical once verified.
+
+## Excess RMSE (eRMSE) — the Fig 3d metric
+
+`eRMSE = sqrt(mRMSE² − kRMSE²)` is the model's error **above the irreducible
+noise floor** (kRMSE = how well a KNN kernel regression predicts the data from
+itself). Subtracting the floor turns the flat raw-RMSE curve into a clean
+diminishing-returns learning curve. Aggregation follows the
+`biocomp.metric_utils.ermse` contract: pool model/kernel in MSE space across a
+run's 81 matrix cells, then take the root once.
+
+```bash
+cd evaluate/scaling/scripts
+uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml
+# writes figures/fig3/out/scaling_ermse.{pdf,svg,png}  (the Fig 3 panel-d output dir;
+# formats configurable via save_formats)
+```
+
+Each handpicked cross is named via a dashed-grey **leader** to a label row along
+the top (`handpicked_show_labels: true`; tune `handpicked_label_y`,
+`handpicked_label_min_gap`, `handpicked_label_fontsize`, `handpicked_leader_*`).
+The std/error bars use `random_error_alpha` (lighter than the mean line).
+
+Blue = random subsets (mean line + shaded **±1 std** band by default), orange ×
+= handpicked scenarios; x-axis is the number of ERN-pair cells trained on.
+
+The random spread mode is `random_error_mode`: `std` (default), `percentile`
+(distribution-free band between `random_percentiles`, default 10–90), `ci`
+(narrow CI on the mean, `mean ± random_ci_z·SE`), `minmax`, or `none`. Min/max
+is deliberately not the default — it widens with the number of draws and is not
+an achievable floor, which is what made well-placed handpicked subsets look like
+they "beat the minimum". std/percentile show the actual draw-to-draw variance.
+
+Override fields with the **dash** form (`--random-error-mode percentile`,
+`--unseen-only true`, `--out-dir /tmp/x`); `++name=` only sets context vars, not
+Pydantic fields.
+
+> **DB dependency:** rebuilding the PgU matrix requires the `input_axes`
+> recipe fix (legacy `x1`/`x2` axis-mapping migration). If a fresh
+> re-extraction fails on `2023-11-26_MatrixPgu_(Pgu)+(PguR_Y+B)` with an
+> "input_axes name 'x1'…" error, the DB recipes need the
+> `biocomp-devbook/claude/fix_legacy_input_axes_db.py` patch (or a
+> `biocomp-updatedb` with current `biocomp/recipe.py`).
 
 ## Reproducing the numbers
 

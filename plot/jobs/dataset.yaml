@@ -20,6 +20,18 @@
   help: "path to NetworkSet / CleanupFilter YAML (omit when the entry !defines `dataset` inline)"
   short: -d
 
+# Address a single circuit directly instead of a NetworkSet file: resolves
+# (experiment, recipe) against the DB and picks the latest calibration.
+!set_default experiment:
+  default: null
+  help: "experiment name (use with --recipe in place of -d); e.g. 2025-08-21_MIT1"
+!set_default recipe:
+  default: null
+  help: "recipe stem within --experiment; e.g. DOTv1_1"
+!set_default calibration:
+  default: latest
+  help: "calibration when addressing by (experiment, recipe): 'latest' or an iRegex"
+
 !set_default dataset_name:
   default: null
   help: "output subdir name; defaults to dataset_file stem (or 'inline' when neither is set)"
@@ -28,7 +40,9 @@
   default: ${getenv("BIOCOMP_ROOT")}/Plots/${mode}
   help: "base output dir; one subdir per (model_signature, dataset)"
   short: -o
-!set_default model_name: { default: null, short: -m }
+!set_default model_name:
+  default: null
+  short: -m
 !set_default model_path:
   default: null
   help: "absolute path to *.bestmodel.pickle (mutually exclusive with -m)"
@@ -39,15 +53,21 @@
   short: -n
 
 !set_default layout: ${_LAYOUT_BY_MODE.get(mode, 'row')}
-!set_default row_height: ${_ROW_HEIGHT_BY_MODE.get(mode, 5.0)}
-!set_default kind_widths: null
+!set_default row_height: ${_ROW_HEIGHT_BY_MODE.get(mode, 2.2)}   # per-cell height (inches at scale=1)
+# Per-cell widths of the network-diagram / genetic-circuit cells (inches at
+# scale=1). Bump these to give the schematics more room relative to the data
+# surface; everything still multiplies by panel_scale.
+!set_default:float diagram_width: 2.5
+!set_default:float circuit_width: 3.0
 
 !set_default share_cube_contours:
   default: false
   help: "3D cubes only: clip the prediction cube at the ground-truth otsu iso-level (shared threshold) instead of its own"
 !set_default max_evals: 400000
 !set_default device: cpu
-!set_default input_order: null
+!set_default input_order:
+  default: null
+  help: "display column order (does NOT touch the model): native indices/names in new order, or 'inv'. e.g. [2,1,0] swaps input 0 and 2. Also relabels the circuit's X_i axis tags to match."
 !set_default n_stats_workers: 4
 !set_default defer_stats_compute: false
 !set_default output_svg: false
@@ -72,11 +92,20 @@
 
 # `dataset` is built from `dataset_file` by default; entries may override with
 # `!define dataset: !DBSource { ... inline ... }` after the include propagation.
+# Or address one circuit by (experiment, recipe) -> latest calibration.
 !if ${dataset_file is not None}:
   !define dataset: !DBSource
     content: !include file:${dataset_file}
+!if ${dataset_file is None and experiment is not None}:
+  !define dataset: !DBSource
+    content:
+      - !NetworkSelector
+        experiment_name: ${experiment}
+        recipe_name: ${recipe}
+        latest_calibration: ${calibration == 'latest'}
+        calibration_name: ${None if calibration == 'latest' else iRegex(calibration)}
 !define D: ${filter_compatible(dataset.get_data())}
-!define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'inline')}
+!define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else (experiment + '_' + recipe if experiment is not None else 'inline'))}
 
 !define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
 !define model:           ${_pipeline[0]}
@@ -87,13 +116,13 @@
 !define _pred_meta:  ${extract_prediction_config(pred) if pred is not None else None}
 !define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 !define _slice_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
+!define _row_rescaler: ${_slice_rescaler}   # rescaler the per_network_row fragment feeds the surfaces
 !define _output_subdir: ${model.signature if model is not None else _resolved_dataset_name}
 
 !set_default uniform_n: 100000
-!set_default uniform_panel_overrides: {}
 
 !define _i: ${network_index}
-!define plot_data: ${reorder_plot_data_for_display(D[_i], input_order)}
+!define plot_data: ${reorder_plot_data_for_display(D[_i], input_order, _i)}
 !define predicted_data: ${prediction_data[_i]}
 !define _uniform_pred_data: ${build_uniform_prediction(model, D, n=uniform_n, slice_z=(slice_zvalues[0] if slice_zvalues else None), panels=panels, input_order=input_order)}
 !define uniform_predicted_data: ${_uniform_pred_data[_i]}
@@ -118,38 +147,40 @@
   resample_per_experiment: ${mvp_resample_per_experiment}
 
 # Per-network row figure. Selected when the mode includes any per-row panel.
-# !PaperFigure supplies the theme (late-included, so _theme_overrides flows
-# through) + rc_context; output/subtitle/metadata/layout flow through __extras__.
-# extra_exts=[] because the split pdf/ vs svg/ dir layout needs explicit paths.
+# !PaperFigure supplies the base theme + rc_context; `theme_overrides` (skeleton knob)
+# layers per-figure jstyle deltas onto it at render; output/subtitle/metadata/layout
+# flow through __extras__. extra_exts=[] because the split pdf/ vs svg/ dir layout
+# needs explicit paths.
 !if ${_has_row}:
   figure: !PaperFigure
+    theme_overrides: ${theme_overrides}
     extra_exts: []
     rc_context: {}        # keep the original loose bbox (don't impose tight-crop)
     output_dir: ${_row_output_dir}
     extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
     metadata: ${_extra_metadata}
     subtitle: ${_network_subtitle}
+    # Reserve top room so the subtitle (a matplotlib suptitle at y≈0.98) clears the
+    # top row of panels instead of overlapping the slice grid.
+    style:
+      padding:
+        top: 0.5
     layout: !LayoutConstraints
       direction: column
       gap: 4
+    # One per-network row. The row Container owns the layout; its cells (the column
+    # panels) come from the SSOT row body plot/templates/dataset_row.yaml via a DIRECT
+    # value-include (the same body builds every row of dataset_table.yaml — see that
+    # file for why direct, not `<<{+<}` merge).
     children:
-      - !build_per_network_row
-        panels:                 ${panels}
-        plot_data:              ${plot_data}
-        predicted_data:         ${predicted_data}
-        uniform_predicted_data: ${uniform_predicted_data}
-        uniform_panel_overrides: ${uniform_panel_overrides}
-        mvp_data:               ${_mvp_data}
-        blurb_text:             ${_blurb_text}
-        blurb_title:            ${model_blurb_title}
-        mvp_extras:             ${_mvp_extras}
-        show_mvp_grid_overlay:  ${show_mvp_grid_overlay}
-        network:                ${_network}
-        layout:                 ${layout}
-        kind_widths:            ${kind_widths}
-        row_height:             ${row_height}
-        rescaler:               ${_slice_rescaler}
-        slice_grid_kwargs:      ${_slice_grid_kwargs}
-        share_cube_contours:    ${share_cube_contours}
+      - !Container
+        layout: !LayoutConstraints
+          direction: "${'column' if layout == 'stacked' else 'row'}"
+          gap: 0.3
+          align_items: stretch
+        min_dimensions: !Size
+          width: 0.0
+          height: ${row_height * panel_scale}
+        children: !include file:$DIR/../templates/dataset_row.yaml
 
 # Global MVP scatter (mvp mode) lives in plot/templates/mvp_scatter.yaml.

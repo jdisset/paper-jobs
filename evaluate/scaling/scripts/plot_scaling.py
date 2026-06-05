@@ -21,6 +21,7 @@ from typing import Annotated, Literal, Optional
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import to_rgba
 from pydantic import BaseModel, ConfigDict
 
 from biocomp.metric_utils import ermse
@@ -50,7 +51,8 @@ class ScalingPlotConfig(BaseModel):
 
     # ── output ────────────────────────────────────────────────────────────────
     out_dir: Annotated[str, Arg(help="directory for rendered figures")]
-    out_basename: Annotated[str, Arg(help="basename (no extension); .pdf and .png are saved")] = "scaling"
+    out_basename: Annotated[str, Arg(help="basename (no extension)")] = "scaling"
+    save_formats: list[str] = ["pdf", "svg", "png"]  # extensions to write
 
     # ── figure ────────────────────────────────────────────────────────────────
     width: float = 12.0
@@ -65,6 +67,7 @@ class ScalingPlotConfig(BaseModel):
     yscale: Literal["linear", "log"] = "linear"
     ylim: Optional[list[float]] = None  # [lo, hi]
     xlim: Optional[list[float]] = None
+    xticks_from_data: bool = False  # ticks only at k values present (random ∪ handpicked); drops 0
 
     # ── random sweep style ────────────────────────────────────────────────────
     show_random: bool = True
@@ -72,11 +75,20 @@ class ScalingPlotConfig(BaseModel):
     random_marker: str = "o"
     random_markersize: float = 5.0
     random_linewidth: float = 1.5
-    random_error_mode: Literal["minmax", "std", "none"] = "minmax"
+    # spread shown for the random sweep at each k:
+    #   std        — mean ± 1 std of the random draws (typical "variance" band)
+    #   percentile — distribution-free band between `random_percentiles` (robust to skew)
+    #   ci         — confidence interval on the MEAN: mean ± random_ci_z · SE (narrow)
+    #   minmax     — full range (NOT recommended: widens with sample count, not a floor)
+    #   none       — mean line only
+    random_error_mode: Literal["minmax", "std", "percentile", "ci", "none"] = "std"
+    random_percentiles: list[float] = [10.0, 90.0]  # used when mode="percentile"
+    random_ci_z: float = 1.96  # used when mode="ci" (1.96 = 95%)
     random_elinewidth: float = 1.2
     random_capsize: float = 4.0
     random_capthick: float = 1.2
-    random_label: Optional[str] = "random (mean, min–max)"
+    random_error_alpha: float = 0.4  # opacity of the std/error bars only (not the mean line)
+    random_label: Optional[str] = "random (mean ± std)"
     random_band: bool = False  # if True, draw a fill_between band instead of errorbars
     random_band_alpha: float = 0.15
 
@@ -91,6 +103,12 @@ class ScalingPlotConfig(BaseModel):
     handpicked_cmap: str = "tab10"  # used when mode="per_scenario"
     handpicked_show_labels: bool = False
     handpicked_label_fontsize: float = 8.0
+    handpicked_label_color: str = "0.25"
+    handpicked_label_y: float = 0.9  # axes-fraction y for the leader-label row
+    handpicked_label_min_gap: float = 0.085  # min x-spacing between labels (axes frac)
+    handpicked_label_rotation: float = 0.0
+    handpicked_leader_color: str = "0.6"  # dashed grey leader line to each cross
+    handpicked_leader_lw: float = 0.7
     handpicked_order: list[str] = DEFAULT_HANDPICKED_ORDER
     include_full_matrix: bool = True
     handpicked_label: Optional[str] = "handpicked"
@@ -152,13 +170,27 @@ class ScalingPlotConfig(BaseModel):
 
         self._finalize_axes(ax)
 
+        # after axis limits are final, so label x-positions resolve correctly
+        if (self.show_handpicked and hp_per is not None and len(hp_per)
+                and self.handpicked_show_labels and self.handpicked_mode == "uniform"):
+            self._draw_handpicked_leader_labels(ax, hp_per)
+
+        if self.xticks_from_data:
+            ks = set(int(k) for k in agg["k"])
+            if hp_per is not None and len(hp_per):
+                ks |= set(int(k) for k in hp_per["k"])
+            ax.set_xticks(sorted(ks))
+
         out_dir = Path(self.out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
         stem = out_dir / self.out_basename
         fig.tight_layout()
-        fig.savefig(stem.with_suffix(".pdf"), bbox_inches="tight")
-        fig.savefig(stem.with_suffix(".png"), dpi=self.dpi, bbox_inches="tight")
-        print(f"wrote {stem.with_suffix('.pdf')} + {stem.with_suffix('.png')}")
+        written = []
+        for ext in self.save_formats:
+            p = stem.with_suffix(f".{ext}")
+            fig.savefig(p, dpi=self.dpi, bbox_inches="tight")
+            written.append(str(p))
+        print("wrote " + " + ".join(written))
 
         if self.print_summary:
             print("\nRandom per k:")
@@ -193,13 +225,17 @@ class ScalingPlotConfig(BaseModel):
 
     def _aggregate_random(self, df: pd.DataFrame):
         per_run = self._per_run_value(df)
+        plo, phi = self.random_percentiles
         agg = per_run.groupby("k").agg(
             mean=("value", "mean"),
             std=("value", "std"),
             min=("value", "min"),
             max=("value", "max"),
+            p_lo=("value", lambda v: float(np.nanpercentile(v, plo))),
+            p_hi=("value", lambda v: float(np.nanpercentile(v, phi))),
             n=("value", "count"),
         ).reset_index().sort_values("k")
+        agg["sem"] = agg["std"] / np.sqrt(agg["n"].clip(lower=1))
         return agg, per_run
 
     def _aggregate_handpicked(self, df: Optional[pd.DataFrame]):
@@ -213,36 +249,43 @@ class ScalingPlotConfig(BaseModel):
             per = per[per["run_name"] != "full_matrix"]
         return per
 
-    def _draw_random(self, ax, agg: pd.DataFrame) -> None:
-        if self.random_band:
-            ax.fill_between(agg["k"], agg["min"], agg["max"],
-                            color=self.random_color, alpha=self.random_band_alpha,
-                            label="random min–max")
-            ax.plot(agg["k"], agg["mean"],
-                    color=self.random_color, linewidth=self.random_linewidth,
-                    marker=self.random_marker, markersize=self.random_markersize,
-                    label=self.random_label if self.random_label else None, zorder=3)
-            return
-
-        if self.random_error_mode == "none":
-            ax.plot(agg["k"], agg["mean"],
-                    color=self.random_color, linewidth=self.random_linewidth,
-                    marker=self.random_marker, markersize=self.random_markersize,
-                    label=self.random_label if self.random_label else None, zorder=3)
-            return
-
+    def _spread_bounds(self, agg: pd.DataFrame):
+        """Lower/upper y-bounds for the random spread per the active mode."""
+        m = agg["mean"]
         if self.random_error_mode == "std":
-            yerr = agg["std"].fillna(0.0)
-        else:  # "minmax" — asymmetric around mean
-            lo = (agg["mean"] - agg["min"]).clip(lower=0)
-            hi = (agg["max"] - agg["mean"]).clip(lower=0)
-            yerr = [lo, hi]
+            s = agg["std"].fillna(0.0)
+            return m - s, m + s
+        if self.random_error_mode == "percentile":
+            return agg["p_lo"], agg["p_hi"]
+        if self.random_error_mode == "ci":
+            half = self.random_ci_z * agg["sem"].fillna(0.0)
+            return m - half, m + half
+        return agg["min"], agg["max"]  # minmax
 
+    def _draw_mean_line(self, ax, agg: pd.DataFrame) -> None:
+        ax.plot(agg["k"], agg["mean"],
+                color=self.random_color, linewidth=self.random_linewidth,
+                marker=self.random_marker, markersize=self.random_markersize,
+                label=self.random_label if self.random_label else None, zorder=3)
+
+    def _draw_random(self, ax, agg: pd.DataFrame) -> None:
+        if self.random_error_mode == "none":
+            self._draw_mean_line(ax, agg)
+            return
+
+        lo, hi = self._spread_bounds(agg)
+        if self.random_band:
+            ax.fill_between(agg["k"], lo, hi, color=self.random_color,
+                            alpha=self.random_band_alpha, zorder=2)
+            self._draw_mean_line(ax, agg)
+            return
+
+        yerr = [(agg["mean"] - lo).clip(lower=0), (hi - agg["mean"]).clip(lower=0)]
         ax.errorbar(
             agg["k"], agg["mean"], yerr=yerr,
             fmt=f"{self.random_marker}-",
             color=self.random_color,
-            ecolor=self.random_color,
+            ecolor=to_rgba(self.random_color, self.random_error_alpha),
             elinewidth=self.random_elinewidth,
             capsize=self.random_capsize,
             capthick=self.random_capthick,
@@ -280,13 +323,33 @@ class ScalingPlotConfig(BaseModel):
                 zorder=5,
                 label=self.handpicked_label if self.handpicked_label else None,
             )
-            if self.handpicked_show_labels:
-                for _, r in hp_per.iterrows():
-                    ax.annotate(
-                        r["run_name"], (r["k"], r["value"]),
-                        xytext=(5, 5), textcoords="offset points",
-                        fontsize=self.handpicked_label_fontsize,
-                    )
+    def _draw_handpicked_leader_labels(self, ax, hp_per: pd.DataFrame) -> None:
+        """Name each cross with a label in a top row, joined to its marker by a
+        dashed grey leader. Labels sit above their own cross but are pushed right
+        by `handpicked_label_min_gap` (axes fraction) when crosses crowd, so
+        leaders stay short and don't cross."""
+        rows = hp_per.sort_values("k").reset_index(drop=True)
+        x0, x1 = ax.get_xlim()
+        prev = -1.0
+        for _, r in rows.iterrows():
+            xf = (r["k"] - x0) / (x1 - x0)
+            lx = min(0.98, max(xf, prev + self.handpicked_label_min_gap))
+            prev = lx
+            ax.annotate(
+                r["run_name"],
+                xy=(r["k"], r["value"]), xycoords="data",
+                xytext=(lx, self.handpicked_label_y), textcoords=ax.transAxes,
+                ha="center", va="bottom",
+                rotation=self.handpicked_label_rotation,
+                fontsize=self.handpicked_label_fontsize,
+                color=self.handpicked_label_color,
+                arrowprops=dict(
+                    arrowstyle="-", linestyle="--",
+                    color=self.handpicked_leader_color,
+                    linewidth=self.handpicked_leader_lw,
+                    shrinkA=2, shrinkB=4,
+                ),
+            )
 
     def _load_baselines(self):
         if not self.baselines_path:

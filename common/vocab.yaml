@@ -17,6 +17,7 @@
     GridHistogramPanel,
     SmoothPanel2D,
     SmoothPanel3D,
+    auto_panel,
     SmoothGradMagnitudePanel2D,
     GradientFieldPanel2D,
     CubeStackPanel,
@@ -30,6 +31,10 @@
   [
     CircuitPanel,
     NetworkDiagramPanel,
+    BlurbPanel,
+    ConstantTextPanel,
+    MetricBadgePanel,
+    RulePanel,
     UORFMatrixPanel,
     InnerNodesPanel,
     MVPNetworkPanel,
@@ -41,7 +46,6 @@
     LatticeHeatmapPanel,
     LatentProjectionHistogramPanel,
     NetworkPlotData,
-    build_per_network_row,
   ]
 !import biocomptools.toollib.datasources: [DBSource, DataSource]
 !import biocomptools.toollib.networkselector:
@@ -101,10 +105,12 @@
     format_z_label,
   ]
 !import biocomptools.plot: [get_pretty_axis_label]
+!import biocomp.plotting.plotting_core: [circuit_axis_tags]
 !import numpy:
   [
     array,
     ndarray,
+    concatenate,
     linspace,
     arange,
     meshgrid,

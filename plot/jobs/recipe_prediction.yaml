@@ -1,48 +1,110 @@
-# Recipe prediction: Uniform X vs Experimental X sampling for one recipe.
+# Inspect ONE recipe through a model, straight from its YAML (no DB, no measured
+# data): network diagram + genetic circuit + the model's prediction. The natural
+# view for a design result (or any recipe) you haven't measured yet.
 #
-#   jeanplot +plot/recipe_prediction.yaml \
-#     ++recipe_path=/abs/path/to/recipe.yaml \
-#     ++model_name=my-model
+#   jeanplot +plot/jobs/recipe_prediction.yaml ++recipe_path=/abs/recipe.yaml
+#   jeanplot +plot/jobs/recipe_prediction.yaml ++recipe_path=… ++show_experimental=false
+#   jeanplot +plot/jobs/recipe_prediction.yaml ++recipe_path=… --model-path /abs/model.pickle
 #
-# Model resolution: model_name > model_path > $BIOCOMP_DESIGNER_MODEL.
+# Two prediction surfaces by default: the clean uniform-hypercube prediction and
+# the prediction under a typical experimental transfection distribution.
+# Model resolution: model_name > model_path > paper designer.pickle.
 
-<<(<): !include file:$DIR/../../common/vocab.yaml
-<<(<): !include file:$DIR/../../common/pipelines.yaml
+<<(<): !include file:$DIR/../../common/slice_grid.yaml   # skeleton + _slice_grid_kwargs bundle
+!define figure_dir: ${DIR}
 
-!require recipe_path: "path to a recipe YAML file"
+!require recipe_path: "absolute path to the recipe YAML (design result or plain recipe)"
 
-!set_default model_path: null
-!set_default model_name: null
-!set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/recipe_predictions
-!set_default resolution: 50
-!set_default n_samples: 5000
-!set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
+!set_default model_path:
+  default: ${figure_dir}/../../models/designer.pickle
+  help: "absolute path to *.bestmodel.pickle (the predictor); defaults to the paper designer"
+!set_default model_name:
+  default: null
+  short: -m
+!set_default output_dir:
+  default: ${getenv("BIOCOMP_ROOT")}/Plots/recipe_predictions
+  help: "base output dir; one file per recipe stem"
+  short: -o
 
-!define _model_path: ${str(ModelSelector(name=model_name).get_model().absolute_path_to_model) if model_name else (model_path or getenv("BIOCOMP_DESIGNER_MODEL"))}
+# Display column order (does NOT touch the model): native indices/names in new
+# order, e.g. [mKO2, eBFP2]. Permutes the prediction-cube axes AND the circuit's
+# X_i tags together; null = native. (Safe here - the cube is symmetric.)
+!set_default input_order:
+  default: null
+  help: "display axis order, e.g. [mKO2, eBFP2]; null = native. Also relabels the circuit X_i tags."
+!set_default show_experimental:
+  default: true
+  help: "also draw the prediction under a typical experimental transfection distribution"
 
-!define data: !biocomptools.toollib.figuremakers.recipepredictutils.RecipePredictionData
+!set_default resolution: 60         # uniform hypercube samples per axis
+!set_default n_samples: 5000        # experimental-distribution sample count
+!set_default output_svg: false
+!set_default row_height: 2.2        # per-cell height (inches at scale=1)
+!set_default:float diagram_width: 2.5
+!set_default:float circuit_width: 3.0
+
+# SSOT recipe->model->prediction primitive: loads the recipe (handles the design
+# _metadata block + empty slots), builds the network, runs both predictions.
+!define _data: !biocomptools.toollib.figuremakers.recipepredictutils.RecipePredictionData
   recipe_path: ${recipe_path}
-  model_path:  ${_model_path}
+  model_path:  ${model_path if model_name is None else str(ModelSelector(name=model_name).get_model().absolute_path_to_model)}
   resolution:  ${resolution}
   n_samples:   ${n_samples}
+  input_order: ${input_order}
 
-!define _pd_u: ${network_plot_data([data.uniform_data], rescaler=_rescaler)}
-!define _pd_e: ${network_plot_data([data.experimental_data], rescaler=_rescaler)}
-!define _dim:  ${data.uniform_data.x.shape[1]}
+!define vlim_quantiles: [0.12, 0.98]
+!define ylims: [0., 0.6]
+!define xlims: [0., 0.6]
+!define _network:   ${_data.uniform_data.metadata['built_network']}
+!define output_stem: ${path_stem(recipe_path)}
+!define _subtitle:  "${path_stem(recipe_path)}  •  ${_data.network_name}"
 
-!define _panel_cls: ${[SmoothPanel1D, SmoothPanel2D, SmoothPanel3D][_dim - 1]}
-
-figure: !Figure
-  output_dir: ${output_dir}
-  output_file: ${data.network_name}_uniform_vs_experimental.pdf
-  subtitle: ${data.network_name}
-  layout: row gap=1.0
+figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
+  ext: pdf
+  extra_exts: ${["svg"] if output_svg else []}
+  rc_context:
+    savefig.bbox: tight
+    savefig.pad_inches: 0.25
+  subtitle: ${_subtitle}
+  subtitle_kwargs:
+    y: 1.04
+  layout: !LayoutConstraints
+    direction: row
+    gap: 0.3
+    align_items: stretch
+  # All-!each so the optional experimental cell splices cleanly; distinct loop
+  # vars splice in source order (mixing literal `-` items with an !each is not
+  # valid YAML at one level).
   children:
-    - !$(_panel_cls)
-      plot_data: ${_pd_u}
-      rescaler:  ${_rescaler}
-      title: "Uniform X"
-    - !$(_panel_cls)
-      plot_data: ${_pd_e}
-      rescaler:  ${_rescaler}
-      title: "Experimental X"
+    !each(_nd) ${[1]}:
+      - !PaperNetworkDiagram
+        network: ${_network}
+        axes_size: !Size
+          width: ${diagram_width * panel_scale}
+          height: ${row_height * panel_scale}
+    !each(_nc) ${[1]}:
+      - !PaperCircuit
+        network: ${_network}
+        input_order: ${input_order}
+        axes_size: !Size
+          width: ${circuit_width * panel_scale}
+          height: ${row_height * panel_scale}
+    !each(_pu) ${[1]}:
+      - !PaperSurface
+        id: prediction
+        plot_data: ${_data.uniform_data}
+        title: Prediction (uniform)
+        rescaler: ${_rescaler}
+        grid_kwargs: ${_slice_grid_kwargs}
+        height: ${row_height}
+        scale: ${panel_scale}
+    !each(_pe) ${[1] if show_experimental else []}:
+      - !PaperSurface
+        id: prediction_experimental
+        plot_data: ${_data.experimental_data}
+        title: Prediction (experimental)
+        rescaler: ${_rescaler}
+        grid_kwargs: ${_slice_grid_kwargs}
+        height: ${row_height}
+        scale: ${panel_scale}

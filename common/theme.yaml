@@ -3,16 +3,10 @@
   mNeonGreen: mNGreen
 !assert ${FluoMarker.register_label_aliases(_fluo_aliases) is None}: "fluo aliases registered"
 
-# Per-figure theme escape hatch. A figure file that wants to push extra
-# panel-level rules (heatmap_params, colorbar_params, contour styling, ...)
-# without forking this theme sets:
-#   !define _theme_overrides:
-#     SmoothPanel2D:
-#       heatmap_params: { cmap: bc_reds, contours: [0.2, 0.4] }
-# The dict is deep-merged LAST so it wins over both the paper theme and the
-# biocomp-domain rules below. Mirrors the `_smooth_overrides` pattern in
-# skeleton.yaml.
-!set_default _theme_overrides: {}
+# This is the paper BASE cascade. Per-figure deltas are NOT merged here — a figure
+# sets `theme_overrides` (skeleton knob → `!PaperFigure`'s `theme_overrides` attribute),
+# which jeanplot deep-merges onto this tree at render (overrides win). So this file stays
+# a clean, fork-free base; nothing reaches back into a job-scope `!define`.
 
 rules: !cascade:jstyle_fill
   <<: !include pkg:jeanplot:resources/themes/paper.yaml@_body
@@ -22,40 +16,57 @@ rules: !cascade:jstyle_fill
 
     CircuitPanel:
       orientation: column
-      style.padding.top: 0.0
-      style.padding.right: 0.0
-      style.padding.bottom: 0.0
-      style.padding.left: 0.0
+      style:
+        padding: [0.0, 0.0, 0.0, 0.0]
+
+    # Smoothing is cascade-selectable (jeanplot `SmoothKernel` / `SmoothGrid` leaves). The
+    # VALUES still come from `_shared_smooth_grid` (skeleton) — the parametrized SSOT that fans
+    # each figure's `_smooth_overrides` into the kernel + grid; the leaves are just the new
+    # DELIVERY. `SmoothKernel` (per-point splat kernel) is the cross-peer SSOT shared by every
+    # 2D grid AND `SmoothPanel1D`; `SmoothGrid` = grid sampling, slices/cube specialize only res.
+    SmoothKernel: ${_shared_smooth_grid.smooth_params}
+    SmoothGrid:
+      grid_resolution: ${_shared_smooth_grid.grid_resolution}
+      max_centroid_offset_frac: ${_shared_smooth_grid.max_centroid_offset_frac}
 
     SmoothPanel2D:
-      smooth_grid_params: ${_shared_smooth_grid}
-      style.padding.right: 0.4
+      style:
+        padding:
+          right: 0.4
       yaxis_labelpad: -5
+      xlims: ${xlims}
+      ylims: ${ylims}
+      vlims: ${vlims}
 
-    # The 3x3 z-slice grid lives under a SmoothPanel3D; give it its own (lower)
-    # resolution. More specific than the bare SmoothPanel2D rule, so it wins.
-    SmoothPanel3D SmoothPanel2D:
-      smooth_grid_params: ${_slice_smooth_grid}
+    # z-slice grid: SmoothPanel2D children of SmoothPanel3D. vlims→auto = per-slice scale.
+    SmoothPanel3D:
+      SmoothGrid:
+        grid_resolution: ${slice_grid_resolution}
+      SmoothPanel2D:
+        vlims: [null, null]
 
-    # 3D cube faces share the same smoothing as the 2D panels (jeanplot's paper theme
-    # styles the cube's cmap/contours but can't reach this paper-jobs var).
     CubeStackPanel:
-      smooth_2d_params:
-        smooth_grid_params: ${_cube_smooth_grid}
+      SmoothGrid:
+        grid_resolution: ${cube_grid_resolution}
+      xlims: ${xlims}
+      ylims: ${ylims}
+      zlims: ${zlims}
+      vlims: ${vlims}
 
     SmoothGradMagnitudePanel2D:
-      smooth_grid_params: ${_shared_smooth_grid}
-      style.padding.right: 0.4
+      style:
+        padding:
+          right: 0.4
       yaxis_labelpad: -5
 
     GradientFieldPanel2D:
-      smooth_grid_params: ${_shared_smooth_grid}
       zero_dot_threshold: 0.0
 
     SmoothPanel1D:
-      smooth_params: ${_shared_smooth_grid.smooth_params}
-      style.padding.right: 0.4
-      style.padding.left: 0.4
+      style:
+        padding:
+          right: 0.4
+          left: 0.4
       legend_kwargs:
         loc: upper right
         fontsize: 8
@@ -64,5 +75,81 @@ rules: !cascade:jstyle_fill
         lw: 1.5
         marker: ""
 
-  # User overrides — last-wins, deep-merge. See `_theme_overrides` above.
-  <<{+<}: !include var:_theme_overrides
+    # Metric-badge palette (SSOT). The panel keeps neutral-gray defaults; these
+    # per-kind rules fill the pill colors by jstyle cascade (kind selectors are
+    # more specific than the bare rule, so they win). Edit hues here, nowhere else.
+    MetricBadgePanel:
+      outline: "#0C0C0C"
+      text_color: "#101010"
+      badge_height: 0.22   # pill height (inches)
+      font_size: 7.5       # pill text size (pt)
+    MetricBadgePanel[kind=ermse]:
+      label_color: "#BCE6F2"
+      value_color: "#ECF8FC"
+    MetricBadgePanel[kind=noise_floor]:
+      label_color: "#E2E2E2"
+      value_color: "#F4F4F4"
+    MetricBadgePanel[kind=rep_noise]:
+      label_color: "#F8D2B8"
+      value_color: "#FCEEE2"
+
+    # ── Per-topology TABLE chrome (the full hierarchy, all defaults HERE). ─────────
+    # `build_topology_table` only assembles structure + tags the Table
+    # `style_class: topology-table`; everything visual is this cascade, so you tune /
+    # extend it by layering trees (a more-specific rule, or the `theme_overrides` attr),
+    # never a wall of flat knobs. Deep-merges onto jeanplot's base `Table` rules in
+    # `jeanplot/resources/themes/default.yaml`. Selectors nested under a key flatten to
+    # descendant selectors (`Table[style_class=topology-table] TableCell`, …).
+    #
+    # The chrome is split across component levels so row vs column separators style
+    # independently (a single CellStyle carries ONE border color/style for all its drawn
+    # sides): COLUMN separators = each cell's left/right border; ROW separators = each
+    # TableRow's top/bottom border (set `border_style: dashed` here = dashed rows); the
+    # HEADER band = a filled, bold TableRow + a heavier underline; the OUTER frame =
+    # the Table's own border (+ `corner_radius` for rounded corners).
+    Table[style_class=topology-table]:
+      debug: true
+      style:
+        background_color: "#00fffa"
+        border_color: "#333333"     # outer frame
+        border_width: 1.1
+      # column separators + cell layout
+      TableCell:
+        debug: true
+        style:
+          background_color: "#FFaaaa"
+          border_color: "#D7D7D7"
+          border_width: 0.6
+          border_style: solid
+          border_top: false
+          border_bottom: false
+          align_items: center
+          justify_content: center
+          corner_radius: 0.8
+          padding: [0.06, 0.06, 0.06, 0.06]
+      # row separators (left/right overlap the frame, top/bottom = the horizontal rules)
+      TableRow:
+        debug: true
+        style:
+          align_items: center
+          background_color: "#aaffaa"
+          border_color: "#D7D7D7"
+          border_width: 0.6
+          border_style: solid
+      # header band: fill + heavier underline + bold text
+      TableRow[style_class=table-header-row]:
+        style:
+          # background_color: "#F2F2F2"
+          background_color: "#aaaaff"
+          border_color: "#333333"
+          border_width: 1.0
+          border_style: solid
+      TableCell[style_class=table-header-cell]:
+        style:
+          background_color: "#ff55ff"
+          border_color: "#333333"
+          border_width: 1.0
+        ConstantTextPanel:
+          fontweight: bold
+          fontsize: 8.5
+          color: "#222222"

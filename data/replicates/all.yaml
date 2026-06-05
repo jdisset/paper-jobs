@@ -1,4 +1,4 @@
-# All replicate groups (22 total)
+# All replicate groups (23 total)
 # Auto-generated from biocomp-devbook/claude/tmp/replicate_runs.csv.
 
 <<: !NetworkSetUnion
@@ -25,3 +25,4 @@
     - !include file:$DIR/selectors/020_triple_region_csy4_case_pgu_csy4_6x_rec_pgu_weak_ern_ad96209d.yaml
     - !include file:$DIR/selectors/021_constitutive_1_input_a29ea7e4.yaml
     - !include file:$DIR/selectors/022_dual_region_case_pgu_3c0406ad.yaml
+    - !include file:$DIR/selectors/023_cascade_csy4_pgu_627039fc.yaml

@@ -1,64 +1,223 @@
-# Per-network plot row. Caller binds:
-#   panels, plot_data, [predicted_data], [mvp_data], [blurb_text],
-#   [blurb_title], [mvp_extras], [network].
-# The row composer dispatches each panel kind to the right jeanplot Panel.
+# SSOT per-network row body. Resolves to the row's CELL LIST. The caller binds
+# `network_index` and pulls this in via a DIRECT value-include
+# (`children: !include dataset_row.yaml`) inside the row `!Container` — see
+# plot/jobs/dataset.yaml (one row) and dataset_table.yaml (one row per network).
+# Reads the per-job objects (`D`, `model`, `pred`, `prediction_data`) + the width /
+# scale / slice knobs from the host scope.
+#
+# Self-contained on purpose: it carries NO `<<(<): !include vocab` / `!import` at its
+# root, because this file must resolve to a pure all-`!each` sequence (a merge/import
+# key would make it a mapping, not a list). The `!Paper*` tags come from the including
+# job's vocab; the pipeline helpers (reorder_plot_data_for_display, predicted_stats,
+# normalize_model_name, replicate_info_for, …) are `register_template`'d, so they
+# resolve in `${...}` globally without an explicit import.
+#
+# Derives the per-network plot_data / prediction / stats / mvp / replicates / metrics,
+# then emits the column cells. `with_badges` (host knob, default off) gates the
+# noise-floor / eRMSE / rep-noise pills + model caption, so legacy modes render
+# unchanged.
 
-<<(<): !include file:$DIR/../../common/vocab.yaml
-<<(<): !include file:$DIR/../../common/slice_grid.yaml   # pulls skeleton + the _slice_grid_kwargs bundle
+!require network_index: "which network in D this row renders"
+!set_default with_badges: false
+!set_default rep_mini_height: 1.5
 
-!require panels: "list of panel kinds (diagram | circuit | blurb | ground_truth | prediction | mvp_row | mvp_floor | mvp_global | ground_truth_slices | prediction_slices)"
-!require plot_data: "biocomp PlotData (ground truth)"
+# Row-body cell knobs (the host job may override; dataset.yaml does). Declared here
+# so the row body is self-contained for dataset_table.yaml too.
+!set_default:float diagram_width: 2.5
+!set_default:float circuit_width: 3.0
+!set_default share_cube_contours: false
+!set_default model_blurb_title: null
+!set_default model_blurb_text: ""
 
-!set_default predicted_data: null
-!set_default mvp_data: null
-!set_default blurb_text: null
-!set_default blurb_title: null
-!set_default mvp_extras: null
-!set_default network: null
-!set_default show_mvp_grid_overlay: true
-!set_default layout: row
-!set_default row_height: 5.0
-!set_default kind_widths: null
-!set_default rescaler: null
+# Replicate-group metadata (recipe -> bio-replicate group); the lookup helpers
+# receive this constructed mapping (the package stays path-free).
+!define _rep_groups: !include file:$DIR/../../data/replicates/groups_metadata.yaml@groups
 
-# `_slice_grid_kwargs` (+ the slice/cube knobs it reads) come from
-# common/slice_grid.yaml (SSOT, included above).
+!define _i: ${int(network_index)}
+!define plot_data: ${reorder_plot_data_for_display(D[_i], input_order, _i)}
+!define predicted_data: ${prediction_data[_i]}
+!define _network: ${plot_data.metadata.get('built_network')}
+!define _network_name: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+!define _stats: ${predicted_stats(predicted_data) if predicted_data is not None else {}}
+!define _uniform_pred_data: ${build_uniform_prediction(model, D, n=uniform_n, slice_z=(slice_zvalues[0] if slice_zvalues else None), panels=panels, input_order=input_order)}
+!define uniform_predicted_data: ${_uniform_pred_data[_i]}
+!define _mvp_data: ${maybe_build_mvp(pred, _i, panels, resample_per_experiment=mvp_resample_per_experiment, lattice_res=mvp_lattice_res)}
+!define _blurb_text: ${model_blurb_text if (model is not None and 'blurb' in panels) else None}
+!define _mvp_extras: ${dict(kratio=_stats.get('kratio'), grid_rmse=_stats.get('grid_rmse'), grid_R2=_stats.get('grid_r_squared'))}
 
-!set_default output_dir: "./"
-!set_default output_file: "row.pdf"
-!set_default output_stem: row
-!set_default extra_output_paths: []
-!set_default extra_metadata: {}
-!set_default network_name: null
-!set_default network_subtitle: null
+# Metric pills (live SSOT from the prediction stats) + normalized model name.
+!define _ermse: ${_stats.get('ermse_latent') if with_badges else None}
+!define _noise_floor: ${_stats.get('kernel_rmse_latent') if with_badges else None}
+!define _model_caption: "${'model ' + (normalize_model_name(model_short_name(model)) or '?') if (with_badges and model is not None) else None}"
 
-# !PaperFigure supplies the theme (late-included → _theme_overrides flows
-# through) + rc_context; the caller-provided output_file / extra_output_paths /
-# metadata / subtitle / column layout flow through __extras__.
-figure: !PaperFigure
-  extra_exts: []
-  rc_context: {}        # keep the original loose bbox (don't impose tight-crop)
-  output_dir: ${output_dir}
-  output_file: ${output_file}
-  extra_output_paths: ${extra_output_paths}
-  metadata: ${extra_metadata}
-  subtitle: ${network_subtitle}
+# Biological-replicate strip + rep-noise (per-network, by recipe -> group).
+!define _rep_info: ${replicate_info_for(_rep_groups, _network_name) if 'replicates' in panels else None}
+!define _rep_runs: ${load_replicate_runs(_rep_info['runs']) if _rep_info is not None else []}
+!define _rep_noise: ${rep_noise_for(_rep_info['group_id'], _rep_runs, _rep_info['short_name']) if _rep_info is not None else None}
+!define _rep_caption: "${str(len(_rep_runs)) + ' replicates' if _rep_runs else None}"
+!define _rep_strip: !Container
   layout: !LayoutConstraints
-    direction: column
-    gap: 4
+    direction: row
+    gap: 0.1
+    align_items: center
+    justify_content: center
   children:
-    - !build_per_network_row
-      panels:                 ${panels}
-      plot_data:              ${plot_data}
-      predicted_data:         ${predicted_data}
-      mvp_data:               ${mvp_data}
-      blurb_text:             ${blurb_text}
-      blurb_title:            ${blurb_title}
-      mvp_extras:             ${mvp_extras}
-      show_mvp_grid_overlay:  ${show_mvp_grid_overlay}
-      network:                ${network}
-      layout:                 ${layout}
-      row_height:             ${row_height}
-      kind_widths:            ${kind_widths}
-      rescaler:               ${rescaler}
-      slice_grid_kwargs:      ${_slice_grid_kwargs}
+    !each(_r) ${_rep_runs}:
+      - !PaperSurface
+        plot_data: ${_r}
+        rescaler: ${_row_rescaler}
+        height: ${rep_mini_height}
+        scale: ${panel_scale}
+
+# ── The row's CELL LIST (this file resolves to it) ──────────────────────────────
+# Pulled in via a DIRECT value-include (`children: !include dataset_row.yaml`), NOT a
+# `<<{+<}` deep-merge. Why: in an `!each` row loop a merge-include shares ONE cached
+# composition across every row, so all rows resolve `network_index` to the final loop
+# value (every row renders the last network). A direct value-include is copied per
+# site, so each row binds its own index — and the same is true one level down, so the
+# cells are INLINE here rather than `<<{+<}`-merged from a sub-fragment. The caller
+# wraps this list in the row `!Container` and owns the row layout.
+#
+# Each kind is one `!each ${opt_list(...)}` key with a DISTINCT loop var, so the
+# single-item sequences splice together in order. `opt_list(x)` is `[x]` or `[]`, so a
+# panel whose data is absent emits nothing AND never constructs (lazy gate). Surfaces
+# carry a stable `id` (ground_truth / prediction / prediction_uniform) for per-surface
+# theme tuning (`theme_overrides` keyed on the id). `with_badges` (table/gallery mode)
+# swaps the bare GT/prediction surfaces for `!PaperMetricCell`s carrying the metric
+# pill + caption, and enables the `replicates` strip.
+!each(_nd) ${opt_list(_network) if 'diagram' in panels else []}:
+  - !PaperNetworkDiagram
+    network: ${_nd}
+    axes_size: !Size
+      width: ${diagram_width * panel_scale}
+      height: ${row_height * panel_scale}
+!each(_nc) ${opt_list(_network) if 'circuit' in panels else []}:
+  - !PaperCircuit
+    network: ${_nc}
+    input_order: ${input_order}
+    axes_size: !Size
+      width: ${circuit_width * panel_scale}
+      height: ${row_height * panel_scale}
+!each(_bb) ${opt_list(_blurb_text) if 'blurb' in panels else []}:
+  - !PaperBlurb
+    text: ${_bb}
+    title: ${model_blurb_title}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_gt) ${opt_list(plot_data) if ('ground_truth' in panels and not with_badges) else []}:
+  - !PaperSurface
+    id: ground_truth
+    plot_data: ${_gt}
+    title: Ground Truth
+    rescaler: ${_row_rescaler}
+    grid_kwargs: ${_slice_grid_kwargs}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_gtb) ${opt_list(plot_data) if ('ground_truth' in panels and with_badges) else []}:
+  - !PaperMetricCell
+    content: !PaperSurface
+      id: ground_truth
+      plot_data: ${_gtb}
+      title: null   # column header carries the label in table mode
+      rescaler: ${_row_rescaler}
+      grid_kwargs: ${_slice_grid_kwargs}
+      height: ${row_height}
+      scale: ${panel_scale}
+    badge: !PaperBadge { kind: noise_floor, value: ${_noise_floor} }
+!each(_pr) ${opt_list(predicted_data) if ('prediction' in panels and not with_badges) else []}:
+  - !PaperSurface
+    id: prediction
+    plot_data: ${_pr}
+    title: Prediction
+    rescaler: ${_row_rescaler}
+    grid_kwargs: ${_slice_grid_kwargs}
+    height: ${row_height}
+    scale: ${panel_scale}
+    contour_reference: ${plot_data if share_cube_contours else None}
+!each(_prb) ${opt_list(predicted_data) if ('prediction' in panels and with_badges) else []}:
+  - !PaperMetricCell
+    content: !PaperSurface
+      id: prediction
+      plot_data: ${_prb}
+      title: null   # column header carries the label in table mode
+      rescaler: ${_row_rescaler}
+      grid_kwargs: ${_slice_grid_kwargs}
+      height: ${row_height}
+      scale: ${panel_scale}
+      contour_reference: ${plot_data if share_cube_contours else None}
+    badge: !PaperBadge { kind: ermse, value: ${_ermse} }
+    caption: ${_model_caption}
+!each(_rp) ${opt_list(_rep_strip) if ('replicates' in panels and _rep_runs) else []}:
+  - !PaperMetricCell
+    content: ${_rp}
+    badge: !PaperBadge { kind: rep_noise, value: ${_rep_noise} }
+    caption: ${_rep_caption}
+!each(_gs) ${opt_list(plot_data) if 'ground_truth_slices' in panels else []}:
+  - !PaperSliceGrid
+    id: ground_truth_slices
+    plot_data: ${_gs}
+    title: GT
+    rescaler: ${_row_rescaler}
+    width: ${slice_grid[1] * 1.8}
+    slice_grid: ${slice_grid}
+    slice_zvalues: ${slice_zvalues}
+    slice_zrange: ${slice_zrange}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_ps) ${opt_list(predicted_data) if 'prediction_slices' in panels else []}:
+  - !PaperSliceGrid
+    id: prediction_slices
+    plot_data: ${_ps}
+    title: Pred
+    rescaler: ${_row_rescaler}
+    width: ${slice_grid[1] * 1.8}
+    slice_grid: ${slice_grid}
+    slice_zvalues: ${slice_zvalues}
+    slice_zrange: ${slice_zrange}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_pu) ${opt_list(uniform_predicted_data) if ('prediction_uniform' in panels and uniform_predicted_data is not None and not (slice_zvalues and uniform_predicted_data.x.shape[1] == 3)) else []}:
+  - !PaperSurface
+    id: prediction_uniform
+    plot_data: ${_pu}
+    title: Pred (uniform)
+    rescaler: ${_row_rescaler}
+    grid_kwargs: ${_slice_grid_kwargs}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_pus) ${opt_list(uniform_predicted_data) if ('prediction_uniform' in panels and uniform_predicted_data is not None and slice_zvalues and uniform_predicted_data.x.shape[1] == 3) else []}:
+  - !PaperSliceGrid
+    id: prediction_uniform
+    plot_data: ${_pus}
+    title: Pred (unif)
+    rescaler: ${_row_rescaler}
+    width: ${slice_grid[1] * 1.8}
+    slice_grid: ${slice_grid}
+    slice_zvalues: ${slice_zvalues}
+    slice_zrange: ${slice_zrange}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_mf) ${opt_list(_mvp_data) if 'mvp_floor' in panels else []}:
+  - !PaperMVP
+    mvp_data: ${_mf}
+    mvp_mode: floor
+    title: Noise floor
+    show_grid_overlay: false
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_mr) ${opt_list(_mvp_data) if 'mvp_row' in panels else []}:
+  - !PaperMVP
+    mvp_data: ${_mr}
+    mvp_mode: mvp
+    extra_metrics: ${_mvp_extras}
+    show_grid_overlay: ${show_mvp_grid_overlay}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_mg) ${opt_list(_mvp_data) if 'mvp_global' in panels else []}:
+  - !PaperMVP
+    mvp_data: ${_mg}
+    mvp_mode: mvp
+    title: MVP (all networks)
+    show_grid_overlay: ${show_mvp_grid_overlay}
+    height: ${row_height}
+    scale: ${panel_scale}
