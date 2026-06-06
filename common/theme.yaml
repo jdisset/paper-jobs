@@ -13,6 +13,14 @@ rules: !cascade:jstyle_fill
   <<{+<}:
     PlotPanel:
       rescaler: ${_rescaler}
+      # Reserved breathing room AROUND every plot. Use `margin`, not `padding`:
+      # PlotPanel freezes `min_dimensions` in a construction-time validator (axes_size +
+      # padding), and this cascade runs AFTER construction — so a cascade `padding` only
+      # insets/shrinks the axes inside the already-frozen box. `margin` is read by the
+      # parent container at layout time, so it genuinely grows the reserved footprint (the
+      # box the layout allocates). [top, right, bottom, left], inches. 0 to disable.
+      style:
+        margin: [0.5, 0.1, 0.5, 0.1]
 
     CircuitPanel:
       orientation: column
@@ -72,52 +80,126 @@ rules: !cascade:jstyle_fill
         lw: 1.5
         marker: ""
 
-    # ── Metric-cell chrome (SSOT). `PaperMetricCell` only wires the STRUCTURE (a
-    # `metric-cell` container with the content as its sole layout child + a bare badge /
-    # caption); EVERYTHING — including the `attached_to` float onto the content — is here. ─
+    # ── Data block (the per-circuit 2:1 view, SSOT for experimental AND prediction) ──
+    # The block is rigid; its two square sub-views flex to fill. Kill the breathing-room
+    # margin + shrink the axis-label padding so the halves stay large in a dense table.
+    # Tune any sub-view here: `DataBlockPanel <SubType>: {cmap: …, draw_colorbar: …}`.
+    DataBlockPanel:
+      style:
+        margin: [0.0, 0.0, 0.0, 0.0]
+        padding: [0.0, 0.0, 0.0, 0.0]
+      PlotPanel:
+        style:
+          margin: [0.0, 0.0, 0.0, 0.0]   # no per-sub-view breathing room inside a block
+      SmoothPanel2D:
+        style:
+          padding: [0.04, 0.04, 0.30, 0.36]   # [t, r, b, l] in — just the tick-label room
+      SmoothGradMagnitudePanel2D:
+        style:
+          padding: [0.04, 0.04, 0.30, 0.36]
+      SmoothPanel1D:
+        style:
+          padding: [0.06, 0.12, 0.30, 0.40]
+      GridHistogramPanel:
+        style:
+          padding: [0.04, 0.04, 0.30, 0.36]
+
+    # ── Metric cell + badge placement (SSOT). `PaperMetricCell` wires STRUCTURE only;
+    # ALL float placement + palette is here. A pill/chip with `attached_to` set is excluded
+    # from layout and floats onto the cell's content. `attachment_offset`: reference_relative
+    # = fraction of the CONTENT, relative = fraction of the pill's OWN size, absolute = in. ─
     #
-    # The badge floats over the surface's top-left corner; the caption floats centered
-    # just below the surface, into the reserved band. `attachment_offset` is the float
-    # placement (target-relative): `reference_relative` = fraction of the SURFACE, then
-    # `relative` = fraction of the badge/caption's OWN size, then `absolute` inches.
-    #
-    # Metric-badge palette: the per-kind rules fill the pill colors (kind selectors are
-    # more specific than the bare rule, so they win). Edit hues here, nowhere else.
+    # The outer `metric-cell` reserves a TOP band (above-content pills: model/rep gRMSE +
+    # cell chip) and a BOTTOM band (noise). A `block-cell` (one replicate block) is tight;
+    # its per-replicate gRMSE overlaps the block's top edge. Tune the bands here.
+    Container[style_class=metric-cell]:
+      style:
+        padding: [0.30, 0.06, 0.24, 0.06]   # [top band, r, bottom band, l] inches
+    Container[style_class=block-cell]:
+      style:
+        padding: [0.04, 0.04, 0.04, 0.04]
+
     MetricBadgePanel:
-      # theme-owned float: attach to my own metric-cell's content (the sole layout
-      # child = the one sibling with no attached_to; the badge/caption float). Resolves
-      # per row, surface OR replicate-strip container alike.
       attached_to: "^[style_class=metric-cell] > [!attached_to]"
       outline: "#0C0C0C"
       text_color: "#101010"
-      badge_height: 0.22   # pill height (inches)
-      font_size: 7.5       # pill text size (pt)
-      align: left          # floated at the surface's top-left corner -> pill hugs the left edge
+      badge_height: 0.21   # pill height (inches)
+      font_size: 7.0       # pill text size (pt)
+      align: center
       axes_size: !Size
-        width: 2.0
-        height: 0.32
+        width: 1.7
+        height: 0.30
+      attachment_offset: !Offset   # default: top-left, floated into the top band
+        reference_relative: [0.0, 0.0]
+        relative: [0.0, -1.0]
+        absolute: [0.05, 0.05]
+    # model gRMSE — the ONE prediction pill (RMS-pooled over the ground truths), top-left.
+    MetricBadgePanel[kind=model_grmse]:
+      align: left
+      label_color: "#C8E6C9"
+      value_color: "#EAF6EA"
       attachment_offset: !Offset
-        reference_relative: [0.02, 0]   # inset from the surface's top-left
-        relative: [0.08, -0.5]   # inset from the surface's top-left
-        absolute: [0.0, 0.0]   # inset from the surface's top-left
-    MetricBadgePanel[kind=ermse]:
-      label_color: "#BCE6F2"
-      value_color: "#ECF8FC"
-    MetricBadgePanel[kind=noise_floor]:
+        reference_relative: [0.0, 0.0]
+        relative: [0.0, -1.0]
+        absolute: [0.05, 0.05]
+    # rep gRMSE — biological reproducibility, top-middle of the Experimental data cell.
+    MetricBadgePanel[kind=rep_grmse]:
+      align: center
+      label_color: "#DBCBEC"
+      value_color: "#F0E9F8"
+      attachment_offset: !Offset
+        reference_relative: [0.5, 0.0]
+        relative: [-0.5, -1.0]
+        absolute: [0.0, 0.05]
+    # noise (kernel floor) — bottom-right of the Experimental data cell, into the bottom band.
+    MetricBadgePanel[kind=noise]:
+      align: right
       label_color: "#E2E2E2"
       value_color: "#F4F4F4"
-    MetricBadgePanel[kind=rep_noise]:
-      label_color: "#F8D2B8"
-      value_color: "#FCEEE2"
+      attachment_offset: !Offset
+        reference_relative: [1.0, 1.0]
+        relative: [-1.0, 0.0]
+        absolute: [-0.05, 0.03]
+    # per-replicate model gRMSE — overlaps the top-centre of its own block-cell.
+    MetricBadgePanel[kind=block_grmse]:
+      attached_to: "^[style_class=block-cell] > [!attached_to]"
+      align: center
+      badge_height: 0.18
+      font_size: 6.0
+      label_color: "#C8E6C9"
+      value_color: "#EAF6EA"
+      axes_size: !Size
+        width: 1.3
+        height: 0.24
+      attachment_offset: !Offset
+        reference_relative: [0.5, 0.0]
+        relative: [-0.5, 0.0]
+        absolute: [0.0, 0.04]
 
-    # Reserved band under the surface (every metric cell, caption or not) so the
-    # floating caption is visible and all surfaces still line up across columns.
-    Container[style_class=metric-cell]:
-      style:
-        padding:
-          bottom: 0.24
+    # ── Cell-type chip (round single tag): top-right of any data cell, fill per cell type. ─
+    TagBadgePanel:
+      attached_to: "^[style_class=metric-cell] > [!attached_to]"
+      outline: "#0C0C0C"
+      text_color: "#222222"
+      fill: "#E8E8E8"
+      badge_height: 0.21
+      font_size: 6.5
+      align: right
+      axes_size: !Size
+        width: 1.2
+        height: 0.30
+      attachment_offset: !Offset
+        reference_relative: [1.0, 0.0]
+        relative: [-1.0, -1.0]
+        absolute: [-0.05, 0.05]
+    TagBadgePanel[text=HEK293]:
+      fill: "#E8EDF2"
+    TagBadgePanel[text=CHO]:
+      fill: "#FBE7D2"
+    TagBadgePanel[text=ARPE19]:
+      fill: "#E3F0DD"
 
-    # Model-name / replicate-count caption, floated centered just below the surface.
+    # Caption (kept for legacy modes), floated centered just below the content.
     ConstantTextPanel[style_class=metric-caption]:
       attached_to: "^[style_class=metric-cell] > [!attached_to]"
       color: "#777777"
@@ -130,63 +212,54 @@ rules: !cascade:jstyle_fill
         relative: [-0.5, 0.0]
         absolute: [0.0, 0.04]
 
-    # ── Per-topology TABLE chrome (the full hierarchy, all defaults HERE). ─────────
+    # ── Per-topology TABLE chrome — the collapsed-grid SSOT. ──────────────────────
     # `build_topology_table` only assembles structure + tags the Table
-    # `style_class: topology-table`; everything visual is this cascade, so you tune /
-    # extend it by layering trees (a more-specific rule, or the `theme_overrides` attr),
-    # never a wall of flat knobs. Deep-merges onto jeanplot's base `Table` rules in
-    # `jeanplot/resources/themes/default.yaml`. Selectors nested under a key flatten to
-    # descendant selectors (`Table[style_class=topology-table] TableCell`, …).
+    # `style_class: topology-table`; everything visual is this cascade.
     #
-    # The chrome is split across component levels so row vs column separators style
-    # independently (a single CellStyle carries ONE border color/style for all its drawn
-    # sides): COLUMN separators = each cell's left/right border; ROW separators = each
-    # TableRow's top/bottom border (set `border_style: dashed` here = dashed rows); the
-    # HEADER band = a filled, bold TableRow + a heavier underline; the OUTER frame =
-    # the Table's own border (+ `corner_radius` for rounded corners).
+    # All of a table's lines are ONE collapsed grid, described by the Table's `grid`
+    # (jeanplot `GridStyle`) and drawn once by `_figure_render._draw_table_grid`. Three
+    # line roles + a radius — no per-cell/per-row borders (the old model drew every shared
+    # edge twice, which is what caused the superposed lines):
+    #   frame  → the four-sided outer boundary (dark + thick).      corner_radius rounds it.
+    #   header → the single separator just below the header row.
+    #   inner  → every interior row + column separator (light + thin).
+    # Each role is a {color, width, style, dash_sequence}. `header_fill` (optional) tints
+    # the header band. Tune by layering this subtree (or the `theme_overrides` attr).
     Table[style_class=topology-table]:
-      debug: true
-      style:
-        background_color: "#00fffa"
-        border_color: "#333333"     # outer frame
-        border_width: 1.1
-      # column separators + cell layout
+      grid:
+        corner_radius: 0.16                      # inches; rounds the outer frame
+        frame:  { color: "#1E1E1E", width: 1.6 } # outer boundary: dark + thick
+        header: { color: "#333333", width: 1.0 } # header underline: medium
+        inner:  { color: "#D8D8D8", width: 0.5 } # interior grid: light + thin
+        # header_fill: "#F2F2F2"                  # uncomment to tint the header band
+      # Cells own only content layout + padding now (no borders). Centered content; the
+      # GT/prediction surfaces top-align across columns via the row body, not here.
       TableCell:
-        debug: true
         style:
-          background_color: "#FFaaaa"
-          border_color: "#D7D7D7"
-          border_width: 0.6
-          border_style: solid
-          border_top: false
-          border_bottom: false
-          align_items: center
-          justify_content: center
-          corner_radius: 0.8
+          align_items: center       # CellStyle bridges this to the layout cross-axis (vertical)
+          justify_content: center   #   and this to the main-axis (horizontal)
           padding: [0.06, 0.06, 0.06, 0.06]
-      # row separators (left/right overlap the frame, top/bottom = the horizontal rules)
-      TableRow:
-        debug: true
-        style:
-          align_items: center
-          background_color: "#aaffaa"
-          border_color: "#D7D7D7"
-          border_width: 0.6
-          border_style: solid
-      # header band: fill + heavier underline + bold text
-      TableRow[style_class=table-header-row]:
-        style:
-          # background_color: "#F2F2F2"
-          background_color: "#aaaaff"
-          border_color: "#333333"
-          border_width: 1.0
-          border_style: solid
+      # HEADER cells: center the label, set the band height + fill. `align_items` =
+      # vertical centering for the default row direction (CellStyle bridges to layout
+      # cross-axis, table.py); the label panel itself draws va=center, so it lands
+      # dead-center. `padding` top/bottom = the label's vertical breathing room (the band
+      # height); `background_color` tints the header cells (clipped to the rounded frame,
+      # so the top corners stay rounded). The ConstantTextPanel block below strips the plot
+      # chrome the label would otherwise inherit, so only this padding sets the band height.
       TableCell[style_class=table-header-cell]:
         style:
-          background_color: "#ff55ff"
-          border_color: "#333333"
-          border_width: 1.0
+          align_items: center
+          justify_content: center
+          padding: [0.1, 0.06, 0.1, 0.06]   # [top, right, bottom, left] in; top/bottom = band breathing room
+          background_color: "#EAF2F8"        # header cell fill; null/remove for no tint
         ConstantTextPanel:
-          fontweight: bold
-          fontsize: 8.5
+          # A header label is text, not a data plot, so strip the plot chrome it inherits
+          # as a PlotPanel: the breathing-room `margin` (skeleton/PlotPanel) and the
+          # axis-label `padding` (plots.yaml `padding.bottom`/`.left`). Same deep paths,
+          # higher specificity → the band stays thin and the label stays centered.
+          # fontweight: bold
+          style.margin: [0.0, 0.0, 0.0, 0.0]
+          style.padding.bottom: 0.0
+          style.padding.left: 0.0
+          fontsize: 12
           color: "#222222"

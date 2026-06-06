@@ -56,14 +56,18 @@ come in via `common/panels.yaml`. Pipeline helpers
   Accept `--dataset-file` / `--model-path`, or address one circuit by
   `++experiment/++recipe` (latest calibration).
   - `dataset` renders **one** per-network row; `dataset_table` composes **one row per
-    network** of a NetworkSet into a single aligned `!PaperTopologyTable` — a header
-    row (column labels) + booktabs rules + one row per circuit, every column pinned to
-    a shared width so rows line up (2D heatmaps and wide 3D cube/slice columns coexist).
-    Both jobs share the row body `templates/dataset_row.yaml`. `--mode=table` (the
-    table job's default) turns on the per-column metric pills — noise floor (ground
-    truth), eRMSE + model name (prediction), rep noise (replicates strip). Header text
-    + widths are SSOT in `common/plot_modes.yaml`; chrome knobs (`--header-*`,
-    `--rule-lw`, `--col-gap`) on the job. See `common/README.md` → topology table.
+    network** of a NetworkSet into a single aligned `!PaperTopologyTable` — a header row
+    + booktabs rules + one row per circuit, every column pinned to a shared width so rows
+    line up. Columns: **Network · Genetic circuit · Prediction · Experimental data**
+    (Prediction before Experimental). Each data cell is a fixed-2:1 **`!PaperDataBlock`**
+    (two sub-views by dim — SSOT for prediction AND experimental); the Experimental cell
+    holds ALL replicates side by side. `--mode=table` (the table job's default) turns on
+    the metric pills — **model gRMSE** (prediction, RMS-pooled over replicates) + a
+    cell-type chip; **rep gRMSE** (top-middle) + **noise** (bottom-right) + per-replicate
+    gRMSE + chip on the Experimental cell. Both jobs share the row body
+    `templates/dataset_row.yaml`. Header text + widths are SSOT in `common/plot_modes.yaml`;
+    all visual defaults are the `theme.yaml` cascade. See `common/README.md` → **Data
+    block** + **Metric badges** + **Topology table**.
   - `design_summary` is the one **programmatic-only** job: it `!require result:`
     (a `DesignResult`) and is composed by `biocomptools.run_design` with that
     object injected into context (per kept design) — not runnable via the bare

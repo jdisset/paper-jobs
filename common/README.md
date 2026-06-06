@@ -10,11 +10,12 @@ single-responsibility SSOT; entry yamls compose them via
 |---|---|
 | `vocab.yaml` | `!import` block — jeanplot panels, biocomptools datasources / figuremakers, numpy, matplotlib. Defines `!PaperModel` and `!path_stem` (basename-without-ext helper). Pull in by itself for headless / non-figure jobs. |
 | `pipelines.yaml` | `!paper_data`, `!paper_predict`, `!matrix_predict`, `!load_paper_dataset`, `!load_recipe_dataset` (by xp+recipe, latest calibration), `!load_figure_dataset` (file OR xp+recipe), `!network_plot_data`, `!opt_list` (from `biocomptools.jeanplot_panels.pipelines`). |
-| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperUORFMatrix`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`, plus the dataset-row workhorses `!PaperSurface` (dim-auto GT/prediction surface via `auto_panel`; per-dim cell widths; `grid_kwargs` carries the 3D **structural** knobs only — axis lims are theme-cascade-owned), `!PaperMVP`, `!PaperBlurb`, `!PaperSliceGrid` (R×C z-slice grid; distributes its width across cells), the per-topology metric chrome `!PaperBadge` / `!PaperCaption` / `!PaperRule` / `!PaperMetricCell`, and the table composer `!PaperTopologyTable` (see **Metric badges** + **Topology table** below). Extras flow through `__extras__`. `!PaperFigure` sets the base `theme` (theme.yaml@rules) and exposes a `theme_overrides` attribute for per-figure jstyle deltas (jeanplot deep-merges it onto the theme at render). Per-surface tuning (vlims, …) is a **cascade rule keyed on the surface `id`**, not a panel knob — see the theming table below. |
-| `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_smooth_grid`. **Most figures start here.** |
+| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperUORFMatrix`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`, plus the dataset-row workhorses `!PaperSurface` (legacy single dim-auto surface via `auto_panel`; used by non-table modes), **`!PaperDataBlock`** (the per-topology TABLE view: a fixed 2:1 two-sub-view block, SSOT for experimental AND prediction — see **Data block** below), `!PaperMVP`, `!PaperBlurb`, `!PaperSliceGrid`, the per-topology metric chrome `!PaperBadge` / `!PaperCellTag` (round cell-type chip) / `!PaperCaption` / `!PaperRule` / `!PaperMetricCell`, and the table composer `!PaperTopologyTable` (see **Metric badges** + **Topology table** below). Extras flow through `__extras__`. `!PaperFigure` sets the base `theme` (theme.yaml@rules) and exposes a `theme_overrides` attribute for per-figure jstyle deltas. Per-surface tuning (vlims, …) is a **cascade rule keyed on the surface `id`** (`prediction` / `experimental`), not a panel knob — see the theming table below. |
+| `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + metrics + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_smooth_grid`. **Most figures start here.** |
+| `metrics.yaml` | SSOT `grid_metrics` mapping: the grid + smoothing settings behind the smoothed-surface metrics (model gRMSE = `grid_rmse(yhat_mean, gt_mean)`; rep gRMSE per replicate pair). Pulled by `skeleton.yaml`; the prediction jobs pass it to `build_prediction_pipeline(gridstats_params=…)` (model side) and `dataset_row.yaml` passes it to `rep_grmse_for` (replicate side), so both land on one ruler. Mirrors `biocomp.metric_utils.DEFAULT_GRIDSTATS_PARAMS`. |
 | `slice_grid.yaml` | SSOT for the 3D slice/cube **structural** knobs (`slice_grid`, `slice_zrange`, `stack_*`, `cube_frac_w`) + the single `_slice_grid_kwargs` bundle the `dataset_row.yaml` template feeds to `!PaperSurface` as `grid_kwargs`. Axis lims are **not** in the bundle (cascade-owned). Pulls skeleton. Included **in place of** skeleton by `dataset.yaml` / `circuit_data.yaml` / the arpe19_cho study. |
 | `plot_modes.yaml` | `--mode` knob mapping (`full / compact / prediction / data / bare_data / slices / mvp / table / gallery / bare`) to a panel list. `compact` = `[circuit, ground_truth, prediction, mvp_row]` (the clean fig4 default); `table`/`gallery` = `[diagram, circuit, ground_truth, prediction, replicates]` with `with_badges` auto-on (the per-topology row/table). Also SSOT for `layout` / `row_height` (mode-derived) and the **topology-table column vocabulary** — `_COLUMN_ORDER` (canonical column order, MUST match `dataset_row.yaml`'s cell-emission order), `_COLUMN_LABELS` (header text per kind), `_COLUMN_WIDTHS` (inches or `auto`), which derive `_table_columns` / `_table_headers` / `_table_widths` for `dataset_table.yaml`. Used by entry-point plot jobs. |
-| `theme.yaml` | The paper **jstyle cascade** (`rules: !cascade:jstyle_fill`, deep-merged onto jeanplot's base themes). SSOT for ALL visual defaults keyed by selector — `SmoothPanel2D` / `CubeStackPanel` axis lims, the smoothing config as cascade-selectable `SmoothKernel` / `SmoothGrid` leaves (the kernel is the cross-peer SSOT shared by every 2D grid + `SmoothPanel1D`; values still derive from skeleton's `_shared_smooth_grid` so per-figure `_smooth_overrides` keep flowing), `MetricBadgePanel[kind=…]` palette + size, and the **per-topology table chrome** (`Table[style_class=topology-table]` + nested `TableCell` / `TableRow` / header rules: frame, grid, dashed rows, rounded corners, header band). Tune by layering this tree, or the `theme_overrides` Figure attribute (skeleton knob → `!PaperFigure`). See **Topology table** + **Metric badges** below. |
+| `theme.yaml` | The paper **jstyle cascade** (`rules: !cascade:jstyle_fill`, deep-merged onto jeanplot's base themes). SSOT for ALL visual defaults keyed by selector — `SmoothPanel2D` / `CubeStackPanel` axis lims, the smoothing config as cascade-selectable `SmoothKernel` / `SmoothGrid` leaves, the **data-block** look (`DataBlockPanel` + its sub-views' margins/padding/cmaps), the metric-pill placement + palette (`MetricBadgePanel[kind=…]` for `model_grmse` / `block_grmse` / `rep_grmse` / `noise`), the round cell-type chip (`TagBadgePanel[text=…]`), the cell bands (`Container[style_class=metric-cell]` / `block-cell`), and the **per-topology table chrome** (`Table[style_class=topology-table]` → `grid`). Tune by layering this tree, or the `theme_overrides` Figure attribute (skeleton knob → `!PaperFigure`). See **Data block** + **Metric badges** + **Topology table** below. |
 | `broodmon.yaml` | Shared launcher vocab (`!CliValue` helper, defaults) for paper-jobs sweeps. |
 | `data/` | Tiny shared dataset YAMLs (matrix, two_input, two_tu_addition) + `ern_experiments.yaml` (SSOT ERN→matrix-experiment regex map: `ERN_XP` mapping + `!ern_xp` resolver). |
 
@@ -91,42 +92,77 @@ panel always win.
 | Row cell height only (dataset jobs) | `++row_height=N` (per-cell height, inches at scale=1) |
 | Network-diagram / circuit cell width (dataset jobs) | `--diagram-width N` / `--circuit-width N` (inches at scale=1; default 2.5 / 3.0). Bump to give the schematics more room relative to the data surface. |
 
+## Data block
+
+The per-circuit view in the topology table is a **`!PaperDataBlock`** — a fixed **2:1**
+(width:height) jeanplot `DataBlockPanel` that shows two square sub-views chosen by data
+dim, so a row of mixed-dimension circuits reads consistently and the **same primitive
+renders experimental data AND the model prediction**:
+
+| dim | left sub-view | right sub-view |
+|---|---|---|
+| 1D | smooth curve (+std band) | 2D density histogram of (x, y) |
+| 2D | smooth value heatmap | gradient-magnitude heatmap + gradient field (quiver) |
+| 3D | data cube | R×C grid of z-slices |
+
+The block **pins its own size** (`min == max == aspect·h × h`) and flex-fills its halves,
+so it never overflows its cell — that, plus the table's auto columns, is what makes the
+table robust (no schematic/slice-grid spilling into neighbors). Structural knobs are job
+knobs (read at construction): `block_aspect` / `block_gap` / `block_cube_frac_w` /
+`block_slice_grid` / `block_show_colorbar` (skeleton `!set_default`s, override with `++`).
+Every *visual* knob is the theme cascade keyed under `DataBlockPanel` (sub-view margins,
+axis-label padding, cmaps): e.g. `DataBlockPanel SmoothPanel2D: { cmap: bc_reds }`.
+
 ## Metric badges
 
-Pill-shaped two-cell badges (a colored `label` cell + a lighter `value` cell,
-straight divider, single rounded outline) used in the per-topology row/table to
-report a metric next to the surface it belongs to. Drawn by the themeable
-`MetricBadgePanel` (`biocomptools/jeanplot_panels/metric_badge.py`); the
-`!PaperBadge` alias derives the label from `kind`.
+Two pill primitives report a circuit's metrics next to its data block, both **floated**
+(zero layout footprint) so cells size purely to the block and columns stay aligned:
 
-```yaml
-# one pill — colors come from the theme palette (see below), label from kind
-- !PaperBadge { kind: ermse, value: 0.082 }
-# kinds: ermse | noise_floor | rep_noise   (extend the palette to add more)
-```
+- **`MetricBadgePanel`** — a two-cell pill (`label | value`, rounded outline). `!PaperBadge
+  { kind, value }` derives the label from `kind`; `value` `None`/`NaN` → draws nothing.
+- **`TagBadgePanel`** — a round single chip. `!PaperCellTag { text }` is the cell-type chip
+  (`HEK293` default / `CHO` / `ARPE19`, from `recipe.cell_type` via `cell_type_for`).
 
-- **`!PaperBadge { kind, value }`** — one pill. `value` `None` → draws nothing
-  (graceful when a metric is unavailable, e.g. a circuit with no replicate group).
-- **`!PaperCaption { text }`** — a centered one-line caption (model name, replicate
-  count); reuses `ConstantTextPanel`.
-- **`!PaperRule`** — a horizontal booktabs rule (table chrome; rules must be panels
-  because the Figure renderer only draws `PlotPanel` leaves).
-- **`!PaperMetricCell { content, badge, caption }`** — the pill on **top**, the main
-  panel below, an optional caption under it (the GT / prediction / replicate cells).
-  Badge-on-top + the table's top-aligned cells keep the GT / prediction surfaces lined
-  up across columns no matter how many badges/captions a cell carries.
+The table reports ONE smoothed-surface ruler — **gRMSE** (`grid_rmse` over the lattice,
+SSOT grid in `metrics.yaml@grid_metrics`, on the model's latent ruler via `model.rescaler`):
 
-**Palette + size are SSOT in `theme.yaml`** — per-kind colors are a `!cascade:jstyle_fill`
-rule (`MetricBadgePanel[kind=ermse] { label_color, value_color }`, …); the bare
-`MetricBadgePanel` rule sets `badge_height` / `font_size`. Edit hues + size there.
+- `model_grmse` — the model vs the measured data, **averaged (RMS-pooled) over every
+  ground truth / replicate** (`model_grmse_for`); the single pill on the **Prediction** cell.
+- `block_grmse` — the model vs **one** replicate; floats above each Experimental block.
+- `rep_grmse` — cross-replicate biological reproducibility (`rep_grmse_for`, ≥2 reps);
+  top-middle of the **Experimental data** cell.
+- `noise` — the kernel noise floor (`kernel_rmse_latent`); bottom-right of the cell.
 
-In the row/table these are wired automatically (`mode=table`/`gallery`, or
-`++with_badges=true`): noise floor → ground truth, eRMSE + model name → prediction,
-rep noise + count → replicates. Values are live (prediction stats
-`kernel_rmse_latent` / `ermse_latent`; rep noise = biological `ermse_pooled` from the
-replicate study's `sigma_repeat.yaml`, **computed + cached on the fly** from the loaded
-replicate runs when that file is missing, so the rep-noise pill shows for any group with
-≥2 biological replicates).
+**`!PaperMetricCell { content, badges, tag, caption, cell_class }`** wraps a data block (or
+a row of blocks): `content` is the cell's sole layout child; `badges` (list of `{kind,
+value}`), `tag` (cell-type chip), and `caption` are floating overlays. `cell_class` is the
+selector the floats anchor to — `metric-cell` (the outer cell, with reserved top + bottom
+badge bands) or `block-cell` (a tight per-replicate block). The Experimental cell's row of
+per-replicate blocks is built in Python (`build_experimental_blocks`) — a compose-time
+`!each` over the runtime gts list shares one cached composition across the table rows and
+would render every row's first network.
+
+**Floating mechanism (idiomatic jeanplot):** a child with `attached_to` set (and
+`is_overlay` left `False`) is excluded from its container's layout yet still gets its own
+axes, positioned by `attachment_offset` (`reference_relative` = fraction of the *target*,
+`relative` = fraction of the child's *own* size, `absolute` = inches). `attached_to` is a
+**dracon locator** the theme fills: `"^[style_class=metric-cell] > [!attached_to]"` — from
+the pill, walk up to the enclosing cell, then onto its one layout child with no
+`attached_to` (the block / the row of blocks). `block_grmse` anchors to `block-cell`
+instead; nearest-ancestor (`^`) makes the nesting resolve correctly.
+
+**Everything visual is SSOT in `theme.yaml`** as `!cascade:jstyle_fill` rules — the
+templates carry no style and no attachment wiring. Each pill kind owns its corner via a
+per-kind `attachment_offset` + `align` (`model_grmse` top-left, `rep_grmse` top-middle,
+`noise` bottom-right, `block_grmse` over each block, `cell_type` top-right) and its palette
+(`MetricBadgePanel[kind=…] {label_color, value_color}`, `TagBadgePanel[text=…] {fill}`).
+The cell bands are `Container[style_class=metric-cell] / block-cell` padding. Tune any of
+it here, or per-figure via the `theme_overrides` attribute.
+
+In the row/table these wire automatically (`mode=table`/`gallery`, or `++with_badges=true`).
+Values are live from the prediction stats + the loaded replicate runs (rep gRMSE computed +
+cached on the fly when the replicate study's `sigma_repeat.yaml` is absent, for any group
+with ≥2 biological replicates).
 
 ## Topology table
 
@@ -155,41 +191,39 @@ header + booktabs rules — the per-topology SI table (`plot/jobs/dataset_table.
   the natural max across rows, so a wide 3D cube/slice column sizes itself and narrower
   2D cells center within it. Drop any component into a cell — it composes in.
 - **All chrome is a jstyle cascade** keyed on `style_class: topology-table` — the SSOT
-  hierarchy + every default value lives in **`common/theme.yaml`**
-  (`Table[style_class=topology-table]`), deep-merged onto jeanplot's base `Table` rules
-  in `jeanplot/resources/themes/default.yaml`. The chrome is split across component
-  levels so **row vs column separators style independently** (one `CellStyle` carries a
-  single border color/style for all its drawn sides): COLUMN separators = each cell's
-  left/right border; ROW separators = each `TableRow`'s top/bottom border (set
-  `border_style: dashed` there for dashed rows); the HEADER band = a filled, bold
-  `table-header-row` + a heavier underline; the OUTER frame = the Table's own border
-  (`corner_radius` for rounded corners). Cells top-align (`align_items: start` in the
-  cascade) so the GT / prediction surfaces line up across columns regardless of
-  badges/captions. It renders because the figure renderer draws container/cell borders +
-  backgrounds, not only `PlotPanel` leaves (`jeanplot/_figure_render.py:_draw_chrome`,
-  which also honors `border_style`/`dash_sequence` for dashing and `corner_radius`).
+  defaults live in **`common/theme.yaml`** (`Table[style_class=topology-table]`),
+  deep-merged onto jeanplot's base `Table` grid in `jeanplot/resources/themes/default.yaml`.
+  A table's borders are **one collapsed grid** described by the Table's `grid`
+  (`jeanplot.core.table.GridStyle`) and drawn **once per line** by
+  `jeanplot/_figure_render.py:_draw_table_grid`. Three line roles + a radius — no per-cell
+  or per-row borders (the old model drew every shared edge twice, which superposed lines):
+  `frame` = the four-sided outer boundary (rounds via `corner_radius`); `header` = the
+  single separator below the header rows; `inner` = every interior row/column separator.
+  Each role is a `{color, width, style, dash_sequence}` `LineStyle`; `header_fill`
+  optionally tints the header band. Cells/rows now carry only padding, content and
+  backgrounds (never grid borders). It renders because the figure renderer draws the
+  Table grid + container backgrounds, not only `PlotPanel` leaves.
 - Two jeanplot-core fixes make a `Table` survive a `Figure`: (1) the Figure's
   measure/layout cycle used to re-fire the Table's destructive `build_table` validator
   (via a redundant `parent` reassignment in `Container._prepare_children` / `add_child`)
   and wipe the computed column widths — now guarded by an identity check; (2)
   `build_table` is idempotent (skips the rebuild when its structural inputs are
   unchanged).
-- **Style everything by layering the cascade tree**, not flat knobs. Edit the defaults
-  in `common/theme.yaml` (`Table[style_class=topology-table]` and its nested
-  `TableCell` / `TableRow` / `TableRow[style_class=table-header-row]` /
-  `TableCell[style_class=table-header-cell]` rules), or push a per-figure delta into the
-  Figure's **`theme_overrides`** attribute (deep-merged onto the theme at render,
-  overrides win — a real attribute, no `!define` var):
+- **Style everything by editing the `grid` subtree**, not flat knobs. Edit the defaults
+  in `common/theme.yaml` (`Table[style_class=topology-table]` → `grid`), or push a
+  per-figure delta into the Figure's **`theme_overrides`** attribute (deep-merged onto the
+  theme at render, overrides win — a real attribute, no `!define` var):
 
   ```yaml
-  # dashed rows + rounded corners + a tinted header band, for one job:
+  # dashed interior grid + rounded corners + a tinted header band, for one job:
   figure: !PaperFigure
     children: [ ... ]
     theme_overrides:
       "Table[style_class=topology-table]":
-        style.corner_radius: 0.14
-        TableRow: { style.border_style: dashed }
-        "TableRow[style_class=table-header-row]": { style.background_color: "#e9eef2" }
+        grid:
+          corner_radius: 0.14
+          inner: { style: dashed }
+          header_fill: "#e9eef2"
   ```
 
   (`theme_overrides` is a `jeanplot.Figure` field merged onto `theme` via
@@ -200,15 +234,16 @@ header + booktabs rules — the per-topology SI table (`plot/jobs/dataset_table.
 
   | want to tune | where |
   |---|---|
-  | frame / rounded corners | `Table[style_class=topology-table]` → `style.border_*` / `style.corner_radius` |
-  | column-separator lines | nested `TableCell` → `style.border_color` / `style.border_width` / `style.border_style` |
-  | row-separator lines (dashed) | nested `TableRow` → `style.border_*` (`border_style: dashed`) |
-  | header band + underline + text | `TableRow[style_class=table-header-row]` (band) + `TableCell[style_class=table-header-cell]` (verticals + nested `ConstantTextPanel` weight/size/color) |
-  | cell padding / top-align | nested `TableCell` → `style.padding` / `style.align_items` |
+  | frame color/width + rounded corners | `grid.frame` (`{color, width}`) + `grid.corner_radius` |
+  | interior row/column separators (incl. dashed) | `grid.inner` (`{color, width, style: dashed}`) |
+  | header underline + band fill | `grid.header` (`{color, width}`) + `grid.header_fill` |
+  | header label weight/size/color | `TableCell[style_class=table-header-cell]` → nested `ConstantTextPanel` |
+  | cell padding / content align | nested `TableCell` → `style.padding` / `style.align_items` |
   | column width | `_COLUMN_WIDTHS` in `plot_modes.yaml` (inches or `auto`), per-kind (structural, not chrome) |
   | row height | `row_height` (mode-derived in `plot_modes.yaml`; `++row_height=2.6`) |
-  | column labels | `_COLUMN_LABELS` in `plot_modes.yaml` (or `++_COLUMN_LABELS='{ground_truth: Measured}'`) |
-  | badge color + size | `theme.yaml` `MetricBadgePanel[…]` (see **Metric badges**) |
+  | column labels | `_COLUMN_LABELS` in `plot_modes.yaml` (or `++_COLUMN_LABELS='{experimental: Measured}'`) |
+  | column order (table) | `mode=table` → `[diagram, circuit, prediction, experimental]` (`plot_modes.yaml`); Prediction before Experimental |
+  | data-block look + metric pills | `theme.yaml` `DataBlockPanel` / `MetricBadgePanel[…]` / `TagBadgePanel[…]` (see **Data block** + **Metric badges**) |
 
 ## Notes
 

@@ -1,9 +1,11 @@
-# Per-topology TABLE: a NetworkSet + one model -> one aligned !PaperTopologyTable
-# (header row of column labels + booktabs rules + one row per network, every column
-# pinned to a shared width so rows line up). Each row is the shared row body
-# (plot/templates/dataset_row.yaml - the same one dataset.yaml uses); the replicate
-# group + metric pills are derived per-network. `mode=table` (default) turns the
-# badges on; header labels/widths are SSOT in common/plot_modes.yaml.
+# Per-topology TABLE: a NetworkSet + one model -> one aligned !PaperTopologyTable.
+# Columns: Network · Genetic circuit · Prediction · Experimental data (Prediction first).
+# Each data cell is a fixed-2:1 !PaperDataBlock (two sub-views by dim — SSOT for both
+# prediction and experimental); the Experimental cell holds ALL replicates side by side,
+# with the model gRMSE-vs-each above its block. Each row is the shared row body
+# (plot/templates/dataset_row.yaml - the same one dataset.yaml uses). `mode=table`
+# (default) turns the metric pills + cell-type chip on; header labels/widths are SSOT in
+# common/plot_modes.yaml; ALL visual defaults are the common/theme.yaml cascade.
 #
 #   jeanplot +plot/jobs/dataset_table.yaml -d data/basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml --model-path /abs/SN.bestmodel.pickle
 #   jeanplot +plot/jobs/dataset_table.yaml -d <set>.yaml --model-path /abs/SN.bestmodel.pickle ++header_weight=normal ++rule_lw=0.8
@@ -42,7 +44,7 @@
   content: !include file:${dataset_file}
 !define D: ${filter_compatible(dataset.get_data())}
 !define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'table')}
-!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling, gridstats_params=grid_metrics)}
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}

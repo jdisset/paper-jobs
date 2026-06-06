@@ -156,6 +156,51 @@
   !define _kw: ${ {'rescaler': rescaler, 'axes_size': _size, **_extra3d, **_struct, **__extras__} }
   !fn : ${auto_panel(_jpd, **_kw)}
 
+# THE per-circuit data view (SSOT for experimental AND prediction): a fixed 2:1
+# DataBlockPanel that shows two square sub-views chosen by data dim (1D curve+density,
+# 2D heatmap+gradient, 3D cube+slices). Pins its own size so a table column gets an exact
+# width and the halves flex to fill — never overflowing. Appearance (cmap/smoothing/
+# margins/colorbars of each sub-view) is the theme cascade under `DataBlockPanel`.
+# `contour_reference` (3D) clips the prediction cube at that surface's iso-level.
+!define PaperDataBlock: !fn
+  !require plot_data: "biocomp PlotData (single network)"
+  !set_default rescaler: ${_rescaler}
+  !set_default height: ${panel_height}
+  !set_default scale: 1.0
+  !set_default contour_reference: null
+  # STRUCTURAL knobs (read at construction, so they are job knobs, not cascade): the
+  # block ratio, the inter-half gap, the 3D cube/grid split + slice grid, colorbars.
+  !set_default block_aspect: ${block_aspect}
+  !set_default block_gap: ${block_gap}
+  !set_default block_cube_frac_w: ${block_cube_frac_w}
+  !set_default block_slice_grid: ${block_slice_grid}
+  !set_default block_show_colorbar: ${block_show_colorbar}
+  !define _jpd: ${network_plot_data([plot_data], rescaler=rescaler)}
+  !define _cref: ${network_plot_data([contour_reference], rescaler=rescaler) if contour_reference is not None else None}
+  !fn : !DataBlockPanel
+    plot_data: ${_jpd}
+    rescaler: ${rescaler}
+    aspect: ${block_aspect}
+    gap: ${block_gap}
+    cube_frac_w: ${block_cube_frac_w}
+    slice_grid: ${block_slice_grid}
+    show_colorbar: ${block_show_colorbar}
+    contour_reference: ${_cref}
+    axes_size: !Size
+      width: ${block_aspect * height * scale}
+      height: ${height * scale}
+    <<{<+}: ${__extras__}
+
+# Round cell-type chip (HEK293 / CHO / ARPE19). Pure structure; placement (top-right
+# float) + per-cell-type fill live in the theme (`TagBadgePanel` cascade).
+!define PaperCellTag: !fn
+  !require text: "cell-type chip text"
+  !set_default kind: cell_type
+  !fn : !TagBadgePanel
+    kind: ${kind}
+    text: ${text}
+    <<{<+}: ${__extras__}
+
 # Measured-vs-predicted scatter for one network. `mvp_mode` ∈ mvp | floor.
 !define PaperMVP: !fn
   !require mvp_data: "MeasuredVsPredictedData"
@@ -196,9 +241,13 @@
 !define _BADGE_LABELS:
   ermse: eRMSE
   noise_floor: noise floor
+  noise: noise
   rep_noise: rep noise
+  model_grmse: gRMSE
+  block_grmse: gRMSE
+  rep_grmse: rep gRMSE
 !define PaperBadge: !fn
-  !require kind: "ermse | noise_floor | rep_noise"
+  !require kind: "model_grmse | block_grmse | rep_grmse | noise | …"
   !require value: "scalar metric value"
   !set_default label: null
   !fn : !MetricBadgePanel
@@ -239,14 +288,20 @@
 # included — is the cascade in common/theme.yaml: `metric-cell` (the reserved caption
 # band = its `style.padding.bottom`), `MetricBadgePanel` (attach + top-left float
 # offset), and `metric-caption` (the caption's attach + color + below-float offset).
-# `badge_value` null = no badge; `caption` null = no caption.
+# `badges` = list of `{kind, value}`; entries whose value is None/NaN are skipped
+# (a metric absent for this cell simply draws nothing). Several pills stack via the
+# theme's per-kind `attachment_offset` slot (see `MetricBadgePanel[kind=…]` in
+# theme.yaml). `caption` null = no caption.
 !define PaperMetricCell: !fn
-  !require content: "the main panel/container (surface, replicate strip, ...)"
-  !set_default badge_kind: null
-  !set_default badge_value: null
+  !require content: "the main panel/container (data block, row of blocks, ...)"
+  !set_default badges: []
   !set_default caption: null
+  !set_default tag: null
+  # Selector class the floating badges anchor to. `metric-cell` = the outer cell (top/
+  # bottom badge bands); `block-cell` = a tight per-replicate block (badge overlaps it).
+  !set_default cell_class: metric-cell
   !fn : !Container
-    style_class: [metric-cell]
+    style_class: ${[cell_class]}
     layout: !LayoutConstraints
       direction: column
       align_items: center
@@ -254,10 +309,13 @@
     children:
       !each(_m) ${opt_list(content)}:
         - ${_m}
-      !each(_v) ${opt_list(badge_value)}:
+      !each(_b) ${[b for b in badges if b['value'] is not None and b['value'] == b['value']]}:
         - !PaperBadge
-          kind: ${badge_kind}
-          value: ${_v}
+          kind: ${_b['kind']}
+          value: ${_b['value']}
+      !each(_t) ${opt_list(tag) if tag else []}:
+        - !PaperCellTag
+          text: ${_t}
       !each(_c) ${opt_list(caption) if caption is not None else []}:
         - !PaperCaption
           text: ${_c}

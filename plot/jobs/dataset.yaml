@@ -107,7 +107,7 @@
 !define D: ${filter_compatible(dataset.get_data())}
 !define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else (experiment + '_' + recipe if experiment is not None else 'inline'))}
 
-!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling)}
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling, gridstats_params=grid_metrics)}
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}

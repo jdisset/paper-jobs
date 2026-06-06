@@ -4,6 +4,7 @@
 
 <<(<): !include file:$DIR/vocab.yaml
 <<(<): !include file:$DIR/pipelines.yaml
+<<(<): !include file:$DIR/metrics.yaml   # grid_metrics SSOT (model/rep gRMSE ruler)
 
 !set_default output_dir:
   default: ${figure_dir}/out
@@ -40,10 +41,29 @@
 # `merge_jstyle_rules`). A figure tunes any panel/table by layering a selector subtree:
 #   !define theme_overrides:
 #     SmoothPanel2D: { heatmap_params: { cmap: bc_reds } }
-#     "Table[style_class=topology-table]": { TableRow: { style.border_style: dashed } }
+#     "Table[style_class=topology-table]": { grid: { inner: { style: dashed } } }
 # This replaces the old `_theme_overrides` + `!include var:` reach-back: it's a real
 # Figure attribute with an explicit data path (job knob → !PaperFigure → render merge).
 !set_default theme_overrides: null
+
+# DataBlock structural knobs (the 2:1 per-circuit view, SSOT for experimental AND
+# prediction). Read at construction, so they are job knobs (override with ++), not the
+# render-time cascade. Visual look (cmaps, margins, pill placement) is the theme cascade.
+!set_default:float block_aspect:
+  default: 2.0
+  help: "data-block width:height ratio"
+!set_default:float block_gap:
+  default: 0.08
+  help: "gap between a data block's two sub-views (inches)"
+!set_default:float block_cube_frac_w:
+  default: 0.5
+  help: "3D block: cube width fraction (rest is the z-slice grid)"
+!set_default block_slice_grid:
+  default: [3, 3]
+  help: "3D block: rows×cols of z-slices"
+!set_default block_show_colorbar:
+  default: false
+  help: "draw a colorbar on each data-block sub-view"
 
 !set_default grid_resolution:
   default: 250

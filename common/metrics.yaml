@@ -1,0 +1,25 @@
+# SSOT for the grid + smoothing settings behind the smoothed-surface metrics.
+# Propagate via `<<(<): !include` (skeleton.yaml pulls it, so every figure has it).
+#
+#   model gRMSE = grid_rmse(model_mean_surface, gt_mean_surface)   [NetworkPrediction]
+#   rep   gRMSE = grid_rmse per biological replicate pair, pooled  [rep_grmse_for]
+#
+# Both sides smooth onto the SAME lattice with THESE params, so they land on one
+# ruler: kNN-splat (x, y) onto a `hypercube_res`-per-dim lattice over
+# [`hypercube_min`, `hypercube_max`] (the model's latent range), Gaussian weight of
+# `sigma_in_radius` sigmas within `radius`, cells below `min_points` left empty. The
+# `subsample_*` knobs drive the density-balanced eRMSE/noise-floor subsample (the
+# point-wise metrics), not the surface gRMSEs. Mirrors
+# `biocomp.metric_utils.DEFAULT_GRIDSTATS_PARAMS`; the model side overrides the
+# prediction's gridstats fields, the rep side passes this to `rep_grmse_for`.
+!set_default grid_metrics:
+  hypercube_res: 64
+  hypercube_min: 0.0
+  hypercube_max: 0.7
+  radius: 0.1
+  sigma_in_radius: 3.0
+  min_points: 20
+  k: 256
+  subsample_n: 64000
+  subsample_knn_k: 64
+  subsample_density_quantile: 0.025

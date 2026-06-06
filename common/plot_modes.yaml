@@ -10,11 +10,12 @@
     bare_data:  [ground_truth]
     slices:     [ground_truth_slices, prediction_slices]
     mvp:        [mvp_global]
-    # Per-topology row/table: schematics + GT/prediction surfaces + replicate strip,
-    # each with its semantic metric pill (noise floor / eRMSE / rep noise). Badges
-    # auto-enable for `table`/`gallery` modes (see `with_badges` below).
-    table:      [diagram, circuit, ground_truth, prediction, replicates]
-    gallery:    [diagram, circuit, ground_truth, prediction, replicates]
+    # Per-topology row/table: schematics + the model PREDICTION data block, then the
+    # EXPERIMENTAL data block(s) (all ground truths / replicates for the condition). Each
+    # data cell carries its metric pills (model gRMSE / rep gRMSE / noise) + a cell-type
+    # chip. Badges auto-enable for `table`/`gallery` modes (see `with_badges` below).
+    table:      [diagram, circuit, prediction, experimental]
+    gallery:    [diagram, circuit, prediction, experimental]
     bare:       []
   hidden: true
 
@@ -55,18 +56,18 @@
   help: "subsample cap per network when lattice_res is null"
 
 !set_default _PRED_PANELS:
-  default: [prediction, prediction_slices, mvp_row, mvp_floor, mvp_global]
+  default: [prediction, experimental, prediction_slices, mvp_row, mvp_floor, mvp_global]
   hidden: true
 !set_default _ROW_PANELS:
-  default: [diagram, circuit, blurb, ground_truth, prediction, mvp_row, mvp_floor, ground_truth_slices, prediction_slices, replicates]
+  default: [diagram, circuit, blurb, ground_truth, prediction, experimental, mvp_row, mvp_floor, ground_truth_slices, prediction_slices, replicates]
   hidden: true
 
 # Per-topology TABLE column vocabulary (SSOT for dataset_table.yaml's header +
 # column widths). `_COLUMN_ORDER` MUST match the cell-emission order in
-# plot/fragments/per_network_row.yaml so headers line up with the cells. Override
-# a label/width per job with `++_COLUMN_LABELS='{...}'` or a layered merge.
+# templates/dataset_row.yaml so headers line up with the cells (Prediction before
+# Experimental). Override a label/width per job with `++_COLUMN_LABELS='{...}'`.
 !set_default _COLUMN_ORDER:
-  default: [diagram, circuit, blurb, ground_truth, prediction, replicates, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global]
+  default: [diagram, circuit, blurb, ground_truth, prediction, experimental, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global]
   hidden: true
 !set_default _COLUMN_LABELS:
   default:
@@ -75,7 +76,7 @@
     blurb: Model
     ground_truth: Ground truth
     prediction: Prediction
-    replicates: Replicates
+    experimental: Experimental data
     ground_truth_slices: Ground truth
     prediction_slices: Prediction
     prediction_uniform: Prediction (uniform)
@@ -83,8 +84,8 @@
     mvp_row: MVP
     mvp_global: MVP (all networks)
   hidden: true
-# Per-column width in inches, or 'auto' (natural max across rows: a wide 3D cube
-# column sizes itself and 2D cells center within it). Surfaces/replicates are auto.
+# Per-column width in inches, or 'auto' (natural max across rows: a wide block / a row
+# of replicate blocks sizes itself and narrower cells center within it).
 !set_default _COLUMN_WIDTHS:
   default:
     diagram: auto
@@ -92,7 +93,7 @@
     blurb: auto
     ground_truth: auto
     prediction: auto
-    replicates: auto
+    experimental: auto
     ground_truth_slices: auto
     prediction_slices: auto
     prediction_uniform: auto
