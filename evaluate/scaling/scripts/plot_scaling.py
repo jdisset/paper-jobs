@@ -28,7 +28,6 @@ from biocomp.metric_utils import ermse
 from dracon.commandline import Arg, make_program
 
 
-# Default render order for handpicked scenarios.
 DEFAULT_HANDPICKED_ORDER = [
     "single", "single_8x8", "3corners", "4corners",
     "inner_4corners", "diagonal", "inner_box1", "bounding_box1",

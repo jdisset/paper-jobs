@@ -18,10 +18,6 @@ class PguSubsetGenerator(BaseModel):
     Each (k, replicate_id) pair maps to a unique random subset of k uORF pairs
     from the full 9x9 PgU matrix, seeded as k * 1000 + replicate_id.
 
-    Properties:
-      - ``jobs``: random-subset jobs for sample_efficiency_pgu broodmon job
-      - ``named_scenario_jobs``: named scenarios for named_matrix_scenarios broodmon job
-
     Usage from broodmon YAML:
         !noconstruct _gen: !biocomptools.toollib.sample_efficiency.PguSubsetGenerator
           sample_counts: ${sample_counts}
