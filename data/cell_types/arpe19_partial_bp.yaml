@@ -1,0 +1,11 @@
+# Partial-set-fix variant: the canonical ARPE-19 partial (3 `_Y` + 2 cascades) PLUS one complex
+# bandpass exemplar (BPBLTRv1_7). Used via `++partial_set=arpe19_partial_bp` on transfer.yaml to
+# test whether seeing one complex circuit lets the held-out complex ARPE-19 circuits transfer (vs
+# the baseline partial with no complex architecture). Eval the OTHER held-out complex circuits
+# (BPBLTRv1_10, 3Rv1_1, BPv3_3, BPv5_1, DRBLTRv1_3, DRv2_T2) on `remaining_arpe19_bp`.
+<<: !NetworkSetUnion
+  name: arpe19_partial_bp
+  sets:
+    - !include file:$DIR/atoms/arpe19_Y.yaml
+    - !include file:$DIR/atoms/arpe19_cascades.yaml
+    - !include file:$DIR/atoms/arpe19_bp_seed.yaml

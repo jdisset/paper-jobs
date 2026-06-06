@@ -1,0 +1,9 @@
+# HEK->HEK batch control (held-out batch). The 2024-12-11 uORF circuits: the SAME uORF_*
+# architectures the released model trained on via the in-corpus twin 2024-12-01_uORFs, but a
+# SEPARATE experiment 10 days later. Same cell line (HEK293FT), same circuits -> the short-gap
+# between-experiment floor (lower bound on batch variance vs the 1.5-year NoiseFloor pair).
+<<: !NetworkSet
+  name: hek_batch_uorf_heldout
+  content:
+    - experiment_name: 2024-12-11_uORFs
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

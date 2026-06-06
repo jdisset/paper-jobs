@@ -17,6 +17,7 @@
 
 !require init_from: "the Level-2 backbone .bestmodel.pickle to freeze + embed-adapt (++init_from=...)"
 !set_default train_context_only: true
+!set_default partial_set: ${line_b + '_partial'}    # override to ${line_b}_partial_bp for the enriched variant
 !set_default runname: ${'embed_' + line_b + '_on_' + line_a}
 
 # embed-only: only the 2x|cell_types| codebook trains -> a short schedule converges
@@ -26,6 +27,6 @@
 !set_default nbatches: 1024
 
 training_set: !CleanupFilter
-  source_set: !include file:$DIR/../../data/cell_types/${line_b}_partial.yaml
+  source_set: !include file:$DIR/../../data/cell_types/${partial_set}.yaml
 
 <<{+>}[~>]: !include file:$DIR/_common.yaml

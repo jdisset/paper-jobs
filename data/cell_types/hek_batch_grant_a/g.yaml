@@ -1,0 +1,9 @@
+# GRANT batch A (2026-02-17). Bandpass/region circuits, HEK293FT, contemporaneous with the
+# 2026-05-25 cell-line panel. Paired with hek_batch_grant_b (2026-03-28 twin) for a COMPLEX-
+# circuit, same-year HEK->HEK batch control (the cell-line panel's divergence is on complex
+# circuits; NoiseFloor/uORF controls are simple). Neither GRANT batch is in the released corpus.
+<<: !NetworkSet
+  name: hek_batch_grant_a
+  content:
+    - experiment_name: 2026-02-17_GRANT
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

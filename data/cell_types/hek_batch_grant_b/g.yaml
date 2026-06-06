@@ -1,0 +1,7 @@
+# GRANT batch B (2026-03-28_grant2_m). Same architectures as hek_batch_grant_a, separate
+# experiment ~6 weeks later. Held-out batch for the COMPLEX-circuit HEK->HEK batch control.
+<<: !NetworkSet
+  name: hek_batch_grant_b
+  content:
+    - experiment_name: 2026-03-28_grant2_m
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -1,0 +1,3 @@
+# Eval-dir wrapper for the CHO partial-fix arm: the 9 held-outs that exclude the seeded
+# BPBLTRv1_7. SSOT selector one level up (cho_remaining_bp.yaml).
+<<: !include file:$DIR/../cho_remaining_bp.yaml

@@ -1,0 +1,9 @@
+# HEK reference for the cross-line diagnostic: the 2024-08-09_BPBRTL bandpass panel (12
+# circuits, HEK293FT, in the released model's training corpus). These are the architecture
+# twins of the CHO/ARPE bandpasses, so this is the in-distribution positive control — what a
+# well-fit measured-vs-predicted surface looks like, to judge the new lines against.
+<<: !NetworkSet
+  name: hek_panel
+  content:
+    - experiment_name: 2024-08-09_BPBRTL
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

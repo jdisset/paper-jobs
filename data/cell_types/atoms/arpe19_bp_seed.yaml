@@ -1,0 +1,11 @@
+# One ARPE-19 bandpass circuit (BPBLTRv1_7) to seed the partial set with a COMPLEX (3-input)
+# exemplar. Tests whether held-out complex ARPE-19 transfers better once the partial contains a
+# complex architecture (the partial-set-fix experiment): without it, every held-out bandpass
+# needs architecture- AND cell-type-extrapolation at once. `^BPBLTRv1_7` matches only _7 (not _10).
+<<: !NetworkSet
+  name: arpe19_bp_seed
+  content:
+    - experiment_name: 2026-05-25_ARPE19
+      recipe_display_name: !iRegex ^BPBLTRv1_7
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19

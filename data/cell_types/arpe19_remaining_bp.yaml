@@ -1,0 +1,9 @@
+# Held-out eval set for the ARPE-19 partial-fix arm: every ARPE-19 circuit NOT in the
+# enriched partial (so it also excludes the seeded BPBLTRv1_7). 9 circuits: 3 main-panel
+# singles, DRv2_T2, DRBLTRv1_3, 3Rv1_1, BPBLTRv1_10, BPv3_3, BPv5_1. Eval BOTH the enriched
+# and the baseline transfer models on THIS set so the comparison is apples-to-apples (same
+# held-outs). SSOT: all − partial_bp, so editing arpe19_partial_bp.yaml updates this complement.
+<<: !NetworkSetDifference
+  name: arpe19_remaining_bp
+  set1: !include file:$DIR/arpe19_all.yaml
+  set2: !include file:$DIR/arpe19_partial_bp.yaml

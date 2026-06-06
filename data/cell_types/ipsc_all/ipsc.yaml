@@ -1,0 +1,8 @@
+# iPSC circuits (2026-04-19_iPS11): a 4th, far more biologically distinct cell line (induced
+# pluripotent stem cells) running full circuits incl. bandpass. No cell_type stamp -> predicted
+# zero-shot as HEK, exactly like CHO/ARPE. If the released model predicts these to the batch floor,
+# the cross-line consistency claim extends from immortalized lines to stem cells.
+<<: !NetworkSet
+  name: ipsc_all
+  content:
+    - experiment_name: !iRegex 2026-04-19_iPS11.*

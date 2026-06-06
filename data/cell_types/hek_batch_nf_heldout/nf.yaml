@@ -1,0 +1,10 @@
+# HEK->HEK batch control (held-out batch). The 2023-10-16 NoiseFloor circuits: the SAME
+# architectures (NoiseFloor_* display_names) the released model trained on via the in-corpus
+# twin 2025-04-03_NoiseFloorV2-2c, but measured in a SEPARATE experiment ~1.5 years earlier.
+# Same cell line (HEK293FT, no stamp), same circuits, different experiment -> evaluating the
+# model here isolates pure between-experiment (batch) variance, the HEK analog of HEK->CHO/ARPE.
+<<: !NetworkSet
+  name: hek_batch_nf_heldout
+  content:
+    - experiment_name: 2023-10-16_ConstraintsV2_1_NoiseFloor
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

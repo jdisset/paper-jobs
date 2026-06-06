@@ -1,0 +1,43 @@
+# Cross-cell-line DIAGNOSTIC: render one per-topology table (measured surface + model
+# prediction, side by side, with the noise-floor and eRMSE pills) for a chosen cell line,
+# using the released HEK model. Run it per line and compare with your own eyes — this is the
+# visual ground truth behind the eRMSE numbers (a flat or pure-noise circuit would show a low
+# eRMSE while the surface is obviously meaningless, which the pills + surfaces expose).
+#
+# Thin specialization of plot/jobs/dataset_table.yaml: it only pins the model + maps a `line`
+# knob to that line's NetworkSet selector. Everything else (pipeline, row body, badges, table
+# chrome) is the shared SSOT.
+#
+#   jeanplot +paper-jobs/figures/fig5/celltype/crossline_table.yaml ++line=ipsc ++device=gpu
+#   jeanplot +paper-jobs/figures/fig5/celltype/crossline_table.yaml ++line=cho
+#   for L in hek ipsc cho arpe19; do jeanplot +.../crossline_table.yaml ++line=$L; done
+
+!set_default line:
+  default: ipsc
+  help: "cell line to render: hek | ipsc | cho | arpe19"
+
+# line -> NetworkSet selector (repo-relative, like the usual `-d` path). HEK reference is the
+# architecture-matched bandpass twins (2024-08-09_BPBRTL), the same circuits as the panel.
+!define _line_ds:
+  hek:    hek_panel/hek.yaml
+  ipsc:   ipsc_all/ipsc.yaml
+  cho:    cho_all.yaml
+  arpe19: arpe19_all.yaml
+
+# Pin the diagnostic essentials, then defer to the shared table job. Drop the `replicates`
+# column (cell-line panels carry no bio-replicate groups) but keep `with_badges` (mode=table)
+# so the GT carries its noise-floor pill and the prediction its eRMSE pill.
+!define dataset_file: ${'paper-jobs/data/cell_types/' + _line_ds[line]}
+!define model_path: paper-jobs/models/cell_types/hek_base_ctx.bestmodel.pickle
+!define dataset_name: ${line}
+!define mode: table
+!define panels: [circuit, ground_truth, prediction]
+
+# Diagnostic-grade render cost (fast on a laptop CPU; <20 networks per line). These are
+# `!set_default` so they win over the canonical 250/[3,3] but still yield to a CLI override
+# (e.g. `++grid_resolution=200` for a publication-quality pass).
+!set_default grid_resolution: 60
+!set_default slice_grid: [2, 2]
+!set_default device: cpu
+
+<<(<): !include file:$DIR/../../../plot/jobs/dataset_table.yaml

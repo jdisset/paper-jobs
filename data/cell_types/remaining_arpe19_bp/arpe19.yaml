@@ -1,0 +1,3 @@
+# Eval-dir wrapper for the ARPE-19 partial-fix arm: the 9 held-outs that exclude the seeded
+# BPBLTRv1_7. SSOT selector one level up (arpe19_remaining_bp.yaml).
+<<: !include file:$DIR/../arpe19_remaining_bp.yaml

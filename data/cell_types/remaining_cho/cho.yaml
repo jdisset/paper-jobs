@@ -1,0 +1,4 @@
+# Eval-set wrapper (single line): the 10 held-out remaining-CHO circuits ONLY. Used to
+# score the 3-way transfer comparison (scratch / transfer / HEK base), whose CHO-only
+# models must not be asked about ARPE-19. SSOT selector is one level up (cho_remaining.yaml).
+<<: !include file:$DIR/../cho_remaining.yaml

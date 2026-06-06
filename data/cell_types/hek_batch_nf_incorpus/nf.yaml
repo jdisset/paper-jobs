@@ -1,0 +1,9 @@
+# HEK->HEK batch control (in-corpus reference). The 2025-04-03 NoiseFloor batch IS in the
+# released model's training corpus, so eval here = in-distribution error on these exact
+# circuits. Paired with hek_batch_nf_heldout (the 2023-10-16 twin) to read the between-batch
+# penalty = heldout - in-corpus, mirroring the cell-line seen_A vs heldout_B contrast.
+<<: !NetworkSet
+  name: hek_batch_nf_incorpus
+  content:
+    - experiment_name: 2025-04-03_NoiseFloorV2-2c
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -19,6 +19,7 @@ BASEPK=${BASEPK:-paper-jobs/models/cell_types/hek_base_ctx_kl.bestmodel.pickle}
 
 evalone() {  # $1 label  $2 pickle
   echo ">>> eval $1 ($DEVICE): $2"
+  rm -rf "$EVAL/$1"    # clean: never let a stale signature subdir from an older pickle linger
   biocomp-eval --model-paths "$2" --eval-datasets "$DATA" -o "$EVAL/$1" --stats-only --skip-plots --device "$DEVICE"
 }
 
