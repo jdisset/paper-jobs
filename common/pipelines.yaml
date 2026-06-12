@@ -2,9 +2,9 @@
 # Available tags: !load_paper_dataset, !load_recipe_dataset, !load_figure_dataset,
 # !network_plot_data, !paper_per_network_pds, !opt_list, !paper_data, !paper_predict,
 # !matrix_predict. The per-row helpers (normalize_model_name / replicate_info_for /
-# load_replicate_runs / rep_noise_for / rep_grmse_for) live here too so the
-# self-contained `dataset_row.yaml` (direct-included, no `!import` of its own)
-# resolves them.
+# load_replicate_runs / rep_noise_for / rep_grmse_for / aggregate_runs / paper_model_path /
+# build_grmse_matrix) live here too so the self-contained `dataset_row.yaml`
+# (direct-included, no `!import` of its own) resolves them.
 
 !import biocomptools.jeanplot_panels.pipelines:
   [
@@ -25,6 +25,17 @@
     rep_noise_for,
     rep_grmse_for,
     cell_type_for,
+    network_title_for,
+    marker_axes,
     model_grmse_for,
     build_experimental_blocks,
+    aggregate_runs,
+    aggregate_runs_by_line,
+    build_support_prediction,
+    was_trained_on,
+    prediction_caption,
+    experiment_caption,
+    build_metric_record,
+    paper_model_path,
+    build_grmse_matrix,
   ]

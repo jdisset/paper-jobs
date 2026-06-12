@@ -1,0 +1,2 @@
+# ARPE-19 first batch (2026-05-25), 12-circuit main panel — the cross-line kernel.
+<<: !include file:$DIR/../atoms/arpe19_main.yaml

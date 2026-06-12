@@ -20,6 +20,26 @@
 !require network_index: "which network in D this row renders"
 !set_default with_badges: false
 
+# Aggregate experiment + gRMSE-matrix knobs (host plot_modes.yaml owns these for the table/
+# gallery jobs; these fallbacks keep the row body self-contained for dataset.yaml). See
+# common/plot_modes.yaml for the SSOT + help text.
+!set_default aggregate_experiments: true
+!set_default:float experimental_width_ratio: 1.75
+# Prediction block: predict on the aggregate experimental support, subsampled to this cap.
+!set_default:int pred_support_cap: 400000
+!set_default:int max_evals: 400000
+# Whether the dataset is held out of the model's training set (drives the "(data not seen during
+# training)" caption line). null = AUTO: claim only when a structural training-set check confirms
+# it (so the figure never lies); true/false to assert it for the whole table.
+!set_default held_out: null
+!set_default with_matrix: false
+!set_default matrix_models: [SMLcLblLbrN]
+!set_default matrix_models_dir: ${DIR + '/../../models/generalization'}
+!set_default matrix_predict_on: uniform
+!set_default:int matrix_uniform_n: 100000
+!set_default:int matrix_max_evals: 200000
+!set_default device: cpu
+
 # Row-body cell knobs (the host job may override; dataset.yaml does). Declared here
 # so the row body is self-contained for dataset_table.yaml too.
 !set_default:float diagram_width: 2.5
@@ -28,16 +48,21 @@
 !set_default model_blurb_title: null
 !set_default model_blurb_text: ""
 
-# Replicate-group metadata (recipe -> bio-replicate group); the lookup helpers
-# receive this constructed mapping (the package stays path-free).
-!define _rep_groups: !include file:$DIR/../../data/replicates/groups_metadata.yaml@groups
+# Replicate-group metadata (recipe -> replicate group); the lookup helpers receive this
+# constructed mapping (the package stays path-free). `rep_groups_file` (a CLI/job knob)
+# swaps the SSOT HEK bio-replicate groups for a different grouping — e.g. the cross-cell-line
+# groups (HEK+ARPE19+CHO measurements of each circuit) so the Experimental cell shows every
+# line's replicate side by side with a cross-line rep gRMSE pill. null = the default HEK file.
+!set_default rep_groups_file: null
+!define _rep_groups_path: ${rep_groups_file if rep_groups_file else (DIR + '/../../data/replicates/groups_metadata.yaml')}
+!define _rep_groups: !include file:${_rep_groups_path}@groups
 
 !define _i: ${int(network_index)}
 !define plot_data: ${reorder_plot_data_for_display(D[_i], input_order, _i)}
 !define predicted_data: ${prediction_data[_i]}
 !define _network: ${plot_data.metadata.get('built_network')}
 !define _network_name: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
-!define _stats: ${predicted_stats(predicted_data) if predicted_data is not None else {}}
+!define _stats: ${predicted_stats(predicted_data) if (predicted_data is not None and 'mvp_row' in panels) else {}}
 !define _uniform_pred_data: ${build_uniform_prediction(model, D, n=uniform_n, slice_z=(slice_zvalues[0] if slice_zvalues else None), panels=panels, input_order=input_order)}
 !define uniform_predicted_data: ${_uniform_pred_data[_i]}
 !define _mvp_data: ${maybe_build_mvp(pred, _i, panels, resample_per_experiment=mvp_resample_per_experiment, lattice_res=mvp_lattice_res)}
@@ -55,14 +80,33 @@
 !define _rep_info: ${replicate_info_for(_rep_groups, _network_name) if ('experimental' in panels or 'replicates' in panels) else None}
 !define _rep_runs: ${load_replicate_runs(_rep_info['runs']) if _rep_info is not None else []}
 !define _gts: ${_rep_runs if _rep_runs else [plot_data]}
+# Aggregate the replicate runs PER CELL LINE for the Experimental BLOCK(s) (default): a single
+# line → one surface (one block), a cross-line recipe → one surface per line (the grid quadrants).
+# The matrix + rep gRMSE keep the INDIVIDUAL `_gts`/`_rep_runs` (they're inherently per-replicate).
+# aggregate=false -> one block per replicate (a plain strip of every run).
+!define _exp_gts: ${aggregate_runs_by_line(_gts) if aggregate_experiments else _gts}
 !define _model_rescaler: ${model.rescaler if model is not None else None}
-!define _model_grmse: ${model_grmse_for(predicted_data, _gts, grid_metrics, rescaler=_model_rescaler) if with_badges else {'per_gt': [], 'mean': None}}
-!define _noise: ${_stats.get('kernel_rmse_latent') if with_badges else None}
+# The Prediction block + pred gRMSE are the model evaluated on the ACTUAL experimental support —
+# the aggregate experiment (every replicate pooled, `aggregate_runs(_gts)`) subsampled to
+# `pred_support_cap` — so the surface is drawn over the measured region, not a uniform lattice.
+# Falls back to the pipeline's experiment-point prediction if the support pass is unavailable.
+!define _pred_support: ${aggregate_runs(_gts)}
+!define _pred_block_data: ${build_support_prediction(model, D[_i], _pred_support, cap=pred_support_cap, input_order=input_order, device=device, max_evals=max_evals) if (model is not None and with_badges) else predicted_data}
+!define _model_grmse: ${model_grmse_for(_pred_block_data, _exp_gts, grid_metrics, rescaler=_model_rescaler) if with_badges else {'per_gt': [], 'mean': None}}
 !define _rep_grmse: ${rep_grmse_for(_rep_runs, grid_metrics, rescaler=_model_rescaler) if with_badges else None}
+# Held-out status: the `held_out` knob if set, else the structural training-set check (None when
+# unverifiable → no claim). Drives the Prediction caption's "not seen during training" line.
+!define _held_out: ${held_out if held_out is not None else was_trained_on(model, D[_i])}
+# Descriptive captions under each data cell: model provenance (Prediction) / experiment size =
+# replicate count + total measured points over the runs shown (Experimental).
+!define _pred_caption: ${prediction_caption(model, held_out=_held_out) if with_badges else None}
+!define _exp_caption: ${experiment_caption(_gts) if with_badges else None}
+# Per-recipe metrics dict, carried on the Prediction caption → emitted into the PDF metadata.
+!define _metrics_record: ${build_metric_record(_network_name, model, _gts, _model_grmse['mean'], _rep_grmse, _cell_type, held_out=_held_out) if with_badges else None}
 # Structural knobs the experimental blocks share with the prediction block (forwarded to
 # build_experimental_blocks -> DataBlockPanel, so both columns match). Defined here (not
 # inline) so the cell list below stays a pure all-`!each` sequence.
-!define _block_kwargs: ${dict(gap=block_gap, cube_frac_w=block_cube_frac_w, slice_grid=block_slice_grid, show_colorbar=block_show_colorbar)}
+!define _block_kwargs: ${dict(single_aspect=block_single_aspect, secondary_view=block_secondary_view, gap=block_gap, cube_frac_w=block_cube_frac_w, slice_grid=block_slice_grid, slice_zrange=block_slice_zrange, slice_colorbar=block_slice_colorbar, stack_n_slices=block_stack_n_slices, cube_grid_gap=block_cube_grid_gap, show_colorbar=block_show_colorbar)}
 
 # ── The row's CELL LIST (this file resolves to it) ──────────────────────────────
 # Pulled in via a DIRECT value-include (`children: !include dataset_row.yaml`), NOT a
@@ -84,6 +128,7 @@
 !each(_nd) ${opt_list(_network) if 'diagram' in panels else []}:
   - !PaperNetworkDiagram
     network: ${_nd}
+    title: ${network_title_for(_nd)}
     axes_size: !Size
       width: ${diagram_width * panel_scale}
       height: ${row_height * panel_scale}
@@ -119,12 +164,15 @@
     height: ${row_height}
     scale: ${panel_scale}
     contour_reference: ${plot_data if share_cube_contours else None}
-# PREDICTION cell: the model's data block + the single model gRMSE pill (RMS-pooled
-# over the experimental ground truths) + the cell-type chip. The 3D cube is clipped at
-# the measured iso-level (`contour_reference`) so prediction/data share contours.
-!each(_prb) ${opt_list(predicted_data) if ('prediction' in panels and with_badges) else []}:
+# PREDICTION cell: the model's data block (on the experimental support, `_pred_block_data`) + the
+# pred gRMSE pill (top-centre, RMS-pooled over the per-line experiments) + the cell-type chip
+# (below the block, centred). The 3D cube is clipped at the measured iso-level
+# (`contour_reference`) so prediction/data share contours.
+!each(_prb) ${opt_list(_pred_block_data) if ('prediction' in panels and with_badges) else []}:
   - !PaperMetricCell
     tag: ${_cell_type}
+    caption: ${_pred_caption}
+    caption_record: ${_metrics_record}
     content: !PaperDataBlock
       id: prediction
       plot_data: ${_prb}
@@ -135,21 +183,22 @@
     badges:
       - kind: model_grmse
         value: ${_model_grmse['mean']}
-# EXPERIMENTAL data cell: every measured ground truth (all replicates) as its own data
-# block, each labelled above with the model's gRMSE against THAT replicate; the cell carries
-# rep gRMSE (top-middle) + noise (bottom-right) + the cell-type chip (top-right). The row of
-# per-replicate blocks is built in Python (`build_experimental_blocks`) — a compose-time
-# `!each` over the runtime `_gts` list shares one cached composition across the table rows
-# and would render every row's first network.
-!each(_ex) ${opt_list(build_experimental_blocks(_gts, _model_grmse['per_gt'], _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs)) if ('experimental' in panels and with_badges) else []}:
+# EXPERIMENTAL data cell: the measured data as a DATA BLOCK (the per-line aggregate; a single
+# line → one block, a cross-line recipe → a grid of per-line aggregate blocks), each block with
+# its cell-type chip below (centred). The cell carries the rep gRMSE pill (top-centre) + a caption
+# below (replicate count + total points). Built in Python (`build_experimental_blocks`) — a
+# compose-time `!each` over the runtime `_exp_gts` list shares one cached composition across the
+# table rows and would render every row's first network.
+!each(_ex) ${opt_list(build_experimental_blocks(_exp_gts, _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs, grid=aggregate_experiments, width_ratio=experimental_width_ratio)) if ('experimental' in panels and with_badges) else []}:
   - !PaperMetricCell
-    tag: ${_cell_type}
+    # one block → a cell-level chip (symmetric with Prediction); a cross-line grid labels each
+    # block with its own chip (per-line), so the cell-level chip is dropped there.
+    tag: ${_cell_type if len(_exp_gts) == 1 else None}
+    caption: ${_exp_caption}
     content: ${_ex}
     badges:
       - kind: rep_grmse
         value: ${_rep_grmse}
-      - kind: noise
-        value: ${_noise}
 !each(_gs) ${opt_list(plot_data) if 'ground_truth_slices' in panels else []}:
   - !PaperSliceGrid
     id: ground_truth_slices
@@ -219,3 +268,12 @@
     show_grid_overlay: ${show_mvp_grid_overlay}
     height: ${row_height}
     scale: ${panel_scale}
+# gRMSE MATRIX cell (the optional last column): symmetric, zero-diagonal distance matrix over
+# {the row's prediction `model` + `matrix_models` (default the full model)} ∪ every replicate of
+# this recipe, all on the row model's latent ruler. Models are queried on a uniform lattice in
+# the bound limits (`matrix_predict_on`, default) or the composite experiment. Built in Python
+# (`build_grmse_matrix`) — like the experimental blocks, a compose-time `!each` over the runtime
+# model/replicate lists would share one cached composition across the table rows. Uses the
+# INDIVIDUAL `_gts` (per-replicate axes), not the aggregate. Gated on `model is not None`.
+!each(_gm) ${opt_list(build_grmse_matrix(model, _gts, D[_i], matrix_models, matrix_models_dir, grid_metrics, _model_rescaler, predict_on=matrix_predict_on, uniform_n=matrix_uniform_n, height=row_height, scale=panel_scale, max_evals=matrix_max_evals, device=device)) if ('grmse_matrix' in panels and model is not None) else []}:
+  - ${_gm}

@@ -1,0 +1,14 @@
+# TEMP 3-circuit anchor for fast visual iteration on the cross-line table (one 2D circuit,
+# one 3D long-title bandpass, one 3D order-mismatched dual-region). Not a deliverable.
+<<: !NetworkSet
+  name: _test3
+  content:
+    - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+      recipe_display_name: CasE_out_1_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-08-09_BPBRTL
+      recipe_display_name: BPBLTRv1_7
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-04-09_BPv7_recombCIR
+      recipe_display_name: DRBLTRv1_3
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

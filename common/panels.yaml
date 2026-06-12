@@ -149,11 +149,11 @@
     width: ${widths[_dim] * scale}
     height: ${height * scale}
   !define _cref: ${network_plot_data([contour_reference], rescaler=rescaler) if contour_reference is not None else None}
-  !define _extra3d: ${ {'cube_contour_reference_plot_data': _cref} if (_dim == 3 and _cref is not None) else {} }
+  !define _extra3d: "${ {'cube_contour_reference_plot_data': _cref} if (_dim == 3 and _cref is not None) else {} }"
   # grid_kwargs (the slice_grid bundle) is structural-only and 3D-only; axis lims
   # come from the theme cascade (SmoothPanel2D / CubeStackPanel rules).
   !define _struct: ${grid_kwargs if _dim == 3 else {}}
-  !define _kw: ${ {'rescaler': rescaler, 'axes_size': _size, **_extra3d, **_struct, **__extras__} }
+  !define _kw: "${ {'rescaler': rescaler, 'axes_size': _size, **_extra3d, **_struct, **__extras__} }"
   !fn : ${auto_panel(_jpd, **_kw)}
 
 # THE per-circuit data view (SSOT for experimental AND prediction): a fixed 2:1
@@ -171,19 +171,33 @@
   # STRUCTURAL knobs (read at construction, so they are job knobs, not cascade): the
   # block ratio, the inter-half gap, the 3D cube/grid split + slice grid, colorbars.
   !set_default block_aspect: ${block_aspect}
+  !set_default block_single_aspect: ${block_single_aspect}
+  !set_default block_secondary_view: ${block_secondary_view}
   !set_default block_gap: ${block_gap}
   !set_default block_cube_frac_w: ${block_cube_frac_w}
   !set_default block_slice_grid: ${block_slice_grid}
+  !set_default block_slice_zrange: ${block_slice_zrange}
+  !set_default block_slice_colorbar: ${block_slice_colorbar}
+  !set_default block_stack_n_slices: ${block_stack_n_slices}
+  !set_default block_cube_grid_gap: ${block_cube_grid_gap}
   !set_default block_show_colorbar: ${block_show_colorbar}
-  !define _jpd: ${network_plot_data([plot_data], rescaler=rescaler)}
-  !define _cref: ${network_plot_data([contour_reference], rescaler=rescaler) if contour_reference is not None else None}
+  # marker_axes: canonical eBFP2(x)/mKO2(y)/mMaroon1(z) axis order so prediction + every
+  # experimental block of the same circuit render axis-for-axis consistent across lines.
+  !define _jpd: ${marker_axes(network_plot_data([plot_data], rescaler=rescaler))}
+  !define _cref: ${marker_axes(network_plot_data([contour_reference], rescaler=rescaler)) if contour_reference is not None else None}
   !fn : !DataBlockPanel
     plot_data: ${_jpd}
     rescaler: ${rescaler}
     aspect: ${block_aspect}
+    single_aspect: ${block_single_aspect}
+    secondary_view: ${block_secondary_view}
     gap: ${block_gap}
     cube_frac_w: ${block_cube_frac_w}
     slice_grid: ${block_slice_grid}
+    slice_zrange: ${block_slice_zrange}
+    slice_colorbar: ${block_slice_colorbar}
+    stack_n_slices: ${block_stack_n_slices}
+    cube_grid_gap: ${block_cube_grid_gap}
     show_colorbar: ${block_show_colorbar}
     contour_reference: ${_cref}
     axes_size: !Size
@@ -243,11 +257,10 @@
   noise_floor: noise floor
   noise: noise
   rep_noise: rep noise
-  model_grmse: gRMSE
-  block_grmse: gRMSE
+  model_grmse: pred gRMSE
   rep_grmse: rep gRMSE
 !define PaperBadge: !fn
-  !require kind: "model_grmse | block_grmse | rep_grmse | noise | …"
+  !require kind: "model_grmse | rep_grmse | noise | …"
   !require value: "scalar metric value"
   !set_default label: null
   !fn : !MetricBadgePanel
@@ -296,6 +309,8 @@
   !require content: "the main panel/container (data block, row of blocks, ...)"
   !set_default badges: []
   !set_default caption: null
+  # Optional dict carried on the caption panel → emitted into the figure's PDF metadata.
+  !set_default caption_record: null
   !set_default tag: null
   # Selector class the floating badges anchor to. `metric-cell` = the outer cell (top/
   # bottom badge bands); `block-cell` = a tight per-replicate block (badge overlaps it).
@@ -319,6 +334,7 @@
       !each(_c) ${opt_list(caption) if caption is not None else []}:
         - !PaperCaption
           text: ${_c}
+          metric_record: ${caption_record}
           style_class: [metric-caption]
 
 # Per-topology TABLE. Stacks per-network row `Container`s into one jeanplot Table
@@ -400,7 +416,7 @@
   !require D: "biocomp PlotData (single)"
   !require zlims: "[z_min, z_max] latent"
   !set_default rescaler: ${_rescaler}
-  !set_default nslices: 70
+  !set_default nslices: 24
   !fn : !CubeStackPanel
     plot_data: ${network_plot_data([D], rescaler=rescaler)}
     rescaler: ${rescaler}

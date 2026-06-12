@@ -13,12 +13,6 @@ rules: !cascade:jstyle_fill
   <<{+<}:
     PlotPanel:
       rescaler: ${_rescaler}
-      # Reserved breathing room AROUND every plot. Use `margin`, not `padding`:
-      # PlotPanel freezes `min_dimensions` in a construction-time validator (axes_size +
-      # padding), and this cascade runs AFTER construction — so a cascade `padding` only
-      # insets/shrinks the axes inside the already-frozen box. `margin` is read by the
-      # parent container at layout time, so it genuinely grows the reserved footprint (the
-      # box the layout allocates). [top, right, bottom, left], inches. 0 to disable.
       style:
         margin: [0.5, 0.1, 0.5, 0.1]
 
@@ -27,25 +21,26 @@ rules: !cascade:jstyle_fill
       style:
         padding: [0.0, 0.0, 0.0, 0.0]
 
-    # Smoothing is cascade-selectable (jeanplot `SmoothKernel` / `SmoothGrid` leaves). The
-    # VALUES still come from `_shared_smooth_grid` (skeleton) — the parametrized SSOT that fans
-    # each figure's `_smooth_overrides` into the kernel + grid; the leaves are just the new
-    # DELIVERY. `SmoothKernel` (per-point splat kernel) is the cross-peer SSOT shared by every
-    # 2D grid AND `SmoothPanel1D`; `SmoothGrid` = grid sampling, slices/cube specialize only res.
+    # Descriptive circuit title above the network diagram (recipe.metadata.short_name).
+    # Small + wrapped so a long bandpass title fits the narrow diagram cell.
+    NetworkDiagramPanel:
+      title_kwargs:
+        fontsize: 8.5
+        fontweight: bold
+        wrap: true
+
+    
     SmoothKernel: ${_shared_smooth_grid.smooth_params}
     SmoothGrid:
       grid_resolution: ${_shared_smooth_grid.grid_resolution}
       max_centroid_offset_frac: ${_shared_smooth_grid.max_centroid_offset_frac}
-
-    # padding.right is no longer hand-tuned for the colorbar: SmoothPanel2D auto-reserves
-    # the out-of-axes colorbar width (see `_colorbar_right_overflow` / `_right_overflow`).
     SmoothPanel2D:
       yaxis_labelpad: -5
       xlims: ${xlims}
       ylims: ${ylims}
       vlims: ${vlims}
 
-    # z-slice grid: SmoothPanel2D children of SmoothPanel3D. vlims→auto = per-slice scale.
+    
     SmoothPanel3D:
       SmoothGrid:
         grid_resolution: ${slice_grid_resolution}
@@ -59,6 +54,10 @@ rules: !cascade:jstyle_fill
       ylims: ${ylims}
       zlims: ${zlims}
       vlims: ${vlims}
+      xaxis_labelpad: 6
+      yaxis_labelpad: 8
+      zaxis_labelpad: 10
+      slice_opacity: 0.2
 
     # colorbar width auto-reserved (see SmoothPanel2D note above).
     SmoothGradMagnitudePanel2D:
@@ -92,32 +91,56 @@ rules: !cascade:jstyle_fill
         style:
           margin: [0.0, 0.0, 0.0, 0.0]   # no per-sub-view breathing room inside a block
       SmoothPanel2D:
+        yaxis_labelpad: -2   # a bit more gap between the y-label and the y-ticks (base is -5)
         style:
-          padding: [0.04, 0.04, 0.30, 0.36]   # [t, r, b, l] in — just the tick-label room
+          padding: [0.04, 0.04, 0.30, 0.42]   # [t, r, b, l] in — tick-label room + the y-label margin
       SmoothGradMagnitudePanel2D:
+        yaxis_labelpad: -2
         style:
-          padding: [0.04, 0.04, 0.30, 0.36]
+          padding: [0.04, 0.04, 0.30, 0.42]
       SmoothPanel1D:
+        box_aspect: 1.0   # square data box (the block is square; padding alone left it oblong)
         style:
           padding: [0.06, 0.12, 0.30, 0.40]
       GridHistogramPanel:
         style:
           padding: [0.04, 0.04, 0.30, 0.36]
 
-    # ── Metric cell + badge placement (SSOT). `PaperMetricCell` wires STRUCTURE only;
-    # ALL float placement + palette is here. A pill/chip with `attached_to` set is excluded
-    # from layout and floats onto the cell's content. `attachment_offset`: reference_relative
-    # = fraction of the CONTENT, relative = fraction of the pill's OWN size, absolute = in. ─
-    #
-    # The outer `metric-cell` reserves a TOP band (above-content pills: model/rep gRMSE +
-    # cell chip) and a BOTTOM band (noise). A `block-cell` (one replicate block) is tight;
-    # its per-replicate gRMSE overlaps the block's top edge. Tune the bands here.
+    # ── gRMSE distance matrix (the optional last table column). LOWER-triangular annotated
+    # heatmap; each entity is a pill on its diagonal cell extending RIGHT into the freed upper
+    # half (green [pred|model] / purple [line|#n], mirroring the prediction + replicate pills).
+    # The right padding reserves room for the diagonal pills (they clip-off into it). Palette +
+    # scale + pill colors are cascade-owned here so a figure can retune via theme_overrides;
+    # fixed [vmin, vmax] makes the matrix comparable across recipes.
+    !set_default model_color: {dark: "#8CF5E1", light: "#C5FBF0"}
+    !set_default rep_color: {dark: "#FFE0C7", light: "#FFEEE3"}
+
+    GRMSEMatrixPanel:
+      cmap: bc_reds
+      vmin: 0.0
+      vmax: 0.4
+      text_fontsize: 7.0
+      pill_fontsize: 7.0
+      model_label_color: ${model_color.dark}
+      model_value_color: ${model_color.light}
+      rep_label_color: ${rep_color.dark}
+      rep_value_color: ${rep_color.light}
+      style:
+        margin: [0.0, 0.0, 0.0, 0.0]
+        padding: [0.1, 0.1, 0.1, 0.1]   # [t, r, b, l] in — the circular pills sit inside the cells (no overflow)
+
+    # ── Metric cell + badge placement (SSOT).
     Container[style_class=metric-cell]:
       style:
-        padding: [0.30, 0.06, 0.24, 0.06]   # [top band, r, bottom band, l] inches
+        # [top band (pred/rep gRMSE pill, hugging the block), r, bottom band (cell-type chip + the
+        # 2-line caption stacked), l] inches. The top band still clears the header for the TALLEST
+        # (top-aligned) cell in a row; the bottom band fits the chip + caption.
+        padding: [0.26, 0.06, 0.78, 0.06]
     Container[style_class=block-cell]:
       style:
-        padding: [0.04, 0.04, 0.04, 0.04]
+        # [top, r, bottom, l] — bottom band holds the per-block cell-type chip, floated a bit
+        # below the block (no top pill anymore; the cell's pred/rep gRMSE pill is cell-level).
+        padding: [0.06, 0.04, 0.34, 0.04]
 
     MetricBadgePanel:
       attached_to: "^[style_class=metric-cell] > [!attached_to]"
@@ -133,50 +156,26 @@ rules: !cascade:jstyle_fill
         reference_relative: [0.0, 0.0]
         relative: [0.0, -1.0]
         absolute: [0.05, 0.05]
-    # model gRMSE — the ONE prediction pill (RMS-pooled over the ground truths), top-left.
+    # pred gRMSE — the ONE prediction pill (RMS-pooled over the ground truths), top-CENTER
+    # (directly above the data block, mirroring rep gRMSE on the Experimental cell).
     MetricBadgePanel[kind=model_grmse]:
-      align: left
-      label_color: "#C8E6C9"
-      value_color: "#EAF6EA"
+      align: center
+      label_color: ${model_color.dark}
+      value_color: ${model_color.light}
       attachment_offset: !Offset
-        reference_relative: [0.0, 0.0]
-        relative: [0.0, -1.0]
-        absolute: [0.05, 0.05]
+        reference_relative: [0.5, 0.0]
+        relative: [-0.5, -0.35]
+        absolute: [0.0, 0.0]   # lift only 0.35×pill height above the block → hugs it (small gap)
     # rep gRMSE — biological reproducibility, top-middle of the Experimental data cell.
     MetricBadgePanel[kind=rep_grmse]:
       align: center
-      label_color: "#DBCBEC"
-      value_color: "#F0E9F8"
+      label_color: ${rep_color.dark}
+      value_color: ${rep_color.light}
       attachment_offset: !Offset
         reference_relative: [0.5, 0.0]
-        relative: [-0.5, -1.0]
-        absolute: [0.0, 0.05]
-    # noise (kernel floor) — bottom-right of the Experimental data cell, into the bottom band.
-    MetricBadgePanel[kind=noise]:
-      align: right
-      label_color: "#E2E2E2"
-      value_color: "#F4F4F4"
-      attachment_offset: !Offset
-        reference_relative: [1.0, 1.0]
-        relative: [-1.0, 0.0]
-        absolute: [-0.05, 0.03]
-    # per-replicate model gRMSE — overlaps the top-centre of its own block-cell.
-    MetricBadgePanel[kind=block_grmse]:
-      attached_to: "^[style_class=block-cell] > [!attached_to]"
-      align: center
-      badge_height: 0.18
-      font_size: 6.0
-      label_color: "#C8E6C9"
-      value_color: "#EAF6EA"
-      axes_size: !Size
-        width: 1.3
-        height: 0.24
-      attachment_offset: !Offset
-        reference_relative: [0.5, 0.0]
-        relative: [-0.5, 0.0]
-        absolute: [0.0, 0.04]
-
-    # ── Cell-type chip (round single tag): top-right of any data cell, fill per cell type. ─
+        relative: [-0.5, -0.35]
+        absolute: [0.0, 0.0]   # same small gap as the pred pill
+    # ── Cell-type chip (round single tag): below the data block, centered, fill per cell type. ─
     TagBadgePanel:
       attached_to: "^[style_class=metric-cell] > [!attached_to]"
       outline: "#0C0C0C"
@@ -184,14 +183,31 @@ rules: !cascade:jstyle_fill
       fill: "#E8E8E8"
       badge_height: 0.21
       font_size: 6.5
-      align: right
+      align: center
       axes_size: !Size
         width: 1.2
         height: 0.30
+      # Below the block, centered (bottom band). absolute-y = the gap under the block.
       attachment_offset: !Offset
-        reference_relative: [1.0, 0.0]
-        relative: [-1.0, -1.0]
-        absolute: [-0.05, 0.05]
+        reference_relative: [0.5, 1.0]
+        relative: [-0.5, 0.0]
+        absolute: [0.0, 0.12]
+    # Per-replicate cell-type chip: anchored to the tight block-cell (not the outer cell),
+    # floated bottom-centre into the block-cell bottom band so each block is line-labelled.
+    # The per-text fill rules below still apply (they match on `text`, any kind).
+    TagBadgePanel[kind=cell_type_block]:
+      attached_to: "^[style_class=block-cell] > [!attached_to]"
+      align: center
+      badge_height: 0.17
+      font_size: 6.0
+      axes_size: !Size
+        width: 0.95
+        height: 0.22
+      # absolute-y = the gap between the block's bottom and the chip (a bit of breathing room).
+      attachment_offset: !Offset
+        reference_relative: [0.5, 1.0]
+        relative: [-0.5, 0.0]
+        absolute: [0.0, 0.12]
     TagBadgePanel[text=HEK293]:
       fill: "#E8EDF2"
     TagBadgePanel[text=CHO]:
@@ -199,18 +215,21 @@ rules: !cascade:jstyle_fill
     TagBadgePanel[text=ARPE19]:
       fill: "#E3F0DD"
 
-    # Caption (kept for legacy modes), floated centered just below the content.
+    # Descriptive caption (2 lines: model provenance / experiment size), floated centred just
+    # below the content (the cell-type chip already sits in the content's block-cell band, so the
+    # caption clears it). The metric-cell bottom band reserves the room.
     ConstantTextPanel[style_class=metric-caption]:
       attached_to: "^[style_class=metric-cell] > [!attached_to]"
-      color: "#777777"
-      fontsize: 8.0
+      color: "#555555"
+      fontsize: 6.5
       axes_size: !Size
-        width: 2.0
-        height: 0.22
+        width: 2.6
+        height: 0.34
+      # below the block, clearing the cell-type chip (which floats at +0.12).
       attachment_offset: !Offset
         reference_relative: [0.5, 1.0]
         relative: [-0.5, 0.0]
-        absolute: [0.0, 0.04]
+        absolute: [0.0, 0.42]
 
     # ── Per-topology TABLE chrome — the collapsed-grid SSOT. ──────────────────────
     # `build_topology_table` only assembles structure + tags the Table

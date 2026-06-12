@@ -38,12 +38,56 @@
   help: "panel bundle: full | compact | prediction | data | bare_data | slices | mvp | table | gallery | bare"
   short: -M
 
-# Scalar form so interpolation yields a real list (mapping form coerces to str).
-!set_default panels: ${_PANELS_BY_MODE[mode]}
+# The per-recipe gRMSE distance matrix is an OPTIONAL last column (its own view): on by
+# default for the per-topology table/gallery, appended to the active `panels` so headers /
+# widths pick it up. Drop it with `--with-matrix false` (or set `++panels=[...]` explicitly).
+!set_default with_matrix: ${mode in ['table', 'gallery']}
+
+# Scalar form so interpolation yields a real list (mapping form coerces to str). The matrix
+# column is appended (single ${...} so the elements stay plain strings — membership tests
+# like `'grmse_matrix' in panels` work; see the dracon lazy-list gotcha).
+!set_default panels: ${_PANELS_BY_MODE[mode] + (['grmse_matrix'] if with_matrix else [])}
 
 # Metric pills (noise floor / eRMSE / rep noise) + model caption: on for the
 # per-topology row/table modes, off everywhere else so legacy figures are unchanged.
 !set_default with_badges: ${mode in ['table', 'gallery']}
+
+# Aggregate experiment: pool the replicate runs of a recipe PER CELL LINE into one surface
+# each (one Experimental block per line, so the column is a fixed size regardless of replicate
+# count). A single-line recipe → one block; a cross-line recipe → a grid of per-line aggregates.
+# On by default; `--aggregate-experiments false` keeps one block per replicate (a plain strip).
+!set_default aggregate_experiments: true
+# Experimental column width as a multiple of the Prediction block, used when the Experimental
+# cell holds several blocks (a cross-line grid). A single block stays 1:1 with Prediction.
+!set_default:float experimental_width_ratio: 1.75
+# Is the dataset held out of the model's training set? Gates the "(data not seen during training)"
+# caption line. null (default) = AUTO: claim only when a structural training-set check confirms it
+# (never lies; with pickle-loaded models whose training set isn't recoverable it stays silent, so
+# pass `++held_out=true` to assert a held-out test table).
+!set_default held_out:
+  default: null
+  help: "held out of training? null=auto (structural check) | true | false — gates the held-out caption"
+
+# EXTRA models in the gRMSE matrix, on TOP of the row's prediction model (always the first
+# matrix row). Default = just the full model, so the matrix is [prediction model, full model] ∪
+# replicates (deduped if they coincide). Any token order; resolved to the generalization pickle
+# by `paper_model_path`. Scalar form -> a real list. `DIR` is this file's dir (paper-jobs/common),
+# so models_dir defaults to paper-jobs/models/generalization (a cross-file `!define` like
+# `_vocab_dir` does NOT reach this interpolation scope; the built-in `DIR` does — same idiom as
+# dataset_row.yaml's `_rep_groups_path`).
+!set_default matrix_models: [SMLcLblLbrN]
+!set_default matrix_models_dir: ${DIR + '/../models/generalization'}
+# Where the matrix MODELS are queried for their surface: `uniform` (default) = a uniform lattice
+# of `matrix_uniform_n` points spanning the latent bound limits (grid_metrics hypercube range);
+# `experiment` = the composite experiment (all replicate points pooled). Replicates always use
+# their own measured points.
+!set_default matrix_predict_on:
+  default: uniform
+  help: "matrix model surface sampling: uniform (in bound limits) | experiment (composite)"
+!set_default:int matrix_uniform_n: 100000
+!set_default:int matrix_max_evals:
+  default: 200000
+  help: "max prediction evals per matrix model"
 
 !set_default show_mvp_grid_overlay:
   default: true
@@ -67,7 +111,7 @@
 # templates/dataset_row.yaml so headers line up with the cells (Prediction before
 # Experimental). Override a label/width per job with `++_COLUMN_LABELS='{...}'`.
 !set_default _COLUMN_ORDER:
-  default: [diagram, circuit, blurb, ground_truth, prediction, experimental, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global]
+  default: [diagram, circuit, blurb, ground_truth, prediction, experimental, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global, grmse_matrix]
   hidden: true
 !set_default _COLUMN_LABELS:
   default:
@@ -83,6 +127,7 @@
     mvp_floor: Noise floor
     mvp_row: MVP
     mvp_global: MVP (all networks)
+    grmse_matrix: gRMSE matrix
   hidden: true
 # Per-column width in inches, or 'auto' (natural max across rows: a wide block / a row
 # of replicate blocks sizes itself and narrower cells center within it).
@@ -100,6 +145,7 @@
     mvp_floor: auto
     mvp_row: auto
     mvp_global: auto
+    grmse_matrix: auto
   hidden: true
 
 # Active table columns in canonical order, then their headers + widths (consumed by

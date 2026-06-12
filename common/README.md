@@ -14,7 +14,7 @@ single-responsibility SSOT; entry yamls compose them via
 | `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + metrics + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_smooth_grid`. **Most figures start here.** |
 | `metrics.yaml` | SSOT `grid_metrics` mapping: the grid + smoothing settings behind the smoothed-surface metrics (model gRMSE = `grid_rmse(yhat_mean, gt_mean)`; rep gRMSE per replicate pair). Pulled by `skeleton.yaml`; the prediction jobs pass it to `build_prediction_pipeline(gridstats_params=…)` (model side) and `dataset_row.yaml` passes it to `rep_grmse_for` (replicate side), so both land on one ruler. Mirrors `biocomp.metric_utils.DEFAULT_GRIDSTATS_PARAMS`. |
 | `slice_grid.yaml` | SSOT for the 3D slice/cube **structural** knobs (`slice_grid`, `slice_zrange`, `stack_*`, `cube_frac_w`) + the single `_slice_grid_kwargs` bundle the `dataset_row.yaml` template feeds to `!PaperSurface` as `grid_kwargs`. Axis lims are **not** in the bundle (cascade-owned). Pulls skeleton. Included **in place of** skeleton by `dataset.yaml` / `circuit_data.yaml` / the arpe19_cho study. |
-| `plot_modes.yaml` | `--mode` knob mapping (`full / compact / prediction / data / bare_data / slices / mvp / table / gallery / bare`) to a panel list. `compact` = `[circuit, ground_truth, prediction, mvp_row]` (the clean fig4 default); `table`/`gallery` = `[diagram, circuit, ground_truth, prediction, replicates]` with `with_badges` auto-on (the per-topology row/table). Also SSOT for `layout` / `row_height` (mode-derived) and the **topology-table column vocabulary** — `_COLUMN_ORDER` (canonical column order, MUST match `dataset_row.yaml`'s cell-emission order), `_COLUMN_LABELS` (header text per kind), `_COLUMN_WIDTHS` (inches or `auto`), which derive `_table_columns` / `_table_headers` / `_table_widths` for `dataset_table.yaml`. Used by entry-point plot jobs. |
+| `plot_modes.yaml` | `--mode` knob mapping (`full / compact / prediction / data / bare_data / slices / mvp / table / gallery / bare`) to a panel list. `compact` = `[circuit, ground_truth, prediction, mvp_row]` (the clean fig4 default); `table`/`gallery` = `[diagram, circuit, prediction, experimental]` with `with_badges` auto-on (the per-topology row/table). Also SSOT for `layout` / `row_height` (mode-derived) and the **topology-table column vocabulary** — `_COLUMN_ORDER` (canonical column order, MUST match `dataset_row.yaml`'s cell-emission order; `grmse_matrix` is last), `_COLUMN_LABELS` (header text per kind), `_COLUMN_WIDTHS` (inches or `auto`), which derive `_table_columns` / `_table_headers` / `_table_widths` for `dataset_table.yaml`. **Table-view knobs live here too** (toggle via `++name=…` like `with_badges`): `aggregate_experiments` (default `true` — pool the replicate runs PER CELL LINE into one Experimental surface each, so a single line = one block and a cross-line recipe = a grid of per-line aggregate blocks; `++aggregate_experiments=false` = one block per replicate); `experimental_width_ratio` (default `1.75` — the multi-block Experimental column width vs the Prediction block); `held_out` (null=AUTO via a structural training-set check, never lies | `true` | `false` — gates the Prediction caption's held-out line); and `with_matrix` (default on for table/gallery — append the `grmse_matrix` last column, a per-recipe LOWER-triangular gRMSE distance matrix over {the row's prediction model + `matrix_models`, default just the full model, deduped} ∪ replicates, each entity a uniform CIRCLE on its diagonal cell split horizontally into a label (top) + value (bottom) half: green `[pred / model]`, full model reads `full`; peach `[line / #n]`, the matrix sized naturally so it centres in its row; `matrix_predict_on` = `uniform` (lattice in the bound limits, default) | `experiment` (composite), `matrix_uniform_n` / `matrix_models_dir` / `matrix_max_evals` tune it; fixed `bc_reds [0,0.4]` scale via the `GRMSEMatrixPanel` theme rule). All metrics + provenance are saved INTO the PDF metadata (`metadata:` on the figure + each Prediction caption's `metric_record`). Used by entry-point plot jobs. |
 | `theme.yaml` | The paper **jstyle cascade** (`rules: !cascade:jstyle_fill`, deep-merged onto jeanplot's base themes). SSOT for ALL visual defaults keyed by selector — `SmoothPanel2D` / `CubeStackPanel` axis lims, the smoothing config as cascade-selectable `SmoothKernel` / `SmoothGrid` leaves, the **data-block** look (`DataBlockPanel` + its sub-views' margins/padding/cmaps), the metric-pill placement + palette (`MetricBadgePanel[kind=…]` for `model_grmse` / `block_grmse` / `rep_grmse` / `noise`), the round cell-type chip (`TagBadgePanel[text=…]`), the cell bands (`Container[style_class=metric-cell]` / `block-cell`), and the **per-topology table chrome** (`Table[style_class=topology-table]` → `grid`). Tune by layering this tree, or the `theme_overrides` Figure attribute (skeleton knob → `!PaperFigure`). See **Data block** + **Metric badges** + **Topology table** below. |
 | `broodmon.yaml` | Shared launcher vocab (`!CliValue` helper, defaults) for paper-jobs sweeps. |
 | `data/` | Tiny shared dataset YAMLs (matrix, two_input, two_tu_addition) + `ern_experiments.yaml` (SSOT ERN→matrix-experiment regex map: `ERN_XP` mapping + `!ern_xp` resolver). |
@@ -94,24 +94,52 @@ panel always win.
 
 ## Data block
 
-The per-circuit view in the topology table is a **`!PaperDataBlock`** — a fixed **2:1**
-(width:height) jeanplot `DataBlockPanel` that shows two square sub-views chosen by data
-dim, so a row of mixed-dimension circuits reads consistently and the **same primitive
-renders experimental data AND the model prediction**:
+The per-circuit view in the topology table is a **`!PaperDataBlock`** — a jeanplot
+`DataBlockPanel` chosen by data dim, so a row of mixed-dimension circuits reads consistently
+and the **same primitive renders experimental data AND the model prediction**. By default
+(`block_secondary_view: false`, the paper SSOT) 1D/2D cells show **just the value plot**; set
+it true for the paired 2:1 analysis block:
 
-| dim | left sub-view | right sub-view |
+| dim | value view (default) | + secondary view (`block_secondary_view: true`) |
 |---|---|---|
 | 1D | smooth curve (+std band) | 2D density histogram of (x, y) |
 | 2D | smooth value heatmap | gradient-magnitude heatmap + gradient field (quiver) |
-| 3D | data cube | R×C grid of z-slices |
+| 3D | data cube + z-slice grid | (same — `secondary_view` is a no-op for 3D) |
 
-The block **pins its own size** (`min == max == aspect·h × h`) and flex-fills its halves,
+The single 1D/2D value block is **square** (`block_single_aspect`, default 1.0); the paired
+1D/2D twin and the 3D cube+grid are `block_aspect` (default 2.9) wide. The **3D** cell is a
+cube + a **2×2 grid of z-slices** (`block_slice_grid`, default `[2, 2]`) at z linspaced over
+`block_slice_zrange` (default `[0.05, 0.5]`, **latent**), each slice carrying its **own
+colorbar to the right** (`block_slice_colorbar`, default true; independent per-slice value
+scale). `block_cube_frac_w` (default 0.46) sets the cube's share of the block width.
+
+**Canonical marker axes.** Every block's input columns are reordered to a fixed marker layout
+(`marker_axes`) — **eBFP2 = x, mKO2 = y, mMaroon1 = z** (the 3rd/sliced axis when 3D), any
+other reporter after — so the same circuit measured in different cell lines (with different
+native input orders) renders axis-for-axis consistent. Display-only; the gRMSE metrics align
+independently. Applied in `PaperDataBlock` (prediction) and `build_experimental_blocks` (each
+replicate).
+
+The block **pins its own size** (`min == max == aspect·h × h`) and flex-fills its sub-view(s),
 so it never overflows its cell — that, plus the table's auto columns, is what makes the
-table robust (no schematic/slice-grid spilling into neighbors). Structural knobs are job
-knobs (read at construction): `block_aspect` / `block_gap` / `block_cube_frac_w` /
-`block_slice_grid` / `block_show_colorbar` (skeleton `!set_default`s, override with `++`).
-Every *visual* knob is the theme cascade keyed under `DataBlockPanel` (sub-view margins,
-axis-label padding, cmaps): e.g. `DataBlockPanel SmoothPanel2D: { cmap: bc_reds }`.
+table robust (no schematic/slice-grid spilling into neighbors). **Structural** knobs are job
+knobs (read at construction, so NOT cascade-reachable — they build the child panels before
+the cascade runs): `block_aspect` / `block_single_aspect` / `block_secondary_view` /
+`block_gap` / `block_cube_frac_w` (relative cube/grid size) / `block_slice_grid` (grid R×C
+count) / `block_slice_zrange` (latent z range) / `block_slice_colorbar` (per-slice colorbar) /
+`block_stack_n_slices` (slices inside the cube) / `block_cube_grid_gap` (cube↔grid spacing) /
+`block_show_colorbar` — all skeleton `!set_default`s, override with `--block-…` or `++`. Every
+*draw-time visual* knob is the theme cascade: sub-view margins / axis-label padding / cmaps
+under `DataBlockPanel` (`DataBlockPanel SmoothPanel2D: { cmap: bc_reds }`), and for the 3D cube
+the **`CubeStackPanel`** rule carries `xaxis_labelpad` / `yaxis_labelpad` / `zaxis_labelpad`
+(cube↔label distance) + `slice_opacity` (translucency of the in-cube slices). theme.yaml's
+`CubeStackPanel` block documents the construction-vs-draw split inline.
+
+**Diagram title.** The Network-diagram cell shows the circuit's descriptive title above it
+(e.g. "dual region CasE+PgU"), read from `recipe.metadata.short_name` via `network_title_for`
+(propagated onto the built network's metadata, like `cell_type`). A long name with a
+parenthetical detail breaks onto a second line before the `(`. Recipes without a `short_name`
+get no title. Font/wrap is the theme cascade `NetworkDiagramPanel: title_kwargs`.
 
 ## Metric badges
 
@@ -128,10 +156,19 @@ SSOT grid in `metrics.yaml@grid_metrics`, on the model's latent ruler via `model
 
 - `model_grmse` — the model vs the measured data, **averaged (RMS-pooled) over every
   ground truth / replicate** (`model_grmse_for`); the single pill on the **Prediction** cell.
-- `block_grmse` — the model vs **one** replicate; floats above each Experimental block.
+- `block_grmse` — the model vs **one** replicate; floats above each Experimental block. Each
+  block also carries its **own cell-type chip** (`TagBadgePanel[kind=cell_type_block]`, bottom)
+  so a cross-line cell is labelled block-by-block (HEK293 / ARPE19 / CHO); the outer
+  Experimental cell drops its single chip there.
 - `rep_grmse` — cross-replicate biological reproducibility (`rep_grmse_for`, ≥2 reps);
-  top-middle of the **Experimental data** cell.
-- `noise` — the kernel noise floor (`kernel_rmse_latent`); bottom-right of the cell.
+  top-middle of the **Experimental data** cell. Surfaces are **protein-column-aligned** and
+  only same-reporter-set, different-experiment pairs are pooled, so this is correct across
+  cell lines too (see the cross-line table below).
+- A 2-line **caption** floats below each cell's content (`prediction_caption` / `experiment_caption`
+  → `metric-caption`): model provenance + a held-out line (gated by `held_out`: "(data not seen during
+  training)" / "(the model was trained on this data)") on Prediction; replicate count + total points
+  on Experimental. The Prediction caption also carries the per-recipe `metric_record` (every metric)
+  into the PDF metadata.
 
 **`!PaperMetricCell { content, badges, tag, caption, cell_class }`** wraps a data block (or
 a row of blocks): `content` is the cell's sole layout child; `badges` (list of `{kind,
@@ -140,7 +177,17 @@ selector the floats anchor to — `metric-cell` (the outer cell, with reserved t
 badge bands) or `block-cell` (a tight per-replicate block). The Experimental cell's row of
 per-replicate blocks is built in Python (`build_experimental_blocks`) — a compose-time
 `!each` over the runtime gts list shares one cached composition across the table rows and
-would render every row's first network.
+would render every row's first network. (The diagram **title** has the same hazard, so it is
+computed from the per-row `!each` network var, not a shared `!define`.)
+
+**`rep_groups_file`** (a `dataset_row.yaml` / job knob) swaps which replicate grouping the
+Experimental cell draws. Default = the SSOT HEK bio-replicate groups
+(`data/replicates/groups_metadata.yaml`). Point it at a different grouping to show other
+replicate sets — e.g. the **cross-cell-line** table
+(`figures/fig5/celltype/reproducibility/crossline_table.yaml`) sets it to
+`data/cell_types/repro/crossline_groups.yaml` so each row's Experimental cell shows the
+circuit measured in HEK + ARPE-19 (b1 + v2) + CHO side by side, with a cross-line `rep_grmse`
+pill.
 
 **Floating mechanism (idiomatic jeanplot):** a child with `attached_to` set (and
 `is_overlay` left `False`) is excluded from its container's layout yet still gets its own

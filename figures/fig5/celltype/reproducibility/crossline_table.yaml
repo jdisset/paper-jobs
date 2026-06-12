@@ -1,0 +1,54 @@
+# fig5 — CROSS-CELL-LINE per-topology table. One row per kernel circuit (the 12 measured
+# across HEK293FT / ARPE-19 / CHO). Columns: Network · Genetic circuit · Prediction ·
+# Experimental data. The full HEK-trained model (SMLcLblLbrN, predict-as-HEK) predicts every
+# row; the Experimental cell shows ALL replicates across ALL cell lines side by side (HEK
+# canonical + ARPE-19 batch-1 + ARPE-19 v2 base/-2 + CHO), each labelled with the model's
+# gRMSE-vs-that-replicate, and the cell carries a cross-line rep gRMSE pill (cross-experiment,
+# protein-aligned, set-matched) + a cell-type chip per block.
+#
+# Thin specialization of plot/jobs/dataset_table.yaml: pins the model + the HEK anchor selector
+# (one canonical row per circuit) + the cross-line replicate grouping (rep_groups_file). All the
+# machinery — pipeline, row body, data blocks, pills, table chrome — is the shared SSOT. The new
+# default theme applies: 1D/2D cells are a single value plot, 3D cells are a bigger cube + a 2x2
+# z-slice grid (z 0.05..0.5 latent) with an independent colorbar per slice.
+#
+# ARPE-19 v2 (2026-06-04) is only in the LOCAL DB copy, so point the DB there to render:
+#   BIOCOMP_SQLITE_DB_PATH=$PWD/paper-jobs/out/celltype_repro/biocomp_celltype.sqlite \
+#     jeanplot +paper-jobs/figures/fig5/celltype/reproducibility/crossline_table.yaml
+
+# The canonical row anchor: 12 HEK measurements (one per circuit). The model predicts these;
+# the Experimental cell's blocks come from rep_groups_file, not from this selector. A
+# !set_default so a subset selector can be passed for quick iteration (++dataset_file=...).
+!set_default dataset_file: ${DIR + '/../../../../data/cell_types/repro/hek.yaml'}
+!define model_path:   ${DIR + '/../../../../models/generalization/SMLcLblLbrN.bestmodel.pickle'}
+# Cross-line grouping: each circuit's HEK + ARPE-19 (b1 + v2) + CHO runs (replaces the SSOT
+# HEK bio-replicate groups so the Experimental cell spans every line).
+!define rep_groups_file: ${DIR + '/../../../../data/cell_types/repro/crossline_groups.yaml'}
+
+!define dataset_name: crossline_HEK_ARPE19_CHO
+!define mode: table   # diagram + circuit + prediction + experimental, pills on
+
+# Cross-line Experimental cell = a GRID of per-CELL-LINE aggregate blocks (each the pooled
+# replicates of that line), one quadrant per line, chip-labelled with its cell type. The gRMSE
+# matrix is off by default here to keep the cross-line render cheap — flip `--with-matrix true`
+# to add the per-recipe model-vs-every-replicate distance matrix as a last column (its axes are
+# the individual per-line replicates). For one block PER RUN instead, set
+# `++aggregate_experiments=false`.
+!define with_matrix: false
+
+# Output next to the reproducibility analysis (its own out/), not the global Plots/tables tree.
+!set_default output_dir: ${DIR}/out
+
+# Cross-line rows are wide (up to 5 experimental blocks). panel_scale 1.25 = +25% on every
+# panel vs the first pass (bigger cubes/slices/heatmaps); bump further for a poster-grade pass.
+!set_default panel_scale: 1.25
+!set_default row_height: 1.9
+!set_default grid_resolution: 160
+!set_default cube_grid_resolution: 130
+!set_default slice_grid_resolution: 130
+# A 12-row × up-to-5-block table at +25% is ~50x56 in; at the full 300 dpi the render OOMs,
+# so default to 150 (the heatmaps are embedded at grid_resolution, so this is near-lossless).
+!set_default dpi: 150
+!set_default device: cpu
+
+<<(<): !include file:$DIR/../../../../plot/jobs/dataset_table.yaml

@@ -11,23 +11,15 @@
   short: -o
 
 !set_default:float panel_scale:
-  default: 1.0
+  default: 1.25
   help: "uniform multiplier on per-panel sizes (panel_width / panel_height defaults follow this)"
 !set_default panel_width:  ${2.5 * panel_scale}
 !set_default panel_height: ${2.0 * panel_scale}
 
-!set_default xlims:
-  default: [0, 0.65]
-  help: latent x-axis lims
-!set_default ylims:
-  default: [0, 0.65]
-  help: latent y-axis lims
-!set_default zlims:
-  default: [0, 0.65]
-  help: latent z-axis lims (3D)
-!set_default vlims:
-  default: [null, null]
-  help: color-axis lims; null = auto
+!set_default xlims: [0, 0.65]
+!set_default ylims: [0, 0.65]
+!set_default zlims: [0, 0.65]
+!set_default vlims: [null, null]
 
 !set_default mode: prediction
 !set_default model_name: null
@@ -36,38 +28,36 @@
 
 !set_default _rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 
-# Per-figure jstyle deltas, threaded to `!PaperFigure`'s `theme_overrides` attribute
-# (deep-merged onto the theme at render, overrides win — via jeanplot's
-# `merge_jstyle_rules`). A figure tunes any panel/table by layering a selector subtree:
-#   !define theme_overrides:
-#     SmoothPanel2D: { heatmap_params: { cmap: bc_reds } }
-#     "Table[style_class=topology-table]": { grid: { inner: { style: dashed } } }
-# This replaces the old `_theme_overrides` + `!include var:` reach-back: it's a real
-# Figure attribute with an explicit data path (job knob → !PaperFigure → render merge).
 !set_default theme_overrides: null
 
-# DataBlock structural knobs (the 2:1 per-circuit view, SSOT for experimental AND
-# prediction). Read at construction, so they are job knobs (override with ++), not the
-# render-time cascade. Visual look (cmaps, margins, pill placement) is the theme cascade.
 !set_default:float block_aspect:
-  default: 2.0
-  help: "data-block width:height ratio"
+  default: 2.9
+  help: "data-block width:height ratio (paired 1D/2D twin, or the 3D cube+grid)"
+!set_default:float block_single_aspect:
+  default: 1.0
+  help: "data-block width:height for a single 1D/2D value view (when block_secondary_view is off)"
+# Off by default: the table's 1D/2D cells show JUST the value plot (1D curve / 2D value
+# heatmap), dropping the density / gradient-magnitude twin. Set true for the paired 2:1 block.
+!set_default block_secondary_view: false
 !set_default:float block_gap:
-  default: 0.08
+  default: 0.2
   help: "gap between a data block's two sub-views (inches)"
 !set_default:float block_cube_frac_w:
-  default: 0.5
-  help: "3D block: cube width fraction (rest is the z-slice grid)"
-!set_default block_slice_grid:
-  default: [3, 3]
-  help: "3D block: rows×cols of z-slices"
-!set_default block_show_colorbar:
-  default: false
-  help: "draw a colorbar on each data-block sub-view"
+  default: 0.46
+  help: "3D block: cube width fraction vs the z-slice grid (relative cube/grid size)"
+!set_default:float block_cube_grid_gap: 0.34
 
-!set_default grid_resolution:
-  default: 250
-  help: splat grid resolution
+# 3D z-slice grid: a 2x2 grid of 4 slices, z linspaced over block_slice_zrange (LATENT),
+# each with its OWN colorbar to the right (independent per-slice value scale).
+!set_default block_slice_grid: [2, 2]
+!set_default block_slice_zrange: [0.05, 0.5]
+!set_default block_slice_colorbar: true
+!set_default block_show_colorbar: false
+
+!set_default:int block_stack_n_slices: 20
+!set_default grid_resolution: 400
+!set_default cube_grid_resolution: 200
+!set_default slice_grid_resolution: 200
 
 !set_default _smooth_overrides: {}
 
@@ -76,16 +66,7 @@
   grid_resolution: ${grid_resolution}
   <<{+<}: !include var:_smooth_overrides
 
-# Cube faces / z-slices are small projected insets; their KNN grid is upsampled on
-# display, so capping resolution is visually lossless (verified by image diff) and
-# faster. The cascade applies these to the cube/slice SmoothPanel2D faces, which
-# inherit `_shared_smooth_grid` and override only the resolution (see theme.yaml).
-!set_default cube_grid_resolution:
-  default: ${min(grid_resolution, 100)}
-  help: splat grid resolution for 3D cube faces (capped at 100)
-!set_default slice_grid_resolution:
-  default: ${min(grid_resolution, 180)}
-  help: splat grid resolution for the 3D panel's z-slice grid (capped at 180)
+
 
 !define _panel_size: !Size
   width: ${panel_width}

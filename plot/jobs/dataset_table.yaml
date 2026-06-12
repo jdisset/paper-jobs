@@ -22,6 +22,9 @@
   short: -m
 !set_default model_path: null
 !set_default mode: table          # per-topology columns + metric pills
+!set_default:int dpi:
+  default: 300
+  help: "figure render DPI; lower (e.g. 150) for a very large multi-row table to cut render memory"
 !set_default input_order: null
 !set_default max_evals: 400000
 !set_default device: cpu
@@ -44,7 +47,9 @@
   content: !include file:${dataset_file}
 !define D: ${filter_compatible(dataset.get_data())}
 !define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'table')}
-!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling, gridstats_params=grid_metrics)}
+# Badge modes (table/gallery) build per-row support predictions + the gRMSE matrix, so the
+# global whole-dataset pred is never rendered — request the model but skip that build.
+!define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=(_needs_pred and not with_badges), needs_model=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling, gridstats_params=grid_metrics)}
 !define model:           ${_pipeline[0]}
 !define pred:            ${_pipeline[1]}
 !define prediction_data: ${_pipeline[2]}
@@ -55,8 +60,23 @@
 
 figure: !PaperFigure
   theme_overrides: ${theme_overrides}
+  dpi: ${dpi}
   output_dir: ${output_dir}/${_output_subdir}
   output_file: "${output_stem}.pdf"
+  # Provenance saved INTO the PDF (custom keys are folded into the PDF `Subject` by the renderer;
+  # per-recipe metrics ride along from each Prediction caption's `metric_record`). So the file is
+  # self-documenting: model, data, and the gRMSE ruler are recoverable from it.
+  metadata:
+    Title: "${_resolved_dataset_name} — per-topology table"
+    Author: biocomp
+    Creator: "paper-jobs/plot/jobs/dataset_table.yaml"
+    model: "${normalize_model_name(model_short_name(model)) or '?'}"
+    model_signature: "${str(model.signature) if model is not None else '?'}"
+    model_source: "${model_path or model_name or '?'}"
+    dataset: "${_resolved_dataset_name}"
+    dataset_file: "${dataset_file}"
+    n_circuits: "${len(D)}"
+    grid_metrics: "${grid_metrics}"
   subtitle: "${_resolved_dataset_name}  •  ${len(D)} circuits  •  model ${normalize_model_name(model_short_name(model)) or '?'}"
   subtitle_kwargs:
     y: 0.995

@@ -21,6 +21,7 @@ the *anchored* order itself, edit the recipe's `input_axes`.)
 | `dataset_plot.yaml` | Ground-truth only — one figure per network. Alias for `dataset.yaml --mode=data`. |
 | `dataset_prediction.yaml` | Per-network: `[schematic, GT, prediction, MVP]`. Alias for `dataset.yaml --mode=full`. |
 | `dataset.yaml` | Underlying entry point; `--mode` picks the panel bundle. Source: `-d` file, inline `dataset`, or `++experiment/++recipe`. |
+| `dataset_table.yaml` | Per-topology SI **table** (one row per network): Network · Genetic circuit · Prediction · Experimental data, plus an optional **gRMSE matrix** last column (`with_matrix`, default on — symmetric per-recipe distance matrix over `matrix_models` ∪ replicates). The Experimental cell **aggregates** all replicate runs into one surface by default (`++aggregate_experiments=false` for one block each). Shares the SSOT row body with `dataset.yaml`. |
 | `circuit_data.yaml` | One circuit's measured data in a single figure: the GT row (`dataset_plot`) stacked on the fluorescence strip (`fluo_densities`). Source by `-d` file or `++experiment/++recipe` (latest calibration). |
 | `benchmark_summary.yaml` | Multi-network benchmark PDF. |
 | `recipe_prediction.yaml` | Inspect one recipe through a model, DB-free from its YAML: `[diagram, circuit, prediction(uniform), prediction(experimental)]`. `++recipe_path=…`; model defaults to the paper `designer.pickle`; `++show_experimental=false` drops the experimental cell. |

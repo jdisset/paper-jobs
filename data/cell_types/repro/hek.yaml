@@ -1,0 +1,44 @@
+# HEK293FT in-distribution reference for the 12-circuit kernel tested across all 3 cell
+# lines. Each circuit is pulled from its canonical calibrated HEK source experiment (the
+# architecture twin of the 2026-05-25 ARPE-19 / CHO panels). cell_type defaults HEK293FT,
+# so these are predicted in-distribution by the released model. SSOT for the HEK column of
+# the reproducibility tables + analysis (figures/fig5/celltype/reproducibility).
+<<: !NetworkSet
+  name: repro_hek_kernel
+  content:
+    - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+      recipe_display_name: CasE_out_1_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+      recipe_display_name: Csy4_out_1_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+      recipe_display_name: Pgu_out_1_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2023-10-01_Cascades_CCv4
+      recipe_display_name: CascadeCasECsy4
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2023-10-10_Cascades_CCv4_2
+      recipe_display_name: CascadeCasEPgu
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2023-10-31_ConstraintsV2_4
+      recipe_display_name: DRv2_T2
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-04-09_BPv7_recombCIR
+      recipe_display_name: DRBLTRv1_3
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+      recipe_display_name: 3Rv1_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+      recipe_display_name: BPv3_3
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-08-09_BPBRTL
+      recipe_display_name: BPBLTRv1_7
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-08-09_BPBRTL
+      recipe_display_name: BPBLTRv1_10
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*
+    - experiment_name: 2024-02-18_BPv4_BPv5
+      recipe_display_name: BPv5_1
+      calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

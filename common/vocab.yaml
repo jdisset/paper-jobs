@@ -37,6 +37,7 @@
     ConstantTextPanel,
     MetricBadgePanel,
     TagBadgePanel,
+    GRMSEMatrixPanel,
     RulePanel,
     UORFMatrixPanel,
     InnerNodesPanel,

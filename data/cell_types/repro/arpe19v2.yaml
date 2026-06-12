@@ -1,0 +1,11 @@
+# 2026-06-04 ARPE-19 SECOND replicate batch (ARPE19v2). 8 architectures, each measured
+# TWICE in the same batch (base + `-2`), same calibration (final-YF5EKX7OBZ47Q) and channels
+# as the 2026-05-25 panels. This is the within-cell-line reproducibility data: base-vs-`-2`
+# is technical (one batch), and 2026-05-25-vs-2026-06-04 is the between-batch biological floor.
+# cell_type ARPE19 (stamped). Architectures: 4 bandpass, 2 cascade, 1 dual-region, 1 triple.
+<<: !NetworkSet
+  name: repro_arpe19_v2
+  content:
+    - experiment_name: 2026-06-04_ARPE19v2
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19

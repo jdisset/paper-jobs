@@ -21,7 +21,7 @@ value-include** — `!Container { !define network_index; children: !include data
 
 | File | Output | Required inputs |
 |------|--------|-----------------|
-| `dataset_row.yaml` | The per-network row **cell list** (schematics + GT/pred surfaces + replicate strip + metric pills); direct-included as a row Container's `children`. | `network_index` (+ host `D`, `model`, `pred`, `prediction_data`, knobs) |
+| `dataset_row.yaml` | The per-network row **cell list** (schematics + GT/pred surfaces + Experimental block(s) + metric pills + the optional `grmse_matrix` last cell); direct-included as a row Container's `children`. The Prediction block is the model on the ACTUAL experimental support (`_pred_block_data` = `build_support_prediction` over the aggregate experiment, `pred_support_cap`-subsampled); each data cell floats its gRMSE pill on top + the cell-type chip + a 2-line caption below (the Prediction caption's held-out line is gated by `_held_out` = the `held_out` knob or the structural `was_trained_on` check, and carries the per-recipe `metric_record` into the PDF metadata). The Experimental cell uses `_exp_gts` = the replicate runs aggregated PER CELL LINE (`aggregate_experiments`, default on → one block per line, a grid for cross-line; off → one block per replicate); the gRMSE matrix (gated on `with_matrix` + a model) calls `build_grmse_matrix` over `matrix_models` ∪ the per-replicate `_gts`. | `network_index` (+ host `D`, `model`, `pred`, `prediction_data`, knobs) |
 | `pred_combined.yaml` | GT / prediction side-by-side. | `ground_truth_data`, `predicted_data` |
 | `mvp_scatter.yaml` | Standalone MVP scatter. | `mvp_data` (or `mvp_global`) |
 | `benchmark_row.yaml` | Circuit / GT / Pred / metrics / distribution. | `item`, `bench` |
