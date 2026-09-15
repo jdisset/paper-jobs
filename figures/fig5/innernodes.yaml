@@ -7,6 +7,11 @@
 !define figure_dir: ${DIR}
 
 !set_default history_dir: null
+!set_default panel_width: 30.0
+!set_default panel_height: 40.0
+# Row kinds to draw (`ern` | `ern_1d` | `fwd` | `inv`); null = all of them, so every
+# existing consumer is unchanged. A single-row job (e.g. fig3/ern_blocks) asks for one.
+!set_default rows: null
 !set_default model_path: !PaperModel { slug: SMLcLblLbrN }
 
 !define model: ${BiocompModel.resolve(name=model_name, path=model_path)}
@@ -16,8 +21,12 @@ figure: !PaperFigure
   title: "Inner Nodes Analysis for ${model.signature}"
   children:
     - !InnerNodesPanel
+      # Sized for the panel's INTERNAL grid, not the page: ~6 stacked rows, and the forward
+      # row packs up to 8 sub-axes across the width. 20x15 left every sub-axis ~2.5in and the
+      # row titles landing on the neighbouring row's tick labels.
       min_dimensions: !Size
-        width: 20.0
-        height: 15.0
+        width: ${panel_width}
+        height: ${panel_height}
       model: ${model}
       history_dir: ${Path(history_dir) if history_dir else None}
+      rows: ${rows}

@@ -1,7 +1,8 @@
 # Fig 5 — Shapley matrix over the 63 generalization models.
 # Defaults to the 'full' 5-player view (S, M, Lc, Lbl, Lbr), the
-# bias-magnitude metric, and the exclude-target ('excl') detailed style.
-# Override view/metric/style/variant via CLI.
+# prediction gRMSE metric (grid_rmse) shown as fold change (×), and the
+# exclude-target ('excl') detailed style.
+# Override view/metric/style/variant/marginal_mode via CLI.
 #   jeanplot +figures/fig5/shapley.yaml
 #   jeanplot +figures/fig5/shapley.yaml ++variant=main ++view_name=coarse ++metric=grid_nrmse
 
@@ -15,8 +16,10 @@
   default: excl
   help: "shapley variant: main | excl (exclude target row from its own coalition)"
 
-!set_default colorbar_label: "Bias-magnitude improvement (symmetric %)"
-!set_default subtitle_template: "Each sub-cell = % √(MSE_m − MSE_k) change from adding row to baseline coalition ({loss_type} loss, {view} view)"
+!set_default metric: grid_rmse
+!set_default marginal_mode: fold
+!set_default colorbar_label: "pred-gRMSE improvement (symmetric fold, ×)"
+!set_default subtitle_template: "Each sub-cell = pred-gRMSE fold-change (×) from adding row to baseline coalition ({loss_type} loss, {view} view)"
 
 # Shared generalization header (output_dir, view, analysis paths, metric, the
 # GenViewConfig vocab, and the figures/shapley.yaml fragment include).

@@ -7,6 +7,7 @@
 !set_default output_svg: true
 !set_default colorbar_label: ""
 !set_default subtitle_template: ""
+!set_default marginal_mode: percent
 !set_default panel_size:
   default: 18.0
   help: "figure side length (inches); larger ⇒ relatively smaller text"
@@ -43,12 +44,14 @@ figure: !Figure
       metric: ${metric}
       shapley_conf: !ShapleyDetailConfig
         style: ${style}
+        marginal_mode: ${marginal_mode}
         exclude_target: ${_exclude_target}
         exclude_players: ${exclude_players}
         colorbar_label: ${colorbar_label}
         subtitle_template: ${subtitle_template}
         norm_type: symlog
-        linthresh: 1.0
+        symlog_linthresh: 0.3
+        deadband_fold: 1.1
         vmax_percentile: 90.0
         vmax_scale: 1.1
         heatmap_cmap: bc_blrd_r
