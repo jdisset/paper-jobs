@@ -19,12 +19,19 @@
 
 !require network_index: "which network in D this row renders"
 !set_default with_badges: false
+# Optional design-TARGET column: a map {recipe-stem: {path, name}} of the inverse-design target
+# each circuit was optimised toward (host knob; plot_modes.yaml fills it from `targets_file`).
+# null/empty → no target cell.
+!set_default targets_map: null
 
 # Aggregate experiment + gRMSE-matrix knobs (host plot_modes.yaml owns these for the table/
 # gallery jobs; these fallbacks keep the row body self-contained for dataset.yaml). See
 # common/plot_modes.yaml for the SSOT + help text.
 !set_default aggregate_experiments: true
 !set_default:float experimental_width_ratio: 1.75
+# Blank band above the network schematic (fraction of its height) so the title + data-ID chip
+# have room. 0 = flush against the schematic.
+!set_default:float diagram_headroom: 0.18
 # Prediction block: predict on the aggregate experimental support, subsampled to this cap.
 !set_default:int pred_support_cap: 400000
 !set_default:int max_evals: 400000
@@ -47,6 +54,10 @@
 !set_default share_cube_contours: false
 !set_default model_blurb_title: null
 !set_default model_blurb_text: ""
+# Short data-ID tag drawn bottom-right of the Network diagram (the `Xx-Yyy-Zz` reference from the
+# idtags lookup CSV, built by `python -m biocomptools.toollib.idtags_db`). Defaults to the committed
+# table; a missing file or an unmatched pair → no tag (silent). Set null/"" to disable.
+!set_default id_tags_csv: ${DIR + '/../../data/idtags/idtags_lookup.csv'}
 
 # Replicate-group metadata (recipe -> replicate group); the lookup helpers receive this
 # constructed mapping (the package stays path-free). `rep_groups_file` (a CLI/job knob)
@@ -57,11 +68,38 @@
 !define _rep_groups_path: ${rep_groups_file if rep_groups_file else (DIR + '/../../data/replicates/groups_metadata.yaml')}
 !define _rep_groups: !include file:${_rep_groups_path}@groups
 
+# When true, the Prediction cell (support + model gRMSE pill + caption) is restricted to the
+# ANCHOR row's cell line — the line of `plot_data`, HEK for the SI topology tables — even when the
+# Experimental cell, rep gRMSE and matrix span every measured line. So a cross-line SI row reads:
+# "here is the same-line (HEK) prediction by the family's held-out model, and here is the data in
+# every line". Default false = predict over the full pooled multi-line support (the fig5
+# crossline_table behaviour). A no-op for single-line rows (`_gts_pred == _gts`).
+!set_default prediction_anchor_line_only: false
+
+# Legacy replicate-view booleans (still honoured). `aggregate_experiments` (above): true = blend
+# every biological repeat into one block per cell line; false = one block per repeat.
+# `best_replicate_only`: true = show + predict only the model's best-predicted repeat (rep gRMSE +
+# matrix still span ALL repeats). Prefer the unified `experimental_replicate` knob below.
+!set_default best_replicate_only: false
+# Unified Experimental-cell replicate selector (OVERRIDES the two legacy booleans when set):
+#   all   — blend every biological repeat (one block per cell line)   [legacy aggregate_experiments=true]
+#   each  — one block per repeat                                        [legacy aggregate_experiments=false]
+#   best  — the single repeat the model predicts best                   [legacy best_replicate_only=true]
+#   <N>   — a specific repeat by NUMBER (1-based; clamped to range)
+# The rep gRMSE pill + the gRMSE matrix always span ALL repeats regardless. null = derive from the
+# legacy booleans (so existing callers are unchanged). e.g. `++experimental_replicate=best`, `=2`.
+!set_default experimental_replicate: null
+
 !define _i: ${int(network_index)}
 !define plot_data: ${reorder_plot_data_for_display(D[_i], input_order, _i)}
 !define predicted_data: ${prediction_data[_i]}
 !define _network: ${plot_data.metadata.get('built_network')}
 !define _network_name: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
+# Design TARGET (optional column): the inverse-design target this circuit was optimised toward,
+# looked up by network name in `targets_map`. The 2D SVG target is extruded CONSTANT over z so the
+# same cube + z-slice-grid primitive renders it (identity ruler — target values are 0..1 intensity).
+!define _target_spec: ${target_for(targets_map, _network_name) if 'target' in panels else None}
+!define _target_data: ${build_target_plot_data(_target_spec, plot_data) if _target_spec is not None else None}
 !define _stats: ${predicted_stats(predicted_data) if (predicted_data is not None and 'mvp_row' in panels) else {}}
 !define _uniform_pred_data: ${build_uniform_prediction(model, D, n=uniform_n, slice_z=(slice_zvalues[0] if slice_zvalues else None), panels=panels, input_order=input_order)}
 !define uniform_predicted_data: ${_uniform_pred_data[_i]}
@@ -71,6 +109,8 @@
 
 # Cell-type chip (recipe.cell_type via the built Network).
 !define _cell_type: ${cell_type_for(plot_data)}
+# Short data-ID tag for this row's (network, datafile) pair, drawn bottom-right of the diagram.
+!define _id_tag: ${id_tag_for(plot_data, id_tags_csv)}
 
 # The experimental ground truths shown in the Experimental data cell: the biological
 # replicate runs when the circuit belongs to a replicate group, else the single measured
@@ -80,19 +120,45 @@
 !define _rep_info: ${replicate_info_for(_rep_groups, _network_name) if ('experimental' in panels or 'replicates' in panels) else None}
 !define _rep_runs: ${load_replicate_runs(_rep_info['runs']) if _rep_info is not None else []}
 !define _gts: ${_rep_runs if _rep_runs else [plot_data]}
-# Aggregate the replicate runs PER CELL LINE for the Experimental BLOCK(s) (default): a single
-# line → one surface (one block), a cross-line recipe → one surface per line (the grid quadrants).
-# The matrix + rep gRMSE keep the INDIVIDUAL `_gts`/`_rep_runs` (they're inherently per-replicate).
-# aggregate=false -> one block per replicate (a plain strip of every run).
-!define _exp_gts: ${aggregate_runs_by_line(_gts) if aggregate_experiments else _gts}
 !define _model_rescaler: ${model.rescaler if model is not None else None}
 # The Prediction block + pred gRMSE are the model evaluated on the ACTUAL experimental support —
-# the aggregate experiment (every replicate pooled, `aggregate_runs(_gts)`) subsampled to
-# `pred_support_cap` — so the surface is drawn over the measured region, not a uniform lattice.
-# Falls back to the pipeline's experiment-point prediction if the support pass is unavailable.
-!define _pred_support: ${aggregate_runs(_gts)}
-!define _pred_block_data: ${build_support_prediction(model, D[_i], _pred_support, cap=pred_support_cap, input_order=input_order, device=device, max_evals=max_evals) if (model is not None and with_badges) else predicted_data}
-!define _model_grmse: ${model_grmse_for(_pred_block_data, _exp_gts, grid_metrics, rescaler=_model_rescaler) if with_badges else {'per_gt': [], 'mean': None}}
+# the aggregate experiment (replicates pooled) subsampled to `pred_support_cap` — so the surface
+# is drawn over the measured region, not a uniform lattice. `_gts_pred` is the support scope: the
+# anchor row's line only when `prediction_anchor_line_only` (SI cross-line: a same-line HEK
+# prediction), else every line (fig5 cross-line). `_all_support` (always all lines) is the shared
+# cube otsu reference. For a single-line row all three collapse to `aggregate_runs(_gts)`.
+!define _all_support: ${aggregate_runs(_gts)}
+# the anchor row's line (HEK for the SI), falling back to all runs if it isn't among them
+!define _anchor_line_gts: ${[g for g in _gts if cell_type_for(g) == _cell_type] or _gts}
+!define _gts_pred: ${_anchor_line_gts if prediction_anchor_line_only else _gts}
+# Replicate-view mode: (kind, index) normalized from `experimental_replicate` (or the legacy
+# booleans). kind ∈ all|each|best|index; index is the 0-based repeat for 'index'.
+!define _rep_view: ${resolve_rep_mode(experimental_replicate, aggregate_experiments, best_replicate_only)}
+!define _rep_kind: ${_rep_view[0]}
+!define _rep_idx:  ${_rep_view[1]}
+# best/index modes pick ONE replicate (its run + prediction + model gRMSE), among the
+# prediction-scope reps; None for all/each (or no model / not enough reps). The shown Experimental
+# block + the Prediction block + the model gRMSE pill use it; rep gRMSE + the matrix still span ALL
+# replicates (`_rep_runs` / `_gts`).
+!define _sel_rep: ${select_replicate(model, D[_i], _gts_pred, grid_metrics, _model_rescaler, which=('best' if _rep_kind == 'best' else _rep_idx), cap=pred_support_cap, input_order=input_order, device=device, max_evals=max_evals) if (with_badges and _rep_kind in ('best', 'index') and model is not None and len(_gts_pred) >= (2 if _rep_kind == 'best' else 1)) else None}
+# 0-based index of the chosen replicate (best or pinned) → the "Repeat X of N" caption.
+!define _sel_idx: ${_sel_rep[3] if _sel_rep is not None else None}
+# The Experimental BLOCK(s): the single selected replicate (best/index), else the PER-CELL-LINE
+# aggregate ('all': one surface/block per line — single line → one block, cross-line → one per line),
+# else one block per replicate ('each', a plain strip). Matrix + rep gRMSE keep the INDIVIDUAL `_gts`.
+!define _exp_gts: ${[_sel_rep[0]] if _sel_rep is not None else (aggregate_runs_by_line(_gts) if _rep_kind == 'all' else _gts)}
+!define _pred_support: ${aggregate_runs(_gts_pred)}
+# Experimental aggregate the model gRMSE pill is pooled against — matched to the prediction's line
+# scope, so the pred pill only pools experiments the prediction actually answers for.
+!define _exp_gts_pred: ${aggregate_runs_by_line(_gts_pred) if _rep_kind == 'all' else _gts_pred}
+!define _pred_block_data: ${_sel_rep[1] if _sel_rep is not None else (build_support_prediction(model, D[_i], _pred_support, cap=pred_support_cap, input_order=input_order, device=device, max_evals=max_evals) if (model is not None and with_badges) else predicted_data)}
+# Shared 3D cube contour reference: the prediction cube AND every experimental cube resolve their
+# otsu iso-level from the SAME measured support (the pooled aggregate experiment), so they clip at
+# one threshold and stay visually comparable. Otsu is bistable — computed per-cube it can jump to a
+# wildly different level even when the two surfaces agree (the "drastically different layer
+# thresholds" artifact). Legacy (non-badge) mode keeps the old per-surface `share_cube_contours`.
+!define _cube_contour_ref: ${(_sel_rep[0] if _sel_rep is not None else _all_support) if with_badges else (plot_data if share_cube_contours else None)}
+!define _model_grmse: ${_sel_rep[2] if _sel_rep is not None else (model_grmse_for(_pred_block_data, _exp_gts_pred, grid_metrics, rescaler=_model_rescaler) if with_badges else {'per_gt': [], 'mean': None})}
 !define _rep_grmse: ${rep_grmse_for(_rep_runs, grid_metrics, rescaler=_model_rescaler) if with_badges else None}
 # Held-out status: the `held_out` knob if set, else the structural training-set check (None when
 # unverifiable → no claim). Drives the Prediction caption's "not seen during training" line.
@@ -100,13 +166,13 @@
 # Descriptive captions under each data cell: model provenance (Prediction) / experiment size =
 # replicate count + total measured points over the runs shown (Experimental).
 !define _pred_caption: ${prediction_caption(model, held_out=_held_out) if with_badges else None}
-!define _exp_caption: ${experiment_caption(_gts) if with_badges else None}
+!define _exp_caption: ${experiment_caption(_exp_gts, all_gts=_gts, sel_index=_sel_idx) if with_badges else None}
 # Per-recipe metrics dict, carried on the Prediction caption → emitted into the PDF metadata.
 !define _metrics_record: ${build_metric_record(_network_name, model, _gts, _model_grmse['mean'], _rep_grmse, _cell_type, held_out=_held_out) if with_badges else None}
 # Structural knobs the experimental blocks share with the prediction block (forwarded to
 # build_experimental_blocks -> DataBlockPanel, so both columns match). Defined here (not
 # inline) so the cell list below stays a pure all-`!each` sequence.
-!define _block_kwargs: ${dict(single_aspect=block_single_aspect, secondary_view=block_secondary_view, gap=block_gap, cube_frac_w=block_cube_frac_w, slice_grid=block_slice_grid, slice_zrange=block_slice_zrange, slice_colorbar=block_slice_colorbar, stack_n_slices=block_stack_n_slices, cube_grid_gap=block_cube_grid_gap, show_colorbar=block_show_colorbar)}
+!define _block_kwargs: ${dict(single_aspect=block_single_aspect, secondary_view=block_secondary_view, gap=block_gap, cube_cell_units=block_cube_cell_units, slice_grid=block_slice_grid, slice_zrange=block_slice_zrange, slice_colorbar=block_slice_colorbar, slice_vlim_quantiles=block_slice_vlim_quantiles, stack_n_slices=block_stack_n_slices, cube_grid_gap=block_cube_grid_gap, show_colorbar=block_show_colorbar)}
 
 # ── The row's CELL LIST (this file resolves to it) ──────────────────────────────
 # Pulled in via a DIRECT value-include (`children: !include dataset_row.yaml`), NOT a
@@ -129,6 +195,15 @@
   - !PaperNetworkDiagram
     network: ${_nd}
     title: ${network_title_for(_nd)}
+    tag_id: ${_id_tag}
+    # X_1/X_2/... input legend (display order, same as the circuit), no "Layer N" headers.
+    # Edge thickness is UNIFORM: `variable_thickness` is left at the panel default (false), so
+    # uORF/ratio-dependent stroke widths are off everywhere this template is used (SI tables,
+    # fig4, fig5). Set it per-figure via the cascade if a figure wants the thickness cue back.
+    input_order: ${input_order}
+    show_layer_titles: false
+    # Breathing room under the title + data-ID chip before the network starts.
+    schematic_headroom: ${diagram_headroom}
     axes_size: !Size
       width: ${diagram_width * panel_scale}
       height: ${row_height * panel_scale}
@@ -145,6 +220,20 @@
     title: ${model_blurb_title}
     height: ${row_height}
     scale: ${panel_scale}
+# DESIGN TARGET cell: the design's target pattern (2D, extruded constant over z) rendered as the
+# SAME cube + z-slice grid as the data cells, on an identity ruler, captioned with the target name.
+# Gated on a target existing for this recipe in `targets_map`. Marker-axis aligned (eBFP2/mKO2/
+# mMaroon1) by PaperDataBlock, so it lines up with the Prediction/Experimental cubes.
+!each(_tg) ${opt_list(_target_data) if ('target' in panels and _target_data is not None) else []}:
+  - !PaperMetricCell
+    caption: ${_target_spec['name']}
+    content: !PaperDataBlock
+      id: target
+      plot_data: ${_tg}
+      rescaler: ${identity_rescaler()}
+      contour_reference: ${_tg}
+      height: ${row_height}
+      scale: ${panel_scale}
 !each(_gt) ${opt_list(plot_data) if ('ground_truth' in panels and not with_badges) else []}:
   - !PaperSurface
     id: ground_truth
@@ -165,7 +254,8 @@
     scale: ${panel_scale}
     contour_reference: ${plot_data if share_cube_contours else None}
 # PREDICTION cell: the model's data block (on the experimental support, `_pred_block_data`) + the
-# pred gRMSE pill (top-centre, RMS-pooled over the per-line experiments) + the cell-type chip
+# pred gRMSE pill (top-centre, RMS-pooled over the prediction's line scope — every line, or the
+# anchor line only under `prediction_anchor_line_only`) + the cell-type chip
 # (below the block, centred). The 3D cube is clipped at the measured iso-level
 # (`contour_reference`) so prediction/data share contours.
 !each(_prb) ${opt_list(_pred_block_data) if ('prediction' in panels and with_badges) else []}:
@@ -177,7 +267,7 @@
       id: prediction
       plot_data: ${_prb}
       rescaler: ${_row_rescaler}
-      contour_reference: ${plot_data if share_cube_contours else None}
+      contour_reference: ${_cube_contour_ref}
       height: ${row_height}
       scale: ${panel_scale}
     badges:
@@ -189,7 +279,7 @@
 # below (replicate count + total points). Built in Python (`build_experimental_blocks`) — a
 # compose-time `!each` over the runtime `_exp_gts` list shares one cached composition across the
 # table rows and would render every row's first network.
-!each(_ex) ${opt_list(build_experimental_blocks(_exp_gts, _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs, grid=aggregate_experiments, width_ratio=experimental_width_ratio)) if ('experimental' in panels and with_badges) else []}:
+!each(_ex) ${opt_list(build_experimental_blocks(_exp_gts, _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs, grid=(_rep_kind != 'each'), width_ratio=experimental_width_ratio, contour_reference=_cube_contour_ref)) if ('experimental' in panels and with_badges) else []}:
   - !PaperMetricCell
     # one block → a cell-level chip (symmetric with Prediction); a cross-line grid labels each
     # block with its own chip (per-line), so the cell-level chip is dropped there.

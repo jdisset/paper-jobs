@@ -1,0 +1,66 @@
+# SI per-topology table run — one parallel job per PAGE.
+#
+# Reads the generated page plan (plan.generated.yaml) and renders each page as its own
+# `dataset_table.yaml` job: a 7-row table of that family's recipes, predicted by the family's
+# model, with the family colour as the table header-row bg + a coloured "{family} (page/n)"
+# header. PDFs land in out/<family>/<stem>.pdf and the SVG twins in out_svg/<family>/<stem>.svg
+# (one render pass, two roots — see `svg_output_root`).
+#
+#   python build_plan.py                       # (re)generate the plan first — all families
+#   broodmon +SI/topology_tables/run.yaml      # render every page
+#   broodmon +SI/topology_tables/run.yaml ++select_pages='[M_p01, M_p04, Lbr_p02]'   # a subset
+#   broodmon +SI/topology_tables/run.yaml --execution.parallelism 4
+#
+# Regenerate the plan whenever a family selector, the DB, or a model changes.
+
+!set_default plot_job: ${DIR + '/../../plot/jobs/dataset_table.yaml'}
+!set_default output_root: ${DIR + '/../out'}          # PDFs  -> paper-jobs/SI/out/<family>
+# SVG twins land in their OWN root, same <family>/<stem> layout, from the SAME render pass (no
+# second pass: jeanplot's `also_save_dir` just redirects the twin). null = beside the PDFs.
+!set_default svg_output_root: ${DIR + '/../out_svg'}  # SVGs  -> paper-jobs/SI/out_svg/<family>
+!set_default:int dpi: 300
+# Restrict to a subset of pages for testing: a list of stems (e.g. [M_p01, Lbr_p02]). null = all.
+!set_default select_pages: null
+
+# Cross-cell-line replicates: the ~12 kernel circuits measured in HEK + ARPE-19 + CHO show every
+# line's replicate in their Experimental cell (the merged rep grouping from gen_rep_groups.py);
+# every other circuit is unchanged (HEK-only, no extra column). The Prediction cell stays a
+# same-line (HEK) prediction by the family's held-out model (`prediction_anchor_line_only`). Needs
+# ARPE-19 v2 in the active DB (promoted to the shared DB). Pass `++rep_groups_file=` to fall back
+# to the SSOT HEK-only grouping.
+!set_default rep_groups_file: ${DIR + '/rep_groups.generated.yaml'}
+
+!define _plan: !include file:$DIR/plan.generated.yaml
+!define _pages: ${[p for p in _plan['pages'] if (select_pages is None or p['stem'] in select_pages)]}
+
+parallelism: 3
+artifact_dir: ${output_root}/_broodmon
+
+jobs:
+  !each(p) ${_pages}:
+    - !Job
+      name: ${p['stem']}
+      group: ${p['family']}
+      pty: false               # pipes, not tmux — robust for a headless/background run
+      tags:
+        family: ${p['family']}
+      run: !Cmd
+        bin: jeanplot
+        args:
+          - +${plot_job}
+          - --dataset-file=${p['selector']}
+          - --model-path=${p['model_path']}
+          - --rep-groups-file=${rep_groups_file}
+          - ++prediction_anchor_line_only=true
+          - --dpi=${dpi}
+          - ++page=${p['page']}
+          - ++n_pages=${p['n_pages']}
+          - ++header_prefix=${p['label']}
+          - ++header_color=${p['color']}
+          - ++header_fill=${p['color']}
+          - ++held_out=${str(p['held_out']).lower()}
+          - ++output_dir=${output_root}/${p['family']}
+          - ++svg_output_dir=${svg_output_root}/${p['family']}
+          - ++flat_output=true
+          - ++output_stem=${p['stem']}
+          - --quiet

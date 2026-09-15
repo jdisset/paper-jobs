@@ -8,7 +8,14 @@
 !define PaperFigure: !fn
   !require children: "figure children"
   !set_default ext: pdf
+  # Extra extensions saved ALONGSIDE the pdf (same dir + stem). `also_save_exts` is derived at save
+  # time from the FINAL output_path, so the twin colocates with the pdf even when a caller overrides
+  # output_dir via __extras__ (a pre-built path would split off into the un-overridden global dir).
   !set_default extra_exts: [svg]
+  # Directory for those twins. null = alongside the pdf (the default everywhere). Set it to split
+  # formats into separate trees from ONE render pass (the SI does: pdf under out/, svg under
+  # out_svg/). Stem and extensions are unchanged; only the directory moves.
+  !set_default extra_exts_dir: null
   # Per-figure jstyle deltas, deep-merged onto the theme at render (overrides win). Pass
   # the skeleton `theme_overrides` knob, or inline a subtree:
   #   figure: !PaperFigure { theme_overrides: { "Table[style_class=topology-table]": {...} } }
@@ -21,15 +28,35 @@
     theme_overrides: ${theme_overrides}
     output_dir: ${output_dir}
     output_file: "${output_stem}.${ext}"
-    # string-interp (recurses through nested ${figure_dir}); a python comprehension
-    # over `output_dir` would bind its un-recursed raw value and emit literal paths.
-    extra_output_paths:
-      !each(e) ${extra_exts}:
-        - "${output_dir}/${output_stem}.${e}"
+    also_save_exts: ${extra_exts}
+    also_save_dir: ${extra_exts_dir}
     rc_context: ${rc_context}
     layout: col
     children: ${children}
     <<{<+}: ${__extras__}
+
+# Name each promoter in the circuit schematics. Off by default: every recipe before the
+# 2026-07-12 promoter panel is hEF1a-only, so the label would be noise on every existing
+# figure. The label itself always exists (jeanplot `Promoter` auto-labels); this only flips
+# its `show`, layered onto the genetic-schematic jstyle cascade where the hidden default
+# lives (biocomptools/configs/themes/genetic_schematic.yaml).
+!set_default show_promoter_labels:
+  default: false
+  help: "annotate every promoter with its name in the circuit schematics (CAG / hPGK / UbC / hEF1a)"
+
+!define _promoter_label_style:
+  Promoter:
+    Text:
+      show: ${show_promoter_labels}
+
+# Draw the co-transfection MARKER TUs in full. Off by default: a marker TU is the same
+# constitutive promoter -> fluorophore cassette in every circuit, so the schematics collapse
+# it to the "<-> eBFP2 (xN)" chip on the cotx group and spend the width on the regulatory TUs
+# instead. Turn on when the marker cassette itself varies (e.g. the 2026-07-12 promoter panel,
+# where the marker's promoter IS the experiment). Maps to `CircuitPanel.hide_marker_tus`.
+!set_default show_marker_tus:
+  default: false
+  help: "draw the co-transfection marker TUs in full instead of collapsing them to a chip"
 
 # Circuit diagram. `axis_tags` overrides auto-derived input labels.
 # Mathtext (`$X_{1}$`) avoids the Poppins-missing-subscript issue — matplotlib
@@ -49,6 +76,8 @@
     network: ${network}
     show_tu_labels: ${show_tu_labels}
     axis_tags: ${_tags}
+    hide_marker_tus: ${not show_marker_tus}
+    style_overrides: ${_promoter_label_style}
     <<{<+}: ${__extras__}
 
 # uORF tuning matrix. Wraps !UORFMatrixPanel + the shared `min_dimensions` and
@@ -74,13 +103,20 @@
                 grid_resolution: ${grid_resolution}
     <<{<+}: ${__extras__}
 
-# Network graph diagram. Counterpart to !PaperCircuit for the network view.
+# Network graph diagram. Counterpart to !PaperCircuit for the network view; reuses the SAME
+# circuit_axis_tags SSOT so the source legend reads X_1/X_2/... in display order (not cotx names).
 !define PaperNetworkDiagram: !fn
   !require network: "biocomp Network"
   !set_default simplified: true
+  !set_default auto_input_tags: true
+  !set_default axis_tags: null
+  !set_default input_order: null
+  !define _auto: ${circuit_axis_tags(network, input_order)}
+  !define _tags: "${axis_tags if axis_tags is not None else (_auto if auto_input_tags else None)}"
   !fn : !NetworkDiagramPanel
     network: ${network}
     simplified: ${simplified}
+    axis_tags: ${_tags}
     <<{<+}: ${__extras__}
 
 # Circuit and/or network-diagram panels for a Network. Returns a panel list
@@ -168,16 +204,17 @@
   !set_default height: ${panel_height}
   !set_default scale: 1.0
   !set_default contour_reference: null
-  # STRUCTURAL knobs (read at construction, so they are job knobs, not cascade): the
-  # block ratio, the inter-half gap, the 3D cube/grid split + slice grid, colorbars.
-  !set_default block_aspect: ${block_aspect}
+  # STRUCTURAL knobs (read at construction, so they are job knobs, not cascade): the face size,
+  # the inter-face gap, the 3D cube width + slice grid, colorbars. The block derives its own
+  # footprint from the uniform face count (no block_aspect).
   !set_default block_single_aspect: ${block_single_aspect}
   !set_default block_secondary_view: ${block_secondary_view}
   !set_default block_gap: ${block_gap}
-  !set_default block_cube_frac_w: ${block_cube_frac_w}
+  !set_default block_cube_cell_units: ${block_cube_cell_units}
   !set_default block_slice_grid: ${block_slice_grid}
   !set_default block_slice_zrange: ${block_slice_zrange}
   !set_default block_slice_colorbar: ${block_slice_colorbar}
+  !set_default block_slice_vlim_quantiles: ${block_slice_vlim_quantiles}
   !set_default block_stack_n_slices: ${block_stack_n_slices}
   !set_default block_cube_grid_gap: ${block_cube_grid_gap}
   !set_default block_show_colorbar: ${block_show_colorbar}
@@ -188,20 +225,22 @@
   !fn : !DataBlockPanel
     plot_data: ${_jpd}
     rescaler: ${rescaler}
-    aspect: ${block_aspect}
     single_aspect: ${block_single_aspect}
     secondary_view: ${block_secondary_view}
     gap: ${block_gap}
-    cube_frac_w: ${block_cube_frac_w}
+    cube_cell_units: ${block_cube_cell_units}
     slice_grid: ${block_slice_grid}
     slice_zrange: ${block_slice_zrange}
     slice_colorbar: ${block_slice_colorbar}
+    slice_vlim_quantiles: ${block_slice_vlim_quantiles}
     stack_n_slices: ${block_stack_n_slices}
     cube_grid_gap: ${block_cube_grid_gap}
     show_colorbar: ${block_show_colorbar}
     contour_reference: ${_cref}
+    # width is ignored (the block derives its own footprint from the face count); height sets the
+    # face cell height + the per-cell size all faces/slices/cube share.
     axes_size: !Size
-      width: ${block_aspect * height * scale}
+      width: ${height * scale}
       height: ${height * scale}
     <<{<+}: ${__extras__}
 
@@ -349,12 +388,54 @@
   !require rows: "list of per-network row Containers"
   !set_default headers: []
   !set_default column_widths: []
-  !fn : ${build_topology_table(rows=rows, headers=headers, column_widths=column_widths)}
+  # distinct name (NOT `header_fill`) so it can't shadow a caller's `header_fill` knob that the
+  # passed expression depends on (dracon template-parameter-shadowing gotcha → silent null).
+  !set_default header_bg: null     # header-row background hex (#RRGGBB); null = theme default
+  !fn : ${build_topology_table(rows=rows, headers=headers, column_widths=column_widths, header_fill=header_bg)}
+
+# The CUBE showing exactly ONE z-slice — `PaperCube3D` with a single `zslices` entry instead
+# of a stack. The single-frame primitive behind a cube sweep (special_study/promoters renders
+# a stack of these at linspaced z): the box, its axes and the value scale come from the theme
+# cascade (`CubeStackPanel` xlims/ylims/zlims/vlims), so they are IDENTICAL across frames and
+# only the slice plane travels — which is what makes the sweep read as one animation.
+#
+# Marker-axis aligned (eBFP2 x / mKO2 y / mMaroon1 z) like `PaperDataBlock`, so the same slice
+# of the same circuit lines up across replicates and cell lines even when a recipe's native
+# input order differs. Axis titles are left to the panel: it derives them from the REORDERED
+# `input_names`, whereas an explicit `get_pretty_axis_label(i, D)` would read the pre-reorder
+# order and mislabel.
+#
+# The z parameter is `zlevel`, NOT `zvalue`/`zslice`/`zslices`: a `!fn` `!set_default` whose
+# name also exists in the enclosing scope loses to that ambient value, so a caller's kwarg
+# would be silently dropped (this is exactly why `PaperSliceGrid` ignores a passed
+# `slice_grid` — `common/slice_grid.yaml` defines one). Keep template params off ambient names.
+!define PaperCubeSlice: !fn
+  !require plot_data: "biocomp PlotData (single, 3D)"
+  !require zlevel: "latent z of the one slice drawn in the cube"
+  !set_default rescaler: ${_rescaler}
+  !set_default height: ${panel_height}
+  !set_default scale: 1.0
+  !set_default cube_aspect: 1.35   # cube cell width:height (the box is wider than it is tall)
+  !fn : !CubeStackPanel
+    # `cube-slice` selects the theme rule that un-clips + un-fades the face: the base cube look
+    # otsu-clips each face and drops it to low opacity so a STACK stays see-through, which would
+    # hide nearly all of a lone plane.
+    style_class: [cube-slice]
+    plot_data: ${marker_axes(network_plot_data([plot_data], rescaler=rescaler))}
+    rescaler: ${rescaler}
+    zslices: ${[[float(zlevel)]]}
+    axes_size: !Size
+      width: ${height * scale * cube_aspect}
+      height: ${height * scale}
+    <<{<+}: ${__extras__}
 
 # R×C grid of 2D z-slices through a 3D surface (the slices-only view, no cube).
 # Ports the old row-composer `_build_slices_only_panel`: explicit `slice_zvalues`
 # win, else `slice_grid[0]*slice_grid[1]` slices spaced across `slice_zrange`;
 # colorbar on the last column, x-label on the last row, y-label on the first.
+# NOTE: its `slice_*` params share names with the `common/slice_grid.yaml` context vars, so
+# they are effectively driven by those, not by call-site kwargs — pass a single slice via
+# `PaperSlice` above instead of trying to pin this to a 1x1.
 !define PaperSliceGrid: !fn
   !require plot_data: "biocomp PlotData (single, 3D)"
   !set_default rescaler: ${_rescaler}

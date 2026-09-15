@@ -1,22 +1,44 @@
 # Per-topology TABLE: a NetworkSet + one model -> one aligned !PaperTopologyTable.
 # Columns: Network · Genetic circuit · Prediction · Experimental data (Prediction first).
-# Each data cell is a fixed-2:1 !PaperDataBlock (two sub-views by dim — SSOT for both
-# prediction and experimental); the Experimental cell holds ALL replicates side by side,
+# Each data cell is a uniform-face !PaperDataBlock (SSOT for both prediction and experimental):
+# sub-plots' axes boxes are pinned so tick labels match, and the block is ALWAYS one row tall — a
+# [1,N] z-slice strip gives full-size slices (== a 2D face), a grid packs into that height (slices
+# ~h/R). Block width is derived (block_aspect vestigial; tune via block_single_aspect /
+# block_cube_cell_units / block_slice_grid). The Experimental cell holds ALL replicates side by side,
 # with the model gRMSE-vs-each above its block. Each row is the shared row body
 # (plot/templates/dataset_row.yaml - the same one dataset.yaml uses). `mode=table`
 # (default) turns the metric pills + cell-type chip on; header labels/widths are SSOT in
 # common/plot_modes.yaml; ALL visual defaults are the common/theme.yaml cascade.
 #
+# The NetworkSet comes from EITHER a selector file (-d) OR a whole experiment (-e, every recipe
+# at the latest matching calibration) — pick one. So `-e` plots an entire experiment in the SI
+# table style without writing a selector file.
+#
 #   jeanplot +plot/jobs/dataset_table.yaml -d data/basic_sets/5_Dual_Region_TRBL_no_uORFs.yaml --model-path /abs/SN.bestmodel.pickle
+#   jeanplot +plot/jobs/dataset_table.yaml -e 2026-03-28_grant2_m --model-path /abs/SMLcLblLbrN.bestmodel.pickle
+#   jeanplot +plot/jobs/dataset_table.yaml -e <experiment> --mode data        # data-only, no model
+#   # add a "Design target" column for inverse-design circuits (map: recipe-stem -> {path, name}):
+#   jeanplot +plot/jobs/dataset_table.yaml -e 2026-03-28_grant2_m --model-path /abs/SMLcLblLbrN.bestmodel.pickle \
+#            --targets-file data/selected_designs/grant2_m_targets.yaml
 #   jeanplot +plot/jobs/dataset_table.yaml -d <set>.yaml --model-path /abs/SN.bestmodel.pickle ++header_weight=normal ++rule_lw=0.8
 
 <<(<): !include file:$DIR/../../common/vocab.yaml
 <<(<): !include file:$DIR/../../common/slice_grid.yaml   # skeleton + 3D slice knobs
 <<(<): !include file:$DIR/../../common/plot_modes.yaml
 
-!require dataset_file:
-  help: "NetworkSet / CleanupFilter YAML (one row per network)"
+!set_default dataset_file:
+  default: null
+  help: "NetworkSet / CleanupFilter YAML (one row per network). Omit when using -e/--experiment."
   short: -d
+# Alternative dataset source: -e/--experiment plots a WHOLE experiment (every recipe, latest
+# matching calibration) as the table, no selector file needed. Mutually exclusive with -d.
+!set_default experiment:
+  default: null
+  help: "plot a WHOLE experiment: select ALL its recipes as the table (e.g. -e 2026-03-28_grant2_m)"
+  short: -e
+!set_default calibration_regex:
+  default: ".*final.*"
+  help: "calibration-name regex used to pick each recipe's datafile under -e/--experiment"
 !set_default model_name:
   default: null
   short: -m
@@ -39,14 +61,45 @@
 !set_default output_dir:
   default: ${getenv("BIOCOMP_ROOT")}/Plots/tables
   short: -o
+# By default tables are grouped into a per-model-signature subdir under output_dir. SI page
+# runs group by family instead, so `++flat_output=true` writes straight into output_dir.
+!set_default flat_output: false
+# Emit an SVG twin next to the PDF (in the SAME dir, nested or flat). ++output_svg=false for PDF-only.
+!set_default output_svg: true
+# Where that SVG twin lands. null = beside the PDF. Set it to render both formats into separate
+# trees in ONE pass (the SI per-topology run does this: PDFs under SI/out, SVGs under SI/out_svg).
+!set_default svg_output_dir: null
+
+# ── Pagination + page header (for big multi-page SI table runs) ──────────────────────
+# The dataset is normally rendered whole. For an SI run the launcher hands each page a
+# pre-sliced selector (one DBSource content list per page), so the table job itself stays
+# page-agnostic and only needs the page COORDINATES to print the header. `header_prefix`
+# (e.g. a family label) + `page`/`n_pages` → a coloured suptitle "{prefix} ({page}/{n_pages})".
+# `header_fill` tints the table's header row bg (folded into theme_overrides). Leave all null
+# for the legacy single-table behaviour (provenance subtitle, no fill).
+!set_default page: null
+!set_default n_pages: null
+!set_default header_prefix: null
+!set_default header_color: null     # suptitle text colour (hex); null = neutral dark
+!set_default header_fill: null      # table header-row background (hex); null = theme default
 
 !define figure_dir: ${DIR}
 
-# Pipeline (shared across all rows; computed once).
-!define dataset: !DBSource
+# Pipeline (shared across all rows; computed once). Dataset SOURCE: a whole experiment (every
+# recipe, latest matching calibration) when `experiment` is set, else the `dataset_file` selector.
+# Both are top-level lazy `!define`s (so their `!DBSource`/`!iRegex` tags resolve in this file's
+# vocab scope — a `!if` branch would lose it), and the `${... if ... else ...}` ternary builds ONLY
+# the chosen one. With neither -e nor -d, the file branch resolves `file:None` and fails fast with a
+# clear error (CLI flag discovery rides that same fast-fail → static scan).
+!define _experiment_source: !DBSource
+  content:
+    - experiment_name: ${experiment}
+      calibration_name: !iRegex ${calibration_regex}
+!define _file_source: !DBSource
   content: !include file:${dataset_file}
+!define dataset: ${_experiment_source if experiment is not None else _file_source}
 !define D: ${filter_compatible(dataset.get_data())}
-!define _resolved_dataset_name: ${dataset_name or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'table')}
+!define _resolved_dataset_name: ${dataset_name or experiment or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'table')}
 # Badge modes (table/gallery) build per-row support predictions + the gRMSE matrix, so the
 # global whole-dataset pred is never rendered — request the model but skip that build.
 !define _pipeline: ${build_prediction_pipeline(model_name, model_path, D, needs_pred=(_needs_pred and not with_badges), needs_model=_needs_pred, mode_hint=mode, input_order=input_order, max_evals=max_evals, device=device, n_stats_workers=n_stats_workers, defer_stats_compute=defer_stats_compute, sampling=sampling, gridstats_params=grid_metrics)}
@@ -55,14 +108,34 @@
 !define prediction_data: ${_pipeline[2]}
 !define _fallback_rescaler: !include pkg:biocomptools:configs/data_config/rescaler/EBFP2_compressed_v2
 !define _row_rescaler: ${model.rescaler if model is not None else _fallback_rescaler}
-!define _output_subdir: ${model.signature if model is not None else _resolved_dataset_name}
-!define output_stem: ${_resolved_dataset_name}_table
+!define _model_subdir: ${str(model.signature) if model is not None else _resolved_dataset_name}
+!define _output_subdir: ${'' if flat_output else _model_subdir}
+!define _final_output_dir: ${output_dir.rstrip('/') if not _output_subdir else output_dir.rstrip('/') + '/' + _output_subdir}
+!set_default output_stem: ${_resolved_dataset_name + '_table'}
+
+# Page header: "{prefix} ({page}/{n_pages})" when paginating, else the provenance subtitle.
+!define _provenance_subtitle: ${_resolved_dataset_name + '  •  ' + str(len(D)) + ' circuits  •  model ' + str(normalize_model_name(model_short_name(model)) or '?')}
+!define _page_header: ${'{} ({}/{})'.format(header_prefix, int(page), int(n_pages)) if (header_prefix is not None and page is not None and n_pages is not None) else None}
+!define _subtitle: ${_page_header if _page_header is not None else _provenance_subtitle}
+# Colours arrive as bare hex (no leading '#', so a YAML literal `++header_color=FFEBDA` isn't
+# read as a comment). The header-row fill is the exact family colour; the page-TITLE text is a
+# darkened shade of it (the light families read as near-white otherwise), via darken_hex.
+!define _header_fill_hex: ${('#' + header_fill.lstrip('#')) if header_fill is not None else None}
+!define _title_color: ${darken_hex('#' + header_color.lstrip('#')) if header_color is not None else '#222222'}
+# Suptitle styling: the bold coloured page header only when paginating; the legacy provenance
+# subtitle keeps matplotlib defaults (unchanged for every existing caller). One eager dict
+# expression (resolved in THIS scope) so no lazy `${_title_color}` leaf escapes into the
+# PaperFigure template scope, where the job's defines aren't visible.
+!define _subtitle_kwargs: ${dict(y=0.995, color=_title_color, fontsize=14, fontweight='bold') if header_prefix is not None else dict(y=0.995)}
 
 figure: !PaperFigure
   theme_overrides: ${theme_overrides}
   dpi: ${dpi}
-  output_dir: ${output_dir}/${_output_subdir}
-  output_file: "${output_stem}.pdf"
+  # PaperFigure's `also_save_exts` derives the svg twin from the final output_path, so it colocates
+  # with the pdf even when flat_output is off and the pdf nests under the model-signature subdir.
+  output_dir: ${_final_output_dir}
+  extra_exts: ${['svg'] if output_svg else []}
+  extra_exts_dir: ${svg_output_dir}
   # Provenance saved INTO the PDF (custom keys are folded into the PDF `Subject` by the renderer;
   # per-recipe metrics ride along from each Prediction caption's `metric_record`). So the file is
   # self-documenting: model, data, and the gRMSE ruler are recoverable from it.
@@ -77,9 +150,8 @@ figure: !PaperFigure
     dataset_file: "${dataset_file}"
     n_circuits: "${len(D)}"
     grid_metrics: "${grid_metrics}"
-  subtitle: "${_resolved_dataset_name}  •  ${len(D)} circuits  •  model ${normalize_model_name(model_short_name(model)) or '?'}"
-  subtitle_kwargs:
-    y: 0.995
+  subtitle: ${_subtitle}
+  subtitle_kwargs: ${_subtitle_kwargs}
   # Reserve top room so the suptitle clears the header row.
   style:
     padding:
@@ -92,6 +164,7 @@ figure: !PaperFigure
     - !PaperTopologyTable
       headers: ${_table_headers}
       column_widths: ${_table_widths}
+      header_bg: ${_header_fill_hex}
       rows:
         !each(_idx) ${list(range(len(D)))}:
           - !Container

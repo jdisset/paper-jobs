@@ -8,6 +8,8 @@ __pycache__/
 
 # Output dumps
 out/
+# SI SVG twins (SI/out_svg/<family>/) — same status as out/
+out_svg/
 logs/
 command_logs/
 refactors/
