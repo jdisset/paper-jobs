@@ -32,22 +32,23 @@ jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=case  # SI
 jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=csy4  # SI
 ```
 
-> **Lower vlim unpinned (2026-09-15).** `diag_vlims` was `[0, 0.48]`; the pinned lower bound put
-> the 1D y-axis floor a decade below where the data bottoms out, wasting a whole decade of the
-> slice column and the linearity row. Now `[null, 0.48]`; all four renders in `out/` regenerated.
+> **Heatmap colour floor set to 0.05 (2026-09-15).** `_slice_figure.yaml` now carries
+> `!set_default vlims: [0.05, null]`, placed BEFORE the skeleton include so it wins over the
+> skeleton's `[null, null]`. Upper bound stays auto. Verified by instrumenting
+> `jeanplot.plots.smooth_kernel._resolve_vlims`: the value heatmap now takes
+> `incoming=(0.05, None) -> resolved=(0.05, 0.392)`.
 >
-> **This does NOT change the 2D heatmaps, and never could.** `diag_vlims` feeds only
-> `SlicePanel` and `PaperSlicePanel`; `!PaperValueHeatmap` takes `vlims` from
-> `common/skeleton.yaml`, whose default is already `[null, null]`. Verified by rendering both
-> ways: the heatmap crops are byte-identical (mean abs pixel diff 0.0).
+> Why: left to auto-scale, the floor resolves to the 2% quantile (~0.034 latent), which leaves
+> the basal-floor region as a faint grey ramp rather than clean white, and made panel c read as
+> having a *different* floor from the single-node panels beside it in the assembled figure.
 >
-> **The heatmap floor is the DATA, not the scaling.** Pushing the auto-scale all the way to the
-> true minimum (`++vlim_quantiles='[0.0, 0.98]'`) also changes essentially nothing (mean abs
-> pixel diff 0.23/255 on Pgu), because the 2% quantile already sits at the data minimum. The Pgu
-> surface has no flat floor at all: repression is shallow and graded, so the low region is a
-> ramp. A CasE node saturates to a hard plateau and therefore renders white. **If two panels'
-> floors look different, that is a real difference between a weak and a strong ERN.** Making
-> them *look* alike means pinning both to shared explicit `vlims`, not unpinning.
+> **Two traps here, both of which cost time.** (1) `vlim_quantiles` is a no-op once `vlims[0]`
+> is non-None — `_resolve_vlims` only fills a bound that is `None` — so a render that ignores
+> `++vlim_quantiles` is evidence the bound is already set, not evidence it is auto. (2) The
+> `(0, 2.5)` pin you see in a trace is `grad_vlims` on the GRADIENT panel, not the value heatmap.
+> Do not infer the heatmap's range from it. `diag_vlims` is a third, separate knob and drives
+> only the 1D slice column and the linearity row; it was `[0, 0.48]` and is now `[null, 0.48]`,
+> which reclaims a wasted decade there but leaves the heatmaps byte-identical.
 
 > **Panel c of the assembled Fig 1 plots Pgu, not CasE.** Its schematic says CasE (twice: the
 > `CasE RS` output TU and the `1w uORF -> CasE` box) but the plotted surface is `++ern=pgu`:

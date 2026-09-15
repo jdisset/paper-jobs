@@ -7,6 +7,12 @@
 !set_default figure_dir: ${DIR}
 !require data_substrate: "path to a data substrate yaml (defines D, _Xlat, _Ylat, _pd)"
 
+# Value-heatmap colour range. Set BEFORE the skeleton include so this wins over its
+# `!set_default vlims: [null, null]`. Auto-scaling resolves the floor to the 2% quantile
+# (~0.034 latent on these surfaces), which leaves the basal-floor region as a faint ramp
+# instead of clean white. 0.05 clips it. Upper bound stays auto.
+!set_default vlims: [0.05, null]
+
 <<(<): !include file:$DIR/../../common/skeleton.yaml
 <<(<): !include file:${data_substrate}
 
