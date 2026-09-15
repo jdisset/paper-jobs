@@ -12,6 +12,7 @@
 !set_default model_path: null
 !set_default output_dir: ./quantile_coverage
 !set_default output_file: quantile_coverage.pdf
+!set_default output_svg: true     # emit an SVG twin alongside the primary output (++output_svg=false to skip)
 !set_default n_samples_per_point: 64
 !set_default seed: 11
 !set_default device: gpu
@@ -28,6 +29,7 @@
 figure: !Figure
   output_dir: ${output_dir}
   output_file: ${output_file}
+  extra_output_paths: ${[output_dir.rstrip('/') + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
   min_dimensions: !Size
     width: 16.0
     height: 10.0

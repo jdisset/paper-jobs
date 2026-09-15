@@ -44,7 +44,7 @@
 !set_default mode: data          # [diagram, circuit, ground_truth]
 !set_default logscale: true
 !set_default row_height: 2.2     # per-cell height (inches at scale=1); see common/panels.yaml widths
-!set_default output_svg: false
+!set_default output_svg: true    # emit an SVG twin alongside the PDF (++output_svg=false to skip)
 # vertical gap between the data row and the fluo strip.
 !set_default fluo_gap: 2.0
 

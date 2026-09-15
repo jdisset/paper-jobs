@@ -9,11 +9,13 @@
 
 !set_default mvp_width: 6.0
 !set_default mvp_height: 6.0
-!set_default extra_output_paths: []
 !set_default title: "Measured vs Predicted"
 !set_default extra_metadata: {}
 !set_default output_dir: "./"
 !set_default output_file: "mvp.pdf"
+!set_default output_svg: true     # emit an SVG twin alongside the primary output (++output_svg=false to skip)
+# default to an SVG twin of output_file; a caller can still override with explicit paths.
+!set_default extra_output_paths: ${[output_dir.rstrip('/') + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
 !set_default show_mvp_grid_overlay: true
 
 figure: !Figure

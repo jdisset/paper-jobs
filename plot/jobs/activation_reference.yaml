@@ -9,6 +9,7 @@
 
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/activation_reference
 !set_default output_file: activation_reference.pdf
+!set_default output_svg: true     # emit an SVG twin alongside the primary output (++output_svg=false to skip)
 !set_default xlims: [-0.7, 0.7]
 !set_default ylims: [-0.05, 0.7]
 !set_default figure_size: [4.0, 4.0]
@@ -20,6 +21,7 @@
 figure: !Figure
   output_dir: ${output_dir}
   output_file: ${output_file}
+  extra_output_paths: ${[output_dir + '/' + output_file.rsplit('.', 1)[0] + '.svg'] if output_svg else []}
   min_dimensions: !Size
     width: ${figure_size[0]}
     height: ${figure_size[1]}

@@ -11,6 +11,7 @@
 !require result: "DesignResult (biocomptools.toollib.figuremakers.designutils)"
 
 !set_default output_stem: ${result.recipe_hash}_summary
+!set_default output_svg: true     # emit an SVG twin alongside the PDF (++output_svg=false for PDF-only design dumps)
 
 !define _sq: !Size
   width: 3.0
@@ -29,7 +30,7 @@
 
 figure: !PaperFigure
   theme_overrides: ${theme_overrides}
-  extra_exts: []
+  extra_exts: ${['svg'] if output_svg else []}
   children:
     - !Container
       layout: row gap=0.4

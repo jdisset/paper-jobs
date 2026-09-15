@@ -70,7 +70,7 @@
   help: "display column order (does NOT touch the model): native indices/names in new order, or 'inv'. e.g. [2,1,0] swaps input 0 and 2. Also relabels the circuit's X_i axis tags to match."
 !set_default n_stats_workers: 4
 !set_default defer_stats_compute: false
-!set_default output_svg: false
+!set_default output_svg: true     # emit an SVG twin alongside the PDF (++output_svg=false to skip)
 !set_default sampling: null
 
 # 3D slice-grid knobs + the `_slice_grid_kwargs` bundle come from
@@ -130,7 +130,6 @@
 !define _stem: ${plot_data.metadata.get('network_name', plot_data.metadata.get('file_stem', 'unknown'))}
 !define output_stem: ${_stem}
 !define _row_output_dir: ${output_dir}/${_output_subdir}/pdf/${_resolved_dataset_name}
-!define _row_svg_dir:    ${output_dir}/${_output_subdir}/svg/${_resolved_dataset_name}
 !define _net: ${plot_data.metadata.get('network', {}) or {}}
 !define _bn:  ${plot_data.metadata.get('built_network')}
 !define _network: ${_bn}
@@ -149,15 +148,14 @@
 # Per-network row figure. Selected when the mode includes any per-row panel.
 # !PaperFigure supplies the base theme + rc_context; `theme_overrides` (skeleton knob)
 # layers per-figure jstyle deltas onto it at render; output/subtitle/metadata/layout
-# flow through __extras__. extra_exts=[] because the split pdf/ vs svg/ dir layout
-# needs explicit paths.
+# flow through __extras__. `output_svg` gates the svg twin (colocated with the pdf via
+# PaperFigure's `also_save_exts`).
 !if ${_has_row}:
   figure: !PaperFigure
     theme_overrides: ${theme_overrides}
-    extra_exts: []
+    extra_exts: ${['svg'] if output_svg else []}
     rc_context: {}        # keep the original loose bbox (don't impose tight-crop)
     output_dir: ${_row_output_dir}
-    extra_output_paths: ${[_row_svg_dir + '/' + _stem + '.svg'] if output_svg else []}
     metadata: ${_extra_metadata}
     subtitle: ${_network_subtitle}
     # Reserve top room so the subtitle (a matplotlib suptitle at y≈0.98) clears the

@@ -10,6 +10,7 @@
 !set_default recipe_index: 0
 !set_default mode: circuit          # circuit | diagram
 !set_default output_dir: ./circuitplots/
+!set_default output_svg: true       # emit an SVG twin alongside the PDF (++output_svg=false to skip)
 
 !define _arch_data: !include file:$DIR/../../design/architectures/all_networks.yaml
 !define _arch_recipes:
@@ -25,6 +26,7 @@
 figure: !Figure
   output_dir: ${output_dir}
   output_file: ${mode}_${_recipe.name}.pdf
+  extra_output_paths: ${[output_dir.rstrip('/') + '/' + mode + '_' + _recipe.name + '.svg'] if output_svg else []}
   subtitle: ${_recipe.name}
   children:
     - !if ${mode == 'circuit'}:

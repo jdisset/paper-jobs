@@ -12,6 +12,7 @@
 !set_default model_path: null
 !set_default model_name: null
 !set_default max_items: null
+!set_default output_svg: true        # emit an SVG twin alongside the PDF (++output_svg=false to skip)
 
 !set_default row: default            # default | slices
 
@@ -34,10 +35,12 @@
 
 !define _out: ${output_dir}/${bench.model_signature}
 !define _is_slices: ${row == 'slices'}
+!define _stem: benchmark_summary_${bench.model_signature}_${bench.dataset_name}
 
 figure: !Figure
   output_dir: ${_out}
-  output_file: benchmark_summary_${bench.model_signature}_${bench.dataset_name}.pdf
+  output_file: ${_stem}.pdf
+  extra_output_paths: ${[_out + '/' + _stem + '.svg'] if output_svg else []}
   layout: !LayoutConstraints
     direction: column
     gap: 6

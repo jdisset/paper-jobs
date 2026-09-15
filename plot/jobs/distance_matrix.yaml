@@ -1,0 +1,98 @@
+# Cross-circuit gRMSE DISTANCE MATRIX for a NetworkSet, + a cell-line recap.
+#
+# Two panels, one metric. The big matrix is N×N over every surface in the set (one row per
+# network per cell line): each surface is smoothed onto the shared lattice in one latent
+# ruler and pairwise `grid_rmse`'d — the same surface-vs-surface number as the table's
+# gRMSE pills, so the two figures are directly comparable. gRMSE only exists between
+# surfaces sharing an input-protein set (no shared lattice otherwise), so the matrix is
+# BLOCK-DIAGONAL: blocks are outlined + labelled, uncomparable cells painted grey. Entities
+# are ordered (dim, protein set, circuit, cell line), so the same circuit's cell lines sit
+# adjacent on the diagonal — a low 3×3 clump there against a hot cross-circuit background is
+# the "cell line moves the surface less than the circuit does" claim, read straight off.
+#
+# The recap collapses that: for each pair of cell lines, the SAME-circuit gRMSE RMS-pooled
+# over every circuit measured in both. 3×3 for HEK/ARPE-19/CHO, zero diagonal.
+#
+# No model is involved — this is a data-vs-data metric, so it works for circuits no trained
+# model covers (e.g. the 2026-07-12 promoter panel; see data/promoters/README.md).
+#
+#   jeanplot +plot/jobs/distance_matrix.yaml -d data/promoters/all.yaml
+#   jeanplot +plot/jobs/distance_matrix.yaml -e 2026-07-12_PromotersCellTypes-H
+#   jeanplot +plot/jobs/distance_matrix.yaml -d data/promoters/all.yaml ++annotate=true
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+
+!define figure_dir: ${DIR}
+
+!set_default dataset_file:
+  default: null
+  help: "NetworkSet / CleanupFilter YAML. Omit when using -e/--experiment."
+  short: -d
+!set_default experiment:
+  default: null
+  help: "plot a WHOLE experiment instead of a selector file (e.g. -e 2026-07-12_PromotersCellTypes-H)"
+  short: -e
+!set_default calibration_regex:
+  default: ".*final.*"
+  help: "calibration-name regex used to pick each recipe's datafile under -e/--experiment"
+!set_default dataset_name: null
+!set_default:bool annotate:
+  default: false
+  help: "print the gRMSE value inside every cell of the BIG matrix (only legible for small N)"
+!set_default:float matrix_cell_size:
+  default: 0.26
+  help: "side of one big-matrix cell in inches; scale up for a small entity set"
+!set_default:bool with_recap:
+  default: true
+  help: "append the per-cell-line recap matrix under the big one"
+!set_default:int dpi: 300
+!set_default:bool output_svg: true
+
+# Dataset SOURCE — a whole experiment (-e) or a selector file (-d); same two lazy `!define`s +
+# ternary as dataset_table.yaml, so the `!DBSource`/`!iRegex` tags resolve in this vocab scope
+# (a `!if` branch would lose the tag) and only the chosen branch is built.
+!define _experiment_source: !DBSource
+  content:
+    - experiment_name: ${experiment}
+      calibration_name: !iRegex ${calibration_regex}
+!define _file_source: !DBSource
+  content: !include file:${dataset_file}
+!define dataset: ${_experiment_source if experiment is not None else _file_source}
+!define D: ${filter_compatible(dataset.get_data())}
+!define _resolved_dataset_name: ${dataset_name or experiment or (dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0] if dataset_file else 'dataset')}
+
+!set_default output_stem: ${_resolved_dataset_name + '_distance_matrix'}
+
+!define _matrix: !build_distance_matrix
+  D: ${D}
+  grid_metrics: ${grid_metrics}
+  rescaler: ${_rescaler}
+  cell_size: ${matrix_cell_size}
+  annotate: ${annotate}
+
+!define _recap: !build_celltype_recap
+  D: ${D}
+  grid_metrics: ${grid_metrics}
+  rescaler: ${_rescaler}
+
+figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
+  dpi: ${dpi}
+  output_dir: ${output_dir}
+  extra_exts: ${['svg'] if output_svg else []}
+  metadata:
+    Title: "${_resolved_dataset_name} — gRMSE distance matrix"
+    Author: biocomp
+    Creator: "paper-jobs/plot/jobs/distance_matrix.yaml"
+    dataset: "${_resolved_dataset_name}"
+    dataset_file: "${dataset_file}"
+    n_surfaces: "${len(D)}"
+    grid_metrics: "${grid_metrics}"
+  subtitle: "${_resolved_dataset_name}  •  ${len(D)} surfaces  •  data-vs-data gRMSE"
+  # One `${...}` builds the whole panel list, so its elements resolve eagerly (a per-item
+  # `${...}` in a YAML sequence stays lazy) and `!each` splices one figure row per panel.
+  children:
+    !each(_p) ${[_matrix, _recap] if with_recap else [_matrix]}:
+      - !Container
+        children:
+          - ${_p}

@@ -38,7 +38,7 @@
 
 !set_default resolution: 60         # uniform hypercube samples per axis
 !set_default n_samples: 5000        # experimental-distribution sample count
-!set_default output_svg: false
+!set_default output_svg: true       # emit an SVG twin alongside the PDF (++output_svg=false to skip)
 !set_default row_height: 2.2        # per-cell height (inches at scale=1)
 !set_default:float diagram_width: 2.5
 !set_default:float circuit_width: 3.0

@@ -16,6 +16,7 @@
 !set_default dataset_file_l1: $DIR/../../train/all_architectures/basic_sets/11_L1_uORFs.yaml
 
 !set_default variant: pgu             # pgu | case | l1 | split
+!set_default output_svg: true         # emit an SVG twin alongside the PNG (++output_svg=false to skip)
 
 !define _variants:
   pgu:
@@ -44,6 +45,7 @@
 figure: !Figure
   output_dir: ${output_dir}
   output_file: ${_v['output_file']}
+  extra_output_paths: ${[output_dir.rstrip('/') + '/' + _v['output_file'].rsplit('.', 1)[0] + '.svg'] if output_svg else []}
   min_dimensions: !Size
     width: 6.2
     height: 6.2

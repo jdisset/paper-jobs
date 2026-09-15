@@ -12,6 +12,7 @@
 !set_default output_dir: ${getenv("BIOCOMP_ROOT")}/Plots/fluo_densities
 !set_default logscale: true
 !set_default network_index: 0
+!set_default output_svg: true     # emit an SVG twin alongside the PNG (++output_svg=false to skip)
 
 !define D: ${load_paper_dataset(dataset_file)}
 !define dataset_name: ${dataset_file.rsplit('/', 1)[-1].rsplit('.', 1)[0]}
@@ -24,6 +25,7 @@
 figure: !Figure
   output_dir: ${output_dir}/${dataset_name}
   output_file: ${_network_name}_fluo_densities.png
+  extra_output_paths: ${[output_dir + '/' + dataset_name + '/' + _network_name + '_fluo_densities.svg'] if output_svg else []}
   subtitle: ${_network_name}
   layout: col
   children:
