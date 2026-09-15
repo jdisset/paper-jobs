@@ -1,0 +1,43 @@
+# fig4 tripleRegion3D — per-plot table config. EDIT axis limits + per-cube v-thresholds here.
+#   jeanplot +figures/fig4/table_entries/tripleRegion3D.yaml         (or via table_run.yaml)
+# Model = full-minus-class (region class M -> SLcLblLbrN). 3-input -> 3D cube + 7-slice strip.
+
+!define dataset_file: ${DIR + '/../table_selectors/tripleRegion3D.yaml'}
+!define model_path:   ${DIR + '/../../../models/generalization/SLcLblLbrN.bestmodel.pickle'}
+!define input_order:  [[0, 1, 2]]
+
+# Every face (cube, each z-slice, 2D/1D cells) renders at ONE uniform size so tick labels match;
+# the block width is derived. Face size = block_single_aspect × panel_height; cube width =
+# block_cube_cell_units face-widths (default 1.4); slice COUNT = block_slice_grid (table.yaml [1,7]).
+
+# Per-plot axis limits (latent units, ~0..0.65).
+!define xlims: [0.03, 0.65]
+!define ylims: [0.03, 0.65]
+!define zlims: [0.03, 0.65]
+
+# z-RANGE the 7 slices span (latent units): the strip is linspace(lo, hi, 7). Narrow it to zoom
+# the slices into a sub-band of z, widen it to cover more. (Slice COUNT is block_slice_grid in
+# table.yaml, default [1, 7]; override here too, e.g. `!define block_slice_grid: [1, 5]`.)
+!define block_slice_zrange: [0.05, 0.5]
+
+# Auto color-scale percentiles (low, high) — narrower = more contrast / outlier clipping.
+!define block_slice_vlim_quantiles: [0.02, 0.98]   # the 7 z-slices (each auto-scales on its own)
+!define vlim_quantiles:             [0.02, 0.98]   # the cube faces (+ 2D heatmaps if any)
+
+# Per-cube v tuning — INDEPENDENT for the prediction vs data cube. Edit per cube:
+#   contours: ["otsu:X"]  the 3D blob clip threshold, X in [0,1] (higher = tighter/smaller blob;
+#                         0.65 = current default). Or a plain float, e.g. [0.2], for an absolute
+#                         level. vlims: [lo, hi]  the colour-scale range (add it to override auto).
+!define theme_overrides:
+  "[id=prediction] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        # contours: ["otsu:0.46"]
+        contours: [.2]
+  "[id=experimental] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        # contours: ["otsu:0.58"]
+        contours: [.27]
+
+<<(<): !include file:$DIR/../table.yaml

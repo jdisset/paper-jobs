@@ -1,0 +1,32 @@
+# fig4 TABLE replot — shared base. The SI per-topology TABLE system
+# (plot/jobs/dataset_table.yaml) applied to a single fig4 panel; one table per fig4 job.
+#
+# This file holds the fig4-table DEFAULTS common to every panel. Per-plot config (model,
+# input_order, axis limits, per-cube v-thresholds, AND the slice z-range) lives in
+# figures/fig4/table_entries/<stem>.yaml, which `<<(<): !include`s this file. Everything below
+# is a `!set_default`, so a `!define` in an entry file (composed before the include) overrides it.
+#
+# Uniform face sizing (all cells): sub-plots' axes boxes are pinned so tick labels are identical,
+# and the block is ALWAYS one row tall — the [1,7] z-slice strip below gives full-size slices (==
+# a 2D face); block width is derived (block_aspect vestigial). Tune face size via block_single_aspect
+# + panel_height, the cube via block_cube_cell_units. Deltas vs the canonical dataset_table.yaml:
+#  - block_slice_grid [1, 7]: a horizontal STRIP of 7 z-slices instead of the 2x2 grid (no-op for
+#    1D/2D cells). The slices span block_slice_zrange in latent z (linspace(lo, hi, 7)). Fewer/more
+#    slices = fewer/more face-widths of table width, so drop to [1, 5] if the strip is too wide.
+#  - experimental_replicate=best: with >=2 reps, show + predict only the best-predicted replicate
+#    (rep gRMSE pill + gRMSE matrix still span all reps). Override per entry: all | each | best | <N>.
+
+# 3D z-slice strip: 1 row x 7 cols, spanning block_slice_zrange in latent z.
+!set_default block_slice_grid: [1, 7]
+!set_default block_slice_zrange: [0.05, 0.5]
+
+# fig4 panels are genuine topology-generalization holdouts (model trained on the classes strictly
+# below the recipe's), so the data was not seen during training.
+!set_default held_out: true
+
+# Experimental-cell replicate view (per fig4 panel; override in table_entries/<stem>.yaml):
+#   best — plot + predict only the model's best-predicted repeat (rep gRMSE + matrix still span all)
+#   all  — blend every repeat   ·   each — one block per repeat   ·   <N> — a specific repeat number
+!set_default experimental_replicate: best
+
+<<(<): !include file:$DIR/../../plot/jobs/dataset_table.yaml

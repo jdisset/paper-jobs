@@ -1,0 +1,32 @@
+# fig4 bandpass_TLBR — per-plot table config. EDIT axis limits + per-cube v-thresholds here.
+# Model = full-minus-class (bandpass TLBR class Lbr -> SMLcLblN). 3-input -> 3D cube + 7-slice strip.
+# input_order is by reporter NAME (the original fig4 panel's axis assignment).
+
+!define dataset_file: ${DIR + '/../table_selectors/bandpass_TLBR.yaml'}
+!define model_path:   ${DIR + '/../../../models/generalization/SMLcLblN.bestmodel.pickle'}
+!define input_order:  ["mKO2", "eBFP2", "mMaroon1"]
+
+!define xlims: [0.01, 0.6]
+!define ylims: [0.01, 0.6]
+!define zlims: [0.01, 0.6]
+
+# z-range the 7 slices span (latent): the strip is linspace(lo, hi, 7). See tripleRegion3D.yaml.
+!define block_slice_zrange: [0.05, 0.5]
+
+# Auto color-scale percentiles (low, high) — narrower = more contrast. See tripleRegion3D.yaml.
+!define block_slice_vlim_quantiles: [0.04, 0.96]   # z-slices
+!define vlim_quantiles:             [0.02, 0.98]   # cube faces
+
+# Per-cube v threshold — contours ["otsu:X"], X in [0,1] (higher = tighter blob). See
+# tripleRegion3D.yaml for the full notes; add `vlims: [lo, hi]` under a cube to set its colour scale.
+!define theme_overrides:
+  "[id=prediction] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        contours: ["otsu:0.65"]
+  "[id=experimental] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        contours: ["otsu:0.65"]
+
+<<(<): !include file:$DIR/../table.yaml

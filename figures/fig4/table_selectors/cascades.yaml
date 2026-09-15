@@ -1,0 +1,7 @@
+# fig4 cascades (CasE→Pgu cascade, 3 inputs) — DBSource content list for the table replot.
+# Mirrors figures/fig4/cascades_1D.yaml's selector (experiment 2023-10-10_Cascades_CCv4_2,
+# recipe CascadeCsy4Pgu). The standalone panel showed hand-tuned 1D dose-response slices; the
+# table renders the recipe at native dim = 3D cube + z-slice strip.
+- experiment_name: 2023-10-10_Cascades_CCv4_2
+  recipe_name: CascadeCsy4Pgu
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

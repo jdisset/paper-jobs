@@ -1,0 +1,37 @@
+# fig4 TABLE replot — one parallel jeanplot job per fig4 panel.
+#
+# Each panel's FULL per-plot config (model, input_order, axis limits, per-cube v-thresholds,
+# 3D block geometry) lives in its own figures/fig4/table_entries/<stem>.yaml — EDIT THOSE to
+# fine-tune a plot. This launcher just renders each entry to out/tables/<stem>.{pdf,svg}.
+#
+#   broodmon +figures/fig4/table_run.yaml --headless --output-dir <logdir>          # all panels
+#   broodmon +figures/fig4/table_run.yaml ++select='[tripleRegion3D]' --headless --output-dir <logdir>
+#   broodmon +figures/fig4/table_run.yaml --execution.parallelism 2
+#   # one panel directly (no broodmon), for fast iteration on its table_entries/<stem>.yaml:
+#   jeanplot +figures/fig4/table_entries/tripleRegion3D.yaml -o figures/fig4/out/tables
+#
+# The three cascades render at native dim (3D cube + z-slice strip) via the table dispatch:
+# `cascades` (Csy4→PgU), `cascade_casepgu` (CasE→PgU), `cascade_pgucase` (PgU→CasE). The standalone
+# `cascades_1D_pred_vs_data` (all three via --cascade=) / `cascades_1D` / `cascades_1D_multi` 1D
+# dose-response views are separate — they don't map to the table's auto-panel dispatch.
+
+!set_default entries_dir: ${DIR + '/table_entries'}
+!set_default output_root: ${DIR + '/out/tables'}
+!set_default:int dpi:     300
+# Restrict to a subset of panels for testing: a list of stems (e.g. [tripleRegion3D]). null = all.
+!set_default select:      null
+
+!define _all: [dualRegion, dualRegion_BLTR, tripleRegion3D, tripleRegion2D, bandpass, bandpass_TLBR, cascades, cascade_casepgu, cascade_pgucase]
+!define _selected: ${[s for s in _all if (select is None or s in select)]}
+
+parallelism: 3
+artifact_dir: ${output_root}/_broodmon
+
+jobs:
+  !each(s) ${_selected}:
+    - !Job
+      name: ${s}
+      pty: false               # pipes, not tmux — robust for a headless/background run
+      run: !Cmd
+        bin: jeanplot
+        args: "${['+' + entries_dir + '/' + s + '.yaml', '++output_dir=' + output_root, '++flat_output=true', '++output_stem=' + s, '--dpi=' + str(dpi), '--quiet']}"

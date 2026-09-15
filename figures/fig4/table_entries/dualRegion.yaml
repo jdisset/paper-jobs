@@ -1,0 +1,24 @@
+# fig4 dualRegion (TL-BR) — per-plot table config. EDIT axis limits + per-block v-range here.
+# Model = full-minus-class (region class M -> SLcLblLbrN). 2-input -> a 2D value heatmap (no cube),
+# so block_aspect / cube knobs don't apply and the v-range is set on the 2D heatmaps.
+
+!define dataset_file: ${DIR + '/../table_selectors/dualRegion.yaml'}
+!define model_path:   ${DIR + '/../../../models/generalization/SLcLblLbrN.bestmodel.pickle'}
+!define input_order:  [[0, 1]]
+
+# Per-plot axis limits (latent units, ~0..0.65).
+!define xlims: [0.02, 0.6]
+!define ylims: [0.02, 0.6]
+
+# Auto color-scale percentiles (low, high) for the 2D value heatmaps — narrower = more contrast.
+!define vlim_quantiles: [0.1, 0.98]
+
+# Per-block v-range — INDEPENDENT prediction vs data. vlims [lo, hi] = colour-scale range
+# (null = auto per block); vlim_quantiles [q_lo, q_hi] = auto-range percentiles. Edit per block.
+!define theme_overrides:
+  "[id=prediction] SmoothPanel2D":
+    vlims: [null, null]
+  "[id=experimental] SmoothPanel2D":
+    vlims: [null, null]
+
+<<(<): !include file:$DIR/../table.yaml

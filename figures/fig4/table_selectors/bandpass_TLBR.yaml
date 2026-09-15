@@ -1,0 +1,7 @@
+# fig4 bandpass TL-BR (3D, 3 inputs) — DBSource content list for the table replot.
+# Mirrors figures/fig4/bandpass_TLBR.yaml's selector. Model SMLcN (the README pin; the
+# entry yaml's `SMCN` is a stale typo — SMCN.bestmodel.pickle doesn't exist). The launcher
+# passes input_order ["mKO2","eBFP2","mMaroon1"].
+- experiment_name: 2024-08-09_BPBRTL
+  recipe_name: BPBLTRv1_10
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

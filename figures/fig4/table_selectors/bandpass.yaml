@@ -1,0 +1,9 @@
+# fig4 bandpass right (CasE+PgU→Csy4) — DBSource content list for the table replot.
+# Recipe BPv3_3: reporter ratios render as eBFP2 ×10 / mKO2 ×5 / mMaroon1 ×1 (per-cotx
+# min-normalized, the diagram convention). This is the canonical "bandpass right CasE+PgU→Csy4"
+# representative (rep group 014_..._dcd24ce4) shown in the SI; it has a 2nd biological replicate
+# (2024-12-23_REPEATSv1-r_BGRM_BPv3_3-r), so best_replicate_only + the rep gRMSE/matrix activate.
+# 3-input → 3D cube + 7-slice strip; model SMLcLbrN (full minus Lbl); input_order [[0,1,2]].
+- experiment_name: 2023-11-17_PguConstraints1_BP_DR
+  recipe_name: BPv3_3
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

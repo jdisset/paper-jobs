@@ -1,0 +1,5 @@
+# fig4 cascade PgU→CasE (3 inputs) — DBSource content list for the table replot.
+# The third cascade ordering; different experiment (2023-10-01) + recipe from the CCv4_2 pair.
+- experiment_name: 2023-10-01_Cascades_CCv4
+  recipe_name: CascadePguCasE
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

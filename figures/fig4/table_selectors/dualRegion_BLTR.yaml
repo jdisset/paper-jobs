@@ -1,0 +1,5 @@
+# fig4 dualRegion BL-TR (3D, 3 inputs) — DBSource content list for the table replot.
+# Mirrors figures/fig4/dualRegion_BLTR.yaml's selector (model SN, input_order [[0,1,2]]).
+- experiment_name: 2024-04-09_BPv7_recombCIR
+  recipe_name: DRBLTRv1_3
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

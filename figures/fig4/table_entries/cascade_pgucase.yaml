@@ -1,0 +1,36 @@
+# fig4 cascade PgU→CasE — per-plot table config. EDIT axis limits + per-cube v-thresholds here.
+#   jeanplot +figures/fig4/table_entries/cascade_pgucase.yaml         (or via table_run.yaml)
+# The PgU→CasE sibling of cascades.yaml (Csy4→PgU). Same model rationale: pins SMN, the documented
+# cascade model — the scheme's full-minus-Lc SMLblLbrN is DEGENERATE on cascades (flatlines), while
+# SMN recovers the downward repression and stays a valid Lc holdout (held_out=true honest). See the
+# README cascade caveat. 3-input → 3D cube + z-slice strip.
+
+!define dataset_file: ${DIR + '/../table_selectors/cascade_pgucase.yaml'}
+!define model_path:   ${DIR + '/../../../models/generalization/SMN.bestmodel.pickle'}
+!define input_order:  [[0, 1, 2]]
+
+# Per-plot axis limits (latent units, ~0..0.65). Tune to the cascade's occupied range.
+!define xlims: [0.03, 0.6]
+!define ylims: [0.03, 0.6]
+!define zlims: [0.03, 0.6]
+
+# z-range the slices span (latent): the strip is linspace(lo, hi, N). See tripleRegion3D.yaml.
+!define block_slice_zrange: [0.05, 0.5]
+
+# Auto color-scale percentiles (low, high) — narrower = more contrast. See tripleRegion3D.yaml.
+!define block_slice_vlim_quantiles: [0.02, 0.98]   # z-slices
+!define vlim_quantiles:             [0.02, 0.98]   # cube faces
+
+# Per-cube v threshold — contours ["otsu:X"], X in [0,1] (higher = tighter blob). See
+# tripleRegion3D.yaml for the full notes; add `vlims: [lo, hi]` under a cube to set its colour scale.
+!define theme_overrides:
+  "[id=prediction] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        contours: ["otsu:0.65"]
+  "[id=experimental] CubeStackPanel":
+    smooth_2d_params:
+      heatmap_params:
+        contours: ["otsu:0.65"]
+
+<<(<): !include file:$DIR/../table.yaml

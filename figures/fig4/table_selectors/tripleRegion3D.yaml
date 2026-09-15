@@ -1,0 +1,5 @@
+# fig4 tripleRegion3D (3D, 3 inputs) — DBSource content list for the table replot.
+# Mirrors figures/fig4/tripleRegion3D.yaml's selector (model SN, input_order [[0,1,2]]).
+- experiment_name: 2023-11-17_PguConstraints1_BP_DR
+  recipe_name: 3Rv1_3
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

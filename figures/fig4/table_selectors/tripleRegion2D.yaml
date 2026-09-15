@@ -1,0 +1,5 @@
+# fig4 tripleRegion2D (2D) — DBSource content list for the table replot.
+# Mirrors figures/fig4/tripleRegion2D.yaml's selector (model SN, default input_order).
+- experiment_name: 2024-04-09_BPv7_recombCIR
+  recipe_name: 2I3Nv1_4
+  calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

@@ -1,0 +1,153 @@
+# Cascade 1D y-slices — PREDICTION and MEASURED as SEPARATE side-by-side plots.
+# For a chosen biological replicate, at a chosen fixed z (the 3rd tracer = the cube depth), each
+# plot shows output vs eBFP2 (cube x), ONE line per mKO2 (cube y) slice. Axes are cube-aligned
+# (marker_axes: eBFP2=x=input0, mKO2=y=input1, 3rd tracer=z=input2). The prediction z and the
+# measured z are INDEPENDENT knobs. Lines are coloured by a colormap (bc_blues) with adjustable
+# min/max. Everything below is a knob (--flag or ++). Model defaults to SMN (recovers the cascade).
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml --cascade=case_pgu     # the other cascades
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml --cascade=pgu_case --replicate=2
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml --z-pred-raw=1e5 --z-data-raw=3e5
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml --cmap-name=bc_reds --cmap-min=0.35 --cmap-max=0.95
+#   jeanplot +figures/fig4/cascades_1D_pred_vs_data.yaml --plot-width=3 --plot-height=3
+
+<<(<): !include file:$DIR/../../common/skeleton.yaml
+!define figure_dir: ${DIR}
+# !define _default_model_path: ${DIR + '/../../models/generalization/SMN.bestmodel.pickle'}
+!define _default_model_path: ${DIR + '/../../models/generalization/SMN.bestmodel.pickle'}
+!define _model_label: ${(model_path or _default_model_path).rsplit('/', 1)[-1].split('.')[0]}
+
+# --- Which cascade + which biological repeat. `cascade` ∈ csy4_pgu | case_pgu | pgu_case.
+# `replicate` is 1-based (same circuit, swapped tracer): 1 = original, 2 = 2025 mMaroon1 repeat.
+!set_default cascade: csy4_pgu
+!set_default:int replicate: 1
+!define _cascades:
+  csy4_pgu:
+    label: "Csy4→PgU"
+    repeats:
+      - { xp: 2023-10-10_Cascades_CCv4_2, rcp: CascadeCsy4Pgu }
+      - { xp: 2025-12-19_REPEATSv2bgrm, rcp: CascadeCsy4Pgu-r2 }
+  case_pgu:
+    label: "CasE→PgU"
+    repeats:
+      - { xp: 2023-10-10_Cascades_CCv4_2, rcp: CascadeCasEPgu }
+      - { xp: 2025-12-19_REPEATSv2bgrm, rcp: CascadeCasEPgu-r2 }
+  pgu_case:
+    label: "PgU→CasE"
+    repeats:
+      - { xp: 2023-10-01_Cascades_CCv4, rcp: CascadePguCasE }
+      - { xp: 2025-12-19_REPEATSv2bgrm, rcp: CascadePguCasE-r2 }
+!define _casc: ${_cascades[cascade]}
+!define _rep:  ${_casc['repeats'][replicate - 1]}
+!define _xp:   ${_rep['xp']}
+!define _rcp:  ${_rep['rcp']}
+
+# --- Fixed z (3rd tracer) — RAW fluorescence, INDEPENDENT for prediction vs measured.
+!set_default z_pred_raw: 200000
+!set_default z_data_raw: 200000
+# --- y-slices = mKO2 values (latent, ~0..0.6): one line per value, same in both plots.
+!set_default slice_values: [0.125, 0.25, 0.35, 0.42]
+# --- Per-plot size (inches): default w:h = 2:3. Smaller = bigger text/labels relative to the plot
+# (fonts are fixed point size). Bump back up with --plot-width / --plot-height.
+!set_default:float plot_width: 1.4
+!set_default:float plot_height: 2.1
+# --- Line colormap + the min/max of its colour scale (fractions of the colormap, light→dark).
+!set_default cmap_name: bc_blues
+!set_default:float cmap_min: 0.3
+!set_default:float cmap_max: 1.0
+!set_default xlims: [0.0, 0.5]
+# --- Output (v) limits: `vlims` is the shared default; set vlims_pred / vlims_data to differ.
+!set_default vlims: [0.01, 0.6]
+!set_default vlims_pred: null
+!set_default vlims_data: [0.08, 0.5]
+!define _vlims_pred: ${vlims_pred if vlims_pred is not None else vlims}
+!define _vlims_data: ${vlims_data if vlims_data is not None else vlims}
+# --- Legend frame: white box at 0.8 opacity (spread straight into ax.legend()).
+!set_default legend_kwargs:
+  frameon: true
+  facecolor: white
+  framealpha: 0.8
+
+!define D_pred: !paper_predict
+  xp_name: ${_xp}
+  rcp_name: ${_rcp}
+  model_name: ${model_name}
+  model_path: ${model_path or _default_model_path}
+  mode: prediction
+!define D_data: !paper_predict
+  xp_name: ${_xp}
+  rcp_name: ${_rcp}
+  mode: data
+# Cube-aligned axes (eBFP2=x=input0, mKO2=y=input1, 3rd tracer=z=input2).
+!define _pd_pred: ${marker_axes(network_plot_data([D_pred], rescaler=_rescaler))}
+!define _pd_data: ${marker_axes(network_plot_data([D_data], rescaler=_rescaler))}
+# Fixed-z bias per plot (raw→latent on the same _rescaler the panel plots in). Each slice fixes the
+# non-plotted inputs positionally = (mKO2 = the y-slice value, z = the bias).
+!define _slices_pred: "${[[v, latent_value(_rescaler, z_pred_raw)] for v in slice_values]}"
+!define _slices_data: "${[[v, latent_value(_rescaler, z_data_raw)] for v in slice_values]}"
+!define _colors: ${slice_colors(cmap_name, len(slice_values), cmap_min, cmap_max)}
+!set_default output_stem: "cascade1D-${cascade}-rep${replicate}-${_model_label}-zpred${z_pred_raw}-zdata${z_data_raw}"
+
+figure: !PaperFigure
+  subtitle: "cascade ${_casc['label']} (repeat ${replicate})  ·  output vs eBFP2, one line per mKO2 (y) slice"
+  layout:
+    direction: row
+    gap: 0.7
+  children:
+    - !SmoothPanel1D
+      title: "prediction · ${_model_label} · z ≈ ${z_pred_raw}"
+      plot_data: ${_pd_pred}
+      slices: ${_slices_pred}
+      colors: ${_colors}
+      axes_size: !Size
+        width: ${plot_width}
+        height: ${plot_height}
+      xlims: ${xlims}
+      vlims: ${_vlims_pred}
+
+      max_centroid_offset_frac: 1.2
+      smooth_params:
+        min_points: 10
+        radius: 0.1
+        rebalance_centroids: 1
+        rebalance_values: 0.8
+
+      # smooth_params:
+      #   radius: 0.12
+      show_std: false
+      show_legend: true
+      legend_kwargs: ${legend_kwargs}
+      lineplot_props:
+        !each(_v) ${slice_values}:
+          - marker: null
+            lw: 3.0
+      xtitle: ${_pd_pred.input_names[0]}
+      ytitle: ${D_pred.output_name}
+    - !SmoothPanel1D
+      title: "measured · z ≈ ${z_data_raw}"
+      plot_data: ${_pd_data}
+      slices: ${_slices_data}
+      colors: ${_colors}
+      axes_size: !Size
+        width: ${plot_width}
+        height: ${plot_height}
+      xlims: ${xlims}
+      vlims: ${_vlims_data}
+
+      max_centroid_offset_frac: 1.1
+      smooth_params:
+        min_points: 10
+        radius: 0.1
+        rebalance_centroids: 1
+        rebalance_values: 0.8
+
+      
+      show_std: false
+      show_legend: true
+      legend_kwargs: ${legend_kwargs}
+      lineplot_props:
+        !each(_v) ${slice_values}:
+          - marker: null
+            lw: 3.0
+      xtitle: ${_pd_data.input_names[0]}
+      ytitle: ${D_data.output_name}
