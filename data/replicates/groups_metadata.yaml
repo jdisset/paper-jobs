@@ -635,3 +635,66 @@ groups:
         recipe_name: '2025-12-19_REPEATSv2bgrm_CascadeCsy4Pgu-r2'
         calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
         tech_idx_in_xp: 0
+  024_bandpass_right_bpbltr_80f189c6:
+    short_name: 'bandpass right CasE+PgU→Csy4'
+    fingerprint: 80f189c664400730cb9d
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2024-08-09_BPBRTL_BPBLTRv1_10
+    runs:
+      - xp: 2024-08-09_BPBRTL
+        raw_basename: 'BPBLTRv1_10'
+        recipe_name: '2024-08-09_BPBRTL_BPBLTRv1_10'
+        calibration: '2024-08-09_BPBRTL_FINAL-C2W5ZTBOEV4ZG'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'BPBLTRv1_10-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_BPBLTRv1_10-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  025_cascade_case_pgu_bf18b64c:
+    short_name: 'cascade CasE→PgU'
+    fingerprint: bf18b64c11ecb1d414e6
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-10_Cascades_CCv4_2_CascadeCasEPgu
+    runs:
+      - xp: 2023-10-10_Cascades_CCv4_2
+        raw_basename: 'CascadeCasEPgu'
+        recipe_name: '2023-10-10_Cascades_CCv4_2_CascadeCasEPgu'
+        calibration: '2023-10-10_Cascades_CCv4_2_FINAL-WWFEHXIVCSOA4'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'CascadeCasEPgu-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_CascadeCasEPgu-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0
+  026_cascade_pgu_case_5ba0fa40:
+    short_name: 'cascade PgU→CasE'
+    fingerprint: 5ba0fa40ac1c40969105
+    has_bio: True
+    has_tech: False
+    n_xps: 2
+    n_total_runs: 2
+    n_bio_pairs: 1
+    n_tech_within_pairs: 0
+    representative_recipe: 2023-10-01_Cascades_CCv4_CascadePguCasE
+    runs:
+      - xp: 2023-10-01_Cascades_CCv4
+        raw_basename: 'CascadePguCasE'
+        recipe_name: '2023-10-01_Cascades_CCv4_CascadePguCasE'
+        calibration: '2023-10-01_Cascades_CCv4_FINAL-FSXWIMUY6QISK'
+        tech_idx_in_xp: 0
+      - xp: 2025-12-19_REPEATSv2bgrm
+        raw_basename: 'CascadePguCasE-r2'
+        recipe_name: '2025-12-19_REPEATSv2bgrm_CascadePguCasE-r2'
+        calibration: '2025-12-19_REPEATSv2bgrm_FINAL-HFBBZXGYHUJVK'
+        tech_idx_in_xp: 0

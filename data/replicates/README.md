@@ -1,19 +1,30 @@
 # Biological + technical replicates (paper-jobs/data/replicates)
 
-22 replicate groups covering 70 biological and 4 technical-only runs. Each
-group is a set of structurally-identical recipes (marker-blind fingerprint;
-fluorophore-only differences are normalised) measured under different
-experiments (`xp`) — biological replicates — or rerun within the same
+Replicate groups: a set of structurally-identical recipes (marker-blind
+fingerprint; fluorophore-only differences are normalised) measured under
+different experiments (`xp`) — biological replicates — or rerun within the same
 experiment (`raw_basename`) — technical replicates.
+
+**HEK-only.** `groups_metadata.yaml` is the **HEK293FT** canonical file. Cell
+line is part of the fingerprint (the crawler stamps `recipe.cell_type` from the
+experiment's `cell_line`, see `biocomptools.toollib.models.canonical_cell_type`),
+so each group is single-line by construction; the generator's HEK-only filter
+keeps only HEK groups here. Cross-cell-line groups (HEK / ARPE-19 / CHO) live in
+`data/cell_types/repro/crossline_groups.yaml`, generated separately.
+
+`groups_metadata.yaml` also carries a few **curated figure groups** (the `0xx_*`
+cascade / bandpass repeat pairs, e.g. `026_cascade_pgu_case`) that the figure
+rep-info consumer (`replicate_info_for`, matched by `recipe_name` prefix) reads
+but that the auto-generated `selectors/` + unions do not cover.
 
 ## Layout
 
 | Path | Purpose |
 |------|---------|
 | `selectors/<gid>.yaml` | One `!CleanupFilter` per group — usable as `dataset_file` for `biocomp-train`, `biocomp-plot`, `biocomp-check`. |
-| `all_bio.yaml` | `!NetworkSetUnion` over all 20 groups with biological replicates. |
-| `all_tech.yaml` | `!NetworkSetUnion` over the 2 tech-only groups. |
-| `all.yaml` | `!NetworkSetUnion` over all 22 groups. |
+| `all_bio.yaml` | `!NetworkSetUnion` over the groups with biological replicates. |
+| `all_tech.yaml` | `!NetworkSetUnion` over the tech-only groups. |
+| `all.yaml` | `!NetworkSetUnion` over all auto-generated groups. |
 | `groups_metadata.yaml` | Per-group metadata consumed by `special_study/replicate_metrics.yaml`. Lists `short_name`, fingerprint, runs (xp / raw_basename / recipe / calibration), and pair counts. |
 
 ## Validate
@@ -78,12 +89,18 @@ broodmon +paper-jobs/special_study/replicate_autoplots_broodmon.yaml
 
 The selectors + metadata + unions are auto-generated from
 `biocomp-devbook/claude/tmp/replicate_runs.csv` via
-`biocomp-devbook/claude/tmp/generate_selectors.py` (which writes into this
-directory directly). Fingerprinting:
+`biocomp-devbook/claude/tmp/generate_selectors.py`, fed by
+`find_replicates_v2.py` (DB → CSVs; HEK-only by default, `--all-lines` to
+include every line). Fingerprint SSOT is
+`biocomptools.toollib.structkey.recipe_fingerprint`:
 
-- ephemeral fields (`name`, `metadata.short_name`) stripped before hashing;
+- cosmetic fields dropped before hashing — top-level `name`, `display_name`,
+  `metadata`, `input_axes`/`input_order`/`axis_mapping`; per-unit `name`/`source`
+  (so the same part under a different plasmid-name **case**, e.g. `PguR` vs
+  `pguR`, fingerprints identically — slots carry the functional identity);
 - any fluorescent marker token replaced with `__FLUO__` (longest-first
-  case-insensitive boundary regex over `partsdb.fluo_marker`) so that
+  case-insensitive boundary regex over the lib's `fluo_marker` parts) so that
   color-swapped variants of the same circuit register as equivalent;
+- `cell_type` is **kept**, so circuits in different lines never collapse together;
 - biological vs technical classification per ordered pair: different `xp`
   → biological; same `xp` + different `raw_basename` → technical.
