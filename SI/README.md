@@ -27,7 +27,7 @@ SI/archive/out/                            reader-facing data archive (tag -> da
 
 | block | last full run | status |
 |---|---|---|
-| `topology_tables` | **2026-08-27 10:20–10:48** — 76/76 passed in 27m15s at parallelism 3, 382 MB of PDF | **current** |
+| `topology_tables` | **2026-09-15 20:55–21:22** — 76/76 passed at parallelism 3, 387 MB of PDF + 802 MB of SVG | **current** |
 | `uorf_matrices` | 2026-06-15 20:02–20:05 (12/12) | **stale** — same drift as below, though the fig3 matrix body moved less |
 
 The topology tables were re-rendered on 2026-08-27 against the current plotting stack and the
