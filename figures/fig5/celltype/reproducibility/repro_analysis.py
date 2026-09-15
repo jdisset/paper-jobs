@@ -71,6 +71,7 @@ EXP_INFO = {
     "2023-11-17_PguConstraints1_BP_DR": ("HEK", "hek"),
     "2024-08-09_BPBRTL": ("HEK", "hek"),
     "2024-02-18_BPv4_BPv5": ("HEK", "hek"),
+    "2026-07-29_HEK": ("HEK", "hek2026"),
     "2026-05-25_ARPE19": ("ARPE19", "b1"),
     "2026-06-04_ARPE19v2": ("ARPE19", "v2"),
     "2026-05-25_CHO": ("CHO", "b1"),
@@ -184,6 +185,7 @@ def emit(arch, ni, kind, level, line, value):
 for arch, s in sorted(by_arch.items()):
     ni = next(iter(s.values()))["n_inputs"]
     H, A1 = s.get(("HEK", "hek")), s.get(("ARPE19", "b1"))
+    H26 = s.get(("HEK", "hek2026"))
     Va, Vb, C = s.get(("ARPE19", "v2a")), s.get(("ARPE19", "v2b")), s.get(("CHO", "b1"))
     # 0 split-half floor for every available surface
     for (line, _b), r in s.items():
@@ -195,6 +197,14 @@ for arch, s in sorted(by_arch.items()):
     for v in (Va, Vb):
         if A1 and v:
             emit(arch, ni, "ARPE batch (b1–v2)", "2_batch", "ARPE19", g_data(A1, v))
+    # 2 between-batch within HEK (2023/24 source vs the 2026-07-29 re-measurement)
+    if H and H26:
+        emit(arch, ni, "HEK batch (src-2026)", "2_batch_hek", "HEK", g_data(H, H26))
+    # 3 between cell line, GAP-MATCHED (all three arms 2026, same calibration)
+    if H26 and A1:
+        emit(arch, ni, "HEK26-ARPE", "3_line_matched", "ARPE19", g_data(H26, A1))
+    if H26 and C:
+        emit(arch, ni, "HEK26-CHO", "3_line_matched", "CHO", g_data(H26, C))
     # 3 between cell line (data vs data)
     if H and A1:
         emit(arch, ni, "HEK–ARPE", "3_line", "ARPE19", g_data(H, A1))
@@ -221,7 +231,9 @@ LADDER = [
     ("0 split-half (sampling floor)", df.level == "0_splithalf"),
     ("1 ARPE technical (within batch)", df.level == "1_technical"),
     ("2 ARPE between-batch (within line)", df.level == "2_batch"),
-    ("3 between cell line", df.level == "3_line"),
+    ("2 HEK between-batch (within line)", df.level == "2_batch_hek"),
+    ("3 between cell line (+2 yr gap)", df.level == "3_line"),
+    ("3 between cell line (gap-matched)", df.level == "3_line_matched"),
     ("4 model → HEK (in-distribution)", df.level == "4_model_HEK"),
     ("4 model → ARPE-19 (zero-shot)", df.level == "4_model_ARPE19"),
     ("4 model → CHO (zero-shot)", df.level == "4_model_CHO"),

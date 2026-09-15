@@ -13,6 +13,18 @@ cross-line numbers — because ARPE-19 now has a **second independent batch**.
 > (same line, two batches) — so the cross-line and model errors finally have a same-line
 > yardstick. CHO still has a single batch (no within-CHO floor).
 
+> **Second new arm (2026-07-29, added 2026-08-27).** `2026-07-29_HEK` re-measures **all 12**
+> kernel circuits in HEK293FT on the **same `final-YF5EKX7OBZ47Q` calibration** as the 2026
+> ARPE-19 / CHO batches. Until it was added, every HEK twin came from its canonical 2023–2024
+> source experiment, so each HEK↔ARPE/CHO comparison carried a ~2-year time gap on top of the
+> cell-line difference — which is exactly the confound the Q3 factor analysis identified (time gap
+> outweighs cell line ~10×, see F5). With this arm the between-line rung finally has a
+> **gap-matched** HEK reference, and HEK gains a genuine within-line between-batch floor of its own.
+> Selector: `data/cell_types/repro/hek2026.yaml`, unioned into `repro/all.yaml` (52 → 64 networks).
+> The variance ladder below WAS refreshed against this arm on 2026-09-15 (see the note under the
+> table). `factor_analysis.py` and `build_rep_vs_pred.py` have NOT been rerun, so F2–F5 and
+> `rep_vs_pred` still carry pre-arm HEK numbers.
+
 ## The kernel
 
 12 architectures measured in all three lines (`data/cell_types/repro/{hek,arpe19,cho}.yaml`):
@@ -43,14 +55,34 @@ different 2-channel input than the 2026 panels, so those cross-line cells are le
 
 | level | median gRMSE | range | n |
 |---|---|---|---|
-| 0 · split-half (one measurement, sampling floor) | **0.013** | 0.005–0.027 | 52 |
+| 0 · split-half (one measurement, sampling floor) | **0.013** | 0.004–0.027 | 64 |
 | 1 · ARPE-19 technical (two wells, same batch) | **0.012** | 0.006–0.016 | 8 |
 | 2 · ARPE-19 between-batch (same line, ~10 d) | **0.016** | 0.009–0.021 | 16 |
-| 3 · ARPE-19 ↔ CHO (between line, both 2026) | **0.038** | 0.020–0.058 | 12 |
-| 3 · HEK ↔ ARPE/CHO (between line, +2-yr gap) | 0.046 | 0.027–0.089 | 20 |
-| 4 · model → HEK (in-distribution) | **0.036** | 0.025–0.085 | 12 |
+| 2 · HEK between-batch (same line, ~2 yr) | **0.058** | 0.041–0.112 | 10 |
+| 3 · between line, gap-matched (all 2026) | **0.035** | 0.015–0.058 | 24 |
+| 3 · between line, +2-yr gap | 0.042 | 0.020–0.089 | 32 |
+| 4 · model → HEK (in-distribution) | **0.045** | 0.025–0.085 | 24 |
 | 4 · model → ARPE-19 (zero-shot) | **0.031** | 0.019–0.058 | 28 |
 | 4 · model → CHO (zero-shot) | **0.044** | 0.029–0.064 | 12 |
+
+**Recomputed 2026-09-15 with the gap-matched `2026-07-29_HEK` arm folded in** (the refresh the
+note above asked for). `repro_analysis.py` had to be extended first, not just rerun: its
+`EXP_INFO` map did not know the new experiment, and labelling it as the existing `hek` batch
+would have silently overwritten one of the two arms in `by_arch`. It is now its own batch
+(`hek2026`), which adds two rungs — HEK within-line between-batch, and a gap-matched
+between-line comparison where all three arms are 2026 on the same calibration.
+
+Two results move. **HEK's own between-batch reproducibility is 0.058**, 3.6× worse than
+ARPE-19's 0.016, because the HEK pair spans ~2 years where the ARPE-19 pair spans 10 days —
+independent confirmation of the F5 finding that time gap outweighs cell line. And
+`model → HEK` rose 0.036 → 0.045 once the 2026 HEK surfaces joined the rung (n 12 → 24).
+That *strengthens* the generalization claim: the model now predicts ARPE-19 (0.031), a line it
+has never seen, **better** than it predicts HEK293 (0.045), the line it was trained on, and it
+lands closer to a HEK measurement than two HEK measurements two years apart land to each other.
+Pre-refresh numbers are kept in `out/_pre_hek2026_backup/`.
+
+`factor_analysis.py` and `build_rep_vs_pred.py` have NOT been refreshed yet; F2–F5 still carry
+June numbers.
 
 Read top-to-bottom it is a clean separation into three regimes: **reproducibility** (rungs
 0–2, ≈ 0.012–0.016), **between cell line** (rung 3, ≈ 0.038), and **model prediction**
@@ -278,6 +310,34 @@ To make the selectors/tables work without the local copy, ingest v2 into the sha
 `biocomp_newnet.sqlite` instead (point `BIOCOMP_SQLITE_DB_PATH` there; `biocomp-updatedb`
 auto-backs-up to `db_backups/`).
 
+## rep_gRMSE vs pred_gRMSE scatter (editable jeanplot job)
+
+One point per (circuit, cell line): **x = within-line experimental reproducibility**, **y =
+the LEAVE-ARCH-CLASS-OUT model's prediction error** (each circuit predicted by the model
+trained on every topology atom *except its own* — `S→MLcLblLbrN`, `Lc→SMLblLbrN`, `M`(dual/
+triple region)`→SLcLblLbrN`, `Lbr`(BPBLTR)`→SMLcLblN`, `Lbl`(BPv)`→SMLcLbrN`; ARPE-19/CHO are
+additionally zero-shot on the line). Colour = architecture class. Pulls **every** replicate,
+not just the 12 cross-line kernel: all 26 HEK groups in `data/replicates/groups_metadata.yaml`
+(+ ARPE-19 b1/v2). CHO has no within-line repeat (single batch) so never appears.
+
+Split so the **time gate is a live knob**: the heavy gRMSE/prediction pass is gate-INDEPENDENT
+and runs once in the builder; the job just reads the CSVs and filters.
+
+```bash
+python build_rep_vs_pred.py                            # once -> out/rep_vs_pred_{pairs,points}.csv (needs the v2-local DB)
+jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml                    # no gate
+jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml --max-gap-days 40  # time gate (days)
+jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml ++lines='[HEK, ARPE19]'
+```
+
+`max_gap_days` keeps only within-line repeat pairs at most N days apart (tightens x toward the
+close-in-time floor; pred error is unchanged). Other job knobs: `lines`, `class_colors` (an
+editable palette), `log_scale` (`-l`, log-log axes), `axis_max`/`axis_min`, `ticks` (explicit
+shared ticks for both axes), `point_size`/`point_lw` (cross size + stroke), `fig_width/height`.
+The panel is `RepVsPredScatterPanel`
+(`biocomptools/jeanplot_panels/rep_vs_pred.py`, shared via `common/vocab.yaml`); it reads the
+two CSVs so it never touches the DB.
+
 ## Files
 
 - `data/cell_types/repro/{hek,arpe19,arpe19v2,cho,all}.yaml` — the kernel selectors (SSOT).
@@ -291,3 +351,5 @@ auto-backs-up to `db_backups/`).
 - `hek_between_experiment.py` — HEK between-experiment reproducibility of the same circuits (F4).
 - `factor_analysis.py` — Q3: every same-circuit pair tagged time/line/calibration → which factor predicts irreproducibility (writes `factor_pairs.csv`).
 - `factor_figure.py` — F5 (reads `factor_pairs.csv`; no DB).
+- `build_rep_vs_pred.py` — builds the rep-vs-pred scatter CSVs (`out/rep_vs_pred_{pairs,points}.csv`); gate-independent, run once.
+- `rep_vs_pred.yaml` — editable jeanplot job for the scatter; `--max-gap-days` is the live time gate. Panel: `RepVsPredScatterPanel`.

@@ -1,0 +1,11 @@
+# Bandpass BL-TR (Lbl) candidate comparison for the fig4-d left panel.
+# The ONLY three Lbl circuits with a biological repeat, so the only three that can
+# carry a rep gRMSE pill. Row 1 is the current fig4 pick.
+#   jeanplot +plot/jobs/dataset_table.yaml -d figures/fig4/table_selectors/bandpass_candidates.yaml \
+#            -m models/generalization/SMLcLbrN.bestmodel.pickle
+- network_name: 2023-11-17_PguConstraints1_BP_DR_BPv3_3_eBFP2-mKO2-mMaroon1
+  datafile_path: Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_3.parquet
+- network_name: 2024-02-18_BPv4_BPv5_BPv5_1_eBFP2-mKO2-mMaroon1
+  datafile_path: Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_1.parquet
+- network_name: 2024-02-18_BPv4_BPv5_BPv5_4_eBFP2-mKO2-mMaroon1
+  datafile_path: Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_4.parquet
