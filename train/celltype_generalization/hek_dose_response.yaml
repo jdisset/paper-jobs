@@ -1,0 +1,67 @@
+# Cross-line generalization dose-response (jeanplot job).
+# Held-out pred-gRMSE on a new cell line (ARPE-19 | CHO) vs how much HEK data is added to
+# its single-node anchors. x=0 = anchors only (no HEK); x=1..5 = anchors + that many HEK
+# topology classes. Reads results/grmse_summary.csv (from aggregate_grmse.py).
+#
+#   jeanplot +paper-jobs/train/celltype_generalization/hek_dose_response.yaml
+#
+# Tunable knobs (all `--flag value`): --panel-w/--panel-h (axes inches per panel),
+# --ylim-low/--ylim-high (gRMSE axis), --dpi, -o/--output-dir, ++output_stem=.
+
+!import jeanplot: [Figure]
+!import jeanplot.core.models: [Size, LayoutConstraints]
+!import biocomptools.jeanplot_panels: [DoseResponsePanel]
+
+!set_default summary_file: "${DIR}/results/grmse_summary.csv"
+!set_default output_dir: "${DIR}/results"
+!set_default output_stem: hek_dose_response
+!set_default dpi: 200
+!set_default panel_w:
+  default: 3.6
+  help: "axes width per cell-line panel (inches)"
+!set_default panel_h:
+  default: 3.8
+  help: "axes height per cell-line panel (inches)"
+!set_default ylim_low:
+  default: 0.03
+  help: "gRMSE axis lower limit"
+!set_default ylim_high:
+  default: 0.32
+  help: "gRMSE axis upper limit"
+
+figure: !Figure
+  output_dir: ${output_dir}
+  output_file: "${output_stem}.pdf"
+  also_save_exts: [svg]
+  dpi: ${dpi}
+  subtitle: "Adding HEK circuit data improves prediction of unseen cell lines"
+  subtitle_kwargs:
+    y: 0.97
+    fontsize: 13
+    fontweight: bold
+  style:
+    padding: [0.6, 0.0, 0.0, 0.0]   # reserve a top band for the suptitle (top,right,bottom,left)
+  layout: !LayoutConstraints { direction: row, gap: 0.5 }
+  children:
+    - !DoseResponsePanel
+      summary_path: ${summary_file}
+      line: arpe19
+      color: "#e8702a"
+      title: ARPE-19
+      xtitle: "number of HEK topology classes added"
+      ytitle: "held-out pred-gRMSE on the line"
+      ylims: ${[ylim_low, ylim_high]}
+      axes_size: !Size
+        width: ${panel_w}
+        height: ${panel_h}
+    - !DoseResponsePanel
+      summary_path: ${summary_file}
+      line: cho
+      color: "#2b6cb0"
+      title: CHO
+      xtitle: "number of HEK topology classes added"
+      ylims: ${[ylim_low, ylim_high]}
+      legend: true
+      axes_size: !Size
+        width: ${panel_w}
+        height: ${panel_h}

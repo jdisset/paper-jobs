@@ -1,0 +1,49 @@
+# Cell-line generalization sweep: for each OTHER line {arpe19, cho}, train
+#   - Arm A: the 6 single-node anchors alone (hek_condition=none), and
+#   - Arm B: the anchors + each of the 31 HEK class combinations of {N+S, M, Lc, Lbl, Lbr}
+# 2 lines x (1 + 31) = 64 conditions, 3 replicates each, from scratch. Resume-aware
+# (reuses generalization/train_if_needed.sh: skips a condition that already has a run).
+#
+# Arm C (the 31 HEK-only combos, no OTHER data) is NOT trained here — those are the
+# existing models/generalization/<COND>.bestmodel.pickle, evaluated on the OTHER lines
+# by the separate eval pass.
+#
+# Output: $BIOCOMP_ROOT/Training/raw/celltype_generalization/<DATE>-<line>__<cond>-000/
+#
+# Usage:
+#   broodmon +paper-jobs/train/celltype_generalization/run.yaml
+
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Training/raw/celltype_generalization
+!set_default start_yaml: paper-jobs/train/celltype_generalization/start.yaml
+!set_default skip_script: paper-jobs/train/generalization/train_if_needed.sh
+!set_default n_seeds: 1
+!set_default lines: "${['arpe19', 'cho']}"
+
+!define _gsizes: "${{ 'S': 25, 'M': 7, 'Lc': 12, 'Lbl': 3, 'Lbr': 2, 'N': 12 }}"
+!define _groups: "${['S', 'M', 'Lc', 'Lbl', 'Lbr', 'N']}"
+
+# The 31 HEK class combinations of {N+S, M, Lc, Lbl, Lbr}: every existing condition where
+# S and N co-occur (16) plus every combo with neither (15). 'none' is Arm A.
+!define combos: "${[
+  'M','Lc','Lbl','Lbr','MLc','MLbl','MLbr','LcLbl','LcLbr','LblLbr','MLcLbl','MLcLbr','MLblLbr','LcLblLbr','MLcLblLbr',
+  'SN','SMN','SLcN','SLblN','SLbrN','SMLcN','SMLblN','SMLbrN','SLcLblN','SLcLbrN','SLblLbrN','SMLcLblN','SMLcLbrN','SMLblLbrN','SLcLblLbrN','SMLcLblLbrN'
+]}"
+!define conditions: "${['none'] + combos}"
+!define seeds: "${list(range(1, n_seeds + 1))}"
+# cost = the HEK condition's dataset count (the GPU-memory proxy the generalization sweep
+# calibrated; the 6 tiny anchors add negligible memory). Arm A is anchors-only -> small.
+!define cond_cost: "${{c: (6 if c == 'none' else sum([_gsizes[g] for g in _groups if g in c])) for c in conditions}}"
+
+resources:
+  gpu_mem: 61
+
+jobs:
+  - !each(line) ${lines}:
+      !each(cond) ${conditions}:
+        !each(seed) ${seeds}:
+          - !Job
+            name: "cg_${line}_${cond}_s${seed}"
+            group: train
+            resources: {gpu_mem: "${cond_cost[cond]}"}
+            run: "${skip_script} '${output_root}' '${line}__${cond}' ${n_seeds} biocomp-train '+${start_yaml}' '++line=${line}' '++hek_condition=${cond}' '++seed=${seed}' '++xpname=celltype_generalization' '++runname=${line}__${cond}' '--base-dir=${output_root}'"
+            cwd: /home/jean/Code/biocompiler

@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 PJ = Path(__file__).resolve().parents[4]
+# ARPE-19 v2 is in the shared DB now; the local celltype copy is only a fallback.
 os.environ.setdefault(
     "BIOCOMP_SQLITE_DB_PATH", str(PJ / "out/celltype_repro/biocomp_celltype.sqlite")
 )
@@ -72,7 +73,9 @@ assert set(ORDER) <= set(by_arch), f"missing arches: {set(ORDER) - set(by_arch)}
 
 groups = {}
 for n, arch in enumerate(ORDER, 1):
-    rs = sorted(by_arch[arch], key=lambda r: (LINE_RANK.get(r["line"], 9), str(r["exp"]), r["stem"]))
+    rs = sorted(
+        by_arch[arch], key=lambda r: (LINE_RANK.get(r["line"], 9), str(r["exp"]), r["stem"])
+    )
     hek = next((r for r in rs if r["line"] == "HEK293FT"), None)
     assert hek is not None, f"{arch}: no HEK anchor"
     runs = [
@@ -105,8 +108,11 @@ header = (
     "# + CHO). Drives the fig5 cross-line table via dataset_row.yaml's `rep_groups_file` knob:\n"
     "# the Experimental cell shows one block per line/replicate and the rep gRMSE pill pools the\n"
     "# cross-experiment (incl. cross-line) data-vs-data gRMSE (protein-aligned, set-matched).\n"
-    "# NOTE: ARPE-19 v2 (2026-06-04) lives only in the LOCAL DB copy out/celltype_repro/, so\n"
-    "# render with BIOCOMP_SQLITE_DB_PATH pointed there until v2 is promoted to the shared DB.\n"
+    "# HEK has TWO arms: the canonical 2023/2024 source experiments (hek.yaml, the anchor +\n"
+    "# representative_recipe) and the 2026-07-29 re-measurement (hek2026.yaml), which is\n"
+    "# gap-matched to the 2026 ARPE-19/CHO batches so a cross-line comparison is not also a\n"
+    "# ~2-year time comparison. ARPE-19 v2 (2026-06-04) has been promoted to the shared\n"
+    "# biocomp_newnet.sqlite, so generate against that.\n"
 )
 OUT.write_text(header + yaml.safe_dump({"groups": groups}, sort_keys=False, width=120))
 print(f"\nwrote {OUT}")

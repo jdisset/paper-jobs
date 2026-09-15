@@ -1,0 +1,5 @@
+# Eval target: the full ARPE-19 line, batch 1 (2026-05-25), all 15 architectures
+# (12 main + 3 _Y). Paired with arpe19_batch2.yaml in this dir so a single
+# biocomp-eval --eval-datasets pass scores every architecture across both batches;
+# the per-architecture "virtual merge" of the two batches happens in aggregation.
+<<: !include file:$DIR/../arpe19_all.yaml

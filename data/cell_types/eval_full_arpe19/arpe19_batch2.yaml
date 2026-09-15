@@ -1,0 +1,5 @@
+# Eval target: ARPE-19 batch 2 (2026-06-04_ARPE19v2) — 8 re-measured architectures
+# (4 bandpass, 2 cascade, 1 dual-region, 1 triple), each also measured a 2nd time (`-2`).
+# These are biological/technical replicates of batch-1 architectures; pooled per
+# architecture with batch 1 at aggregation ("virtually merged"). cell_type ARPE19 stamped.
+<<: !include file:$DIR/../repro/arpe19v2.yaml

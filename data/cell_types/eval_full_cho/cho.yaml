@@ -1,0 +1,4 @@
+# Eval target: the full CHO line (all 15 architectures = 12 main + 3 _Y), single batch.
+# Used by biocomp-eval --eval-datasets to score every cell-line-generalization model
+# (Arm A / B / C) per-network on CHO. cell_type CHO is stamped by the atoms.
+<<: !include file:$DIR/../cho_all.yaml

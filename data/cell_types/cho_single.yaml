@@ -1,0 +1,8 @@
+# CHO single-node anchor set: the 6 single-ERN circuits = 3 main `*_out_1_1`
+# (CasE/Csy4/Pgu) + 3 eYFP `_Y` singles. This is the only CHO data the cell-line
+# generalization sweep trains on (Arm A = this alone; Arm B = this + a HEK class combo).
+<<: !NetworkSetUnion
+  name: cho_single
+  sets:
+    - !include file:$DIR/atoms/cho_main_singles.yaml
+    - !include file:$DIR/atoms/cho_Y.yaml

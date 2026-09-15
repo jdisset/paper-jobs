@@ -1,0 +1,16 @@
+# HEK293FT re-measurement of the 12-circuit kernel, 2026-07-29, on the SAME
+# `final-YF5EKX7OBZ47Q` calibration as the 2026-05-25 ARPE-19 / CHO batches. This is the
+# gap-matched HEK arm: hek.yaml pulls each circuit from its canonical 2023/2024 source
+# experiment, so without this file every cross-line comparison also carries a ~2 year time
+# gap, and the factor analysis showed time gap outweighs cell line by ~10x. One experiment,
+# all 12 architectures, so the second HEK replicate is a within-line control at the SAME
+# elapsed time as the other lines. Used via repro/all.yaml.
+!define kernel_circuits: ${['CasE_out_1_1', 'Csy4_out_1_1', 'Pgu_out_1_1', 'CascadeCasECsy4', 'CascadeCasEPgu', 'DRv2_T2', 'DRBLTRv1_3', '3Rv1_1', 'BPv3_3', 'BPBLTRv1_7', 'BPBLTRv1_10', 'BPv5_1']}
+
+<<: !NetworkSet
+  name: repro_hek2026_kernel
+  content:
+    !each(rcp) ${kernel_circuits}:
+      - experiment_name: 2026-07-29_HEK
+        recipe_display_name: ${rcp}
+        calibration_name: !iRegex .*[Ff][Ii][Nn][Aa][Ll].*

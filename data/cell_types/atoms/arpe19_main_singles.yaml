@@ -1,0 +1,10 @@
+# 2026-05-25 ARPE-19 single-ERN circuits from the main panel: CasE/Csy4/Pgu _out_1_1
+# (the 3 `*_out_1_1`). The single-node anchor data for the cell-line generalization sweep.
+# `cell_type: ARPE19` is stamped onto every built network (drives the cell_type embedding).
+<<: !NetworkSet
+  name: arpe19_main_singles
+  content:
+    - experiment_name: 2026-05-25_ARPE19
+      recipe_display_name: !iRegex _out_1_1$
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19

@@ -1,0 +1,40 @@
+# Anchor-weight follow-up: re-run ARM B at higher OTHER-anchor weights to test whether the
+# anchors help once they carry real weight (the 0.15 round was negligible vs HEK at 1.0/dataset).
+# Arm A (anchors only) is weight-invariant and Arm C has no anchors, so only Arm B is re-run.
+# weights × lines × 31 combos = 2 × 2 × 31 = 124 conditions, 3 replicates each, from scratch.
+# Run names are weight-suffixed (`<line>__<cond>__w<weight>`) so they coexist with the 0.15 round.
+#
+#   broodmon +paper-jobs/train/celltype_generalization/run_weights.yaml
+
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Training/raw/celltype_generalization
+!set_default start_yaml: paper-jobs/train/celltype_generalization/start.yaml
+!set_default skip_script: paper-jobs/train/generalization/train_if_needed.sh
+!set_default n_seeds: 1
+!set_default lines: "${['arpe19', 'cho']}"
+!set_default weights: "${['1.0', '5.0']}"   # per-circuit anchor weights (strings -> exact run-name tags)
+
+!define _gsizes: "${{ 'S': 25, 'M': 7, 'Lc': 12, 'Lbl': 3, 'Lbr': 2, 'N': 12 }}"
+!define _groups: "${['S', 'M', 'Lc', 'Lbl', 'Lbr', 'N']}"
+
+!define combos: "${[
+  'M','Lc','Lbl','Lbr','MLc','MLbl','MLbr','LcLbl','LcLbr','LblLbr','MLcLbl','MLcLbr','MLblLbr','LcLblLbr','MLcLblLbr',
+  'SN','SMN','SLcN','SLblN','SLbrN','SMLcN','SMLblN','SMLbrN','SLcLblN','SLcLbrN','SLblLbrN','SMLcLblN','SMLcLbrN','SMLblLbrN','SLcLblLbrN','SMLcLblLbrN'
+]}"
+!define seeds: "${list(range(1, n_seeds + 1))}"
+# cost = the HEK condition's dataset count (anchors negligible, weight-independent)
+!define cond_cost: "${{c: sum([_gsizes[g] for g in _groups if g in c]) for c in combos}}"
+
+resources:
+  gpu_mem: 61
+
+jobs:
+  - !each(weight) ${weights}:
+      !each(line) ${lines}:
+        !each(cond) ${combos}:
+          !each(seed) ${seeds}:
+            - !Job
+              name: "cgw_${line}_${cond}_w${weight}_s${seed}"
+              group: train
+              resources: {gpu_mem: "${cond_cost[cond]}"}
+              run: "${skip_script} '${output_root}' '${line}__${cond}__w${weight}' ${n_seeds} biocomp-train '+${start_yaml}' '++line=${line}' '++hek_condition=${cond}' '++anchor_weight=${weight}' '++seed=${seed}' '++xpname=celltype_generalization' '++runname=${line}__${cond}__w${weight}' '--base-dir=${output_root}'"
+              cwd: /home/jean/Code/biocompiler

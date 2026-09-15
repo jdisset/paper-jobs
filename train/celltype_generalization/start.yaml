@@ -1,0 +1,79 @@
+# Cell-line generalization sweep — per-condition training entry.
+#
+# Trains a from-scratch model on a HEK topology-class combination PLUS a small
+# OTHER-line (ARPE-19 / CHO) single-node anchor set (Arm B), or on the OTHER anchors
+# alone (Arm A, hek_condition=none). No warm-start, same budget/loss as the HEK
+# generalization sweep, so each model is directly comparable to the HEK-only
+# generalization models it reuses (Arm C = models/generalization/<COND>.bestmodel.pickle).
+#
+# cell_type is data-driven: HEK recipes default to HEK293FT, the OTHER anchors are
+# stamped ARPE19/CHO, so Arm B trains a 2-row {HEK293FT, OTHER} codebook and Arm A a
+# 1-row {OTHER} one. rate_dim=2 matches the generalization / hek_base family.
+#
+# Usage:
+#   biocomp-train +paper-jobs/train/celltype_generalization/start.yaml \
+#     ++line=cho ++hek_condition=SMLcLblLbrN ++seed=1      # Arm B (anchors + HEK combo)
+#   biocomp-train +paper-jobs/train/celltype_generalization/start.yaml \
+#     ++line=cho ++hek_condition=none ++seed=1             # Arm A (anchors only)
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "celltype_generalization"
+
+!set_default line: cho                # cho | arpe19
+!set_default hek_condition: none      # none = Arm A; else a generalization conditions/<X>.yaml stem
+!set_default anchor_weight: 0.15      # per-circuit weight of the OTHER anchors (cell-type study convention)
+
+!set_default nreplicates: 3
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 2048
+!set_default batch_size: 48
+!set_default seed: null
+
+!define rate_dim: 2
+
+!set_default cond_dir: $DIR/../generalization/conditions
+!set_default single_file: $DIR/../../data/cell_types/${line}_single.yaml
+
+!set_default xpname: celltype_generalization
+!set_default runname: ${line}__${hek_condition}
+
+# Arm A = anchors alone; Arm B = anchors (per-circuit weight ${anchor_weight}) + the HEK
+# class combo (the existing generalization condition, included so its weights match Arm C).
+# Lazy !define so only the referenced branch constructs (Arm A never loads a HEK condition);
+# a single-line ternary picks one. An inline `!if` here would strip the !NetworkSetUnion tag.
+!define _anchors_only: !include file:${single_file}
+
+!define _anchors_plus_hek: !NetworkSetUnion
+  name: ${line}__${hek_condition}
+  sets:
+    - !NetworkSetUnion
+      name: ${line}_anchors
+      weight: ${anchor_weight}
+      sets:
+        - !include file:${single_file}
+    - !include file:${cond_dir}/${hek_condition}.yaml
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  line: ${line}
+  hek_condition: ${hek_condition}
+  anchor_weight: ${anchor_weight}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+training_set: !CleanupFilter
+  source_set: ${_anchors_only if hek_condition == 'none' else _anchors_plus_hek}
+
+save_all_steps: false
+save_all_replicates: true
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

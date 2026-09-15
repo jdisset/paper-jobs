@@ -1,11 +1,13 @@
 # Everything the cross-cell-line reproducibility analysis needs, in one selector so a single
-# prediction pass covers it: HEK kernel (12, in-distribution) + ARPE-19 batch-1 (12) +
-# ARPE-19 batch-2/v2 (16 = 8 arch x 2 technical reps) + CHO (12). The analysis groups the
-# resolved networks by (architecture, cell line, replicate) downstream.
+# prediction pass covers it: HEK kernel (12, in-distribution, 2023/2024 sources) + HEK 2026
+# re-measurement (12, gap-matched to the other lines) + ARPE-19 batch-1 (12) + ARPE-19
+# batch-2/v2 (16 = 8 arch x 2 technical reps) + CHO (12). The analysis groups the resolved
+# networks by (architecture, cell line, replicate) downstream.
 <<: !NetworkSetUnion
   name: repro_all
   sets:
     - !include file:$DIR/hek.yaml
+    - !include file:$DIR/hek2026.yaml
     - !include file:$DIR/arpe19.yaml
     - !include file:$DIR/arpe19v2.yaml
     - !include file:$DIR/cho.yaml

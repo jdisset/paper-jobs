@@ -1,0 +1,95 @@
+# rep_gRMSE vs pred_gRMSE — within-line experimental reproducibility (x) vs held-out model
+# prediction error (y), one point per (circuit, cell line). Colour = architecture class.
+#
+# The heavy gRMSE/prediction pass is done ONCE by build_rep_vs_pred.py, which writes
+# out/rep_vs_pred_{pairs,points}.csv. This job just reads those + applies the time gate, so
+# tweaking `max_gap_days` re-renders instantly.
+#
+#   python figures/fig5/celltype/reproducibility/build_rep_vs_pred.py   # once, builds the CSVs
+#   jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml                 # no gate
+#   jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml --max-gap-days 40   # gate
+#   jeanplot +figures/fig5/celltype/reproducibility/rep_vs_pred.yaml ++lines='[HEK, ARPE19]'
+
+<<(<): !include file:$DIR/../../../../common/vocab.yaml   # types (Figure, Size, RepVsPredScatterPanel, ...)
+
+!set_default output_dir:
+  default: ${DIR}/out
+  help: "where rep_vs_pred.{pdf,svg} land"
+  short: -o
+
+# THE knob: keep only within-line repeat pairs at most this many days apart (the
+# time-distance gate). null = no gate (every repeat, days to years). Pred error is
+# gate-independent, so this only moves the x positions.
+!set_default max_gap_days:
+  default: null
+  help: "time gate in days: drop within-line repeat pairs farther apart than this; null = no gate"
+  short: -g
+
+# Which cell lines to plot. CHO has no within-line repeats (single batch) so never shows.
+!set_default lines: [HEK]
+
+!set_default pairs_csv: ${DIR}/out/rep_vs_pred_pairs.csv
+!set_default points_csv: ${DIR}/out/rep_vs_pred_points.csv
+!set_default output_stem: rep_vs_pred
+
+# subplot-sized; bump for a standalone figure.
+!set_default fig_width: 2.0
+!set_default fig_height: 1.7
+# fixed upper bound on both axes (equal-aspect); null = derive from the gated data.
+!set_default axis_max: null
+# log-log axes (spreads the low-gRMSE cluster). Lower bound from the data min unless axis_min is set.
+!set_default log_scale:
+  default: false
+  help: "log-log axes instead of linear"
+  short: -l
+!set_default axis_min: null
+# explicit shared ticks for both axes (linear scale); null = auto nice ticks. Must cover the data
+# or the axis auto-extends past the last label: the cascade class (added 2026-08-27 with the
+# 2026-07-29 HEK arm) reaches pred_gRMSE 0.175. `++ticks='[0, 0.04, 0.08, 0.12, 0.16]'` for a
+# less crowded x axis at subplot size.
+!set_default ticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18]
+
+# Marker size (matplotlib `s`, points^2) and the cross stroke width. Shrink for a tiny subplot.
+!set_default point_size: 50
+!set_default point_lw: 1.5
+
+# Architecture-class palette — edit freely. Keys are the `cls` column in the CSV.
+!set_default class_colors:
+  single ERN: "#4477aa"
+  highpass: "#66ccee"
+  lowpass: "#228833"
+  cascade: "#ccbb44"
+  bandpass: "#ee6677"
+  dual region: "#aa3377"
+  triple region: "#bbbbbb"
+  other: "#000000"
+
+figure: !Figure
+  # jeanplot's print preset (fonts + spines). Swap for the biocomp paper theme if you
+  # want it to match surface figures, but that one expects the surface skeleton vars.
+  theme: !include pkg:jeanplot:resources/themes/paper.yaml@rules
+  output_dir: ${output_dir}
+  output_file: "${output_stem}.pdf"
+  also_save_exts: [svg]
+  rc_context:
+    savefig.bbox: tight
+    savefig.pad_inches: 0.1
+  layout: col
+  children:
+    - !RepVsPredScatterPanel
+      pairs_csv: ${pairs_csv}
+      points_csv: ${points_csv}
+      max_gap_days: ${max_gap_days}
+      lines: ${lines}
+      class_colors: ${class_colors}
+      axis_max: ${axis_max}
+      axis_min: ${axis_min}
+      log_scale: ${log_scale}
+      ticks: ${ticks}
+      point_size: ${point_size}
+      point_lw: ${point_lw}
+      xtitle: "reproducibility  rep_gRMSE\n(data vs data, within line)"
+      ytitle: "model error  pred_gRMSE\n(leave-arch-class-out)"
+      axes_size: !Size
+        width: ${fig_width}
+        height: ${fig_height}
