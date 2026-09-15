@@ -31,13 +31,30 @@ paper-jobs/
 │   └── profile/          profiling configs
 ├── common/             ← paper-wide vocab + skeleton + theme (see common/README.md)
 ├── data/               ← NetworkSet selectors (DB-backed dataset YAMLs)
+│   └── idtags/           figure <-> experiment cross-reference (the data-ID tag table)
 ├── models/             ← trained model pickles (~11 MB total in-repo)
 ├── train/              ← training entry points (generalization sweep, etc.)
 ├── design/             ← scaffolds, targets, design configs, selected-run archives
 ├── evaluate/           ← non-figure-mapped studies (scaling, diagnostics)
+├── special_study/      ← cross-cutting studies not mapped to one figure (gitignored)
+│   └── promoters/        promoter × cell line — see its README for the report
+├── SI/                 ← supplementary runs — see SI/README.md
+│   ├── topology_tables/  THE big SI table: every training recipe, 7 rows/page (76 pages)
+│   └── uorf_matrices/    single-node uORF 9x9 matrices per ERN (12 figures)
 ├── archive/            ← static-HTML companion-site builder
 └── out/                ← default output dir (gitignored)
 ```
+
+Each study / figure dir carries its own `README.md` with the entry points and, where the dir
+is an analysis rather than a panel, its result. `special_study/promoters/README.md` is the
+worked example: question, data, outputs, numbers, caveats.
+
+**Tracing a figure back to its data.** Table rows carry a short data-ID tag
+(`<cat><nodes><inputs>-<circuit>/<readout>[.<repeat>]`, e.g. `S12-K7Q/NG`) centred under the
+Network diagram's title. It resolves back to the recipe / experiment / datafile through
+`data/idtags/idtags_lookup.csv`, and it anonymizes the experiment: no date-stamped name appears
+in the tag. See `data/idtags/README.md`, and `SI/archive/README.md` for the reader-facing
+archive the tag addresses.
 
 ## Reproducing a figure
 

@@ -9,8 +9,12 @@ single-responsibility SSOT; entry yamls compose them via
 | File | Role |
 |---|---|
 | `vocab.yaml` | `!import` block — jeanplot panels, biocomptools datasources / figuremakers, numpy, matplotlib. Defines `!PaperModel` and `!path_stem` (basename-without-ext helper). Pull in by itself for headless / non-figure jobs. |
+| **Embedding-space panels** | `!PartEmbeddingPanel` and `!ContextEmbeddingPanel` (in `vocab.yaml`'s import block) draw a model's learned code books as labelled 2-D scatters, sharing one `draw_embedding_2d` (`toollib/figuremakers/innernodes.py`) with the uORF / ERN scatters inside `!InnerNodesPanel`. They differ only in where rows and labels come from: **parts** live in `shared/quantization/values/<rate>` with labels from the compute config's `quantization_names` (`tc_rate` = promoters, `tl_rate` = uORFs, `affinity` = ERNs); **context** lives in `shared/context/<var>/codebook_means` with labels from `metadata["context_values"]`. Both assert label/row agreement and `dim >= 2`, so a mislabelled space fails loudly instead of drawing plausible nonsense. Needs `rate_dim`/`embedding_dim` = 2 at TRAIN time — a 1-D code book has no space to plot. Worked example: `special_study/promoters/transcription_by_line.yaml`. |
+| **`!InnerNodesPanel` `rows`** | Subset of row kinds to draw (`ern` / `ern_1d` / `fwd` / `inv`), in `compute_rows` order; `None` = all. The ERN and inverse rows are the bulk of the figure, so a per-cell-line stack that only cares about transcription asks for `rows: [fwd]` and gives that row the whole panel — `transcription_by_line.yaml` went from a 30x131 in / 140 s page to 30x38 in / 19 s with LARGER sub-axes. Unknown kinds assert. Row suptitles carry the panel's `cell_type` when set (`_row_title`), because the panel's own `title` never reaches the page — `carve_bbox` turns the host axis off, so a 3-line stack would otherwise render three rows all labelled "Forward Nodes". |
+| **`!InnerNodesPanel` sizing** | The panel's `min_dimensions` sizes its **internal grid**, not just the page: it stacks ~6 rows (ERN 2-D, ERN 1-D, forward, inverse) and the forward row packs up to 8 sub-axes across the width. Rows are allocated height in proportion to what they can use — nearly every sub-axis is square (`aspect="equal"` or `set_box_aspect(1)`), so a row of `n` panels wants height ≈ width/n, clamped to n∈[3,5] (`_row_cols` in `figuremakers/innernodes.py`). An equal split starved the 3-panel ERN rows and over-fed the 8-panel forward row. Each row also reserves `ROW_TITLE_FRAC` of its height for its own suptitle via `BBoxSubFig.reserve_top` — `suptitle` writes at the bbox top while `subplots` fills to it, so without the reserve the title lands on the row ABOVE. Practical floor: ~30 x 40 in for the 6-row case (`figures/fig5/innernodes.yaml` `panel_width`/`panel_height`, `transcription_by_line.yaml` `panel_width`/`row_height`). Below that, sub-axes fall under ~2.5 in and titles collide with neighbouring tick labels. |
+| **`!InnerNodesPanel` + `cell_type`** | The panel now takes a `cell_type`, stamped onto its probe recipes so every curve is conditioned on that line's context row; one panel per line gives the per-cell-line comparison. It also threads a `context_vector` into every node apply — **without that the panel crashed on any context-trained model** (shared MLPs sized `base + total_context_dim` receiving `base` inputs → `AssertionError: In NN/fwd_tc/inner/l0: (6, 48) != (4, 48)`). It only ever worked because `models/generalization/*` are context-free. A multi-promoter model additionally gets a per-promoter transcription strip (`_build_transcription`, the twin of `_build_translation`); single-promoter models are unchanged. |
 | `pipelines.yaml` | `!paper_data`, `!paper_predict`, `!matrix_predict`, `!load_paper_dataset`, `!load_recipe_dataset` (by xp+recipe, latest calibration), `!load_figure_dataset` (file OR xp+recipe), `!network_plot_data`, `!opt_list` (from `biocomptools.jeanplot_panels.pipelines`). |
-| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperUORFMatrix`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`, plus the dataset-row workhorses `!PaperSurface` (legacy single dim-auto surface via `auto_panel`; used by non-table modes), **`!PaperDataBlock`** (the per-topology TABLE view: a fixed 2:1 two-sub-view block, SSOT for experimental AND prediction — see **Data block** below), `!PaperMVP`, `!PaperBlurb`, `!PaperSliceGrid`, the per-topology metric chrome `!PaperBadge` / `!PaperCellTag` (round cell-type chip) / `!PaperCaption` / `!PaperRule` / `!PaperMetricCell`, and the table composer `!PaperTopologyTable` (see **Metric badges** + **Topology table** below). Extras flow through `__extras__`. `!PaperFigure` sets the base `theme` (theme.yaml@rules) and exposes a `theme_overrides` attribute for per-figure jstyle deltas. Per-surface tuning (vlims, …) is a **cascade rule keyed on the surface `id`** (`prediction` / `experimental`), not a panel knob — see the theming table below. |
+| `panels.yaml` | Paper-domain panel aliases: `!PaperFigure`, `!PaperCircuit`, `!PaperSurface2D`, `!PaperCube3D`, `!PaperUORFMatrix`, `!PaperValueHeatmap`, `!PaperSliceColumn`, `!PaperSlicePanel`, plus the dataset-row workhorses `!PaperSurface` (legacy single dim-auto surface via `auto_panel`; used by non-table modes), **`!PaperDataBlock`** (the per-topology TABLE view: a fixed 2:1 two-sub-view block, SSOT for experimental AND prediction — see **Data block** below), `!PaperMVP`, `!PaperBlurb`, `!PaperSliceGrid`, **`!PaperCubeSlice`** (the CUBE holding exactly ONE slice plane — `PaperCube3D` with a single `zslices` entry; the single-frame primitive behind a cube sweep. Box, axes and value scale are cascade-owned so they are identical across frames and only the plane travels, and the plane is marker-axis aligned like `!PaperDataBlock`. A lone plane needs the opposite face styling from a stack — unclipped and opaque, one colorbar not two — so it carries `style_class: [cube-slice]` and the `CubeStackPanel[style_class=cube-slice]` rule in theme.yaml undoes the stack's otsu clip / low opacity / inset bar. Its z param is `zlevel`, NOT `zvalue`/`zslice`/`zslices`, because a `!fn` param whose name also exists in the enclosing scope loses to that ambient value and the caller's kwarg is silently dropped — which is exactly why `!PaperSliceGrid` ignores a passed `slice_grid`/`slice_zvalues`, `common/slice_grid.yaml` defining both), the per-topology metric chrome `!PaperBadge` / `!PaperCellTag` (round cell-type chip) / `!PaperCaption` / `!PaperRule` / `!PaperMetricCell`, and the table composer `!PaperTopologyTable` (see **Metric badges** + **Topology table** below). Extras flow through `__extras__`. `!PaperCircuit` also owns two schematic-detail toggles, both **off by default** because both would add noise to every pre-2026-07 figure: **`show_promoter_labels`** layers `Promoter > Text > show` onto the genetic-schematic jstyle cascade (hidden default in `biocomptools/configs/themes/genetic_schematic.yaml`) — every older recipe is hEF1a-only, so naming the promoter says nothing; **`show_marker_tus`** maps to `CircuitPanel.hide_marker_tus` and draws the co-transfection marker TUs in full instead of collapsing them to the cotx-group chip — a marker cassette is normally identical across circuits. Both are turned on for the 2026-07-12 promoter panel (`data/promoters/`), where the marker's promoter IS the experiment. `!PaperFigure` sets the base `theme` (theme.yaml@rules) and exposes a `theme_overrides` attribute for per-figure jstyle deltas. Per-surface tuning (vlims, …) is a **cascade rule keyed on the surface `id`** (`prediction` / `experimental`), not a panel knob — see the theming table below. |
 | `skeleton.yaml` | The standard figure prelude. Pulls vocab + pipelines + metrics + panels, sets `output_dir`, `xlims/ylims/zlims/vlims`, `mode`, `_rescaler`, `_shared_smooth_grid`. **Most figures start here.** |
 | `metrics.yaml` | SSOT `grid_metrics` mapping: the grid + smoothing settings behind the smoothed-surface metrics (model gRMSE = `grid_rmse(yhat_mean, gt_mean)`; rep gRMSE per replicate pair). Pulled by `skeleton.yaml`; the prediction jobs pass it to `build_prediction_pipeline(gridstats_params=…)` (model side) and `dataset_row.yaml` passes it to `rep_grmse_for` (replicate side), so both land on one ruler. Mirrors `biocomp.metric_utils.DEFAULT_GRIDSTATS_PARAMS`. |
 | `slice_grid.yaml` | SSOT for the 3D slice/cube **structural** knobs (`slice_grid`, `slice_zrange`, `stack_*`, `cube_frac_w`) + the single `_slice_grid_kwargs` bundle the `dataset_row.yaml` template feeds to `!PaperSurface` as `grid_kwargs`. Axis lims are **not** in the bundle (cascade-owned). Pulls skeleton. Included **in place of** skeleton by `dataset.yaml` / `circuit_data.yaml` / the arpe19_cho study. |
@@ -55,7 +59,14 @@ instead of `skeleton.yaml` (it pulls skeleton transitively).
 ```yaml
 figure: !PaperFigure
   extra_exts: [svg, png]    # adds .svg AND .png
+  extra_exts: []            # PDF only
 ```
+
+The twins are emitted via the jeanplot `Figure.also_save_exts` field, which derives each
+sibling from the FINAL `output_path` at save time (same dir + stem, swapped suffix). So the
+svg always lands next to the pdf even when a caller overrides `output_dir` through `__extras__`
+(e.g. `dataset_table.yaml`'s per-model-signature subdir) — a pre-built `extra_output_paths`
+would instead split off into the un-overridden global dir.
 
 CLI knobs:
 
@@ -141,6 +152,15 @@ the **`CubeStackPanel`** rule carries `xaxis_labelpad` / `yaxis_labelpad` / `zax
 parenthetical detail breaks onto a second line before the `(`. Recipes without a `short_name`
 get no title. Font/wrap is the theme cascade `NetworkDiagramPanel: title_kwargs`.
 
+**Data-ID tag.** The Network-diagram cell also draws a short data ID **centred under its
+title** (`<cat><nodes><inputs>-<circuit>/<readout>[.<repeat>]`, e.g. `S12-K7Q/NG`) — a stable, anonymizing,
+bidirectional reference for the row's `(network, datafile)` pair. Per row, `id_tag_for(plot_data,
+id_tags_csv)` looks it up by `(network_name, datafile_path)` in the lookup CSV and passes it to
+`NetworkDiagramPanel.tag_id`. The `id_tags_csv` knob (`dataset_row.yaml`) defaults to
+`data/idtags/idtags_lookup.csv`; a missing file or unmatched pair just omits the tag (set null to
+disable). Generate/refresh the CSV + registry with `python -m biocomptools.toollib.idtags_db`
+(scheme + columns: `biocomp-doc/structure/biocomptools/idtags.md`).
+
 ## Metric badges
 
 Two pill primitives report a circuit's metrics next to its data block, both **floated**
@@ -187,7 +207,19 @@ replicate sets — e.g. the **cross-cell-line** table
 (`figures/fig5/celltype/reproducibility/crossline_table.yaml`) sets it to
 `data/cell_types/repro/crossline_groups.yaml` so each row's Experimental cell shows the
 circuit measured in HEK + ARPE-19 (b1 + v2) + CHO side by side, with a cross-line `rep_grmse`
-pill.
+pill. The **SI per-topology tables** point it at a *merged* grouping
+(`SI/topology_tables/rep_groups.generated.yaml`: HEK groups, with the ~12 cross-line kernel
+circuits upgraded to HEK ∪ ARPE-19 ∪ CHO) so only those rows gain per-line blocks, leaving the
+rest HEK-only — no extra column.
+
+**`prediction_anchor_line_only`** (`dataset_row.yaml` knob, default `false`) restricts the
+**Prediction** cell — its support, model gRMSE pill, and caption — to the anchor row's cell line
+(`plot_data`'s line, HEK for the SI), while the **Experimental** cell, rep gRMSE pill, and gRMSE
+matrix still span every measured line. So a cross-line row reads "same-line (HEK) prediction by
+the held-out model, data shown in every line". A no-op for single-line rows (the anchor-line
+subset equals all runs); the cube contour iso-level still derives from the all-line pooled
+support so the prediction cube and every experimental cube clip identically. `false` (the default,
+used by the fig5 `crossline_table`) predicts over the full pooled multi-line support.
 
 **Floating mechanism (idiomatic jeanplot):** a child with `attached_to` set (and
 `is_overlay` left `False`) is excluded from its container's layout yet still gets its own

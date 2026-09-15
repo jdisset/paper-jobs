@@ -149,10 +149,8 @@ def write_readme(out: Path, entries: list[Entry], nbytes: int) -> None:
 
 {len(entries)} measurements, {n_recipes} circuits, {nbytes / 1e9:.2f} GB.
 
-Every circuit shown in the Supplementary Information carries a short tag of the form
-`Xx-Yyy-Zz`, printed under the network name. The tag is the address of its data here.
-
-    Xx   the experiment/batch      Yyy   the circuit      Zz   the individual measurement
+Every network shown in the Supplementary Information carries a short tag printed under its
+name. That tag is the address of its data here.
 
 A tag reads `<category><nodes><inputs>-<circuit>/<readout>[.repeat]`:
 
