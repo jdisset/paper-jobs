@@ -2,7 +2,12 @@
 
 !define CliValue: !fn
   !require value: "value to pass after ++key="
-  !fn : ${value if isinstance(value, str) else repr(value).replace(" ", "")}
+  # A dracon container's `repr()` prints its WRAPPER (`Sequence(['a','b'])`), which the
+  # receiving `++key=` then parses as a plain string instead of a list — silently, since a
+  # string is a valid YAML scalar. They subclass list/dict, so rebuild the native container
+  # and repr THAT, giving a literal the loader parses back into the same value.
+  !define _native: ${dict(value) if isinstance(value, dict) else (list(value) if isinstance(value, list) else value)}
+  !fn : ${value if isinstance(value, str) else repr(_native).replace(" ", "")}
 
 !define OverrideArgs: !fn
   !set_default overrides: {}

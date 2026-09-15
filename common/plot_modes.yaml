@@ -43,10 +43,20 @@
 # widths pick it up. Drop it with `--with-matrix false` (or set `++panels=[...]` explicitly).
 !set_default with_matrix: ${mode in ['table', 'gallery']}
 
-# Scalar form so interpolation yields a real list (mapping form coerces to str). The matrix
-# column is appended (single ${...} so the elements stay plain strings — membership tests
-# like `'grmse_matrix' in panels` work; see the dracon lazy-list gotcha).
-!set_default panels: ${_PANELS_BY_MODE[mode] + (['grmse_matrix'] if with_matrix else [])}
+# OPTIONAL "Design target" column for tables of inverse-design circuits. `targets_file` is a
+# YAML mapping {recipe-stem: {path, name}} (e.g. data/selected_designs/grant2_m_targets.yaml);
+# when given, each row whose network name matches a key gets a Target cell rendering that SVG
+# target (extruded over z to match the data cubes). Empty/absent → no column (legacy behaviour).
+!set_default targets_file:
+  default: null
+  help: "YAML map {recipe-stem: {path, name}} of design targets → adds a 'Design target' column"
+!define _targets_path: ${targets_file if targets_file else (DIR + '/../data/selected_designs/_no_targets.yaml')}
+!define targets_map: !include file:${_targets_path}
+
+# Scalar form so interpolation yields a real list (mapping form coerces to str). The target +
+# matrix columns are appended (single ${...} so the elements stay plain strings — membership
+# tests like `'grmse_matrix' in panels` work; see the dracon lazy-list gotcha).
+!set_default panels: ${_PANELS_BY_MODE[mode] + (['target'] if targets_map else []) + (['grmse_matrix'] if with_matrix else [])}
 
 # Metric pills (noise floor / eRMSE / rep noise) + model caption: on for the
 # per-topology row/table modes, off everywhere else so legacy figures are unchanged.
@@ -111,13 +121,14 @@
 # templates/dataset_row.yaml so headers line up with the cells (Prediction before
 # Experimental). Override a label/width per job with `++_COLUMN_LABELS='{...}'`.
 !set_default _COLUMN_ORDER:
-  default: [diagram, circuit, blurb, ground_truth, prediction, experimental, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global, grmse_matrix]
+  default: [diagram, circuit, blurb, target, ground_truth, prediction, experimental, ground_truth_slices, prediction_slices, prediction_uniform, mvp_floor, mvp_row, mvp_global, grmse_matrix]
   hidden: true
 !set_default _COLUMN_LABELS:
   default:
     diagram: Network
     circuit: Genetic circuit
     blurb: Model
+    target: Design target
     ground_truth: Ground truth
     prediction: Prediction
     experimental: Experimental data
@@ -136,6 +147,7 @@
     diagram: auto
     circuit: auto
     blurb: auto
+    target: auto
     ground_truth: auto
     prediction: auto
     experimental: auto

@@ -228,6 +228,49 @@ unaffected.
 If a condition starts to need multi-line Python list concatenation, it probably
 deserves a vocabulary tag or helper.
 
+### Sibling `!each` keys must each have a plain-sequence body
+
+Several `!each` keys in one mapping splice their sequences together in source
+order — but only while every body is a plain sequence. Nest an `!each` inside
+one of them and the splice breaks, in one of two ways depending on order:
+
+```yaml
+# WORKS — both bodies are plain sequences, spliced in source order
+items:
+  !each(i) ${[1, 2]}:
+    - "a${i}"
+  !each(j) ${[3, 4]}:
+    - "b${j}"                     # -> [a1, a2, b3, b4]
+
+# SILENTLY WRONG — first body is a nested !each; the second key is DROPPED
+items:
+  !each(i) ${[1, 2]}:
+    !each(k) ${['x']}:
+      - "a${i}${k}"
+  !each(j) ${[3, 4]}:
+    - "b${j}"                     # -> [a1x, a2x]   (no b's, no error)
+
+# ERRORS — same thing with the nesting on the second key
+#   "!each with sequence value must be the only key in its mapping"
+```
+
+The silent case is the dangerous one: a whole block of generated jobs/panels
+simply never appears. So a nested `!each` must be the **only** key in its
+mapping. When you need a cross product *and* a sibling block, pre-flatten the
+product into one tuple/dict per item and keep every loop single-level:
+
+```yaml
+!define _renders: ${[dict(t=t, a=a) for t in topologies for a in arms]}
+jobs:
+  !each(_j) ${_renders}:
+    - !Job { name: "${_j['a']}_${_j['t']['name']}" }
+  !each(_v) ${_videos}:
+    - !Job { name: "${_v['a']}_video" }
+```
+
+Flattening also keeps the item accessible by name (`_j['a']`) instead of by
+loop-variable nesting, which reads better at the use site.
+
 ## Deferred Runtime Values
 
 Use `!deferred` when a branch needs runtime objects such as `FIG`, axes,

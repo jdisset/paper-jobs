@@ -20,6 +20,10 @@
 !set_default ylims: [0, 0.65]
 !set_default zlims: [0, 0.65]
 !set_default vlims: [null, null]
+# Auto color-scale percentiles (low, high) for the 2D value heatmaps + cube faces, used when
+# vlims is auto (null). Lower spread = more contrast / outlier clipping. The 3D z-slice strip
+# has its own block_slice_vlim_quantiles.
+!set_default vlim_quantiles: [0.02, 0.98]
 
 !set_default mode: prediction
 !set_default model_name: null
@@ -30,21 +34,28 @@
 
 !set_default theme_overrides: null
 
+# VESTIGIAL: block width is now DERIVED from the uniform face-unit count, not a free aspect.
+# Kept only so old configs don't error; changing it has no effect. Tune face size via
+# block_single_aspect + panel_height, slice count via block_slice_grid, cube via block_cube_cell_units.
 !set_default:float block_aspect:
   default: 2.9
-  help: "data-block width:height ratio (paired 1D/2D twin, or the 3D cube+grid)"
+  help: "VESTIGIAL (no effect): block size is derived from the uniform face count"
 !set_default:float block_single_aspect:
   default: 1.0
-  help: "data-block width:height for a single 1D/2D value view (when block_secondary_view is off)"
+  help: "face axes-box width:height (1 = square plotted region). THE canonical face-size knob."
 # Off by default: the table's 1D/2D cells show JUST the value plot (1D curve / 2D value
-# heatmap), dropping the density / gradient-magnitude twin. Set true for the paired 2:1 block.
+# heatmap), dropping the density / gradient-magnitude twin. Set true for the paired block.
 !set_default block_secondary_view: false
 !set_default:float block_gap:
-  default: 0.2
-  help: "gap between a data block's two sub-views (inches)"
+  default: 0.1
+  help: "gap between adjacent faces / sub-views (inches)"
+# VESTIGIAL: superseded by block_cube_cell_units (cube width is now a multiple of a face cell).
 !set_default:float block_cube_frac_w:
   default: 0.46
-  help: "3D block: cube width fraction vs the z-slice grid (relative cube/grid size)"
+  help: "VESTIGIAL (no effect): use block_cube_cell_units instead"
+!set_default:float block_cube_cell_units:
+  default: 1.4
+  help: "3D block: cube width in face-cell-widths (room for the projection; ~1 = face-sized)"
 !set_default:float block_cube_grid_gap: 0.34
 
 # 3D z-slice grid: a 2x2 grid of 4 slices, z linspaced over block_slice_zrange (LATENT),
@@ -52,7 +63,13 @@
 !set_default block_slice_grid: [2, 2]
 !set_default block_slice_zrange: [0.05, 0.5]
 !set_default block_slice_colorbar: true
-!set_default block_show_colorbar: false
+# Draw x/y tick labels on every z-slice (not just the bottom row / left column). For a wide
+# single-row strip (block_slice_grid [1, N]) where each slice is read independently.
+!set_default block_slice_all_ticks: false
+# Per-slice auto color-scale percentiles (low, high): each z-slice maps its colour range between
+# these quantiles of its own values (lower spread = more contrast / outlier clipping).
+!set_default block_slice_vlim_quantiles: [0.02, 0.98]
+!set_default block_show_colorbar: true   # show a colorbar on the 1D/2D value heatmap (3D uses per-slice bars)
 
 !set_default:int block_stack_n_slices: 20
 !set_default grid_resolution: 400

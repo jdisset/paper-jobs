@@ -16,6 +16,20 @@ rules: !cascade:jstyle_fill
       style:
         margin: [0.5, 0.1, 0.5, 0.1]
 
+    # The per-circuit replicate GRID (special_study/promoters): a dense, borderless grid of
+    # cells that carry their own `cell_gap`, so the base PlotPanel half-inch breathing margin
+    # (right for a standalone figure panel) would push each caption a full inch off its cube.
+    Container[style_class=replicate-grid]:
+      PlotPanel:
+        style:
+          margin: [0.04, 0.04, 0.04, 0.04]
+      # The caption is text, not a plot: strip the axis-label padding it inherits as a
+      # PlotPanel so it sits tight above its surface.
+      ConstantTextPanel:
+        style:
+          margin: [0.0, 0.0, 0.0, 0.0]
+          padding: [0.0, 0.0, 0.0, 0.0]
+
     CircuitPanel:
       orientation: column
       style:
@@ -58,6 +72,21 @@ rules: !cascade:jstyle_fill
       yaxis_labelpad: 8
       zaxis_labelpad: 10
       slice_opacity: 0.2
+
+    # A `!PaperCubeSlice` — the cube box holding exactly ONE slice. The base cube look above
+    # (+ jeanplot's paper theme) is tuned for a STACK: faces are otsu-clipped to the signal blob
+    # and drawn at low opacity so the back slices show through. With a single plane that hides
+    # almost everything, so this rule hands the slice back its full extent and opacity. Keyed on
+    # style_class, which the panel sets, so the multi-slice cube is untouched.
+    CubeStackPanel[style_class=cube-slice]:
+      slice_opacity: 1.0
+      # A stack draws its own inset bar per slice group ON TOP of the panel-level Colorbar; with
+      # one plane that is simply two bars for one scale, so drop the inset and keep the outer.
+      draw_colorbar: false
+      smooth_2d_params:
+        heatmap_params:
+          clip_to_lowest_contour: false
+          opacity: 1.0
 
     # colorbar width auto-reserved (see SmoothPanel2D note above).
     SmoothGradMagnitudePanel2D:
