@@ -10,7 +10,10 @@
 <<(<): !include file:$DIR/../../common/skeleton.yaml
 <<(<): !include file:${data_substrate}
 
-!set_default diag_vlims: [0, 0.48]
+# Lower bound UNPINNED (null): pinning it at latent 0 put the colour/axis floor a decade
+# below where the data actually bottoms out, so the basal-floor region rendered mid-tone
+# instead of white and read as a different floor from the auto-scaled panels beside it.
+!set_default diag_vlims: [null, 0.48]
 !set_default slice_xlims: [0.05, 0.6]
 !set_default grad_vlims: [0, 2.5]   # gradient-map color range; null = autoscale (0.99 quantile)
 !set_default with_bottom_row: false
