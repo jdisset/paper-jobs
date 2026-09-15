@@ -1,0 +1,49 @@
+# SSOT: the 5 circuit topologies the 2026-07-12 multi-promoter panel shares with the standard
+# hEF1a-driven library, and the two arms' selectors. Read by `special_study/promoters/`
+# (the cross-line recaps and the per-circuit replicate tables); `common_hef1a.yaml` /
+# `common_multiprom.yaml` carry the same 5 stems as recipe regexes.
+#
+# `dim` is the circuit's input count — 2 → a single value plot, 3 → a cube, which the replicate
+# tables render as a z-slice frame sweep. It is asserted against the data at render time
+# (`circuit_replicates.yaml`), so it cannot silently drift.
+
+# Per-arm: the selector, and how its replicate figure is laid out (see `replicate_grid`).
+# hEF1a has two batches for most lines, so one COLUMN per cell line reads as that line's
+# reproducibility and the network diagram parks in CHO's free slot. The promoter panel has a
+# single batch per line, so its three surfaces fill one row and both schematics open the next.
+arms:
+  hef1a:
+    selector: common_hef1a.yaml
+    layout: lines
+    schematics: [diagram]
+  multi_promoter:
+    selector: common_multiprom.yaml
+    layout: rows
+    schematics: [diagram, circuit]
+
+topologies:
+  - name: single_CasE
+    dim: 2
+    stems:
+      hef1a: CasE_out_1_1
+      multi_promoter: hPGK_CasE_1_1
+  - name: single_Csy4
+    dim: 2
+    stems:
+      hef1a: Csy4_out_1_1
+      multi_promoter: UbC_Csy4_1_1
+  - name: single_PgU
+    dim: 2
+    stems:
+      hef1a: Pgu_out_1_1
+      multi_promoter: CAG_Pgu_1_1
+  - name: triple_region
+    dim: 3
+    stems:
+      hef1a: 3Rv1_1
+      multi_promoter: 3Rv1_1_Prom
+  - name: bandpass
+    dim: 3
+    stems:
+      hef1a: BPv3_3
+      multi_promoter: BPv3_3_Prom

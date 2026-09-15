@@ -1,0 +1,15 @@
+# Held-out arm, TRAIN side: the 2026-07-12 promoter panel minus its two composite
+# circuits. 7 recipes x 3 lines = 39 networks:
+#
+#   All_Promoters                               4 one-input nets/line (all four promoters
+#                                               in one cell: the promoter-strength control)
+#   CAG_mMaroon1 / hPGK_mNG / UbC_mKO2          2 one-input nets/line each
+#   hPGK_CasE_1_1 / UbC_Csy4_1_1 / CAG_Pgu_1_1  1 two-input net/line each
+#
+# The two three-input circuits (3Rv1_1_Prom, BPv3_3_Prom) sit in `heldout.yaml`. They
+# compose three promoters with three ERNs, so predicting them from this set alone is the
+# real test of whether the tc_rate embedding generalizes to an unseen composition.
+!define set_name: promoters_heldin
+!define rcp: '.*_(All_Promoters|CAG_mMaroon1|hPGK_mNG|UbC_mKO2|hPGK_CasE_1_1|UbC_Csy4_1_1|CAG_Pgu_1_1)$'
+
+<<: !include file:$DIR/_arm.yaml

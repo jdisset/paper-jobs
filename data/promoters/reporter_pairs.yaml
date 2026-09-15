@@ -1,0 +1,35 @@
+# SSOT: the 2026-07-12 panel's 1:1 promoter-characterisation co-transfections. These are the
+# only recipes where a promoter drives a FLUOROPHORE (elsewhere it drives an ERN), so the only
+# ones that give a promoter a direct dose-response curve.
+#
+# Every one is {hEF1a -> eBFP2, <promoter> -> <reporter>} at 1:1, so eBFP2 is a fixed
+# hEF1a-driven reference in each cell and the marker-vs-reporter density IS that promoter's
+# transfer curve against hEF1a. Read by `figures/fig1/promoter_sweep.yaml`.
+#
+# There is deliberately NO hEF1a entry: eBFP2 is the hEF1a arm of every pair and lives on the
+# x axis. Nothing here is an hEF1a-vs-hEF1a self control, so the panel has no internal control
+# for the reporter-fluorophore change between members. See figures/fig1/README.md.
+#
+# !! `hPGK_mNG` CONFLICTS WITH THE PARTS-DB !!
+# The recipe points at `L1.ST1-2_mNeonGreen`, whose parts-db record says `promoter:
+# L0.P.2_hEF1a`. That record is almost certainly wrong and this file follows the SAMPLE NAME
+# (hPGK). Evidence, in `data/promoters/README.md`: the plasmid was created in the same
+# 2026-07-27 batch as the seven other promoter plasmids and is the only one of the eight
+# without its name's promoter; it is referenced by these six recipes and nothing else; the
+# measured mNeonGreen level sits ~6x under an hEF1a-driven mNeonGreen; and the tc_rate edge
+# counts only come out symmetric across the three promoters under this reading.
+# Until the parts-db is corrected, MODEL-based plots of these recipes still treat that TU as
+# hEF1a, so they disagree with this label. Data-only plots (promoter_sweep) do not.
+
+reference: eBFP2   # the hEF1a-driven marker every pair shares; the x axis of every panel
+
+pairs:
+  - promoter: hPGK
+    stem: hPGK_mNG
+    reporter: mNeonGreen
+  - promoter: CAG
+    stem: CAG_mMaroon1
+    reporter: mMaroon1
+  - promoter: UbC
+    stem: UbC_mKO2
+    reporter: mKO2

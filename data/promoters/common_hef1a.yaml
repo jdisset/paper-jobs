@@ -1,0 +1,51 @@
+# hEF1a arm of the promoter x cell-line comparison: the 5 circuit topologies the
+# 2026-07-12 promoter panel shares with the standard hEF1a-driven library, measured in
+# HEK293FT / ARPE-19 / CHO. Twin of `common_multiprom.yaml` — same topologies, hEF1a
+# instead of CAG/hPGK/UbC — so the two sets give directly comparable cell-line recaps.
+#
+#   CasE_out_1_1  Csy4_out_1_1  Pgu_out_1_1   (2D, eBFP2 x mMaroon1)
+#   3Rv1_1        BPv3_3                      (3D, eBFP2 x mKO2 x mMaroon1)
+#
+# Two batches per line where they exist, so the recap's DIAGONAL (the within-line
+# reproducibility floor) is populated; the cross-line cells use only each line's most
+# recent batch (`celltype_recap_pairs`), which here is the gap-matched 2026 trio.
+#
+#   HEK293FT  2026-07-29_HEK (all 5)  +  2024-04-16 (singles) / 2023-11-17 (3D)  <- old twins
+#   ARPE-19   2026-05-25_ARPE19 (all 5)  +  2026-06-04_ARPE19v2 (3D only, ~10 d later)
+#   CHO       2026-05-25_CHO (all 5)      -- single batch, so no CHO diagonal
+#
+# The `$` in each regex is load-bearing: it drops ARPE19v2's within-batch `-2` twins
+# (technical, not biological repeats) and any longer-named sibling recipe.
+<<: !NetworkSetUnion
+  name: promoters_common_hef1a
+  sets:
+    - !NetworkSet
+      name: common_hef1a_hek
+      content:
+        - experiment_name: 2026-07-29_HEK
+          recipe_name: !iRegex .*_(CasE_out_1_1|Csy4_out_1_1|Pgu_out_1_1|3Rv1_1|BPv3_3)$
+          calibration_name: !iRegex .*final.*
+        - experiment_name: 2024-04-16_CasE_Csy4_Pgu_ratiosp
+          recipe_name: !iRegex .*_(CasE_out_1_1|Csy4_out_1_1|Pgu_out_1_1)$
+          calibration_name: !iRegex .*final.*
+        - experiment_name: 2023-11-17_PguConstraints1_BP_DR
+          recipe_name: !iRegex .*_(3Rv1_1|BPv3_3)$
+          calibration_name: !iRegex .*final.*
+    - !NetworkSet
+      name: common_hef1a_arpe19
+      content:
+        - experiment_name: 2026-05-25_ARPE19
+          recipe_name: !iRegex .*_(CasE_out_1_1|Csy4_out_1_1|Pgu_out_1_1|3Rv1_1|BPv3_3)$
+          calibration_name: !iRegex .*final.*
+          cell_type: ARPE19
+        - experiment_name: 2026-06-04_ARPE19v2
+          recipe_name: !iRegex .*_(3Rv1_1|BPv3_3)$
+          calibration_name: !iRegex .*final.*
+          cell_type: ARPE19
+    - !NetworkSet
+      name: common_hef1a_cho
+      content:
+        - experiment_name: 2026-05-25_CHO
+          recipe_name: !iRegex .*_(CasE_out_1_1|Csy4_out_1_1|Pgu_out_1_1|3Rv1_1|BPv3_3)$
+          calibration_name: !iRegex .*final.*
+          cell_type: CHO

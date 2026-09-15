@@ -1,0 +1,4 @@
+# Eval-set wrapper: run_eval globs a DIRECTORY of selector yamls (`--eval-datasets`), so the
+# real selector one level up needs this thin include to be usable as an eval target.
+# SSOT stays in `../heldout.yaml`.
+<<: !include file:$DIR/../heldout.yaml

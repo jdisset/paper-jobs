@@ -1,0 +1,34 @@
+# Parametrized base: "one slice of the 2026-07-12 promoter panel, in all three cell lines".
+#
+# The panel is a clean promoter x cell-line cross - the same 9 recipes run in
+# HEK293FT / ARPE-19 / CHO as `2026-07-12_PromotersCellTypes-{H,A,C}`, all on the
+# `final-YF5EKX7OBZ47Q` calibration - so every selector over it differs only in the recipe
+# regex. Bind `rcp` (and optionally `set_name`), then include:
+#
+#   !define rcp: '.*_(CAG_Pgu_1_1|UbC_Csy4_1_1)$'
+#   !define set_name: my_arm
+#   <<: !include file:$DIR/_arm.yaml
+#
+# `cell_type` is a stamp, not a filter (networkselector.NetworkSelector): it overrides
+# net.metadata["cell_type"], which is what keeps the three lines distinct in the `cell_type`
+# codebook. The crawler already stamps it from the experiment's cell_line, so this is
+# belt-and-braces - and it makes each selector readable on its own.
+
+!require rcp: "recipe-name regex, matched against the full <xp>_<recipe> name"
+!set_default set_name: "promoters_arm"
+# Which arms of the cross to take. Default is the whole panel; narrow it to keep a training
+# set single-line (`++lines=[H]` leaves the `cell_type` code book with one row, the
+# `train/generalization` regime).
+!set_default lines: [H, A, C]
+!define LINE_NAMES: {H: HEK293FT, A: ARPE19, C: CHO}
+
+<<: !NetworkSetUnion
+  name: ${set_name}
+  sets:
+    !each(line) ${lines}:
+      - !NetworkSet
+        content:
+          - experiment_name: 2026-07-12_PromotersCellTypes-${line}
+            recipe_name: !iRegex ${rcp}
+            calibration_name: !iRegex .*final.*
+            cell_type: ${LINE_NAMES[line]}

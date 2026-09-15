@@ -1,0 +1,8 @@
+# The whole 2026-07-12 promoter study in one selector: the same 9 circuits measured in
+# HEK293FT, ARPE-19 and CHO, so one pass covers the promoter x cell-line cross.
+<<: !NetworkSetUnion
+  name: promoters_all
+  sets:
+    - !include file:$DIR/hek.yaml
+    - !include file:$DIR/arpe19.yaml
+    - !include file:$DIR/cho.yaml

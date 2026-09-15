@@ -1,0 +1,15 @@
+# "Single ERN, driven by a non-hEF1a promoter": the three 2-input circuits of the
+# 2026-07-12 panel, one per new promoter.
+#
+#   hPGK_CasE_1_1   UbC_Csy4_1_1   CAG_Pgu_1_1      (2D, eBFP2 x mMaroon1)
+#
+# Each pairs hEF1a with exactly ONE new promoter, so together with `marker_pairs.yaml` they
+# are the elementary promoter circuits: the marker pairs pin transcription strength, these
+# pin what that strength does once an ERN is downstream of it. The hEF1a twins of the same
+# five topologies are `common_hef1a.yaml`.
+#
+#   ++lines='[H]'   HEK only (what `train/building_blocks/` uses)
+!define set_name: promoters_single_ern
+!define rcp: '.*_(hPGK_CasE_1_1|UbC_Csy4_1_1|CAG_Pgu_1_1)$'
+
+<<: !include file:$DIR/_arm.yaml

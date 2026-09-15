@@ -1,0 +1,48 @@
+# 1:1 {hEF1a -> eBFP2, <promoter> -> reporter} -- marker-vs-output density, one COLUMN per
+# promoter and one ROW per cell line. The uORF / transfection-ratio twin for the third way to
+# set a weight: the promoter itself.
+#
+# eBFP2 is hEF1a-driven in every member, so x is a fixed reference and a column's slope is that
+# promoter's strength relative to hEF1a. hEF1a has no column: it IS the x axis. The reporter
+# changes column to column and NOTHING HERE CONTROLS FOR THAT; the panel's only hEF1a x hEF1a
+# well is its calibration control, which the protein mapping is fit on, so it is a diagonal by
+# construction. See README.md and data/promoters/reporter_pairs.yaml (which also carries the
+# hPGK / parts-db conflict).
+#
+#   jeanplot +figures/fig1/promoter_sweep.yaml                  # 3x3, all cell lines
+#   jeanplot +figures/fig1/promoter_sweep.yaml ++lines='[H]'    # one row, fig1-family layout
+#   jeanplot +figures/fig1/promoter_sweep.yaml ++promoters='[CAG, UbC]'
+!set_default lines:
+  default: [H, A, C]
+  help: "cell-line arms, one ROW each: H = HEK293FT | A = ARPE-19 | C = CHO"
+!set_default promoters:
+  default: [CAG, hPGK, UbC]
+  help: "promoters, one COLUMN each, in this order (subset of data/promoters/reporter_pairs.yaml)"
+!set_default output_stem: ${'promoter_sweep' if len(lines) == 3 else 'promoter_sweep_' + '_'.join(lines)}
+
+!define _spec: !include file:$DIR/../../data/promoters/reporter_pairs.yaml
+!define _sel: ${[p for q in promoters for p in _spec['pairs'] if p['promoter'] == q]}
+# Display names for the row labels; the selector-side letter -> cell_type map that the DB is
+# stamped from lives in data/promoters/_arm.yaml.
+!define _line_names: ${[('H', 'HEK293FT'), ('A', 'ARPE-19'), ('C', 'CHO')]}
+
+!define recipe_tmpl: ".*_{tok}$"
+!define members: ${[p['stem'] for p in _sel]}
+!define family_labels: ${[p['promoter'] for p in _sel]}
+!define family_groups: "${[{'label': n, 'xp': '2026-07-12_PromotersCellTypes-' + c} for q in lines for c, n in _line_names if c == q]}"
+# family_groups supersedes it; the base still requires one, so name the first row's.
+!define family_xp: "${family_groups[0]['xp']}"
+# The reporter is what varies here, so the transfection direction is picked by the shared
+# INPUT, and every subplot names its own reporter on the y axis.
+!define family_input: ${_spec['reference']}
+!define family_ylabel_every: true
+!set_default family_calibration: ".*final.*"
+# One row per cell line, so the base's half-inch standalone-panel margin has to go; the rows
+# are separated by the figure's own col gap instead.
+!set_default theme_overrides:
+  "Container[style_class=family-grid]":
+    PlotPanel:
+      style:
+        margin: [0.06, 0.1, 0.06, 0.1]
+
+<<(<): !include file:$DIR/_family_figure.yaml

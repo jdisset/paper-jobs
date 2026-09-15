@@ -1,0 +1,107 @@
+# Promoter x cell-line model - per-arm training entry.
+#
+# Trains a from-scratch model on EVERYTHING: the full HEK topology library
+# (`SMLcLblLbrN`), the ARPE-19 / CHO cell-line panels, and the 2026-07-12 multi-promoter
+# panel. That last one is the point: it is the only data with a promoter other than hEF1a,
+# so it alone shapes 3 of the 4 rows of the `tc_rate` code book. The result is a model with
+# BOTH learned embedding spaces populated - promoters (`shared/quantization/values/tc_rate`)
+# and cell lines (`shared/context/cell_type/codebook_means`) - which is what
+# `special_study/promoters/` plots.
+#
+# `promoter_names` is the load-bearing knob. It sizes `shared/quantization/values/tc_rate`
+# at init and is stored in the model's compute config, so it is fixed at train time. The
+# default in `training_configs/base.yaml` is `[hEF1a]`, which is why no existing model can
+# evaluate a promoter circuit (the stack build dies in `get_quantization_mask` with
+# "'hPGK' is not in list"). Nothing in biocomp needs to change: `PART_EMBEDDINGS` only
+# supplies the promoter -> tc_rate category mapping and the default part, and the parts DB
+# already carries CAG / hPGK / UbC.
+#
+# Two arms:
+#   full     train on all 45 promoter networks. The best promoter + cell-line embedding.
+#   heldout  train on 39 of them, holding out the two three-input composites
+#            (3Rv1_1_Prom, BPv3_3_Prom) in all three lines. Predicting those is the test
+#            of whether the tc_rate embedding generalizes to an unseen composition.
+#
+# Usage:
+#   biocomp-train +paper-jobs/train/promoters/start.yaml ++arm=full    ++seed=1
+#   biocomp-train +paper-jobs/train/promoters/start.yaml ++arm=heldout ++seed=1
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "promoters"
+
+!set_default arm: full            # full | heldout
+!set_default line_weight: 1.0     # per-network weight of the ARPE-19 / CHO panels
+!set_default promoter_weight: 1.0 # per-network weight of the 2026-07-12 promoter panel
+
+!set_default nreplicates: 2
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 2048
+!set_default batch_size: 48
+!set_default seed: null
+
+# Architecture. rate_dim=2 matches the generalization / hek_base family AND makes both
+# code books 2-D, i.e. directly plottable as an embedding space.
+!define rate_dim: 2
+!define promoter_names: [hEF1a, CAG, hPGK, UbC]
+
+# One knob picks the promoter payload (arm `full` -> the whole panel, `heldout` -> minus
+# the composites). The shorthand expands before !include runs, so the path is dynamic.
+!define promoter_file: ${'all' if arm == 'full' else 'heldin'}
+
+!set_default xpname: promoters
+!set_default runname: ${arm}
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  arm: ${arm}
+  promoter_names: ${promoter_names}
+  line_weight: ${line_weight}
+  promoter_weight: ${promoter_weight}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+# HEK library at its native weight (the generalization condition resolves to 1.0 per
+# dataset), then the two extra axes each on their own weight knob.
+training_set: !CleanupFilter
+  source_set: !NetworkSetUnion
+    name: promoters_${arm}
+    sets:
+      - !include file:$DIR/../generalization/conditions/SMLcLblLbrN.yaml
+      - !NetworkSetUnion
+        name: cell_lines
+        weight: ${line_weight}
+        sets:
+          - !include file:$DIR/../../data/cell_types/arpe19_all.yaml
+          - !include file:$DIR/../../data/cell_types/cho_all.yaml
+      - !NetworkSetUnion
+        name: promoter_panel
+        weight: ${promoter_weight}
+        sets:
+          - !include file:$DIR/../../data/promoters/${promoter_file}.yaml
+
+save_all_steps: false
+save_all_replicates: true
+
+# Persist the parameter tree every `params_interval` steps into the run's `run_history.db`.
+# That history is what the embedding scatters read to draw each promoter's init -> final
+# path (`special_study/promoters/transcription_by_line.yaml ++history_dir=<run dir>`);
+# without it they can only show final positions. A snapshot is ~0.6 MB over this training
+# set, so 2 costs ~0.3 GB across the ~340 steps. 0 = off.
+# `opt_state` / `apply_aux` share the same interval knob and are far larger, so they are
+# excluded - nothing here resumes a run.
+!set_default params_interval: 2
+write_policy: !biocomptools.write_policy.WritePolicy
+  params_interval: ${params_interval}
+  never_save: [opt_state, apply_aux]
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

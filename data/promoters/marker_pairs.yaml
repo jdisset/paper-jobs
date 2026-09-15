@@ -1,0 +1,20 @@
+# "Promoters with a marker": every 2026-07-12 recipe where a promoter drives a fluorophore
+# against a co-transfected reference, and nothing else happens (no ERN, no composition).
+#
+#   CAG_mMaroon1 / hPGK_mNG / UbC_mKO2   1:1 {hEF1a -> eBFP2, <prom> -> <reporter>}
+#   All_Promoters                        hEF1a -> eBFP2, CAG -> mMaroon1,
+#                                        hPGK -> mNeonGreen, UbC -> mKO2, all in one cell
+#
+# This is the most direct constraint on the `tc_rate` code book there is: promoter strength
+# read off a transfer curve with no downstream nonlinearity in the way. `All_Promoters` is
+# the only measurement that compares all four promoters *within* one cell, which is why it
+# belongs here even though it is 4 reporters rather than a 1:1 pair.
+#
+# `reporter_pairs.yaml` is the presentation-side twin (the promoter -> reporter map that
+# `figures/fig1/promoter_sweep.yaml` plots); this is the training-side selector.
+#
+#   ++lines='[H]'   HEK only (what `train/building_blocks/` uses)
+!define set_name: promoters_marker_pairs
+!define rcp: '.*_(CAG_mMaroon1|hPGK_mNG|UbC_mKO2|All_Promoters)$'
+
+<<: !include file:$DIR/_arm.yaml

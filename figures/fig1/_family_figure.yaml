@@ -1,12 +1,20 @@
-# Shared Fig-1 family figure: one 2D-histogram density subplot (marker vs output)
-# per token, in a row. Entries pin experiment, recipe/label templates, direction.
+# Shared Fig-1 family figure: a grid of 2D-histogram density subplots, one COLUMN per token
+# and one ROW per group. The default is a single anonymous group, i.e. the one-row figure
+# uorf_titration / ratio_sweep use; promoter_sweep passes one group per cell line.
+# Entries pin experiment, recipe/label templates, direction.
 !define panel_width: 1
 !define panel_height: 1
 !set_default figure_dir: ${DIR}
 !require members:     "ordered token list, e.g. [0x, 2x, 8x] (user-selected)"
-!require family_xp:   "experiment name"
-!require recipe_tmpl: "{tok} str.format recipe regex, e.g. '.*uORF_{tok}$'"
-!require label_tmpl:  "{tok} str.format subplot title, e.g. '{tok} uORF'"
+!require family_xp:   "experiment name (the single default group)"
+!set_default recipe_tmpl: "{tok}"   # {tok} str.format recipe regex, e.g. '.*uORF_{tok}$'
+!set_default label_tmpl:  "{tok}"   # {tok} str.format column title, e.g. '{tok} uORF'
+# Column titles, one per member. Default = label_tmpl over the tokens; override when the title
+# is not derivable from the token (e.g. promoter_sweep, whose tokens are recipe stems).
+!set_default family_labels: ${[label_tmpl.format(tok=m) for m in members]}
+# Rows: [{label, xp}, ...]. A non-empty label adds a narrow label column on the left of that
+# row; the default group has none, so single-row figures are laid out exactly as before.
+!set_default family_groups: "${[{'label': '', 'xp': family_xp}]}"
 
 <<(<): !include file:$DIR/../../common/skeleton.yaml
 
@@ -15,31 +23,57 @@
 !set_default family_vlims: [0.0, 0.65]
 !set_default family_cmap: bc_blues
 !set_default family_calibration: ".*[Ff][Ii][Nn][Aa][Ll].*"
+# Filter the two transfection directions by the SOLE input instead of by the output. For a
+# family whose reporter changes member to member (so `family_output` cannot be one name).
+!set_default family_input: null
+# One y label per subplot, not just the leftmost. Same case: each member reads out a
+# different channel, so a single shared label would name only the first member's reporter.
+!set_default family_ylabel_every: false
+!set_default:float row_label_width: 0.55
+!set_default:float row_label_fontsize: 9.0
 
-!define _curves: ${family_members(family_xp, members, recipe_tmpl, output_name=family_output, rescaler=_rescaler, calibration_regex=family_calibration)}
-!define _labels: ${[label_tmpl.format(tok=m) for m in members]}
+!define _curves: ${[family_members(g['xp'], members, recipe_tmpl, output_name=family_output, input_name=family_input, rescaler=_rescaler, calibration_regex=family_calibration) for g in family_groups]}
+!define _labels: ${family_labels}
 
-# i==0 draws the shared output y-axis label; others share its scale.
+# Titles ride the top row and x labels the bottom one, so a single-row figure gets both.
+# Only the leftmost draws the y-axis label; the rest share its scale (unless
+# family_ylabel_every, for a family whose reporter changes member to member).
 !define hist: !fn
-  !require i: "index into _curves / _labels"
+  !require r: "row index into family_groups / _curves"
+  !require i: "column index into members / _labels"
   !fn : !GridHistogramPanel
-    plot_data: ${_curves[i]}
-    title: "${_labels[i]}"
+    plot_data: ${_curves[r][i]}
+    title: "${_labels[i] if r == 0 else ''}"
     cmap: ${family_cmap}
     xlims: ${family_xlims}
     ylims: ${family_vlims}
-    draw_ylabel: ${i == 0}
+    draw_xlabel: ${r == len(family_groups) - 1}
+    draw_ylabel: ${family_ylabel_every or i == 0}
     draw_colorbar: false
     axes_size: ${_panel_size}
     <<{<+}: ${__extras__}
 
-!define _row: !Container
-  layout: !LayoutConstraints { direction: row, gap: 0.2, align_items: stretch }
-  children:
-    !each(i) ${range(len(members))}:
-      - !hist { i: "${i}" }
+# `style_class` so a multi-row job can retune the row's spacing from its own
+# `theme_overrides` (the base PlotPanel margin is a half inch top and bottom, which is
+# breathing room for one standalone row and 3 inches of dead space for three).
+!define _group_row: !fn
+  !require r: "row index into family_groups"
+  !fn : !Container
+    style_class: [family-grid]
+    layout: !LayoutConstraints { direction: row, gap: 0.2, align_items: stretch }
+    children:
+      !each(_lab) ${[family_groups[r]['label']] if family_groups[r]['label'] else []}:
+        - !ConstantTextPanel
+          text: "${_lab}"
+          fontsize: ${row_label_fontsize}
+          fontweight: bold
+          axes_size: !Size { width: ${row_label_width}, height: ${panel_height} }
+      !each(i) ${range(len(members))}:
+        - !hist { r: "${r}", i: "${i}" }
 
 figure: !PaperFigure
+  theme_overrides: ${theme_overrides}
   layout: col gap=0.2 align=center
   children:
-    - ${_row}
+    !each(r) ${range(len(family_groups))}:
+      - !_group_row { r: "${r}" }

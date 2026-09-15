@@ -1,0 +1,8 @@
+# 2026-07-12 ARPE-19 promoter panel, final calibration.
+# Same 9 circuits as the HEK panel, so promoter x cell line is a clean cross.
+<<: !NetworkSet
+  name: promoters_arpe19
+  content:
+    - experiment_name: 2026-07-12_PromotersCellTypes-A
+      calibration_name: !iRegex .*final.*
+      cell_type: ARPE19

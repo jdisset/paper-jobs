@@ -1,0 +1,7 @@
+# 2026-07-12 HEK293FT promoter panel, final calibration.
+# cell_type defaults to HEK293FT, so no stamp is needed here.
+<<: !NetworkSet
+  name: promoters_hek
+  content:
+    - experiment_name: 2026-07-12_PromotersCellTypes-H
+      calibration_name: !iRegex .*final.*

@@ -1,0 +1,43 @@
+# Promoter x cell-line training: both arms, SEQUENTIALLY.
+#
+# `full` trains on the whole 2026-07-12 promoter panel, `heldout` holds back the two
+# three-input composites. They run one after the other (`depends_on`, and each job asks
+# for the whole GPU pool) because a single arm already fills the 5090: 624 networks vs the
+# 549 of the plain `SMLcLblLbrN` condition, which is what `gpu_mem: 61` was sized for.
+#
+# Resume-aware via the generalization sweep's `train_if_needed.sh`: an arm whose run dir
+# already has a `rep_0.model.pickle` is skipped, so a re-launch continues rather than
+# retraining.
+#
+#   paper-jobs/deploy/roy run -- broodmon +paper-jobs/train/promoters/run.yaml
+#   ... ++arms='[full]'        # just one arm
+#   ... ++nreplicates=3        # more replicates per arm
+
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Training/raw/promoters
+# biocomp-train nests one more level under --base-dir, named after `experiment_name`
+# (`xpname` in start.yaml), so runs land in <output_root>/promoters/<DATE>-<arm>-000.
+# The skip check must look THERE, not at <output_root>, or it never sees a finished run
+# and every re-launch retrains from scratch.
+!set_default xpname: promoters
+!define run_root: ${output_root}/${xpname}
+!set_default start_yaml: paper-jobs/train/promoters/start.yaml
+!set_default skip_script: $DIR/../generalization/train_if_needed.sh
+!set_default repo_root: /home/jean/Code/biocompiler
+!set_default arms: [full, heldout]
+!set_default nreplicates: 2
+!set_default seed: 1
+
+resources:
+  gpu_mem: 61
+
+jobs:
+  !each(arm) ${arms}:
+    - !Job
+      name: "prom_${arm}"
+      group: promoters
+      resources:
+        gpu_mem: 61
+      # serialize: each arm waits for the previous one in `arms`
+      depends_on: "${[] if arms.index(arm) == 0 else ['prom_' + arms[arms.index(arm) - 1]]}"
+      run: "${skip_script} '${run_root}' '${arm}' 1 biocomp-train '+${start_yaml}' '++arm=${arm}' '++nreplicates=${nreplicates}' '++seed=${seed}' '--base-dir=${output_root}'"
+      cwd: ${repo_root}

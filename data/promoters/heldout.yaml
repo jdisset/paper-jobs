@@ -1,0 +1,9 @@
+# Held-out arm, EVAL side: the two composite promoter circuits, all three cell lines
+# (6 networks). Never seen by the `heldout` training arm; the `full` arm trains on them.
+#
+#   3Rv1_1_Prom   3D, eBFP2 x mKO2 x mMaroon1 - hPGK->CasE, CAG->PgU, UbC->Csy4
+#   BPv3_3_Prom   3D, eBFP2 x mKO2 x mMaroon1
+!define set_name: promoters_heldout
+!define rcp: '.*_(3Rv1_1_Prom|BPv3_3_Prom)$'
+
+<<: !include file:$DIR/_arm.yaml

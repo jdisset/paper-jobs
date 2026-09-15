@@ -1,0 +1,15 @@
+# Multi-promoter arm of the promoter x cell-line comparison: the 5 topologies shared with
+# `common_hef1a.yaml`, but with CAG / hPGK / UbC driving the ERN and marker cassettes,
+# measured in HEK293FT / ARPE-19 / CHO (2026-07-12_PromotersCellTypes-{H,A,C}).
+#
+#   hPGK_CasE_1_1  UbC_Csy4_1_1  CAG_Pgu_1_1   (2D, eBFP2 x mMaroon1)   <- hEF1a: *_out_1_1
+#   3Rv1_1_Prom    BPv3_3_Prom                 (3D, eBFP2 x mKO2 x mMaroon1)
+#
+# One batch per line, so the recap's diagonal (the within-line floor) is empty here - read
+# it against `common_hef1a.yaml`'s diagonal, which shares the topologies and the ruler.
+#
+# The `$` in the regex is load-bearing: it drops any longer-named sibling recipe.
+!define set_name: promoters_common_multiprom
+!define rcp: '.*_(hPGK_CasE_1_1|UbC_Csy4_1_1|CAG_Pgu_1_1|3Rv1_1_Prom|BPv3_3_Prom)$'
+
+<<: !include file:$DIR/_arm.yaml

@@ -1,0 +1,8 @@
+# 2026-07-12 CHO promoter panel, final calibration.
+# Same 9 circuits as the HEK panel, so promoter x cell line is a clean cross.
+<<: !NetworkSet
+  name: promoters_cho
+  content:
+    - experiment_name: 2026-07-12_PromotersCellTypes-C
+      calibration_name: !iRegex .*final.*
+      cell_type: CHO
