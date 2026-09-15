@@ -1,0 +1,13 @@
+# gRMSE scaling plot, no dashed leader lines to the handpicked crosses.
+# Same as scaling_plot_grmse.yaml but the leader labels are off (the dashed grey
+# leaders + top label row are one unit — no knob keeps labels without leaders), so
+# the handpicked crosses get a plain legend entry instead of per-cross names.
+#
+#   uv run --no-project python plot_scaling.py +scaling_plot_grmse_noleaders.yaml
+# writes figures/fig3/out/scaling_grmse_noleaders.{pdf,svg,png}
+
+<<: !include file:$DIR/scaling_plot_grmse.yaml
+
+handpicked_show_labels: false
+handpicked_label: handpicked
+out_basename: scaling_grmse_noleaders

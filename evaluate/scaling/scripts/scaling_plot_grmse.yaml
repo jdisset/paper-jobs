@@ -1,0 +1,21 @@
+# gRMSE scaling plot — Fig 3d, but plotting gRMSE (grid_rmse) instead of excess
+# RMSE. gRMSE = RMSE of the KNN-smoothed prediction grid vs the ground-truth grid,
+# meaned over the run's 81 matrix cells — the SAME metric as the Fig 3a/b matrix
+# pill. Unlike eRMSE it is NOT noise-corrected (the kernel floor is not subtracted),
+# so the curve is the raw smoothed-surface error, not the excess over the floor.
+#
+# Thin layer over scaling_plot_ermse.yaml (the eRMSE panel): identical styling,
+# data sources, random/handpicked treatment — only the metric, y-label, and output
+# basename change. For grid_rmse the plotter draws no noise-floor line (undefined on
+# the smoothed grid); flip show_perfect_overfit=true + baselines_path to overlay the
+# k=81 perfect-overfit grid line (0.135) if wanted.
+#
+#   uv run --no-project python plot_scaling.py +scaling_plot_grmse.yaml
+#   uv run --no-project python plot_scaling.py +scaling_plot_grmse.yaml --unseen-only true
+# writes figures/fig3/out/scaling_grmse.{pdf,svg,png}
+
+<<: !include file:$DIR/scaling_plot_ermse.yaml
+
+metric: grid_rmse
+ylabel: gRMSE (latent units)
+out_basename: scaling_grmse

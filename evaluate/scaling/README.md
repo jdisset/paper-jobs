@@ -37,7 +37,8 @@ evaluate/scaling/
 │   ├── evaluate_handpicked.py         thin wrapper: handpicked → data/handpicked/stats.parquet
 │   ├── plot_scaling.py                the figure (random band + handpicked stars)
 │   ├── scaling_plot.yaml              RMSE/grid_rmse/... preset (with noise-floor line)
-│   ├── scaling_plot_ermse.yaml        eRMSE preset — the Fig 3d metric (see below)
+│   ├── scaling_plot_ermse.yaml        eRMSE preset — excess RMSE (see below)
+│   ├── scaling_plot_grmse.yaml        gRMSE preset — the Fig 3d metric (layers over the eRMSE preset)
 │   ├── sample_efficiency_pgu.broodmon.yaml   random-subset training sweep
 │   ├── named_matrix_scenarios.broodmon.yaml  handpicked-scenario training sweep
 │   ├── legacy_03_plot_gridrmse_per_matrix_model.py   (per-matrix DB barplot)
@@ -72,11 +73,31 @@ extraction. `extract_stats.py` now persists them; the frozen
 `stats_regenerated.parquet` (a full 360-run re-extraction). Promote
 `stats_regenerated.parquet` → `stats.parquet` to make it canonical once verified.
 
-## Excess RMSE (eRMSE) — the Fig 3d metric
+## gRMSE — the Fig 3d metric
+
+`gRMSE = grid_rmse` is the RMSE of the KNN-smoothed prediction grid vs the
+ground-truth grid, meaned over a run's 81 matrix cells — the **same metric as
+the panel a/b matrix pill**. It is a clean diminishing-returns learning curve
+(0.10 at k=1 → 0.015 at k=64). Unlike eRMSE it is **not** noise-corrected (the
+kernel floor is not subtracted), and the plotter draws no noise-floor line for
+it (undefined on the smoothed grid); `baselines.json` still carries a k=81
+`perfect_overfit_grid_rmse` (0.135) you can overlay via `show_perfect_overfit`.
+
+```bash
+cd evaluate/scaling/scripts
+uv run --no-project python plot_scaling.py +scaling_plot_grmse.yaml
+# writes figures/fig3/out/scaling_grmse.{pdf,svg,png}  (the Fig 3 panel-d output dir)
+```
+
+`scaling_plot_grmse.yaml` is a thin layer over `scaling_plot_ermse.yaml`:
+identical styling / data sources / random+handpicked treatment, overriding only
+`metric: grid_rmse`, the y-label, and the output basename.
+
+## Excess RMSE (eRMSE) — the alternative noise-corrected metric
 
 `eRMSE = sqrt(mRMSE² − kRMSE²)` is the model's error **above the irreducible
 noise floor** (kRMSE = how well a KNN kernel regression predicts the data from
-itself). Subtracting the floor turns the flat raw-RMSE curve into a clean
+itself). Subtracting the floor also turns the flat raw-RMSE curve into a clean
 diminishing-returns learning curve. Aggregation follows the
 `biocomp.metric_utils.ermse` contract: pool model/kernel in MSE space across a
 run's 81 matrix cells, then take the root once.
@@ -84,8 +105,7 @@ run's 81 matrix cells, then take the root once.
 ```bash
 cd evaluate/scaling/scripts
 uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml
-# writes figures/fig3/out/scaling_ermse.{pdf,svg,png}  (the Fig 3 panel-d output dir;
-# formats configurable via save_formats)
+# writes figures/fig3/out/scaling_ermse.{pdf,svg,png}  (formats configurable via save_formats)
 ```
 
 Each handpicked cross is named via a dashed-grey **leader** to a label row along
@@ -160,9 +180,11 @@ if the underlying `BiocompModel.load()` pipeline changes.
 
 ```bash
 cd scripts
-uv run --no-project python plot_scaling.py                       # rmse, full matrix
+uv run --no-project python plot_scaling.py +scaling_plot_grmse.yaml   # Fig 3d (gRMSE)
+uv run --no-project python plot_scaling.py +scaling_plot_ermse.yaml   # eRMSE alternative
+uv run --no-project python plot_scaling.py                       # rmse, full matrix (no preset)
 uv run --no-project python plot_scaling.py --unseen-only         # rmse, held-out only
-uv run --no-project python plot_scaling.py --metric grid_rmse    # grid metric
+uv run --no-project python plot_scaling.py --metric grid_rmse    # grid metric, default styling
 ```
 
 Output lands in `../figures/scaling_<metric>[_unseen].{pdf,png}`.
