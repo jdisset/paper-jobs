@@ -1,0 +1,3244 @@
+{
+  "structural": [
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadeCasECsy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadeCasECsy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        206030,
+        3
+      ],
+      "Y_shape": [
+        206030,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_CascadeCasEPgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/CascadeCasEPgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        639689,
+        3
+      ],
+      "Y_shape": [
+        639689,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadeCsy4CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadeCsy4CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        160534,
+        3
+      ],
+      "Y_shape": [
+        160534,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_CascadeCsy4Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/CascadeCsy4Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        543465,
+        3
+      ],
+      "Y_shape": [
+        543465,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadePguCasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadePguCasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        219212,
+        3
+      ],
+      "Y_shape": [
+        219212,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_CascadePguCsy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/CascadePguCsy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        285632,
+        3
+      ],
+      "Y_shape": [
+        285632,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1wCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1wCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        204749,
+        3
+      ],
+      "Y_shape": [
+        204749,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        206404,
+        3
+      ],
+      "Y_shape": [
+        206404,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_2xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/2xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        205717,
+        3
+      ],
+      "Y_shape": [
+        205717,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_3xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/3xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        229074,
+        3
+      ],
+      "Y_shape": [
+        229074,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_4xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/4xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        221861,
+        3
+      ],
+      "Y_shape": [
+        221861,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_5xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/5xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        219127,
+        3
+      ],
+      "Y_shape": [
+        219127,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_6xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/6xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        216204,
+        3
+      ],
+      "Y_shape": [
+        216204,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_8xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/8xCasER_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        205624,
+        3
+      ],
+      "Y_shape": [
+        205624,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1wCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1wCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        598913,
+        3
+      ],
+      "Y_shape": [
+        598913,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        580115,
+        3
+      ],
+      "Y_shape": [
+        580115,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_2xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/2xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        591882,
+        3
+      ],
+      "Y_shape": [
+        591882,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_3xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/3xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        621849,
+        3
+      ],
+      "Y_shape": [
+        621849,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_4xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/4xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        674716,
+        3
+      ],
+      "Y_shape": [
+        674716,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_5xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/5xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        655358,
+        3
+      ],
+      "Y_shape": [
+        655358,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_6xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/6xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        664064,
+        3
+      ],
+      "Y_shape": [
+        664064,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_8xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/8xCasER_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        586268,
+        3
+      ],
+      "Y_shape": [
+        586268,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1wCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1wCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        163193,
+        3
+      ],
+      "Y_shape": [
+        163193,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        189274,
+        3
+      ],
+      "Y_shape": [
+        189274,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_2xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/2xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        109788,
+        3
+      ],
+      "Y_shape": [
+        109788,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_3xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/3xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        165552,
+        3
+      ],
+      "Y_shape": [
+        165552,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_4xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/4xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        165661,
+        3
+      ],
+      "Y_shape": [
+        165661,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_5xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/5xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        173583,
+        3
+      ],
+      "Y_shape": [
+        173583,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_6xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/6xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        183463,
+        3
+      ],
+      "Y_shape": [
+        183463,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_8xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/8xCsy4R_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        163217,
+        3
+      ],
+      "Y_shape": [
+        163217,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1wCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1wCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        561861,
+        3
+      ],
+      "Y_shape": [
+        561861,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        609818,
+        3
+      ],
+      "Y_shape": [
+        609818,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_2xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/2xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        563705,
+        3
+      ],
+      "Y_shape": [
+        563705,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_3xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/3xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        576768,
+        3
+      ],
+      "Y_shape": [
+        576768,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_4xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/4xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        555511,
+        3
+      ],
+      "Y_shape": [
+        555511,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_5xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/5xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        600847,
+        3
+      ],
+      "Y_shape": [
+        600847,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_6xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/6xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        541003,
+        3
+      ],
+      "Y_shape": [
+        541003,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_8xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "datafile": "Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/8xCsy4R_Pgu.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "1xiRFP720",
+        "eBFP2",
+        "mKO2",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 2,
+        "1": 0,
+        "2": 1
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "1xiRFP720",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "1XIRFP720",
+        "EBFP2",
+        "MKO2",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        589894,
+        3
+      ],
+      "Y_shape": [
+        589894,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_1wPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/1wPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        328776,
+        3
+      ],
+      "Y_shape": [
+        328776,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_1xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/1xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        360967,
+        3
+      ],
+      "Y_shape": [
+        360967,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_2xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/2xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        388686,
+        3
+      ],
+      "Y_shape": [
+        388686,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_3xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/3xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        377474,
+        3
+      ],
+      "Y_shape": [
+        377474,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_4xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/4xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        346193,
+        3
+      ],
+      "Y_shape": [
+        346193,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_5xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/5xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        361332,
+        3
+      ],
+      "Y_shape": [
+        361332,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_6xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/6xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        341362,
+        3
+      ],
+      "Y_shape": [
+        341362,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_8xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/8xPguR_CasE.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        229403,
+        3
+      ],
+      "Y_shape": [
+        229403,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_1wPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/1wPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        325712,
+        3
+      ],
+      "Y_shape": [
+        325712,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_1xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/1xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        329059,
+        3
+      ],
+      "Y_shape": [
+        329059,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_2xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/2xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        325324,
+        3
+      ],
+      "Y_shape": [
+        325324,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_3xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/3xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        333676,
+        3
+      ],
+      "Y_shape": [
+        333676,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_4xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/4xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        330848,
+        3
+      ],
+      "Y_shape": [
+        330848,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_5xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/5xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        327137,
+        3
+      ],
+      "Y_shape": [
+        327137,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_6xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/6xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        324277,
+        3
+      ],
+      "Y_shape": [
+        324277,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_8xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "datafile": "Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/8xPguR_Csy4.parquet",
+      "nb_inputs": 3,
+      "nb_outputs": 4,
+      "output_proteins": [
+        "eBFP2",
+        "mKO2",
+        "mMaroon1",
+        "mNeonGreen"
+      ],
+      "input_proteins_network_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "input_pos_to_output_pos": {
+        "0": 1,
+        "1": 2,
+        "2": 0
+      },
+      "recipe_input_axes": [
+        {
+          "name": "mKO2",
+          "axis": null
+        },
+        {
+          "name": "mMaroon1",
+          "axis": null
+        },
+        {
+          "name": "eBFP2",
+          "axis": null
+        }
+      ],
+      "parquet_columns": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "escaped_output_proteins": [
+        "EBFP2",
+        "MKO2",
+        "MMAROON1",
+        "MNEONGREEN"
+      ],
+      "missing_columns": [],
+      "X_shape": [
+        323510,
+        3
+      ],
+      "Y_shape": [
+        323510,
+        4
+      ],
+      "X_eq_Y_at_mapping": true,
+      "independent_namejoin_matches_X": true,
+      "status": "OK"
+    }
+  ]
+}

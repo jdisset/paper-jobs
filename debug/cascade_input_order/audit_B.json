@@ -1,0 +1,1894 @@
+{
+  "prediction": [
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadeCasECsy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.07133287080915249,
+      "grmse_full": 0.04390227099382966,
+      "scramble_grmse_held": {
+        "identity": 0.07133287080915249,
+        "021": 0.0718235861377963,
+        "102": 0.07135121875784077,
+        "120": 0.07530073496822211,
+        "201": 0.07456239121863617,
+        "210": 0.07463381582068977
+      },
+      "order_sensitivity_held": 9597.972838366606,
+      "best_perm_held": "identity",
+      "identity_is_best_held": true,
+      "identity_minus_best_held": 0.0,
+      "scramble_grmse_full": {
+        "identity": 0.04390227099382966,
+        "021": 0.044660509841959024,
+        "102": 0.044545242283247855,
+        "120": 0.04602589910186609,
+        "201": 0.04639864256198418,
+        "210": 0.0458222432176272
+      },
+      "order_sensitivity_full": 14766.618100394919,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_CascadeCasEPgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.17055777355322715,
+      "grmse_full": 0.03798456824764636,
+      "scramble_grmse_held": {
+        "identity": 0.17055777355322715,
+        "021": 0.17114237876891703,
+        "102": 0.17308416828925516,
+        "120": 0.1624218777284649,
+        "201": 0.1749533168234795,
+        "210": 0.16271319923814634
+      },
+      "order_sensitivity_held": 2474.266087885437,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00814,
+      "scramble_grmse_full": {
+        "identity": 0.03798456824764636,
+        "021": 0.03817286153031323,
+        "102": 0.042665002178432485,
+        "120": 0.038612929841646944,
+        "201": 0.04305186257996847,
+        "210": 0.03841885868387265
+      },
+      "order_sensitivity_full": 19117.856297109374,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadeCsy4CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.16634283418476506,
+      "grmse_full": 0.0587507551774921,
+      "scramble_grmse_held": {
+        "identity": 0.16634283418476506,
+        "021": 0.1648898389025529,
+        "102": 0.1647702661211108,
+        "120": 0.16809712967760343,
+        "201": 0.1706492205932709,
+        "210": 0.17131347182550166
+      },
+      "order_sensitivity_held": 8650.611853626388,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00157,
+      "scramble_grmse_full": {
+        "identity": 0.0587507551774921,
+        "021": 0.049559371040084496,
+        "102": 0.05647178509558323,
+        "120": 0.042371114283085,
+        "201": 0.04601743646480022,
+        "210": 0.04300504341401811
+      },
+      "order_sensitivity_full": 38518.496698102,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.01638
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_CascadeCsy4Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.20327983122525703,
+      "grmse_full": 0.043117328837609104,
+      "scramble_grmse_held": {
+        "identity": 0.20327983122525703,
+        "021": 0.21330028877401483,
+        "102": 0.20274798606499372,
+        "120": 0.21405369672630523,
+        "201": 0.21214676270066243,
+        "210": 0.21174883167487574
+      },
+      "order_sensitivity_held": 2135.410691051258,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00053,
+      "scramble_grmse_full": {
+        "identity": 0.043117328837609104,
+        "021": 0.03978626545751615,
+        "102": 0.04435753230057331,
+        "120": 0.03786842182526496,
+        "201": 0.03773164279729404,
+        "210": 0.03351869847250673
+      },
+      "order_sensitivity_full": 21187.605516640255,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0096
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_CascadePguCasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.08664762108451886,
+      "grmse_full": 0.04179439556545257,
+      "scramble_grmse_held": {
+        "identity": 0.08664762108451886,
+        "021": 0.08060326787943488,
+        "102": 0.08476869006129746,
+        "120": 0.08504064355581271,
+        "201": 0.08189147303167493,
+        "210": 0.08465207475157348
+      },
+      "order_sensitivity_held": 26925.975116106125,
+      "best_perm_held": "021",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00604,
+      "scramble_grmse_full": {
+        "identity": 0.04179439556545257,
+        "021": 0.03751194091362983,
+        "102": 0.03737894291828499,
+        "120": 0.03744577417079324,
+        "201": 0.03726866319816245,
+        "210": 0.04046805253154626
+      },
+      "order_sensitivity_full": 31238.760922291494,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00453
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_CascadePguCsy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.04982993432058283,
+      "grmse_full": 0.040592136061048265,
+      "scramble_grmse_held": {
+        "identity": 0.04982993432058283,
+        "021": 0.050432436485013464,
+        "102": 0.05099678114112151,
+        "120": 0.05318421385859398,
+        "201": 0.04388506598051826,
+        "210": 0.0444178493192103
+      },
+      "order_sensitivity_held": 23157.636617688302,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00594,
+      "scramble_grmse_full": {
+        "identity": 0.040592136061048265,
+        "021": 0.04230067460618724,
+        "102": 0.04820779891649631,
+        "120": 0.04439282346837147,
+        "201": 0.042811197616834905,
+        "210": 0.04301562034561577
+      },
+      "order_sensitivity_full": 11387.99802265086,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1wCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.0884681548633719,
+      "grmse_full": 0.038196199512572304,
+      "scramble_grmse_held": {
+        "identity": 0.0884681548633719,
+        "021": 0.08935220148426193,
+        "102": 0.09192368400747064,
+        "120": 0.09055926295582108,
+        "201": 0.09222352034394443,
+        "210": 0.09013958978976624
+      },
+      "order_sensitivity_held": 17628.26872116539,
+      "best_perm_held": "identity",
+      "identity_is_best_held": true,
+      "identity_minus_best_held": 0.0,
+      "scramble_grmse_full": {
+        "identity": 0.038196199512572304,
+        "021": 0.04077900969982363,
+        "102": 0.040804602919719185,
+        "120": 0.041554214564125475,
+        "201": 0.042427179857801346,
+        "210": 0.040869657737556075
+      },
+      "order_sensitivity_full": 21956.993081528854,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.08201342862847061,
+      "grmse_full": 0.029427513987094093,
+      "scramble_grmse_held": {
+        "identity": 0.08201342862847061,
+        "021": 0.07994109063580512,
+        "102": 0.0815778527515506,
+        "120": 0.0786548916063211,
+        "201": 0.08245522920577228,
+        "210": 0.08077530288172147
+      },
+      "order_sensitivity_held": 15703.938535501684,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00336,
+      "scramble_grmse_full": {
+        "identity": 0.029427513987094093,
+        "021": 0.029509107250921162,
+        "102": 0.029808731168219794,
+        "120": 0.030215855800198786,
+        "201": 0.031201941002637627,
+        "210": 0.03110743799660411
+      },
+      "order_sensitivity_full": 20726.49158019777,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_2xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.08697833134635519,
+      "grmse_full": 0.03105810967478426,
+      "scramble_grmse_held": {
+        "identity": 0.08697833134635519,
+        "021": 0.08679711109954337,
+        "102": 0.0901377254787507,
+        "120": 0.08609164695334971,
+        "201": 0.0901848911980098,
+        "210": 0.0844101722660622
+      },
+      "order_sensitivity_held": 18937.342468309485,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00257,
+      "scramble_grmse_full": {
+        "identity": 0.03105810967478426,
+        "021": 0.0314740993477207,
+        "102": 0.03238727780122276,
+        "120": 0.03291699171421786,
+        "201": 0.03369248223004598,
+        "210": 0.03276676223207567
+      },
+      "order_sensitivity_full": 24960.286965368858,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_3xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.07438039388601173,
+      "grmse_full": 0.025894449156460744,
+      "scramble_grmse_held": {
+        "identity": 0.07438039388601173,
+        "021": 0.07515342795332582,
+        "102": 0.07745121850889593,
+        "120": 0.07300088060869493,
+        "201": 0.07730593980027535,
+        "210": 0.07313548647736069
+      },
+      "order_sensitivity_held": 19325.046120181996,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00138,
+      "scramble_grmse_full": {
+        "identity": 0.025894449156460744,
+        "021": 0.026607964882948185,
+        "102": 0.026444094263391633,
+        "120": 0.026509577791095,
+        "201": 0.02712518461384047,
+        "210": 0.026553679987496647
+      },
+      "order_sensitivity_full": 25558.91953190268,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_4xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.06798556522682592,
+      "grmse_full": 0.02640023076175586,
+      "scramble_grmse_held": {
+        "identity": 0.06798556522682592,
+        "021": 0.06874908248326346,
+        "102": 0.07328988041835624,
+        "120": 0.06475985711424043,
+        "201": 0.07216351350442589,
+        "210": 0.066492096608342
+      },
+      "order_sensitivity_held": 24802.306219448557,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00323,
+      "scramble_grmse_full": {
+        "identity": 0.02640023076175586,
+        "021": 0.0267324149270674,
+        "102": 0.024700765710335172,
+        "120": 0.02616935975030207,
+        "201": 0.025603069401069406,
+        "210": 0.02596386810459833
+      },
+      "order_sensitivity_full": 31314.58628429785,
+      "best_perm_full": "102",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0017
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_5xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.06555537029473031,
+      "grmse_full": 0.024638612740713283,
+      "scramble_grmse_held": {
+        "identity": 0.06555537029473031,
+        "021": 0.06699018943490127,
+        "102": 0.07069313411086099,
+        "120": 0.062008011135484896,
+        "201": 0.06946528508281702,
+        "210": 0.06067347415033364
+      },
+      "order_sensitivity_held": 28914.795879739813,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00488,
+      "scramble_grmse_full": {
+        "identity": 0.024638612740713283,
+        "021": 0.0249949691679089,
+        "102": 0.024234595324789603,
+        "120": 0.02480788296649833,
+        "201": 0.024629226155570002,
+        "210": 0.024356664324786344
+      },
+      "order_sensitivity_full": 35677.05758443368,
+      "best_perm_full": "102",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0004
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_6xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.062123290133109396,
+      "grmse_full": 0.02394379929602443,
+      "scramble_grmse_held": {
+        "identity": 0.062123290133109396,
+        "021": 0.0625599471495105,
+        "102": 0.06725977909417745,
+        "120": 0.059329741589522214,
+        "201": 0.06733165457020085,
+        "210": 0.05851563567652686
+      },
+      "order_sensitivity_held": 28423.868394524954,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00361,
+      "scramble_grmse_full": {
+        "identity": 0.02394379929602443,
+        "021": 0.024853436593065464,
+        "102": 0.024549236721861156,
+        "120": 0.023698317033670036,
+        "201": 0.024281287885125156,
+        "210": 0.022956034291013422
+      },
+      "order_sensitivity_full": 34093.878506280074,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00099
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_8xCasER_Csy4_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.05475893926667028,
+      "grmse_full": 0.026723423308314096,
+      "scramble_grmse_held": {
+        "identity": 0.05475893926667028,
+        "021": 0.05662213994348969,
+        "102": 0.06003146638962205,
+        "120": 0.05390245887206487,
+        "201": 0.06094075626745701,
+        "210": 0.05335207165531171
+      },
+      "order_sensitivity_held": 34035.709071985846,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00141,
+      "scramble_grmse_full": {
+        "identity": 0.026723423308314096,
+        "021": 0.025738474737267075,
+        "102": 0.025372005569367816,
+        "120": 0.026736471077514548,
+        "201": 0.024934472732462003,
+        "210": 0.02673233228078825
+      },
+      "order_sensitivity_full": 39339.560507325514,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00179
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1wCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.14194936392551138,
+      "grmse_full": 0.03498050574075731,
+      "scramble_grmse_held": {
+        "identity": 0.14194936392551138,
+        "021": 0.14399991428762215,
+        "102": 0.14461391927659517,
+        "120": 0.13985727305049614,
+        "201": 0.14575195828272733,
+        "210": 0.138708098269182
+      },
+      "order_sensitivity_held": 3956.967734267578,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00324,
+      "scramble_grmse_full": {
+        "identity": 0.03498050574075731,
+        "021": 0.0344828712627561,
+        "102": 0.03292878706491159,
+        "120": 0.0326415482373491,
+        "201": 0.03336954077419297,
+        "210": 0.033174171403536463
+      },
+      "order_sensitivity_full": 24383.166530373535,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00234
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.15483251826805772,
+      "grmse_full": 0.03506255678129338,
+      "scramble_grmse_held": {
+        "identity": 0.15483251826805772,
+        "021": 0.15497471635107016,
+        "102": 0.15687589251893294,
+        "120": 0.15226133643126044,
+        "201": 0.156719017278098,
+        "210": 0.15203221395390207
+      },
+      "order_sensitivity_held": 4073.7755363272095,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.0028,
+      "scramble_grmse_full": {
+        "identity": 0.03506255678129338,
+        "021": 0.033393883099796975,
+        "102": 0.0328654450537804,
+        "120": 0.032307231723034416,
+        "201": 0.032458463038222564,
+        "210": 0.033354830744139426
+      },
+      "order_sensitivity_full": 25987.20443069702,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00276
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_2xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1480936538842647,
+      "grmse_full": 0.03969587960373553,
+      "scramble_grmse_held": {
+        "identity": 0.1480936538842647,
+        "021": 0.1498158575369528,
+        "102": 0.15439033171091718,
+        "120": 0.1438623069906542,
+        "201": 0.15504598497892602,
+        "210": 0.1431196304340827
+      },
+      "order_sensitivity_held": 4222.5819974163815,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00497,
+      "scramble_grmse_full": {
+        "identity": 0.03969587960373553,
+        "021": 0.039646236554029025,
+        "102": 0.03584741392630055,
+        "120": 0.038078290627028714,
+        "201": 0.0358984538842006,
+        "210": 0.03869983443883134
+      },
+      "order_sensitivity_full": 26837.374746779176,
+      "best_perm_full": "102",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00385
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_3xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.15359003001740795,
+      "grmse_full": 0.03740643772264845,
+      "scramble_grmse_held": {
+        "identity": 0.15359003001740795,
+        "021": 0.15646388958289947,
+        "102": 0.15840583561773686,
+        "120": 0.15135809820216603,
+        "201": 0.15953170147548806,
+        "210": 0.1497151003604135
+      },
+      "order_sensitivity_held": 4226.365117038574,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00387,
+      "scramble_grmse_full": {
+        "identity": 0.03740643772264845,
+        "021": 0.03608917722377061,
+        "102": 0.034352365666802435,
+        "120": 0.035466346590041414,
+        "201": 0.03427851912911624,
+        "210": 0.035944802194568214
+      },
+      "order_sensitivity_full": 26813.053931800536,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00313
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_4xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.15145772478952013,
+      "grmse_full": 0.03653698472794681,
+      "scramble_grmse_held": {
+        "identity": 0.15145772478952013,
+        "021": 0.15410610231042882,
+        "102": 0.1561721794159252,
+        "120": 0.14898659083128016,
+        "201": 0.15793574897387044,
+        "210": 0.14693258522011365
+      },
+      "order_sensitivity_held": 4276.613283049622,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00453,
+      "scramble_grmse_full": {
+        "identity": 0.03653698472794681,
+        "021": 0.03521915016830042,
+        "102": 0.03230829554405552,
+        "120": 0.03453091601158618,
+        "201": 0.032742532075360126,
+        "210": 0.03505949864571004
+      },
+      "order_sensitivity_full": 26619.385941557008,
+      "best_perm_full": "102",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00423
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_5xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.147972555457729,
+      "grmse_full": 0.05698462001450401,
+      "scramble_grmse_held": {
+        "identity": 0.147972555457729,
+        "021": 0.14857315794180037,
+        "102": 0.16605672321629295,
+        "120": 0.13759084539608435,
+        "201": 0.16652283812091717,
+        "210": 0.13881076654959268
+      },
+      "order_sensitivity_held": 5066.534493784485,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.01038,
+      "scramble_grmse_full": {
+        "identity": 0.05698462001450401,
+        "021": 0.05698028023301272,
+        "102": 0.052279683210455855,
+        "120": 0.05687415323279998,
+        "201": 0.05116941945450564,
+        "210": 0.05720934476497979
+      },
+      "order_sensitivity_full": 29339.6608998468,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00582
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_6xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1461081551702403,
+      "grmse_full": 0.05338653543988329,
+      "scramble_grmse_held": {
+        "identity": 0.1461081551702403,
+        "021": 0.14669700750438106,
+        "102": 0.16025627757388605,
+        "120": 0.13785933070781645,
+        "201": 0.1611163047670645,
+        "210": 0.13743065679537997
+      },
+      "order_sensitivity_held": 5426.42575913086,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00868,
+      "scramble_grmse_full": {
+        "identity": 0.05338653543988329,
+        "021": 0.0521076680206971,
+        "102": 0.04669979554043374,
+        "120": 0.0524870479499953,
+        "201": 0.045478504707355115,
+        "210": 0.05261465674811067
+      },
+      "order_sensitivity_full": 29978.245766555177,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00791
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_8xCasER_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.15136724423420586,
+      "grmse_full": 0.0391501424935005,
+      "scramble_grmse_held": {
+        "identity": 0.15136724423420586,
+        "021": 0.15332914471459339,
+        "102": 0.16263412038854866,
+        "120": 0.147648103775837,
+        "201": 0.16382387913190696,
+        "210": 0.14642103747803306
+      },
+      "order_sensitivity_held": 5650.836184308471,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00495,
+      "scramble_grmse_full": {
+        "identity": 0.0391501424935005,
+        "021": 0.03780580416229351,
+        "102": 0.034689437107121274,
+        "120": 0.03783890520985572,
+        "201": 0.034158790119092515,
+        "210": 0.03807907976878255
+      },
+      "order_sensitivity_full": 29053.94075538208,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00499
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1wCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11631027413734288,
+      "grmse_full": 0.04013348013798479,
+      "scramble_grmse_held": {
+        "identity": 0.11631027413734288,
+        "021": 0.12268378155233677,
+        "102": 0.10795755372221337,
+        "120": 0.12172605662983606,
+        "201": 0.10979764921792423,
+        "210": 0.11445501004530695
+      },
+      "order_sensitivity_held": 14063.315234903695,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00835,
+      "scramble_grmse_full": {
+        "identity": 0.04013348013798479,
+        "021": 0.03539769111462465,
+        "102": 0.04068828629489696,
+        "120": 0.03318629112990764,
+        "201": 0.034898214814790045,
+        "210": 0.03243812492047938
+      },
+      "order_sensitivity_full": 42784.31031910985,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0077
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_1xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11353546803497196,
+      "grmse_full": 0.03675457264404062,
+      "scramble_grmse_held": {
+        "identity": 0.11353546803497196,
+        "021": 0.1221685422945493,
+        "102": 0.10566723579958319,
+        "120": 0.1220840857216022,
+        "201": 0.10813207650070397,
+        "210": 0.11483224523002099
+      },
+      "order_sensitivity_held": 18871.401240189847,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00787,
+      "scramble_grmse_full": {
+        "identity": 0.03675457264404062,
+        "021": 0.03594571011447299,
+        "102": 0.038175446397684366,
+        "120": 0.03407762587737939,
+        "201": 0.035454035892880834,
+        "210": 0.03193336672554205
+      },
+      "order_sensitivity_full": 55080.948470327174,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00482
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_2xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11145007053270377,
+      "grmse_full": 0.03479114388657108,
+      "scramble_grmse_held": {
+        "identity": 0.11145007053270377,
+        "021": 0.11905439935296229,
+        "102": 0.1032983059981434,
+        "120": 0.11991745690304706,
+        "201": 0.10574305142459524,
+        "210": 0.1138073742718469
+      },
+      "order_sensitivity_held": 20771.994289738286,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00815,
+      "scramble_grmse_full": {
+        "identity": 0.03479114388657108,
+        "021": 0.034775828174215026,
+        "102": 0.03748518156453364,
+        "120": 0.033428493887702825,
+        "201": 0.03554089535039767,
+        "210": 0.03230540713565263
+      },
+      "order_sensitivity_full": 57979.3355799083,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00249
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_3xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1108646230477687,
+      "grmse_full": 0.0354384928389364,
+      "scramble_grmse_held": {
+        "identity": 0.1108646230477687,
+        "021": 0.1192924700637944,
+        "102": 0.10279895148420161,
+        "120": 0.1203698075768115,
+        "201": 0.1049081328946305,
+        "210": 0.11200336837357265
+      },
+      "order_sensitivity_held": 20955.41211140862,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00807,
+      "scramble_grmse_full": {
+        "identity": 0.0354384928389364,
+        "021": 0.03476018393123921,
+        "102": 0.03557123076802423,
+        "120": 0.03297367495849717,
+        "201": 0.03281224576697812,
+        "210": 0.02970466113347372
+      },
+      "order_sensitivity_full": 58183.82304262873,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00573
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_4xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.10891494097449048,
+      "grmse_full": 0.0333131426394611,
+      "scramble_grmse_held": {
+        "identity": 0.10891494097449048,
+        "021": 0.11761251036596344,
+        "102": 0.1010446224267784,
+        "120": 0.1187098671347379,
+        "201": 0.1022197564287552,
+        "210": 0.11008082761198479
+      },
+      "order_sensitivity_held": 22094.69444447081,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00787,
+      "scramble_grmse_full": {
+        "identity": 0.0333131426394611,
+        "021": 0.03518324855845163,
+        "102": 0.03404997983318743,
+        "120": 0.03332839359395596,
+        "201": 0.030949815116840067,
+        "210": 0.02957017790691302
+      },
+      "order_sensitivity_full": 57178.98600684312,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00374
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_5xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.107712416245282,
+      "grmse_full": 0.03531069807198903,
+      "scramble_grmse_held": {
+        "identity": 0.107712416245282,
+        "021": 0.11683577625704843,
+        "102": 0.09971677049093067,
+        "120": 0.11750547809107435,
+        "201": 0.09999587847014187,
+        "210": 0.10807505818863405
+      },
+      "order_sensitivity_held": 23889.189462606068,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.008,
+      "scramble_grmse_full": {
+        "identity": 0.03531069807198903,
+        "021": 0.0363507935907875,
+        "102": 0.03629789424139193,
+        "120": 0.035479486025941344,
+        "201": 0.0328588035104053,
+        "210": 0.03095592874129934
+      },
+      "order_sensitivity_full": 58294.226255283065,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00435
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_6xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1038395465204701,
+      "grmse_full": 0.031694119844563384,
+      "scramble_grmse_held": {
+        "identity": 0.1038395465204701,
+        "021": 0.11157132769792158,
+        "102": 0.09588770268727874,
+        "120": 0.1119644932631363,
+        "201": 0.09552373501663353,
+        "210": 0.10337628412403924
+      },
+      "order_sensitivity_held": 25811.985186349095,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00832,
+      "scramble_grmse_full": {
+        "identity": 0.031694119844563384,
+        "021": 0.03258689407617709,
+        "102": 0.03399450500708849,
+        "120": 0.03280000846031457,
+        "201": 0.03175637312357677,
+        "210": 0.030042934524940276
+      },
+      "order_sensitivity_full": 56983.006629363525,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00165
+    },
+    {
+      "network": "2023-10-01_Cascades_CCv4_8xCsy4R_CasE_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.10988065802897415,
+      "grmse_full": 0.040703108934185314,
+      "scramble_grmse_held": {
+        "identity": 0.10988065802897415,
+        "021": 0.11761144239436871,
+        "102": 0.10197142722668234,
+        "120": 0.11848559852297194,
+        "201": 0.09969397999741679,
+        "210": 0.10876767262413561
+      },
+      "order_sensitivity_held": 37098.160841723075,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.01019,
+      "scramble_grmse_full": {
+        "identity": 0.040703108934185314,
+        "021": 0.042335394661906604,
+        "102": 0.04147138465083164,
+        "120": 0.04212187108629207,
+        "201": 0.03740983937156007,
+        "210": 0.0378709433858407
+      },
+      "order_sensitivity_full": 73331.96154536928,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00329
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1wCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.19148270385389746,
+      "grmse_full": 0.0320052103263413,
+      "scramble_grmse_held": {
+        "identity": 0.19148270385389746,
+        "021": 0.2079638993927243,
+        "102": 0.18994863695515615,
+        "120": 0.20779951287664336,
+        "201": 0.19849530484301575,
+        "210": 0.19990193988570903
+      },
+      "order_sensitivity_held": 2847.867850201721,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00153,
+      "scramble_grmse_full": {
+        "identity": 0.0320052103263413,
+        "021": 0.0267947920926649,
+        "102": 0.03155529503689536,
+        "120": 0.02718313361713889,
+        "201": 0.028603521777238627,
+        "210": 0.03258410486804035
+      },
+      "order_sensitivity_full": 22305.61962456909,
+      "best_perm_full": "021",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00521
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_1xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1756952840562796,
+      "grmse_full": 0.03796801403572606,
+      "scramble_grmse_held": {
+        "identity": 0.1756952840562796,
+        "021": 0.19295776953741564,
+        "102": 0.17306778403095086,
+        "120": 0.19388342632048464,
+        "201": 0.18236962560343814,
+        "210": 0.18617000860381358
+      },
+      "order_sensitivity_held": 3955.039818809204,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00263,
+      "scramble_grmse_full": {
+        "identity": 0.03796801403572606,
+        "021": 0.02989809969803035,
+        "102": 0.037038002838732965,
+        "120": 0.028458092248329365,
+        "201": 0.033482060390674945,
+        "210": 0.03013705949497123
+      },
+      "order_sensitivity_full": 28033.93007399475,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00951
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_2xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.17563834940087675,
+      "grmse_full": 0.03865654666249559,
+      "scramble_grmse_held": {
+        "identity": 0.17563834940087675,
+        "021": 0.19383717911078294,
+        "102": 0.17427984377079903,
+        "120": 0.19310826331875788,
+        "201": 0.183130698455937,
+        "210": 0.18428974170335274
+      },
+      "order_sensitivity_held": 3454.2143527886965,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00136,
+      "scramble_grmse_full": {
+        "identity": 0.03865654666249559,
+        "021": 0.030809667865441332,
+        "102": 0.036937525262355456,
+        "120": 0.029671798691624795,
+        "201": 0.03364419419092921,
+        "210": 0.03313913163408092
+      },
+      "order_sensitivity_full": 26501.173374732054,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00898
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_3xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1857867398577982,
+      "grmse_full": 0.042261152328666986,
+      "scramble_grmse_held": {
+        "identity": 0.1857867398577982,
+        "021": 0.2037836317465477,
+        "102": 0.18265483637062815,
+        "120": 0.2049448853210298,
+        "201": 0.19297037460428365,
+        "210": 0.19763530687264824
+      },
+      "order_sensitivity_held": 5135.13117153717,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00313,
+      "scramble_grmse_full": {
+        "identity": 0.042261152328666986,
+        "021": 0.03085208749106265,
+        "102": 0.039819531815890076,
+        "120": 0.028781787812059645,
+        "201": 0.03724010269880893,
+        "210": 0.03582169496144136
+      },
+      "order_sensitivity_full": 33024.21160399109,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.01348
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_4xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1715680112545194,
+      "grmse_full": 0.05519306195535076,
+      "scramble_grmse_held": {
+        "identity": 0.1715680112545194,
+        "021": 0.18837086181408688,
+        "102": 0.16849354028944832,
+        "120": 0.1907072817993184,
+        "201": 0.17825388871557526,
+        "210": 0.18521456457278598
+      },
+      "order_sensitivity_held": 6284.891649210816,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00307,
+      "scramble_grmse_full": {
+        "identity": 0.05519306195535076,
+        "021": 0.04541872884573963,
+        "102": 0.053053892933782605,
+        "120": 0.038550969804465186,
+        "201": 0.04456951424660198,
+        "210": 0.03876744624525375
+      },
+      "order_sensitivity_full": 35253.68762159485,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.01664
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_5xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.17824000143844076,
+      "grmse_full": 0.040552287252607504,
+      "scramble_grmse_held": {
+        "identity": 0.17824000143844076,
+        "021": 0.19730316266087164,
+        "102": 0.18361015939815975,
+        "120": 0.1952197761674787,
+        "201": 0.189732900978082,
+        "210": 0.18316474799684906
+      },
+      "order_sensitivity_held": 3169.259220852661,
+      "best_perm_held": "identity",
+      "identity_is_best_held": true,
+      "identity_minus_best_held": 0.0,
+      "scramble_grmse_full": {
+        "identity": 0.040552287252607504,
+        "021": 0.03709959636549534,
+        "102": 0.03541570519976632,
+        "120": 0.03613178893895481,
+        "201": 0.034000741250680824,
+        "210": 0.03464328893572727
+      },
+      "order_sensitivity_full": 23680.464736051024,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00655
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_6xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.1746145592015845,
+      "grmse_full": 0.04329008239605844,
+      "scramble_grmse_held": {
+        "identity": 0.1746145592015845,
+        "021": 0.19149986378299452,
+        "102": 0.17818792743016051,
+        "120": 0.1898972374414483,
+        "201": 0.18401600302623647,
+        "210": 0.1799420013772996
+      },
+      "order_sensitivity_held": 3936.349981013794,
+      "best_perm_held": "identity",
+      "identity_is_best_held": true,
+      "identity_minus_best_held": 0.0,
+      "scramble_grmse_full": {
+        "identity": 0.04329008239605844,
+        "021": 0.038020797699786904,
+        "102": 0.03812525164355825,
+        "120": 0.03706487407901638,
+        "201": 0.03662712099876585,
+        "210": 0.03631051938069456
+      },
+      "order_sensitivity_full": 27544.446968868408,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00698
+    },
+    {
+      "network": "2023-10-10_Cascades_CCv4_2_8xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "1xiRFP720",
+        "eBFP2"
+      ],
+      "grmse_held": 0.18587872736315955,
+      "grmse_full": 0.03658320721960114,
+      "scramble_grmse_held": {
+        "identity": 0.18587872736315955,
+        "021": 0.2021388326252092,
+        "102": 0.18634344523134302,
+        "120": 0.2009202791132654,
+        "201": 0.19368881081933975,
+        "210": 0.19279101194411563
+      },
+      "order_sensitivity_held": 4643.374737466125,
+      "best_perm_held": "identity",
+      "identity_is_best_held": true,
+      "identity_minus_best_held": 0.0,
+      "scramble_grmse_full": {
+        "identity": 0.03658320721960114,
+        "021": 0.03469726072764967,
+        "102": 0.034615663747052654,
+        "120": 0.03338064127318184,
+        "201": 0.03171913808067121,
+        "210": 0.029896078053660482
+      },
+      "order_sensitivity_full": 28428.1522111969,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00669
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_1wPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.03975381348015006,
+      "grmse_full": 0.03780390606053837,
+      "scramble_grmse_held": {
+        "identity": 0.03975381348015006,
+        "021": 0.040168047133908015,
+        "102": 0.03973074430440438,
+        "120": 0.03919852824349018,
+        "201": 0.038522287430321295,
+        "210": 0.03678108612592826
+      },
+      "order_sensitivity_held": 33887.617719125315,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00297,
+      "scramble_grmse_full": {
+        "identity": 0.03780390606053837,
+        "021": 0.0412954927034525,
+        "102": 0.03762559278895455,
+        "120": 0.04102475295887331,
+        "201": 0.03573343383272784,
+        "210": 0.03652071674045602
+      },
+      "order_sensitivity_full": 43153.56349866448,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00207
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_1xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.04383042216421888,
+      "grmse_full": 0.03878629582749205,
+      "scramble_grmse_held": {
+        "identity": 0.04383042216421888,
+        "021": 0.042617139534553525,
+        "102": 0.04413121701934352,
+        "120": 0.044123310956621475,
+        "201": 0.0422646166697166,
+        "210": 0.04293558120264234
+      },
+      "order_sensitivity_held": 35332.212061344835,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00157,
+      "scramble_grmse_full": {
+        "identity": 0.03878629582749205,
+        "021": 0.04229839423925249,
+        "102": 0.041424139522300576,
+        "120": 0.042169712789088945,
+        "201": 0.04034665764739635,
+        "210": 0.03886889446000808
+      },
+      "order_sensitivity_full": 50209.43298117831,
+      "best_perm_full": "identity",
+      "identity_is_best_full": true,
+      "identity_minus_best_full": 0.0
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_2xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.04715565253444261,
+      "grmse_full": 0.040230325078466425,
+      "scramble_grmse_held": {
+        "identity": 0.04715565253444261,
+        "021": 0.04628586331050289,
+        "102": 0.04680436135372307,
+        "120": 0.046990534244115915,
+        "201": 0.04502187030623385,
+        "210": 0.046052331974898254
+      },
+      "order_sensitivity_held": 38754.52048780569,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00213,
+      "scramble_grmse_full": {
+        "identity": 0.040230325078466425,
+        "021": 0.04332136606481549,
+        "102": 0.041578582009812716,
+        "120": 0.04289660999687909,
+        "201": 0.04137403671118565,
+        "210": 0.039590027624159065
+      },
+      "order_sensitivity_full": 54412.12587115553,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00064
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_3xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.052559539705770014,
+      "grmse_full": 0.03509533997507487,
+      "scramble_grmse_held": {
+        "identity": 0.052559539705770014,
+        "021": 0.04990453774214435,
+        "102": 0.050667934899120526,
+        "120": 0.05116341955312007,
+        "201": 0.04953368075549888,
+        "210": 0.05171248809807303
+      },
+      "order_sensitivity_held": 38483.074296252365,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00303,
+      "scramble_grmse_full": {
+        "identity": 0.03509533997507487,
+        "021": 0.03632278512409128,
+        "102": 0.034703389239981064,
+        "120": 0.034795575057739024,
+        "201": 0.03440268053063485,
+        "210": 0.03330688774834926
+      },
+      "order_sensitivity_full": 54104.14889633425,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00179
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_4xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.0491224056208609,
+      "grmse_full": 0.047881265518477635,
+      "scramble_grmse_held": {
+        "identity": 0.0491224056208609,
+        "021": 0.04898318362952823,
+        "102": 0.049238401688920415,
+        "120": 0.048862106527869785,
+        "201": 0.04782165635270949,
+        "210": 0.04738123145620035
+      },
+      "order_sensitivity_held": 43385.360946955385,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00174,
+      "scramble_grmse_full": {
+        "identity": 0.047881265518477635,
+        "021": 0.05083255247124342,
+        "102": 0.04946424833581288,
+        "120": 0.048889687704743764,
+        "201": 0.04953178923804684,
+        "210": 0.04597782460936584
+      },
+      "order_sensitivity_full": 57399.473187651645,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0019
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_5xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.046863645113949144,
+      "grmse_full": 0.04321804191441509,
+      "scramble_grmse_held": {
+        "identity": 0.046863645113949144,
+        "021": 0.04594584572204115,
+        "102": 0.04577036271530612,
+        "120": 0.045669628069503684,
+        "201": 0.044594400208426775,
+        "210": 0.04450691822016573
+      },
+      "order_sensitivity_held": 46089.82179960905,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00236,
+      "scramble_grmse_full": {
+        "identity": 0.04321804191441509,
+        "021": 0.04597051730116961,
+        "102": 0.04373253144969027,
+        "120": 0.0430706018923109,
+        "201": 0.044594916571832725,
+        "210": 0.04034104494474016
+      },
+      "order_sensitivity_full": 58472.951110433765,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00288
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_6xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.05370873568823977,
+      "grmse_full": 0.047957882837940134,
+      "scramble_grmse_held": {
+        "identity": 0.05370873568823977,
+        "021": 0.052174631035722556,
+        "102": 0.04988416934311618,
+        "120": 0.04903182491521342,
+        "201": 0.05010135864008626,
+        "210": 0.050151145470364526
+      },
+      "order_sensitivity_held": 50561.09859309196,
+      "best_perm_held": "120",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00468,
+      "scramble_grmse_full": {
+        "identity": 0.047957882837940134,
+        "021": 0.049298571416261504,
+        "102": 0.044481715934026965,
+        "120": 0.03947801132485919,
+        "201": 0.04731195794783518,
+        "210": 0.03969432558269032
+      },
+      "order_sensitivity_full": 62269.863991151076,
+      "best_perm_full": "120",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00848
+    },
+    {
+      "network": "2023-11-17_PguConstraints1_BP_DR_8xPguR_CasE_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.045653967123935886,
+      "grmse_full": 0.033859825256486155,
+      "scramble_grmse_held": {
+        "identity": 0.045653967123935886,
+        "021": 0.044340414412083126,
+        "102": 0.043325627021780125,
+        "120": 0.04359007669636964,
+        "201": 0.04240109943954352,
+        "210": 0.043962905528326594
+      },
+      "order_sensitivity_held": 50343.287342841475,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00325,
+      "scramble_grmse_full": {
+        "identity": 0.033859825256486155,
+        "021": 0.03530110358508354,
+        "102": 0.0335910402093081,
+        "120": 0.03323800954928074,
+        "201": 0.03427208396603721,
+        "210": 0.032006266273139544
+      },
+      "order_sensitivity_full": 59018.96863029031,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00185
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_1wPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.10846916266421884,
+      "grmse_full": 0.046031548215868225,
+      "scramble_grmse_held": {
+        "identity": 0.10846916266421884,
+        "021": 0.11133478565606793,
+        "102": 0.10720456870928861,
+        "120": 0.1151761660751841,
+        "201": 0.10305505683335973,
+        "210": 0.10862395578171269
+      },
+      "order_sensitivity_held": 27092.858128329874,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00541,
+      "scramble_grmse_full": {
+        "identity": 0.046031548215868225,
+        "021": 0.04638044488867706,
+        "102": 0.04837017543327474,
+        "120": 0.049149380776076904,
+        "201": 0.04392538424575133,
+        "210": 0.046846169184694614
+      },
+      "order_sensitivity_full": 14284.371025564044,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00211
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_1xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11469442875369777,
+      "grmse_full": 0.04199192780966549,
+      "scramble_grmse_held": {
+        "identity": 0.11469442875369777,
+        "021": 0.11751340722331478,
+        "102": 0.11237522033300609,
+        "120": 0.1192118721624635,
+        "201": 0.11161484149429086,
+        "210": 0.11354312614523755
+      },
+      "order_sensitivity_held": 27908.8791926958,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00308,
+      "scramble_grmse_full": {
+        "identity": 0.04199192780966549,
+        "021": 0.04236871653509564,
+        "102": 0.04262476183978956,
+        "120": 0.04412659703387016,
+        "201": 0.04069725167118246,
+        "210": 0.04198743324937613
+      },
+      "order_sensitivity_full": 18016.13159306336,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00129
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_2xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.12225434646556735,
+      "grmse_full": 0.04295568781238204,
+      "scramble_grmse_held": {
+        "identity": 0.12225434646556735,
+        "021": 0.12515238682291066,
+        "102": 0.11781848444662384,
+        "120": 0.12610704787911786,
+        "201": 0.11769561774907684,
+        "210": 0.12061018910091968
+      },
+      "order_sensitivity_held": 30025.99467049865,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00456,
+      "scramble_grmse_full": {
+        "identity": 0.04295568781238204,
+        "021": 0.042486433237283426,
+        "102": 0.041371607686420675,
+        "120": 0.04431808689653726,
+        "201": 0.03959128415871638,
+        "210": 0.04212440664134041
+      },
+      "order_sensitivity_full": 20477.46602221158,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00336
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_3xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.12219273390346881,
+      "grmse_full": 0.04347806416747543,
+      "scramble_grmse_held": {
+        "identity": 0.12219273390346881,
+        "021": 0.1254727179325915,
+        "102": 0.11816880446994012,
+        "120": 0.12554727929797607,
+        "201": 0.11870756745618621,
+        "210": 0.12106710420632534
+      },
+      "order_sensitivity_held": 31080.0616303681,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00402,
+      "scramble_grmse_full": {
+        "identity": 0.04347806416747543,
+        "021": 0.04351751859285642,
+        "102": 0.04158023144737466,
+        "120": 0.04512077910160974,
+        "201": 0.03992977297944122,
+        "210": 0.04244104138054875
+      },
+      "order_sensitivity_full": 21573.461950442583,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00355
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_4xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.119857968974039,
+      "grmse_full": 0.04010250744497567,
+      "scramble_grmse_held": {
+        "identity": 0.119857968974039,
+        "021": 0.12392912730770735,
+        "102": 0.11844023116876254,
+        "120": 0.12434530076136176,
+        "201": 0.11877947291268957,
+        "210": 0.11797885760695549
+      },
+      "order_sensitivity_held": 34749.74450956183,
+      "best_perm_held": "210",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00188,
+      "scramble_grmse_full": {
+        "identity": 0.04010250744497567,
+        "021": 0.040959240209778154,
+        "102": 0.040350009083029846,
+        "120": 0.04257680344270313,
+        "201": 0.03780164562799594,
+        "210": 0.03838979282614736
+      },
+      "order_sensitivity_full": 24621.712340494665,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.0023
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_5xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.12413674257293537,
+      "grmse_full": 0.04580950804898705,
+      "scramble_grmse_held": {
+        "identity": 0.12413674257293537,
+        "021": 0.1285782367643324,
+        "102": 0.12073546821420106,
+        "120": 0.12846850533107773,
+        "201": 0.12221169084396029,
+        "210": 0.12253581973698535
+      },
+      "order_sensitivity_held": 36539.15959906634,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.0034,
+      "scramble_grmse_full": {
+        "identity": 0.04580950804898705,
+        "021": 0.04637572602560077,
+        "102": 0.04483692526649679,
+        "120": 0.048416178420642386,
+        "201": 0.04276053276548352,
+        "210": 0.04394124759332962
+      },
+      "order_sensitivity_full": 26053.411305549882,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00305
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_6xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11523241022861197,
+      "grmse_full": 0.04013389962973073,
+      "scramble_grmse_held": {
+        "identity": 0.11523241022861197,
+        "021": 0.11910466718559609,
+        "102": 0.11467259386567308,
+        "120": 0.11860799565947737,
+        "201": 0.11371564956727995,
+        "210": 0.11378740863395594
+      },
+      "order_sensitivity_held": 38532.04962283011,
+      "best_perm_held": "201",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00152,
+      "scramble_grmse_full": {
+        "identity": 0.04013389962973073,
+        "021": 0.04091057376162202,
+        "102": 0.0405190982095425,
+        "120": 0.04199231448107233,
+        "201": 0.036946445040181776,
+        "210": 0.03795876925914757
+      },
+      "order_sensitivity_full": 27775.813438145455,
+      "best_perm_full": "201",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00319
+    },
+    {
+      "network": "2023-12-15_PguCsy4_PosTU_DOXEON_8xPguR_Csy4_eBFP2-mKO2-mMaroon1",
+      "nb_inputs": 3,
+      "input_order": [
+        "mKO2",
+        "mMaroon1",
+        "eBFP2"
+      ],
+      "grmse_held": 0.11450913939349797,
+      "grmse_full": 0.0413315054091548,
+      "scramble_grmse_held": {
+        "identity": 0.11450913939349797,
+        "021": 0.11858725281435893,
+        "102": 0.1114219581377869,
+        "120": 0.11714414092963354,
+        "201": 0.11249244718424865,
+        "210": 0.11200808833109434
+      },
+      "order_sensitivity_held": 43181.472740135185,
+      "best_perm_held": "102",
+      "identity_is_best_held": false,
+      "identity_minus_best_held": 0.00309,
+      "scramble_grmse_full": {
+        "identity": 0.0413315054091548,
+        "021": 0.04211468912256209,
+        "102": 0.04005149655592602,
+        "120": 0.04232460645598323,
+        "201": 0.03804801948726976,
+        "210": 0.03777327971534917
+      },
+      "order_sensitivity_full": 30886.12456145247,
+      "best_perm_full": "210",
+      "identity_is_best_full": false,
+      "identity_minus_best_full": 0.00356
+    }
+  ]
+}
