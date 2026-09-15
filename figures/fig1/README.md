@@ -33,13 +33,21 @@ jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=csy4  # SI
 ```
 
 > **Lower vlim unpinned (2026-09-15).** `diag_vlims` was `[0, 0.48]`; the pinned lower bound put
-> the colour and axis floor a decade below where the data actually bottoms out, so the basal-floor
-> region rendered mid-tone rather than white and read as a *different* floor from the auto-scaled
-> single-node panels beside it in the assembled figure. It is now `[null, 0.48]` and all four
-> renders in `out/` were regenerated. The 2D value heatmaps were never pinned (they take
-> `vlims` from `common/skeleton.yaml`, default `[null, null]`), so only the 1D slice column and
-> the bottom linearity row change shape; the heatmap changes only because the figure carried an
-> older render made while the pin was in force.
+> the 1D y-axis floor a decade below where the data bottoms out, wasting a whole decade of the
+> slice column and the linearity row. Now `[null, 0.48]`; all four renders in `out/` regenerated.
+>
+> **This does NOT change the 2D heatmaps, and never could.** `diag_vlims` feeds only
+> `SlicePanel` and `PaperSlicePanel`; `!PaperValueHeatmap` takes `vlims` from
+> `common/skeleton.yaml`, whose default is already `[null, null]`. Verified by rendering both
+> ways: the heatmap crops are byte-identical (mean abs pixel diff 0.0).
+>
+> **The heatmap floor is the DATA, not the scaling.** Pushing the auto-scale all the way to the
+> true minimum (`++vlim_quantiles='[0.0, 0.98]'`) also changes essentially nothing (mean abs
+> pixel diff 0.23/255 on Pgu), because the 2% quantile already sits at the data minimum. The Pgu
+> surface has no flat floor at all: repression is shallow and graded, so the low region is a
+> ramp. A CasE node saturates to a hard plateau and therefore renders white. **If two panels'
+> floors look different, that is a real difference between a weak and a strong ERN.** Making
+> them *look* alike means pinning both to shared explicit `vlims`, not unpinning.
 
 > **Panel c of the assembled Fig 1 plots Pgu, not CasE.** Its schematic says CasE (twice: the
 > `CasE RS` output TU and the `1w uORF -> CasE` box) but the plotted surface is `++ern=pgu`:
