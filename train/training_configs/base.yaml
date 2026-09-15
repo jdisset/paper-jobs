@@ -41,6 +41,12 @@
 !set_default rate_dim: 1
 !set_default affinity_dim: 1
 
+# tc_rate code book: the promoters this run can quantize to. Sizes
+# shared/quantization/values/tc_rate, so it is fixed at train time and stored in the
+# model's compute config. Default = the hEF1a-only library; the 2026-07-12 promoter
+# panel needs [hEF1a, CAG, hPGK, UbC] (see train/promoters/).
+!set_default promoter_names: [hEF1a]
+
 # ERN node:
 !set_default ern_w: 48
 !set_default ern_d: 2
@@ -326,7 +332,7 @@ compute_conf: !biocomp.compute.ComputeConfig
       func: biocomp.nodes.transform_nn
       kwargs:
         transform_name: tc
-        quantization_names: ["hEF1a"]
+        quantization_names: ${promoter_names}
         outer_wsize: ${transform_w}
         outer_depth: ${transform_d}
         inner_wsize: ${transform_w}
@@ -360,7 +366,7 @@ compute_conf: !biocomp.compute.ComputeConfig
       func: biocomp.nodes.transform_nn
       kwargs:
         transform_name: tc
-        quantization_names: ["hEF1a"]
+        quantization_names: ${promoter_names}
         outer_wsize: ${transform_w}
         outer_depth: ${transform_d}
         inner_wsize: ${transform_w}
