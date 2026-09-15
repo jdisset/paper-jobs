@@ -1,0 +1,32 @@
+# Building-blocks model (Fig 3c) — one arm, resume-aware.
+#
+#   paper-jobs/deploy/roy run -- broodmon +paper-jobs/train/building_blocks/run.yaml
+#   ... ++nreplicates=3          # more replicates
+#   ... ++lines='[H, A, C]'      # pull in ARPE-19 / CHO too
+#
+# Skipped if the run dir already holds a `rep_0.model.pickle`, so a re-launch continues
+# rather than retraining. Archive the old run dir to force a fresh one.
+
+!set_default output_root: ${getenv('BIOCOMP_ROOT')}/Training/raw/building_blocks
+# biocomp-train nests one level under --base-dir, named after `experiment_name`, so the
+# skip check must look THERE (see train/promoters/run.yaml for the same trap).
+!set_default xpname: building_blocks
+!define run_root: ${output_root}/${xpname}
+!set_default start_yaml: paper-jobs/train/building_blocks/start.yaml
+!set_default skip_script: $DIR/../generalization/train_if_needed.sh
+!set_default repo_root: /home/jean/Code/biocompiler
+!set_default nreplicates: 2
+!set_default seed: 1
+!set_default runname: hek
+
+resources:
+  gpu_mem: 61
+
+jobs:
+  - !Job
+    name: "blocks_${runname}"
+    group: building_blocks
+    resources:
+      gpu_mem: 61
+    run: "${skip_script} '${run_root}' '${runname}' 1 biocomp-train '+${start_yaml}' '++nreplicates=${nreplicates}' '++seed=${seed}' '++runname=${runname}' '--base-dir=${output_root}'"
+    cwd: ${repo_root}

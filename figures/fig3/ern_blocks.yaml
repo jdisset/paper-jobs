@@ -1,0 +1,19 @@
+# SI (label `SI:ern_blocks`) — the learned ERN blocks for all three sequestrons, from the
+# model trained on the FULL circuit set (`SMLcLblLbrN`, the fig5 default). Fig 3d has room
+# for the PgU block only, and its model (`train/building_blocks/`) never saw a multi-layer
+# circuit, so its second-layer block is an extrapolation. This one is fit on circuits that
+# do use a second-layer ERN, so both layers are shown.
+#
+# Thin layer over `figures/fig5/innernodes.yaml`: same panel, same probe networks; it only
+# asks for the ERN rows.
+#
+#   jeanplot +figures/fig3/ern_blocks.yaml
+#   ... ++rows='[ern, ern_1d]'    # add the 1D regression-curve row under each heatmap
+
+!set_default output_dir: ${DIR}/out
+!set_default output_stem: ern_blocks
+!set_default rows: [ern]
+!set_default panel_width: 16.0
+!set_default panel_height: 11.0
+
+<<: !include file:$DIR/../fig5/innernodes.yaml

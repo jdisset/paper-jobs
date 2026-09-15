@@ -16,6 +16,10 @@
 !set_default file_suffix: ""
 !set_default annotate: []
 !set_default grid_resolution: 100
+# Within-cell display axis order (which input is on x vs y). Same SSOT permutation for BOTH the
+# experimental matrix and the prediction, so they stay axis-for-axis comparable. [[1,0]] = the
+# fig3 convention; [[0,1]] swaps x↔y. List-of-lists (single inner list broadcasts to all cells).
+!set_default input_order: [[1, 0]]
 
 # 'prediction' runs the model; 'data' shows the raw experimental matrix
 # (no model needed -- both knobs may stay null). Both modes use the same
@@ -23,6 +27,18 @@
 !set_default cell_kind: heatmap
 !set_default show_individual_rmse: true
 !set_default show_overall_rmse: true
+# gRMSE summary add-ons (off → fig3 panels unchanged). grmse_pill = an avg-gRMSE metric pill
+# above the matrix; show_grmse_heatmap = a small per-cell gRMSE heatmap below it. grmse_vmax
+# pins the heatmap colour scale (null = auto per figure). The coral dashed training outline is
+# always on (auto-resolved from the model's training set via _annotate). matrix_title = optional
+# figure title (null = none, as before).
+!set_default grmse_pill: false
+!set_default show_grmse_heatmap: false
+!set_default grmse_vmax: null
+!set_default matrix_title: null
+# Per-cell response-surface colormap (null = smooth2d default). Overrides only the cmap; all other
+# smooth2d settings are kept. The matrix region is squared (equal rows/cols) by the panel default.
+!set_default cell_cmap: null
 !set_default slice_x_held_raw: []
 !set_default slice_y_held_raw: []
 # null = auto-scale to the union range across every cell. Override with
@@ -38,12 +54,13 @@
   model_name: ${model_name}
   model_path: ${model_path}
   mode: ${mode}
+  input_order: ${input_order}
 !define D: ${_bundle['D']}
-!define uorf_info: ${_bundle['uorf_info']}
 !define uorf_raw: ${str(D[0].metadata['network_info']['ern_names'][0])}
 !define uorf: "${ {'pgu': 'Pgu'}.get(uorf_raw.lower(), uorf_raw) }"
-!define _trained: "${[u['uorf_values'] for u in (uorf_info or []) if u is not None and u['ern_name'].lower() == uorf_raw.lower()]}"
-!define _annotate: ${annotate if annotate else _trained}
+# Trained-cell dashed outline: matrix_predict stamps each prediction cell's metadata
+# ('matrix_trained'), and the panel outlines those automatically. `annotate` (CLI list of
+# [uORF, uORF] cells) overrides that auto-detection when set.
 
 !set_default output_stem: "${uorf}_matrix_${mode}_${model_name}_${model_desc}${file_suffix}"
 
@@ -53,14 +70,24 @@
 figure: !PaperFigure
   ext: ${ext}
   extra_exts: ${extra_exts}
+  # matrix_title → the figure suptitle (the field jeanplot's Figure actually renders); null = none.
+  subtitle: ${matrix_title}
+  subtitle_kwargs:
+    fontsize: 16
+    y: 0.99
+    linespacing: 1.4
   children:
     - !PaperUORFMatrix
       plot_data: ${D}
       grid_resolution: ${grid_resolution}
-      annotate: ${_annotate}
+      annotate: ${annotate}
       cell_kind: ${cell_kind}
       show_individual_rmse: ${show_individual_rmse}
       show_overall_rmse: ${show_overall_rmse}
+      grmse_pill: ${grmse_pill}
+      show_grmse_heatmap: ${show_grmse_heatmap}
+      grmse_vmax: ${grmse_vmax}
+      cell_cmap: ${cell_cmap}
       overall_rmse_fontsize: 16
       rmse_fontsize: 12
       rmse_prefix: "RMSE:\n"

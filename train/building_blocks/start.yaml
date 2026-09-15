@@ -1,0 +1,111 @@
+# The "building blocks" model — Fig 3's counterpart to Fig 5's trained-on-everything model.
+#
+# Trained ONLY on the elementary circuits: nothing multi-ERN, nothing multi-layer, nothing
+# composed. The point is to ask what the shared modules look like when they are fit from the
+# simplest measurements alone, and to give BOTH weight code books (uORF and promoter) enough
+# data to be worth plotting as trajectories.
+#
+# | group | what | networks |
+# |---|---|---|
+# | matrices | single ERN x all 9x9 uORF combinations, 3 ERNs, +-uORFs | 243 |
+# | uORFs with marker | 1:1 {mMaroon1 marker, Nx uORF -> mNeonGreen} (`2024-12-01_uORFs`) | 18 |
+# | promoters with marker | the 3 reporter pairs + `All_Promoters` | 10 |
+# | single ERN with promoters | `hPGK_CasE_1_1` / `UbC_Csy4_1_1` / `CAG_Pgu_1_1` | 3 |
+#
+# HEK293FT only (`lines: [H]`). The matrices and the uORF titration are HEK anyway, so
+# taking the HEK arm of the promoter panel keeps the whole set single-line: the `cell_type`
+# code book ends up with one row, which is the `train/generalization` regime. Use
+# `++lines='[H, A, C]'` to pull in ARPE-19 / CHO and get a populated cell-line code book.
+#
+# Every network is weight 1.0 — one measurement, one vote. The basic sets' own
+# `dataweight_*` defaults are legacy hand-tuned values (they span ~4 orders of magnitude and
+# the generalization sweep overrides all of them), so they are overridden here too. The
+# promoter rows of `tc_rate` are touched by 13 of 274 networks; that is the same regime as
+# `train/promoters` (45 of 624) where the book trained fine, but `++promoter_weight=5.0` is
+# there if they come out under-trained.
+#
+#   biocomp-train +paper-jobs/train/building_blocks/start.yaml ++seed=1
+
+!set_default base_config: "regression-layerinfo"
+!set_default training_group: "building_blocks"
+
+!set_default lines: [H]
+!set_default uorf_weight: 1.0
+!set_default promoter_weight: 1.0
+
+!set_default nreplicates: 2
+!set_default epochs: 4
+!set_default batches_per_step: 24
+!set_default nbatches: 2048
+!set_default batch_size: 48
+!set_default seed: null
+
+# rate_dim=2 makes BOTH code books 2-D, i.e. directly plottable as an embedding space -
+# which is the whole point of this model. Matches train/promoters and the hek_base family.
+!define rate_dim: 2
+!define promoter_names: [hEF1a, CAG, hPGK, UbC]
+
+# One vote per measurement: override the basic sets' legacy tuned weights.
+!define dataweight_1_Single_Matrix_CasE_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_CasE_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Csy4_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Csy4_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Pgu_no_uORFs: 1.0
+!define dataweight_1_Single_Matrix_Pgu_uORFs: 1.0
+!define dataweight_11_L1_uORFs: ${uorf_weight}
+
+!set_default xpname: building_blocks
+!set_default runname: hek
+
+metadata:
+  base_config: ${base_config}
+  training_group: ${training_group}
+  lines: ${lines}
+  promoter_names: ${promoter_names}
+  uorf_weight: ${uorf_weight}
+  promoter_weight: ${promoter_weight}
+
+experiment_name: ${xpname}
+run_name_suffix: ${runname}
+
+training_set: !CleanupFilter
+  source_set: !NetworkSetUnion
+    name: building_blocks
+    sets:
+      # single ERN x all uORF combinations - the bulk, and what Fig 3a/b plots
+      - !NetworkSetUnion
+        name: matrices
+        sets:
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-CasE_no-uORFs.yaml
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-CasE_uORFs.yaml
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-Csy4_no-uORFs.yaml
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-Csy4_uORFs.yaml
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-Pgu_no-uORFs.yaml
+          - !include file:$DIR/../../data/basic_sets/1_Single_Matrix-Pgu_uORFs.yaml
+      # the two "weight knob against a fixed marker" families, one per code book
+      - !include file:$DIR/../../data/basic_sets/11_L1_uORFs.yaml
+      - !NetworkSetUnion
+        name: promoter_blocks
+        weight: ${promoter_weight}
+        sets:
+          - !include file:$DIR/../../data/promoters/marker_pairs.yaml
+          - !include file:$DIR/../../data/promoters/single_ern.yaml
+
+save_all_steps: false
+save_all_replicates: true
+
+# Trajectories: see `train/promoters/README.md` for why this knob is load-bearing and why
+# `opt_state` / `apply_aux` must be excluded from it.
+!set_default params_interval: 2
+write_policy: !biocomptools.write_policy.WritePolicy
+  params_interval: ${params_interval}
+  never_save: [opt_state, apply_aux]
+
+loggers:
+  - !biocomptools.toollib.loggers.consolelogger.EnhancedConsoleLogger
+    call_at_interval: 10
+
+  - !biocomptools.toollib.loggers.checkpointlogger.CheckpointLogger
+    save_optimizer_state: false
+
+<<{+>}[~>]: !include file:$DIR/../training_configs/${base_config}

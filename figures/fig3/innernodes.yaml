@@ -1,0 +1,19 @@
+# Fig 3c — learned process modules + both embedding trajectories, for the model trained
+# ONLY on the elementary circuits (`train/building_blocks/`).
+#
+# Same `!InnerNodesPanel` as Fig 5a; the only differences are the model and the run whose
+# history supplies the init -> final paths. Fig 5a is the trained-on-everything twin, so the
+# two are read side by side.
+#
+#   jeanplot +figures/fig3/innernodes.yaml
+#   ... ++history_dir=null      # final positions only, no training paths
+#
+# `history_dir` is pinned to the run that produced the released model. Re-training writes a
+# new dated dir, so update it here (or pass `++history_dir=`) — a stale/missing dir is not an
+# error, it just drops the trajectories and logs why.
+!set_default output_dir: ${DIR}/out
+!set_default output_stem: innernodes_building_blocks
+!set_default model_path: ${DIR}/../../models/building_blocks/hek.bestmodel.pickle
+!set_default history_dir: ${getenv('BIOCOMP_ROOT')}/Training/raw/building_blocks/building_blocks/20260827-hek-000
+
+<<: !include file:$DIR/../fig5/innernodes.yaml
