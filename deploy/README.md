@@ -93,6 +93,31 @@ paper-jobs/deploy/roy run -- broodmon +paper-jobs/train/<job>/run.yaml   # launc
 - **No `sqlite3` CLI on roy** — query the DB via `python` + the `sqlite3` module instead.
 - **macOS default rsync is openrsync** (2.6.9-compatible) with a partial flag set;
   `brew install rsync` gives the real 3.x. `sync.py` handles either.
-- The active DB is Dropbox-synced (`biocomp_newnet.sqlite`); make sure Dropbox has
-  finished syncing new experiments before training on them. `roy check` confirms a
-  given selector resolves on the remote.
+- **roy's Dropbox can be dead, not just behind** (found 2026-08-19: the daemon had been
+  down since 2026-05-25, ~3 months). `dropbox status` on roy says "Dropbox isn't running!".
+  Three things go stale together, and they fail at different times, so fixing one does not
+  fix the run:
+  1. `Experiments/<xp>/` — the parquet the DataManager loads. Missing dir → the selector
+     yields 0 networks.
+  2. `biocomp_newnet.sqlite` — note the file **size does not change** when it falls behind
+     (SQLite reuses free pages), so compare `select count(*) from experiment` instead.
+     Stale DB → "No networks and data found in the dataset".
+  3. `parts-db/` — the one that bites last and reads most confusingly: the selector resolves,
+     then recipe construction dies with `Unknown part:`. New promoters / plasmids live here.
+
+  A targeted `rsync` of just those three is minutes and a few GB; restarting Dropbox means an
+  unbounded backlog against roy's headroom (it sat at 89 % / 101 GB free against a 408 GB
+  `Biocomp_v2`), so check `df -h` before doing that. Back the remote DB up first — it is a
+  shared Dropbox file:
+  ```bash
+  ssh roy 'cd "$BIOCOMP_ROOT" && cp -n biocomp_newnet.sqlite biocomp_newnet.sqlite.bak_<reason>_<date>'
+  rsync -az "$BIOCOMP_ROOT/Experiments/<xp>" 'roy:<remote_root>/Experiments/'
+  rsync -az "$BIOCOMP_PARTS_DB/"             'roy:<remote_root>/parts-db/'
+  rsync -a  "$BIOCOMP_ROOT/biocomp_newnet.sqlite" 'roy:<remote_root>/biocomp_newnet.sqlite'
+  ```
+  `roy check` only proves ONE selector resolves; it will pass while the experiment you
+  actually want is missing. Check the specific dataset:
+  `roy run --no-tty -- 'JAX_PLATFORMS=cpu biocomp-check --dataset <your selector>'`
+  (`JAX_PLATFORMS=cpu` so a GPU problem doesn't mask the data answer).
+- Anything trained on roy during such a window ran against whatever it had. Treat results
+  from a stale period as suspect rather than assuming the inputs matched your laptop.

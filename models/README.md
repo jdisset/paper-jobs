@@ -4,6 +4,8 @@
 |------|------|
 | `designer.pickle` | Fig 6 designer model for I, T, M designs (signature `tubatre-duodendrill-towellect`) |
 | `generalization/<COND>.bestmodel.pickle` | One per non-empty subset of `{S, M, Lc, Lbl, Lbr, N}` (63 files, ~11 MB total). Outputs of the sweep in `paper-jobs/train/generalization/`. |
+| `cell_types/hek_base_ctx*.bestmodel.pickle` | Context-active HEK bases the cell-type transfer ladder warm-starts (`paper-jobs/train/cell_types/`). |
+| `promoters/{full,heldout}.bestmodel.pickle` | The only **promoter-aware** models: `tc_rate` code book `[hEF1a, CAG, hPGK, UbC]` and a 3-row `cell_type` code book. `full` trains on the whole 2026-07-12 panel, `heldout` holds back the two 3-input composites. From `paper-jobs/train/promoters/`; 0.3 MB each. Every other model here is hEF1a-only and **cannot** build a stack for a promoter circuit. |
 
 Topology class codes:
 

@@ -10,7 +10,7 @@ in their canonical sibling dirs (`data/`, `design/architectures/`, `models/`).
 | Dir | Manuscript figure | Key entry points |
 |-----|-------------------|------------------|
 | `fig1/` | Fig 1 — building blocks | `uorf_titration.yaml` + `ratio_sweep.yaml` (d), `addition.yaml` (e), `ern_nonlinear.yaml` (f) |
-| `fig3/` | Fig 3 — uORF tuning matrix (a/b here; c via `fig5/innernodes.yaml`, d via `evaluate/scaling/`) | `matrix.yaml ++ern_name=Pgu\|CasE\|Csy4`, `matrix_slices.yaml`, `uorfmatrix.yaml` |
+| `fig3/` | Fig 3 — uORF tuning matrix (a/b here; c via `evaluate/scaling/`, d/e via `fig3/innernodes.yaml`) | `matrix.yaml ++ern_name=Pgu\|CasE\|Csy4`, `matrix_slices.yaml`, `uorfmatrix.yaml`, `ern_blocks.yaml` (SI) |
 | `fig4/` | Fig 4 — compositions (dual / triple / cascade / bandpass) | `dualRegion.yaml`, `tripleRegion3D.yaml`, `cascades.yaml`, `bandpass.yaml`, ... |
 | `fig5/` | Fig 5 — modules + generalization | `innernodes.yaml`, `measured_vs_predicted.yaml`, `benchmark.yaml`, `shapley.yaml`, `analysis/{extract,plot}.yaml` |
 | `fig6/` | Fig 6 — generative design | `design_mit.yaml ++letter=i\|t\|m`, `validate_{i,t,m}.yaml` |
