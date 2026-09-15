@@ -1,0 +1,27 @@
+# SI uORF-matrix run — one parallel broodmon job per figure.
+# 3 ERN (Pgu, CasE, Csy4) × (1 experimental-data matrix + 3 subset-trained prediction matrices:
+# single corner / triple corner / diagonal) = 12 figures. Reads the resolved plan and renders
+# each via matrix_si.yaml. PDF + SVG land in out/<ern>/<stem>.{pdf,svg}.
+#
+#   python SI/uorf_matrices/build_plan.py                       # (re)generate the plan first
+#   broodmon +SI/uorf_matrices/run.yaml                         # render all 12
+#   broodmon +SI/uorf_matrices/run.yaml --execution.parallelism 4
+#   broodmon +SI/uorf_matrices/run.yaml ++select_stems='[pgu_diagonal, csy4_data]'   # a subset
+
+!set_default select_stems: null
+
+!define _plan: !include file:$DIR/plan.generated.yaml
+!define _entries: ${[e for e in _plan['entries'] if (select_stems is None or e['stem'] in select_stems)]}
+
+parallelism: 3
+artifact_dir: $DIR/out/_broodmon
+
+jobs:
+  !each(e) ${_entries}:
+    - !Job
+      name: ${e['stem']}
+      group: ${e['ern']}
+      pty: false               # pipes, not tmux — robust for a headless/background run
+      run: !Cmd
+        bin: jeanplot
+        args: ${e['args']}

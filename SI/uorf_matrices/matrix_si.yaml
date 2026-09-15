@@ -1,0 +1,33 @@
+# SI per-ERN uORF matrix with the gRMSE summary add-ons:
+#   - an avg-gRMSE metric PILL above the matrix,
+#   - a small per-cell gRMSE HEATMAP below it,
+#   - the coral dashed OUTLINE of the model's training cells (auto-detected — matrix_predict
+#     stamps each cell's `matrix_trained`; override with ++annotate=[[uORF,uORF],...]).
+# Thin layer over figures/fig3/_matrix_base.yaml (the single matrix body). Pick the ERN; pass a
+# model for a prediction matrix, or ++mode=data for the raw experimental matrix.
+#
+#   jeanplot +SI/uorf_matrices/matrix_si.yaml ++ern_name=Pgu  ++model_path=PATH
+#   jeanplot +SI/uorf_matrices/matrix_si.yaml ++ern_name=CasE ++mode=data        # xp data matrix
+#
+# Normally driven by the broodmon runner (run.yaml) over the resolved plan (build_plan.py).
+
+!require ern_name: "ERN ('Pgu' | 'CasE' | 'Csy4')"
+
+# gRMSE summary on; the per-cell number + plain overall text off (replaced by the heatmap + pill).
+!set_default grmse_pill: true
+!set_default show_grmse_heatmap: true
+!set_default show_individual_rmse: false
+!set_default show_overall_rmse: false
+# Blue response-surface cells (bc_blues); fixed error-map ceiling so every gRMSE heatmap shares the
+# same 0..0.1 scale and is comparable across ERNs / training subsets.
+!set_default cell_cmap: bc_blues
+!set_default grmse_vmax: 0.1
+# Swap the within-cell x/y axes vs fig3 ([[1,0]] → [[0,1]]); applied to data + prediction alike.
+!set_default input_order: [[0, 1]]
+
+!set_default output_dir: $DIR/out/${ern_name.lower()}
+!set_default ext: pdf
+!set_default extra_exts: [svg]
+
+# xp is resolved from ern_name inside _matrix_base via the shared ern_xp map.
+<<: !include file:$DIR/../../figures/fig3/_matrix_base.yaml
