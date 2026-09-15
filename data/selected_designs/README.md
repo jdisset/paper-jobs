@@ -66,3 +66,12 @@ jeanplot +figures/fig6/validate_m.yaml   # M (z-slice grid)
 
 The selectors here are for the DB-backed path instead (the
 `dataset_prediction` example above, training-set inclusion, bulk eval).
+
+## Design-target maps (for the table's "Design target" column)
+
+`grant2_m_targets.yaml` is a different kind of file: a `{recipe-stem: {path, name}}` map of the
+inverse-design **target SVG** each circuit was optimised toward (not a NetworkSet selector). Pass
+it to `dataset_table` via `--targets-file` to add a **Design target** column (the SVG target,
+extruded over z to match the data cubes). `_no_targets.yaml` (`{}`) is the empty default. The
+grant2_m mapping (bphigh→Bandpass+High, bplow→Bandpass+Low, lower_right→High+Low, M→MIT_M_sharp)
+and how it was traced live in memory `project_grant2m_design_targets`.

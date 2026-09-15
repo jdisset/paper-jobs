@@ -1,0 +1,21 @@
+# Inverse-design TARGET patterns for the 2026-03-28_grant2_m circuits (Eric's grant designs).
+# Keyed by recipe stem (substring-matched against the full network name); each maps to the SVG
+# target the circuit was optimised toward. Consumed by dataset_table's `targets_file` knob to add
+# the "Design target" column. Provenance + how the mapping was traced: memory
+# project_grant2m_design_targets (design runs under $BIOCOMP_ROOT/Training/raw/eric_v1_*).
+#
+#   jeanplot +plot/jobs/dataset_table.yaml -e 2026-03-28_grant2_m --model-path /abs/SMLcLblLbrN.bestmodel.pickle \
+#            --targets-file data/selected_designs/grant2_m_targets.yaml
+
+bphigh:
+  path: "${getenv('BIOCOMP_ROOT')}/Designs/eric/v1/bandpass+high.svg"
+  name: "Bandpass + High"
+bplow:
+  path: "${getenv('BIOCOMP_ROOT')}/Designs/eric/v1/bandpass+low.svg"
+  name: "Bandpass + Low"
+lower_right:
+  path: "${getenv('BIOCOMP_ROOT')}/Designs/eric/v1/high+low.svg"
+  name: "High + Low"
+M_singlenode:
+  path: "${getenv('BIOCOMP_ROOT')}/Designs/MIT_M_sharp.svg"
+  name: "MIT_M_sharp"

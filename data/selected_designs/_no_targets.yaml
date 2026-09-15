@@ -1,0 +1,3 @@
+# Empty design-target map (the default for dataset_table's `targets_file`): no Design-target
+# column. Provide a real map (e.g. grant2_m_targets.yaml) via `--targets-file` to add one.
+{}
