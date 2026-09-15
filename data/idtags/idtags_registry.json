@@ -1,0 +1,2089 @@
+{
+  "circuit": {
+    "B33": {
+      "01577f8390a773e381b0": "F0V",
+      "02b7bdfc59f4b61fa8b2": "J3Y",
+      "047eaeb0fee504e1a38a": "3XC",
+      "2aa97898f5800e4a4bef": "DGT",
+      "372cbff22b198ad4196e": "FNC",
+      "3ce59a530cda4bab6240": "98D",
+      "4cdb6c3152faac3d2394": "P7S",
+      "4e79d462d13831bba4b2": "8E3",
+      "51076db55bf4aabf1d51": "5X9",
+      "554201f9dc9311c35d89": "SH4",
+      "6718d98b579fb30fe132": "56S",
+      "67fc2f18fa1de81d1ead": "KH0",
+      "7151b25ae86ad31c4499": "7BB",
+      "75c2bd027ef00fdb71e1": "9KS",
+      "780d1735a657454fc1ed": "Z6Y",
+      "8189827bb374c6d0cc76": "GQZ",
+      "877c815d1fa729bb0dcb": "85S",
+      "8b71d6b6763bf23e7d49": "4HW",
+      "9337fed87cacd5e575fe": "9W0",
+      "93cb2a3821b5e92e256f": "YXH",
+      "9dae00d1d3b0be8f5f79": "Y5F",
+      "9ed1c7873ddf6be169ef": "S7W",
+      "ab95540b093416c64ff7": "A9B",
+      "b25bd98f92d88ec63eba": "Z1E",
+      "b5bc9ebfedd2e38450df": "4PE",
+      "c30e2428cadce7d94890": "642",
+      "c407e3797d1530ff54de": "2VA",
+      "c7789eb6ecd340db1013": "5SQ",
+      "db3ac7cabd4ef92eb423": "Z61",
+      "f5871179e13c56c37e2c": "0E1",
+      "fcfdaecc571d5eacb592": "F1H",
+      "fd8a55c8dec1b8c22213": "Q97"
+    },
+    "C23": {
+      "040e08cca63ab53398c9": "2WF",
+      "0800d4d59c820d82e176": "2N2",
+      "0af3b9d53bc5e235646a": "4PS",
+      "1d5c8160807cc2e3dd8a": "6F7",
+      "1ea13d87d29a9042400f": "WNV",
+      "28b0297f6b221b4e9f37": "X0M",
+      "36b0bf7f52d490ef34d9": "34R",
+      "37fa4d50a5158184b4e4": "SNR",
+      "3a0c73df7421ee121252": "878",
+      "3db6507c5b48968c7791": "J45",
+      "475e61f54ee8b114cb9c": "YKX",
+      "495f8269e1ea903c843b": "8KS",
+      "4a3c0536d3b13ec300ba": "EH9",
+      "575b1cbb8e407f47d90c": "GG0",
+      "5ba0fa40ac1c40969105": "MDY",
+      "5ee0155548c5e374f812": "EYQ",
+      "6014f6a04074770102e2": "4B3",
+      "618689fd3373fc2ede2c": "ABD",
+      "678a2485f3bbc9e6151d": "5BN",
+      "6876b020a4166190f007": "RRM",
+      "751caa49d8b941b81a7d": "KKN",
+      "7735d5e5c20e29f01ea4": "T4H",
+      "7b82b23cb98ba691e2c8": "DG6",
+      "85995cc10688fa5a328a": "XF4",
+      "86c9d4384e81cda918f1": "MMX",
+      "88fe021c068ff133ecdb": "V54",
+      "8d82b256aafa448163b0": "MDQ",
+      "8e68e6527805de5075f4": "CCD",
+      "93491568afd550fb7a50": "RGB",
+      "93c595b3e553f9b6f523": "JKT",
+      "9831daa703c8045fce55": "8JF",
+      "999df59d8413a136a09d": "AKT",
+      "9a3b582f6a250f2dd36c": "3GT",
+      "9aa8c2039ccb65cc4fac": "660",
+      "9b18603c5ec4a8693f90": "7FJ",
+      "a5710010cb8657a7c486": "AKJ",
+      "a7e0f3dbd481ffac60ad": "3RP",
+      "ac5d376483e0f171e866": "MP3",
+      "adc549bc824182030cb8": "D7N",
+      "b283726e57c01c645584": "08F",
+      "b64c6b94ab402bc58310": "TV3",
+      "b747a5560825475bfb45": "PX0",
+      "bf18b64c11ecb1d414e6": "7WJ",
+      "c06e2bf26c93cfb28b9f": "SWB",
+      "cad053ac757e18622f95": "7XK",
+      "cf3ea6782fe44d91aab6": "J7F",
+      "cfeda9028f9b07fc2069": "DXY",
+      "df246427ab3d0f1283ca": "4R4",
+      "e4edc74429cb082e9e35": "ZRA",
+      "ea94ec3fa237997c47d5": "YTH",
+      "eb458d119c0ec486ab2d": "2HK",
+      "f28a9004da6322cecb60": "17B",
+      "fcd704aabfb73130fb34": "AE5",
+      "fe45685f556efd97a653": "S6Z"
+    },
+    "M22": {
+      "493529fb49f1493ab65f": "CAB",
+      "6d2ef3965f4ecedf4439": "DJZ",
+      "a2a0e5965643367e36e4": "7K8",
+      "c2924fe163b7084f6877": "0GN",
+      "c7da1329b8e36cabc47e": "Z9H"
+    },
+    "M23": {
+      "0ad7c651aa77cf01fd02": "CRH",
+      "152c179e44a6f49b40b2": "ZHC",
+      "1e6c23d5d951c1a2796f": "KJS",
+      "3990a836cf9db8dd88fd": "VTD",
+      "6e5f9f3b5fe530c3ecf8": "BCB",
+      "7964e1f695a36da2e0ad": "RBJ",
+      "9090b65f08dd3717286b": "BGQ",
+      "913fff28e5177ec86e2f": "FQ3",
+      "9b4473ea26abe5af0393": "NTB",
+      "adb9abd3f8dbe38d69b3": "1M1",
+      "b9d74526175c5587b924": "H83",
+      "c3ab0c420860e6a82b52": "0Y0",
+      "c7a1e4f785c78e8cf252": "DKE",
+      "cf13cecb31a9a163a6fc": "3E5",
+      "de3f3967e933e846977f": "PZ1",
+      "e518d84c86575e3d73b9": "QMZ"
+    },
+    "M33": {
+      "017dcd3f03ee2eb8e2cb": "8AK",
+      "2d92c9fef0363a6bc3be": "SZR",
+      "49439966324936410d4d": "Z5Y",
+      "65ca4bf98f4a20e7588c": "NMZ",
+      "a7c4d34f2a5bd9d48c4b": "6RZ",
+      "d8dec5fcc179299777b5": "BGG",
+      "fedc7ef93756fae15c3a": "5H3"
+    },
+    "N01": {
+      "02367d3f12418a24c5d4": "3YY",
+      "02c3d18f54b4a3af5e5b": "ST7",
+      "05fe57e73df339dafc9e": "QWZ",
+      "076eab8fde409e2fe058": "GV0",
+      "0a999e36c6262d1467ae": "1BJ",
+      "124f9a4a6194fd3a56b2": "Q94",
+      "16cb3899ec5a0c906a46": "ZMC",
+      "177dba7f56345b4c35e0": "XR1",
+      "17fffe9627e47490a247": "VTE",
+      "26b1fee61507f6f08de5": "Z0P",
+      "34d0d7f8542aada6ccb2": "VGS",
+      "4a36d06d0c8a1e222dd6": "SFR",
+      "5165d445e05ff4034b4c": "PFD",
+      "5351858c60861d4ab697": "53Q",
+      "969a87b8e460b422a301": "4X2",
+      "96e5127d8568eb034fd0": "MZQ",
+      "a0a4638b2b4dc445d5f1": "EA9",
+      "a3a5885749932d093e3c": "ZV5",
+      "b4a4281bf1ab45df5877": "09K",
+      "b7b8877adf02583183c9": "6KY",
+      "cc5f860f78eeb7d683ef": "CNR",
+      "d91990e01d5d306b3944": "M16",
+      "dd7a5f105988e40c8715": "2QD",
+      "ddfdcaa12aafb3738a25": "HX5",
+      "e6bc9c03d37139623f87": "Y19",
+      "ef77a6b5abbe7659cf17": "5H3",
+      "efb96a1bacabf7c39ec7": "HXV",
+      "f2e2734ee37f03dfd9ff": "B8D",
+      "f3a3d5a3b79f1b407b52": "BAD",
+      "f5d64c6cea46f56bc92d": "4VX",
+      "f60ec88302857e32663e": "9M1",
+      "f8ab68a5519aad439df4": "5FM",
+      "fc351538ec7f5e632802": "NEW"
+    },
+    "N02": {
+      "089b9cba1ebaac2ab981": "QAA",
+      "c2e46541880f3dc0bf84": "0S1",
+      "cbc2c0115b7759593aa7": "47Y"
+    },
+    "N03": {
+      "0a5f20e7d823bcceb9a3": "7YM",
+      "48668e87873473f46442": "CQE",
+      "49f944b13e3bb387e5fc": "FX0",
+      "66972073880f987efe1a": "S64",
+      "7f992425827c0c5a516b": "WEZ",
+      "88610dce6ab18928a50f": "HMT",
+      "997b30f02b4a5748cd4b": "MR4",
+      "bc8152476ee2eb535de2": "RE7",
+      "f783f509ad8cb79bb0b7": "HE7"
+    },
+    "R33": {
+      "15a71c6047bc58d5d6cf": "XHS",
+      "4967b2e8211924aae6f6": "2XW",
+      "497c35fcf4c0cc2a74d9": "64P",
+      "6f5ce6d9ede310e51e0b": "H15",
+      "76427723820c52686bb0": "JXP",
+      "80f189c664400730cb9d": "5Q5",
+      "81c61089218a5942f088": "4A0",
+      "833227c88813c9dafa29": "EW3",
+      "9ba86ae1fa6af4bf00d9": "94S",
+      "b52f43f095ccd95c46b8": "2FD",
+      "bdfb9da60ca0bc508534": "M98",
+      "d85cd5a6460aa3adf3f3": "M18"
+    },
+    "S12": {
+      "00be0bf7b993ba7b7398": "DZB",
+      "01a422216187f4eb718e": "TE1",
+      "0419e1bb9589c248f565": "48C",
+      "046d3aa15d56a267e4eb": "Q1A",
+      "06876a190a6d6ffda6e8": "M97",
+      "06f5c21d8a349184f713": "TZJ",
+      "07b76eeb19bb4f8ce515": "8RT",
+      "082ff725a26f314dc080": "3B6",
+      "0917c848c0f6778c9d65": "B7Q",
+      "094b055034d6f62624b3": "61B",
+      "09528632ec3956cace91": "TYJ",
+      "095be22e658aba745a42": "Z9K",
+      "0a7499b3191650950575": "N3K",
+      "0dc90c0ba43e414eaee0": "1EP",
+      "0e72111677f0188c1967": "YPK",
+      "0ea30fe1915ecf2282af": "FK0",
+      "0f4e2593a46ecc8bba2f": "AAK",
+      "0f70024d3de0d1f353b7": "0MY",
+      "10367a44b3edcfa1f48e": "P35",
+      "12ef8d5a6db99fbc3ab8": "ABE",
+      "13bd9828695b66aeca46": "6A9",
+      "13ef9331b496d33237f2": "WCX",
+      "1472ac5ecf54dd53a742": "7SB",
+      "15bb1bba8f2614e941bd": "XNE",
+      "1802c84b0dbda499a637": "1BQ",
+      "19dfa758e79624a8e189": "BJW",
+      "1a03824ed44ecc80faaa": "E9V",
+      "1a2addb6f685dad29682": "GDV",
+      "1b031bef7175b6efe1c7": "Q1M",
+      "1c245d885d91cc66507b": "9ZM",
+      "1e8fa68fdeff9ad084b6": "Z0J",
+      "1eab19294b95396b6814": "3MS",
+      "1f556689c71c6c760ef7": "KCM",
+      "1fb7eda668f647ae9f00": "NV0",
+      "20d7ac277e03c6413fd6": "JTR",
+      "20f9570d3abfb4727078": "M5V",
+      "2136239cee1feb6cf103": "9K9",
+      "21852d4fe640c87c92f3": "V6V",
+      "21b7faaab9a3c72d66ae": "7HN",
+      "2315c8f80f9323355ec8": "Z0G",
+      "23df952d18bdc332811b": "ZBK",
+      "24397ecd8dd7d21633d8": "WZQ",
+      "24df461331c9e5dff5ad": "KQD",
+      "257c993ea12ef58c2976": "T75",
+      "2b3d5887dbdc5c2dff50": "FPP",
+      "2ba6505cd83452b1a988": "K6M",
+      "2c0b83d80bb294032c40": "RBE",
+      "2c0cf03f22dde8e3fc7a": "MH6",
+      "2c71617c3b96bb3ca0d9": "JKB",
+      "2d1040fa930e4cab209d": "GSX",
+      "2d1f0766e8b4df344e25": "GCN",
+      "2df094367227ab36978b": "XPA",
+      "2e991b43403cc1099757": "J4V",
+      "303f288399d7628ed841": "P4A",
+      "31315a890b8780970ca1": "MYB",
+      "31cbbd06808498276df7": "04F",
+      "32f27a8324d37b4a2727": "4YZ",
+      "3505b2ac1623cdf35f5c": "NGX",
+      "3535155362b07b45fec7": "13V",
+      "36e17da0f26a4ee7d8e8": "B3D",
+      "379f204c283e17be6b69": "QFB",
+      "37be91f0976b33746a8f": "QYB",
+      "385d2f9d4f41425d0c6c": "KG9",
+      "387e64515d32137b43ae": "E2V",
+      "3896a491a6dda1bc779e": "G59",
+      "39db468d45909e232163": "QAW",
+      "3bc76589f1ebacc51e6b": "0AA",
+      "3dc0cca0a76f63864404": "S25",
+      "3e087c9e11f12184ee1a": "Y96",
+      "3e9b5a4a3d41a897f957": "54J",
+      "3ff6e6b03a269427cd63": "XA5",
+      "405b858f06dea4cc8334": "A93",
+      "40ee7a3bbda2e7b9163b": "RZ3",
+      "41abfd22cd6e2a5decf8": "JQE",
+      "41f64a80611d5b4f4c55": "H13",
+      "4308c710ed41e2eb33f6": "5CH",
+      "44217cd13ed0b47fcdc2": "8K2",
+      "447509f73f5da1fd4c77": "P3G",
+      "4581273f003c7a3f590d": "21Q",
+      "4596045d9c7eb1a33fc6": "6E0",
+      "46663c2fb31bc51d5bf1": "R63",
+      "46a1eaab82ffe6951024": "RYP",
+      "4787f5dd1c9ed65008c4": "58V",
+      "48ca8d8de2b33a611e32": "9T9",
+      "49934693cf0ab8160d7b": "86D",
+      "49cfaa60675af8ba3b21": "5WC",
+      "4bc5eca8a90517138b65": "PDV",
+      "4d6ad06cbaaca5440f5a": "3NZ",
+      "4e686b7f48ae4a7e0bf5": "P5R",
+      "4ee5ec42bb2cac30df56": "91D",
+      "509b69d0303392152cac": "5R7",
+      "52ac4d6ee439940f10bf": "9GZ",
+      "539af654644b4a4f6bb8": "BWV",
+      "540d08438c1c2a6ebaf9": "WBY",
+      "54c83e56c9b39fdff3ea": "2DH",
+      "552e2245b4eb065a649d": "S7M",
+      "564e3ba350dcced2e023": "7M9",
+      "581bd5d43c98cec78e73": "SRF",
+      "58aca8aa3261a6a878fd": "3M8",
+      "59eff99daedc7dd7ce23": "90E",
+      "5aee099396f1002af47f": "SKE",
+      "5b4a0b0fae44343e1561": "PK8",
+      "5bd4c8cae7eaf678f299": "JBC",
+      "5d8e2715f2b58a0459ea": "7Y6",
+      "5f14352f6843e86e0362": "073",
+      "5f7a261c4a76978f7bb2": "P9W",
+      "6033d1deae77d594d6a3": "9Q4",
+      "60a0bf961ce4f99db9fe": "DA9",
+      "63183311ae427313de43": "7JH",
+      "639719274bb46b7a9995": "SG5",
+      "652e3f9f1ca7e8e2c0a5": "J9G",
+      "65d930d82f7c87eeba36": "GJZ",
+      "6608a66f17a67cf88a24": "52A",
+      "67551c4cc7b9f0563b92": "F1W",
+      "68b09459a2d0ed71e32f": "4N7",
+      "68e301e9486a3ed8849b": "4KJ",
+      "698db5fc161dda78a6fa": "SJN",
+      "699a8eaade9c747fc827": "JVA",
+      "69b12120594dd4f3980e": "301",
+      "69fd8efe14430e07d120": "JAM",
+      "6d02909c4f5657aaa194": "HC6",
+      "6d078119da1e0401d319": "5TE",
+      "6ea71feafb2ebfcb64bd": "4JP",
+      "6f00741ffb0ec672a22e": "E4T",
+      "6fb2a58f0b8525b7ae9c": "74W",
+      "7504ac601166c0653881": "0V2",
+      "767544dbbe419241669e": "6KM",
+      "76d3af3aa1c95328fdcf": "3WC",
+      "772ce8e250be1049acaa": "N27",
+      "77ed8f500bf48145d508": "36T",
+      "78e5c3762da2d23b4deb": "6YA",
+      "796f3dee536eeb908e99": "TA3",
+      "7a8b524b7ee491d9cbb1": "ZTX",
+      "7ba0f4f32a7612a120bc": "WGH",
+      "7c559d8e5c0469dc1fe0": "NFM",
+      "7d1bafb9318f3f29554d": "1DN",
+      "81c917bd2d68c2852e10": "X4R",
+      "826f0a4d3f6ea544f2f9": "JBA",
+      "832410f61a7012d6d1a7": "83H",
+      "83626376ac69b84e0a43": "WGM",
+      "85748a09aaa75689240f": "B3X",
+      "86324f8b43685d6e9d6f": "6MV",
+      "8696a2258b64de891a8a": "PGN",
+      "8788bef1bef6e3b0bf14": "2M1",
+      "89992d751850ff72d1dc": "PNX",
+      "8a9108258d667bc95b08": "KY1",
+      "8ac357e94d68c2bb5fae": "F35",
+      "8b3bd04ce79c8c0af930": "W5X",
+      "8b7dc05cf2219ac4a813": "798",
+      "8baa6531ef641dbc8008": "JXN",
+      "8bc2d29751c5bfa2724d": "2ER",
+      "8c8e1653873a0d2990c0": "P9T",
+      "8da955a024726a7cd6b6": "AGV",
+      "8e4007f83bcb4393b47d": "FQP",
+      "906d6760fe7c2ea8ee14": "5NP",
+      "912ef14fe63800fa7ed8": "X68",
+      "9146b2b599db94a5e381": "BQY",
+      "93f66d5cab8bcd375c03": "CPT",
+      "94e4f1710e75b2a70035": "YR1",
+      "95997c01681ef87c19e2": "AEH",
+      "96e8744e9c1f89eafb10": "CGX",
+      "96f290966ea9735acaf4": "SYG",
+      "9779eb26d68d96983108": "WEA",
+      "98525387006d85c376ee": "4ST",
+      "988d5c09c953474046f2": "TQ2",
+      "98d61ae9f8a880e19b00": "XBQ",
+      "9a1b1a770cfa77d5d647": "V1J",
+      "9a1bce072e347058b024": "GRA",
+      "9a208ea6fe685e4f5875": "2D4",
+      "9a50407b6bbb7b16f9ab": "VE4",
+      "9ad6cf5c0b8b81bdfe66": "Q4B",
+      "9c323c6b5a3af12239b4": "B9C",
+      "9c6d6c2e684bb8e19932": "1V4",
+      "9cc9c3af6ce8776946ba": "Y6V",
+      "9d20490fae5f1aa7c3e0": "9A7",
+      "9e08e789f76b345a9ca6": "40P",
+      "9ee771e02303ac4c1fa8": "962",
+      "9f142ba7a33fc9fe3d1a": "WNY",
+      "a06e06030c38558473d1": "DKK",
+      "a51a97b2b06aa81b6a75": "M38",
+      "a52fe99205ef8d7cf7a4": "YKH",
+      "a5b8decb1dc7f8eab84e": "ZTV",
+      "a75b4cb934301a81ab32": "4BS",
+      "a7cfdca28409b4ed81db": "HJF",
+      "a8a7328cdecb96220dff": "ZAN",
+      "a910a0c313e06f57d0d4": "23H",
+      "a91de613a2f509c0454f": "GWA",
+      "a9a76265387951ad04ae": "PPC",
+      "aa76f12efd7eedbc07eb": "E6B",
+      "ab5b6cd45ec6e9d088c9": "TBM",
+      "adafdbb9833514a3691b": "K29",
+      "aeeb37f5b94e7f92025b": "VWV",
+      "af5e2ffc61f3850bc301": "C1S",
+      "b01077b84f9e835fcb9c": "MTV",
+      "b07c29ef9e0ffafe18da": "B8N",
+      "b20dbba0f3ca918902c9": "457",
+      "b266ea052b58ca45d881": "Z82",
+      "b2ecff37ad426f0ac94b": "VXA",
+      "b3045411d827646e9cc4": "185",
+      "b3401e14e03a2574bb12": "M2V",
+      "b530535d2170feb47055": "9TX",
+      "b5bc75a5f904738888f1": "5W6",
+      "b5bd27cf100ec637a4f3": "8R9",
+      "b6b754b844aae70a449e": "2DK",
+      "b6c180adad9e19cad137": "1KC",
+      "b86f611bfc4286967835": "1JM",
+      "b93d396f3ebf019e8803": "D39",
+      "bcb1ad0560f9b16f8cee": "G5Z",
+      "bd93993e32c4eac3ca9a": "QK2",
+      "be1dcafceb2db4d8eec5": "F8M",
+      "be9e3037246721a05065": "23D",
+      "bfd862f4ee557ffd0680": "01D",
+      "c068ded7a5dc328cb401": "JJE",
+      "c094cdb399bc6fff1f69": "BBQ",
+      "c0c8c1be21b2bf4c773d": "CMV",
+      "c116aec98188f6220ad6": "F4J",
+      "c310877f7692c4fa63b8": "DQQ",
+      "c402b44acf2d6559ca00": "W6A",
+      "c57f829de80ef88ca39d": "ZYC",
+      "c6305b4ccc57705a9a27": "CZV",
+      "c6e4b505844e31528ab6": "XJW",
+      "c7e80cebac38cf30131a": "9GB",
+      "c7f0560223117e196697": "W1Q",
+      "c92c8025fe756644bd9c": "6AM",
+      "c9fb368d7019dbf053d1": "34V",
+      "cad6b8f43d8f0058d610": "J3J",
+      "cb4de3909073759823e1": "P5M",
+      "cd7214c452d2e4d7cf38": "W9M",
+      "cd7445e552382bc88ad0": "3BA",
+      "cf0539323421fd585d6a": "HQR",
+      "cf1bbf4cc51b8f353663": "NHB",
+      "cf62532ef647da62032f": "RP1",
+      "d12af59e92bf0fd89b03": "FDQ",
+      "d2344665e213d031f055": "9Q8",
+      "d2bf48ba353d566f129e": "F02",
+      "d54a5ea39958d6249de2": "QAV",
+      "d57aef324434db02bc7e": "9DD",
+      "d6f8ac3b98076f1b59b6": "RBZ",
+      "d8c1656f7af0c5d38e60": "F7D",
+      "da30d76dc69907666eb2": "Y2A",
+      "dae9671956c4a3b6b4da": "8S6",
+      "db2a575d86b6e328dd7f": "E5B",
+      "dda76316eb2476c7a5ef": "R8T",
+      "de21bc5cb93dd9c0571d": "V42",
+      "de26963806007b029b90": "E7F",
+      "debf4c4a73d8a858be8d": "A0B",
+      "dfe3e20d15c01bdc287a": "5B3",
+      "e27ff724ec39ed2d9b72": "8TN",
+      "e497a9ba93d847546a10": "GW8",
+      "e55ed33f965e174e7f25": "E8Y",
+      "e67ac12c0f8212e1d537": "C7S",
+      "e6fda03cb89917a9cba2": "XQ6",
+      "e8be9a92d1d4c9ac2a07": "HT6",
+      "eb012448fd722b392bd4": "QAQ",
+      "ec4a848292712f2d8a7a": "AQN",
+      "ee08b9aef33fdfeede3e": "BWQ",
+      "ee0a003bce484cfbcba9": "HSD",
+      "ee8d9352d8381aa05581": "S0H",
+      "efe57d3f50f1326015af": "VJF",
+      "f0937964c1d2cace4c38": "T0Q",
+      "f16621980e17e4835e19": "142",
+      "f246e5e63582f39ad414": "4FA",
+      "f3d0c38622534cf01911": "2AB",
+      "f657847d918327770256": "SW2",
+      "f67709cb71798bb15e75": "C5T",
+      "f681259ab20da12e62a8": "73G",
+      "f6c254515a299bc516a3": "3H3",
+      "f720ff20f83e0cd09d8d": "TZC",
+      "f8c57101922ebb62c29e": "XDS",
+      "f98666554cafa5d8d175": "V25",
+      "f9be3b98bd67e67f08d4": "GY4",
+      "f9cbac277596d4b51898": "RHH",
+      "f9d9f1c9ab71fbccbe2f": "0BY",
+      "fb7d3f81af6a9334005f": "43Q",
+      "fd0321c0b197f09c8faa": "AG3"
+    },
+    "S13": {
+      "0e1c849634acb598a52c": "NYG",
+      "0fccce12ceeefdff0a15": "B1S",
+      "101bff24124a5d1cbe2c": "4F0",
+      "11e8cdc20454652bb3c7": "EDV",
+      "1353153c44cea3d7bce3": "S10",
+      "1a2b6dbdbd757d23444c": "CCC",
+      "2a17c16a2cce6544fca8": "S3J",
+      "38b62d40010a153fa01a": "FXS",
+      "3d90679c2ab131e959f5": "TNW",
+      "44ddb99c19a415f013b0": "XJV",
+      "58a07a38b4aa95d5dae0": "ES9",
+      "5b148adff256862dc376": "PY1",
+      "641a9d4a3609732b797c": "18G",
+      "72132bcaf96f7e13e0f3": "8B5",
+      "733a24a55b0eeecf41e3": "TZ1",
+      "7bdafba89545a5a528f8": "YPA",
+      "7d176fc38c567e94dcf2": "KAG",
+      "80d4aa399f73672086c7": "035",
+      "85a8382acff610b57fc6": "34N",
+      "9104f7a8a49ea0b12c94": "ZBJ",
+      "946009c05b96f17e1294": "C9S",
+      "9bee4c0a2bbe13a3d24c": "S7J",
+      "a4dbd8e847c3d3f30869": "RQT",
+      "a5363207099fa523da4a": "EHA",
+      "b1180623e66f30c46e2a": "Z32",
+      "b8bc743094aa1bb9fe9d": "6Q9",
+      "c7ea8fa074ff5d51db8c": "TE5",
+      "d1addd11d680931778cf": "C7R",
+      "dca80c19d365dc281206": "N02",
+      "f8982ae76e9350b6eabb": "J8G"
+    }
+  },
+  "replicate": {
+    "B33-0E1/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_1_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_1.parquet": 1
+    },
+    "B33-2VA/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_BPv3_1_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_1.parquet": 1
+    },
+    "B33-3XC/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_6_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_6.parquet": 1
+    },
+    "B33-4HW/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_3_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_3.parquet": 1
+    },
+    "B33-4PE/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_7_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_7.parquet": 1
+    },
+    "B33-56S/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_1_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_1.parquet": 1
+    },
+    "B33-5SQ/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_2_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_2.parquet": 1
+    },
+    "B33-5X9/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_1_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_1.parquet": 1
+    },
+    "B33-642/NG": {
+      "2023-10-10_Cascades_CCv4_2_BPv2_T13_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/BPv2_T13.parquet": 1
+    },
+    "B33-7BB/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_7_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_7.parquet": 1
+    },
+    "B33-85S/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_3_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_3.parquet": 1
+    },
+    "B33-8E3/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_8_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_8.parquet": 1
+    },
+    "B33-98D/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_6_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_6.parquet": 1
+    },
+    "B33-9KS/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_BPv3_4_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_4.parquet": 1
+    },
+    "B33-9W0/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_2_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_2.parquet": 1
+    },
+    "B33-A9B/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_3_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_3.parquet": 1
+    },
+    "B33-DGT/NG": {
+      "2023-10-31_ConstraintsV2_4_BPv2_T16_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/BPv2_T16.parquet": 1
+    },
+    "B33-F0V/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_7_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_7.parquet": 1
+    },
+    "B33-F1H/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_2_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_2.parquet": 1
+    },
+    "B33-FNC/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_5_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_5.parquet": 1
+    },
+    "B33-GQZ/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_6_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_6.parquet": 1
+    },
+    "B33-J3Y/NG": {
+      "2023-10-10_Cascades_CCv4_2_BPv2_T12_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/BPv2_T12.parquet": 1
+    },
+    "B33-KH0/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_BPv3_2_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_2.parquet": 1
+    },
+    "B33-P7S/NG": {
+      "2023-10-31_ConstraintsV2_4_BPv2_T15_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/BPv2_T15.parquet": 1
+    },
+    "B33-Q97/NG": {
+      "2023-10-31_ConstraintsV2_4_BPv2_T17_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/BPv2_T17.parquet": 1
+    },
+    "B33-S7W/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_4_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_4.parquet": 1
+    },
+    "B33-SH4/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_BPv3_3_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_3.parquet": 1
+    },
+    "B33-Y5F/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_4_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_4.parquet": 1
+    },
+    "B33-YXH/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_BPv3_5_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/BPv3_5.parquet": 1
+    },
+    "B33-Z1E/NG": {
+      "2024-02-18_BPv4_BPv5_BPv4_4_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv4_4.parquet": 1
+    },
+    "B33-Z61/NG": {
+      "2024-04-09_BPv7_recombCIR_BPv6_5_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/BPv6_5.parquet": 1
+    },
+    "B33-Z6Y/NG": {
+      "2024-02-18_BPv4_BPv5_BPv5_5_eBFP2-mKO2-mMaroon1::Experiments/2024-02-18_BPv4_BPv5/data/calibrated/FINAL-XNHQHSZ2CP2PE/BPv5_5.parquet": 1
+    },
+    "C23-08F/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_6xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/6xPguR_CasE.parquet": 1
+    },
+    "C23-17B/NG": {
+      "2023-10-10_Cascades_CCv4_2_8xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/8xCasER_Pgu.parquet": 1
+    },
+    "C23-2HK/NG": {
+      "2023-10-01_Cascades_CCv4_3xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/3xCsy4R_CasE.parquet": 1
+    },
+    "C23-2N2/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_8xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/8xPguR_Csy4.parquet": 1
+    },
+    "C23-2WF/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_5xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/5xPguR_Csy4.parquet": 1
+    },
+    "C23-34R/NG": {
+      "2023-10-10_Cascades_CCv4_2_6xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/6xCasER_Pgu.parquet": 1
+    },
+    "C23-3GT/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_3xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/3xPguR_Csy4.parquet": 1
+    },
+    "C23-3RP/NG": {
+      "2023-10-10_Cascades_CCv4_2_3xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/3xCsy4R_Pgu.parquet": 1
+    },
+    "C23-4B3/NG": {
+      "2023-10-10_Cascades_CCv4_2_5xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/5xCasER_Pgu.parquet": 1
+    },
+    "C23-4PS/NG": {
+      "2023-10-01_Cascades_CCv4_2xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/2xCsy4R_CasE.parquet": 1
+    },
+    "C23-4R4/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_1wPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/1wPguR_Csy4.parquet": 1
+    },
+    "C23-5BN/NG": {
+      "2023-10-10_Cascades_CCv4_2_2xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/2xCsy4R_Pgu.parquet": 1
+    },
+    "C23-660/NG": {
+      "2023-10-01_Cascades_CCv4_1xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1xCsy4R_CasE.parquet": 1
+    },
+    "C23-6F7/NG": {
+      "2023-10-01_Cascades_CCv4_4xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/4xCsy4R_CasE.parquet": 1
+    },
+    "C23-7FJ/NG": {
+      "2023-10-01_Cascades_CCv4_5xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/5xCsy4R_CasE.parquet": 1
+    },
+    "C23-7WJ/NG": {
+      "2023-10-10_Cascades_CCv4_2_CascadeCasEPgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/CascadeCasEPgu.parquet": 1
+    },
+    "C23-7XK/NG": {
+      "2023-10-10_Cascades_CCv4_2_8xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/8xCsy4R_Pgu.parquet": 1
+    },
+    "C23-878/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_1wPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/1wPguR_CasE.parquet": 1
+    },
+    "C23-8JF/NG": {
+      "2023-10-10_Cascades_CCv4_2_4xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/4xCasER_Pgu.parquet": 1
+    },
+    "C23-8KS/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_4xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/4xPguR_CasE.parquet": 1
+    },
+    "C23-ABD/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_1xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/1xPguR_Csy4.parquet": 1
+    },
+    "C23-AE5/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_2xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/2xPguR_CasE.parquet": 1
+    },
+    "C23-AKJ/NG": {
+      "2023-10-01_Cascades_CCv4_CascadeCsy4CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadeCsy4CasE.parquet": 1
+    },
+    "C23-AKT/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_2xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/2xPguR_Csy4.parquet": 1
+    },
+    "C23-CCD/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_4xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/4xPguR_Csy4.parquet": 1
+    },
+    "C23-D7N/NG": {
+      "2023-10-10_Cascades_CCv4_2_3xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/3xCasER_Pgu.parquet": 1
+    },
+    "C23-DG6/NG": {
+      "2023-10-01_Cascades_CCv4_1xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1xCasER_Csy4.parquet": 1
+    },
+    "C23-DXY/NG": {
+      "2023-10-10_Cascades_CCv4_2_1wCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1wCasER_Pgu.parquet": 1
+    },
+    "C23-EH9/NG": {
+      "2023-10-10_Cascades_CCv4_2_5xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/5xCsy4R_Pgu.parquet": 1
+    },
+    "C23-EYQ/NG": {
+      "2023-10-01_Cascades_CCv4_8xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/8xCasER_Csy4.parquet": 1
+    },
+    "C23-GG0/NG": {
+      "2023-10-01_Cascades_CCv4_CascadeCasECsy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadeCasECsy4.parquet": 1
+    },
+    "C23-J45/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_CascadePguCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/CascadePguCsy4.parquet": 1
+    },
+    "C23-J7F/NG": {
+      "2023-10-01_Cascades_CCv4_3xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/3xCasER_Csy4.parquet": 1
+    },
+    "C23-JKT/NG": {
+      "2023-10-10_Cascades_CCv4_2_2xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/2xCasER_Pgu.parquet": 1
+    },
+    "C23-KKN/NG": {
+      "2023-10-01_Cascades_CCv4_2xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/2xCasER_Csy4.parquet": 1
+    },
+    "C23-MDQ/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_5xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/5xPguR_CasE.parquet": 1
+    },
+    "C23-MDY/NG": {
+      "2023-10-01_Cascades_CCv4_CascadePguCasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/CascadePguCasE.parquet": 1
+    },
+    "C23-MMX/NG": {
+      "2023-10-10_Cascades_CCv4_2_6xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/6xCsy4R_Pgu.parquet": 1
+    },
+    "C23-MP3/NG": {
+      "2023-10-10_Cascades_CCv4_2_1xCasER_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1xCasER_Pgu.parquet": 1
+    },
+    "C23-PX0/NG": {
+      "2023-10-01_Cascades_CCv4_6xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/6xCsy4R_CasE.parquet": 1
+    },
+    "C23-RGB/NG": {
+      "2023-10-01_Cascades_CCv4_5xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/5xCasER_Csy4.parquet": 1
+    },
+    "C23-RRM/NG": {
+      "2023-10-10_Cascades_CCv4_2_CascadeCsy4Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/CascadeCsy4Pgu.parquet": 1
+    },
+    "C23-S6Z/NG": {
+      "2023-10-01_Cascades_CCv4_1wCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1wCasER_Csy4.parquet": 1
+    },
+    "C23-SNR/NG": {
+      "2023-10-01_Cascades_CCv4_1wCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/1wCsy4R_CasE.parquet": 1
+    },
+    "C23-SWB/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_1xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/1xPguR_CasE.parquet": 1
+    },
+    "C23-T4H/NG": {
+      "2023-10-10_Cascades_CCv4_2_1wCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1wCsy4R_Pgu.parquet": 1
+    },
+    "C23-TV3/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_6xPguR_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/6xPguR_Csy4.parquet": 1
+    },
+    "C23-V54/NG": {
+      "2023-10-01_Cascades_CCv4_4xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/4xCasER_Csy4.parquet": 1
+    },
+    "C23-WNV/NG": {
+      "2023-10-10_Cascades_CCv4_2_4xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/4xCsy4R_Pgu.parquet": 1
+    },
+    "C23-X0M/NG": {
+      "2023-10-10_Cascades_CCv4_2_1xCsy4R_Pgu_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-10_Cascades_CCv4_2/data/calibrated/FINAL-QDG7HDDK7K36O/1xCsy4R_Pgu.parquet": 1
+    },
+    "C23-XF4/NG": {
+      "2023-10-01_Cascades_CCv4_8xCsy4R_CasE_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/8xCsy4R_CasE.parquet": 1
+    },
+    "C23-YKX/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_3xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/3xPguR_CasE.parquet": 1
+    },
+    "C23-YTH/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_8xPguR_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/8xPguR_CasE.parquet": 1
+    },
+    "C23-ZRA/NG": {
+      "2023-10-01_Cascades_CCv4_6xCasER_Csy4_1xiRFP720-eBFP2-mKO2::Experiments/2023-10-01_Cascades_CCv4/data/calibrated/FINAL-6T2C2QGS2FOJK/6xCasER_Csy4.parquet": 1
+    },
+    "M22-0GN/NG": {
+      "2023-10-31_ConstraintsV2_4_DRv2_T5_eBFP2-mKO2::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/DRv2_T5.parquet": 1
+    },
+    "M22-7K8/NG": {
+      "2023-10-31_ConstraintsV2_4_DRv2_T6_eBFP2-mKO2::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/DRv2_T6.parquet": 1
+    },
+    "M22-CAB/NG": {
+      "2023-10-31_ConstraintsV2_4_DRv2_T2_eBFP2-mKO2::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/DRv2_T2.parquet": 1
+    },
+    "M22-DJZ/NG": {
+      "2023-10-31_ConstraintsV2_4_DRv2_T4_eBFP2-mKO2::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/DRv2_T4.parquet": 1
+    },
+    "M22-Z9H/NG": {
+      "2023-10-31_ConstraintsV2_4_DRv2_T3_eBFP2-mKO2::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/DRv2_T3.parquet": 1
+    },
+    "M23-0Y0/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_100_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_100.parquet": 1
+    },
+    "M23-1M1/NG": {
+      "2024-04-09_BPv7_recombCIR_DRBLTRv1_3_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/DRBLTRv1_3.parquet": 1
+    },
+    "M23-3E5/NG": {
+      "2024-04-09_BPv7_recombCIR_DRBLTRv1_2_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/DRBLTRv1_2.parquet": 1
+    },
+    "M23-BCB/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_10_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_10.parquet": 1
+    },
+    "M23-BGQ/NG": {
+      "2024-04-09_BPv7_recombCIR_DRBLTRv1_1_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/DRBLTRv1_1.parquet": 1
+    },
+    "M23-CRH/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_50_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_50.parquet": 1
+    },
+    "M23-DKE/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_5_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_5.parquet": 1
+    },
+    "M23-FQ3/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_2_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_2.parquet": 1
+    },
+    "M23-H83/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_50_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_50.parquet": 1
+    },
+    "M23-KJS/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_1_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_1.parquet": 1
+    },
+    "M23-NTB/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_1_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_1.parquet": 1
+    },
+    "M23-PZ1/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_2_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_2.parquet": 1
+    },
+    "M23-QMZ/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_CasE_Csy4_1_10_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_CasE_Csy4_1_10.parquet": 1
+    },
+    "M23-RBJ/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_5_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_5.parquet": 1
+    },
+    "M23-VTD/NG": {
+      "2023-10-31_ConstraintsV2_4_2ERN_sum_Csy4_CasE_1_100_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/2ERN_sum_Csy4_CasE_1_100.parquet": 1
+    },
+    "M23-ZHC/NG": {
+      "2024-04-09_BPv7_recombCIR_DRBLTRv1_4_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/DRBLTRv1_4.parquet": 1
+    },
+    "M33-5H3/NG": {
+      "2024-04-09_BPv7_recombCIR_2I3Nv1_4_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/2I3Nv1_4.parquet": 1
+    },
+    "M33-6RZ/NG": {
+      "2024-04-09_BPv7_recombCIR_2I3Nv1_3_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/2I3Nv1_3.parquet": 1
+    },
+    "M33-8AK/NG": {
+      "2024-04-09_BPv7_recombCIR_2I3Nv1_2_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/2I3Nv1_2.parquet": 1
+    },
+    "M33-BGG/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_3Rv1_1_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/3Rv1_1.parquet": 1
+    },
+    "M33-NMZ/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_3Rv1_2_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/3Rv1_2.parquet": 1
+    },
+    "M33-SZR/NG": {
+      "2024-04-09_BPv7_recombCIR_2I3Nv1_1_eBFP2-mKO2-mMaroon1::Experiments/2024-04-09_BPv7_recombCIR/data/calibrated/FINAL-EPDEPSKNZ3UUS/2I3Nv1_1.parquet": 1
+    },
+    "M33-Z5Y/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_3Rv1_3_eBFP2-mKO2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/3Rv1_3.parquet": 1
+    },
+    "N01-09K/MR": {
+      "2024-12-01_uORFs_uORF_2x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet": 1
+    },
+    "N01-09K/NG": {
+      "2024-12-01_uORFs_uORF_2x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_2x.parquet": 1
+    },
+    "N01-1BJ/BF+MR": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-100_mNeonGreen::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-100.parquet": 1
+    },
+    "N01-1BJ/BF+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-100_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-100.parquet": 1
+    },
+    "N01-1BJ/MR+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-100_eBFP2::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-100.parquet": 1
+    },
+    "N01-2QD/BF+MR": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-50_mNeonGreen::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-50.parquet": 1
+    },
+    "N01-2QD/BF+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-50_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-50.parquet": 1
+    },
+    "N01-2QD/MR+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-50_eBFP2::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-50.parquet": 1
+    },
+    "N01-3YY/MR": {
+      "2024-12-01_uORFs_uORF_3x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet": 1
+    },
+    "N01-3YY/NG": {
+      "2024-12-01_uORFs_uORF_3x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_3x.parquet": 1
+    },
+    "N01-4VX/BF": {
+      "2022-11-10_uORFs_and_company_3x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/3x_Y+B.parquet": 1
+    },
+    "N01-4VX/YF": {
+      "2022-11-10_uORFs_and_company_3x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/3x_Y+B.parquet": 1
+    },
+    "N01-4X2/MR": {
+      "2024-12-01_uORFs_uORF_5x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet": 1
+    },
+    "N01-4X2/NG": {
+      "2024-12-01_uORFs_uORF_5x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_5x.parquet": 1
+    },
+    "N01-53Q/MR": {
+      "2024-12-01_uORFs_uORF_8x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet": 1
+    },
+    "N01-53Q/NG": {
+      "2024-12-01_uORFs_uORF_8x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_8x.parquet": 1
+    },
+    "N01-5FM/MR": {
+      "2024-12-01_uORFs_uORF_1w_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet": 1
+    },
+    "N01-5FM/NG": {
+      "2024-12-01_uORFs_uORF_1w_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1w.parquet": 1
+    },
+    "N01-5H3/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_50_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_50.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_50_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_50.parquet": 2
+    },
+    "N01-5H3/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_50_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_50.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_50_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_50.parquet": 2
+    },
+    "N01-6KY/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_10_11_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_10_11.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_10_11_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_10_11.parquet": 2
+    },
+    "N01-6KY/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_10_11_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_10_11.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_10_11_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_10_11.parquet": 2
+    },
+    "N01-9M1/BF": {
+      "2022-11-10_uORFs_and_company_1w_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/1w_Y+B.parquet": 1
+    },
+    "N01-9M1/YF": {
+      "2022-11-10_uORFs_and_company_1w_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/1w_Y+B.parquet": 1
+    },
+    "N01-B8D/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_20_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_20.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_20_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_20.parquet": 2
+    },
+    "N01-B8D/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_20_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_20.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_20_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_20.parquet": 2
+    },
+    "N01-BAD/BF+MR": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-10_mNeonGreen::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-10.parquet": 1
+    },
+    "N01-BAD/BF+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-10_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-10.parquet": 1
+    },
+    "N01-BAD/MR+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-100-10_eBFP2::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-100-10.parquet": 1
+    },
+    "N01-CNR/BF": {
+      "2022-11-10_uORFs_and_company_6x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/6x_Y+B.parquet": 1
+    },
+    "N01-CNR/YF": {
+      "2022-11-10_uORFs_and_company_6x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/6x_Y+B.parquet": 1
+    },
+    "N01-EA9/BF": {
+      "2022-11-10_uORFs_and_company_4x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/4x_Y+B.parquet": 1
+    },
+    "N01-EA9/YF": {
+      "2022-11-10_uORFs_and_company_4x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/4x_Y+B.parquet": 1
+    },
+    "N01-GV0/MR": {
+      "2024-12-01_uORFs_uORF_1x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet": 1
+    },
+    "N01-GV0/NG": {
+      "2024-12-01_uORFs_uORF_1x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_1x.parquet": 1
+    },
+    "N01-HX5/BF": {
+      "2022-11-10_uORFs_and_company_5x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/5x_Y+B.parquet": 1
+    },
+    "N01-HX5/YF": {
+      "2022-11-10_uORFs_and_company_5x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/5x_Y+B.parquet": 1
+    },
+    "N01-HXV/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_1_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_1.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_1_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_1.parquet": 2
+    },
+    "N01-HXV/MR": {
+      "2024-12-01_uORFs_uORF_0x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_1_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_1.parquet": 2,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_1_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_1.parquet": 3
+    },
+    "N01-HXV/NG": {
+      "2024-12-01_uORFs_uORF_0x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_0x.parquet": 1
+    },
+    "N01-M16/BF+MR": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-50-100_mNeonGreen::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-50-100.parquet": 1
+    },
+    "N01-M16/BF+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-50-100_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-50-100.parquet": 1
+    },
+    "N01-M16/MR+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-50-100_eBFP2::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-50-100.parquet": 1
+    },
+    "N01-MZQ/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_3_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_3.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_3_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_3.parquet": 2
+    },
+    "N01-MZQ/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_3_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_3.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_3_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_3.parquet": 2
+    },
+    "N01-NEW/BF": {
+      "2022-11-10_uORFs_and_company_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/Y+B.parquet": 1
+    },
+    "N01-NEW/YF": {
+      "2022-11-10_uORFs_and_company_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/Y+B.parquet": 1
+    },
+    "N01-PFD/BF": {
+      "2022-11-10_uORFs_and_company_8x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/8x_Y+B.parquet": 1
+    },
+    "N01-PFD/YF": {
+      "2022-11-10_uORFs_and_company_8x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/8x_Y+B.parquet": 1
+    },
+    "N01-Q94/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_30_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_30.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_30_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_30.parquet": 2
+    },
+    "N01-Q94/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_30_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_30.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_30_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_30.parquet": 2
+    },
+    "N01-QWZ/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_2_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_2.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_2_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_2.parquet": 2
+    },
+    "N01-QWZ/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_2_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_2.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_2_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_2.parquet": 2
+    },
+    "N01-SFR/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_100_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_100.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_100_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_100.parquet": 2
+    },
+    "N01-SFR/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_100_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_100.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_100_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_100.parquet": 2
+    },
+    "N01-ST7/BF+MR": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-10-100_mNeonGreen::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-10-100.parquet": 1
+    },
+    "N01-ST7/BF+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-10-100_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-10-100.parquet": 1
+    },
+    "N01-ST7/MR+NG": {
+      "2025-04-03_NoiseFloorV2-3c_BGM_100-10-100_eBFP2::Experiments/2025-04-03_NoiseFloorV2-3c/data/calibrated/final-5MWZC6MZPJE4G/BGM_100-10-100.parquet": 1
+    },
+    "N01-VGS/MR": {
+      "2024-12-01_uORFs_uORF_6x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet": 1
+    },
+    "N01-VGS/NG": {
+      "2024-12-01_uORFs_uORF_6x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_6x.parquet": 1
+    },
+    "N01-VTE/BF": {
+      "2022-11-10_uORFs_and_company_2x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/2x_Y+B.parquet": 1
+    },
+    "N01-VTE/YF": {
+      "2022-11-10_uORFs_and_company_2x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/2x_Y+B.parquet": 1
+    },
+    "N01-XR1/MR": {
+      "2024-12-01_uORFs_uORF_4x_mNeonGreen::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet": 1
+    },
+    "N01-XR1/NG": {
+      "2024-12-01_uORFs_uORF_4x_mMaroon1::Experiments/2024-12-01_uORFs/data/calibrated/FINAL2-KGELANXLQXX3G/uORF_4x.parquet": 1
+    },
+    "N01-Y19/BF": {
+      "2022-11-10_uORFs_and_company_1x_Y+B_eYFP::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/1x_Y+B.parquet": 1
+    },
+    "N01-Y19/YF": {
+      "2022-11-10_uORFs_and_company_1x_Y+B_eBFP2::Experiments/2022-11-10_uORFs_and_company/data/calibrated/final-UPVAKUSZDBKLU/1x_Y+B.parquet": 1
+    },
+    "N01-Z0P/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_5_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_5.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_5_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_5.parquet": 2
+    },
+    "N01-Z0P/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_5_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_5.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_5_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_5.parquet": 2
+    },
+    "N01-ZMC/BF": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_10_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_10.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_10_mMaroon1::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_10.parquet": 2
+    },
+    "N01-ZMC/MR": {
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_10_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final-S6HPOXAG23UYO/NoiseFloor_1_10.parquet": 1,
+      "2025-04-03_NoiseFloorV2-2c_NoiseFloor_1_10_eBFP2::Experiments/2025-04-03_NoiseFloorV2-2c/data/calibrated/final_satfix-C7JKSHXIE34AK/NoiseFloor_1_10.parquet": 2
+    },
+    "N01-ZV5/BF+KO": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2_mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mKO2.parquet": 1,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mKO2_EBFP2_mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mKO2_EBFP2.parquet": 2
+    },
+    "N01-ZV5/BF+MR": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2_mKO2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mKO2.parquet": 1,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mNG_mNeonGreen::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mNG.parquet": 2,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mKO2_EBFP2_mKO2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mKO2_EBFP2.parquet": 3,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mNG_EBFP2_mNeonGreen::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mNG_EBFP2.parquet": 4
+    },
+    "N01-ZV5/BF+NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mNG_mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mNG.parquet": 1,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mNG_EBFP2_mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mNG_EBFP2.parquet": 2
+    },
+    "N01-ZV5/KO+MR": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mKO2_eBFP2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mKO2.parquet": 1,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mKO2_EBFP2_eBFP2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mKO2_EBFP2.parquet": 2
+    },
+    "N01-ZV5/MR+NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_EBFP2_mNG_eBFP2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_EBFP2_mNG.parquet": 1,
+      "2023-12-15_PguCsy4_PosTU_DOXEON_L2_mNG_EBFP2_eBFP2::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/L2_mNG_EBFP2.parquet": 2
+    },
+    "N02-0S1/NG": {
+      "2024-12-01_2uORFsum_2uORFsum8x_eBFP2-mMaroon1::Experiments/2024-12-01_2uORFsum/data/calibrated/FINAL-4MDTAVPQUYPUA/2uORFsum8x.parquet": 1
+    },
+    "N02-47Y/NG": {
+      "2024-12-01_2uORFsum_2uORFsum1x_eBFP2-mMaroon1::Experiments/2024-12-01_2uORFsum/data/calibrated/FINAL-4MDTAVPQUYPUA/2uORFsum1x.parquet": 1
+    },
+    "N02-QAA/NG": {
+      "2024-12-01_2uORFsum_2uORFsum_eBFP2-mMaroon1::Experiments/2024-12-01_2uORFsum/data/calibrated/FINAL-4MDTAVPQUYPUA/2uORFsum.parquet": 1
+    },
+    "N03-7YM/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum8x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum8x.parquet": 1
+    },
+    "N03-CQE/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum1x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum1x.parquet": 1
+    },
+    "N03-FX0/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum0x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum0x.parquet": 1
+    },
+    "N03-HE7/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum1w_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum1w.parquet": 1
+    },
+    "N03-HMT/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum4x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum4x.parquet": 1
+    },
+    "N03-MR4/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum5x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum5x.parquet": 1
+    },
+    "N03-RE7/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum6x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum6x.parquet": 1
+    },
+    "N03-S64/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum3x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum3x.parquet": 1
+    },
+    "N03-WEZ/NG": {
+      "2023-10-22_ConstraintsV2_2_uORFsum2x_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/uORFsum2x.parquet": 1
+    },
+    "R33-2FD/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_3_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_3.parquet": 1
+    },
+    "R33-2XW/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_4_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_4.parquet": 1
+    },
+    "R33-4A0/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_8_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_8.parquet": 1
+    },
+    "R33-5Q5/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_10_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_10.parquet": 1
+    },
+    "R33-64P/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_1_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_1.parquet": 1
+    },
+    "R33-94S/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_5_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_5.parquet": 1
+    },
+    "R33-EW3/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_2_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_2.parquet": 1
+    },
+    "R33-H15/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_11_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_11.parquet": 1
+    },
+    "R33-JXP/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_9_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_9.parquet": 1
+    },
+    "R33-M18/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_12_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_12.parquet": 1
+    },
+    "R33-M98/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_7_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_7.parquet": 1
+    },
+    "R33-XHS/NG": {
+      "2024-08-09_BPBRTL_BPBLTRv1_6_eBFP2-mKO2-mMaroon1::Experiments/2024-08-09_BPBRTL/data/calibrated/FINAL-OSG6LY2ENF7QI/BPBLTRv1_6.parquet": 1
+    },
+    "S12-01D/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-04F/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-073/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-0AA/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-0BY/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-0MY/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-0V2/NG": {
+      "2023-10-29_ConstraintsV2_3_8xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/8xPgu.parquet": 1
+    },
+    "S12-13V/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-142/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-185/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-1BQ/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-1DN/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-1EP/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-1JM/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-1KC/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-1V4/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-21Q/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-23D/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-23H/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-2AB/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-2D4/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-2DH/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-2DK/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-2ER/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-2M1/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-301/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_Csy4_ratio_1_10_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/Csy4_ratio_1_10.parquet": 1
+    },
+    "S12-34V/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-36T/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_Pgu_ratio_10_1_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/Pgu_ratio_10_1.parquet": 1
+    },
+    "S12-3B6/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-3BA/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-3H3/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-3M8/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-3MS/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-3NZ/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-3WC/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-40P/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-43Q/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-457/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-48C/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-4BS/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-4FA/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-4JP/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-4KJ/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-4N7/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-4ST/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-4YZ/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-52A/NG": {
+      "2023-10-29_ConstraintsV2_3_1xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/1xPgu.parquet": 1
+    },
+    "S12-54J/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-58V/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-5B3/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-5CH/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-5NP/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-5R7/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-5TE/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-5W6/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Pgu_out_1_2_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Pgu_out_1_2.parquet": 1
+    },
+    "S12-5WC/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-61B/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-6A9/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-6AM/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-6E0/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-6KM/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-6MV/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-6YA/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-73G/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_CasE_ratio_1_5_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/CasE_ratio_1_5.parquet": 1
+    },
+    "S12-74W/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-798/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-7HN/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-7JH/NG": {
+      "2023-10-29_ConstraintsV2_3_3xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/3xPgu.parquet": 1
+    },
+    "S12-7M9/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-7SB/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-7Y6/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-83H/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-86D/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-8K2/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-8R9/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_1_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/CasE_out_1_1.parquet": 1
+    },
+    "S12-8RT/NG": {
+      "2023-10-29_ConstraintsV2_3_1wPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/1wPgu.parquet": 1
+    },
+    "S12-8S6/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-8TN/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-90E/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-91D/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Pgu_out_10_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Pgu_out_10_1.parquet": 1
+    },
+    "S12-962/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-9A7/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-9DD/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-9GB/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_1_2_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Csy4_out_1_2.parquet": 1
+    },
+    "S12-9GZ/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-9K9/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-9Q4/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_CasE_ratio_10_1_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/CasE_ratio_10_1.parquet": 1
+    },
+    "S12-9Q8/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-9T9/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-9TX/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-9ZM/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-A0B/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-A93/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-AAK/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-ABE/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-AEH/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-AG3/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-AGV/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-AQN/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-B3D/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-B3X/NG": {
+      "2023-10-29_ConstraintsV2_3_Pgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/Pgu.parquet": 1,
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Pgu_out_1_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Pgu_out_1_1.parquet": 2
+    },
+    "S12-B7Q/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-B8N/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-B9C/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-BBQ/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-BJW/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_10_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Csy4_out_10_1.parquet": 1
+    },
+    "S12-BQY/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_Csy4_ratio_10_1_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/Csy4_ratio_10_1.parquet": 1
+    },
+    "S12-BWQ/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-BWV/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-C1S/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-C5T/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-C7S/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_1_2_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/CasE_out_1_2.parquet": 1
+    },
+    "S12-CGX/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-CMV/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-CPT/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-CZV/NG": {
+      "2023-10-29_ConstraintsV2_3_5xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/5xPgu.parquet": 1
+    },
+    "S12-D39/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-DA9/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-DKK/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-DQQ/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-DZB/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-E2V/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-E4T/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-E5B/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_Csy4_ratio_1_5_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/Csy4_ratio_1_5.parquet": 1
+    },
+    "S12-E6B/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-E7F/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-E8Y/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-E9V/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-F02/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-F1W/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-F35/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-F4J/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-F7D/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_Pgu_ratio_1_100_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/Pgu_ratio_1_100.parquet": 1
+    },
+    "S12-F8M/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-FDQ/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-FK0/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-FPP/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-FQP/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-G59/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-G5Z/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_CasE_ratio_1_100_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/CasE_ratio_1_100.parquet": 1
+    },
+    "S12-GCN/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-GDV/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-GJZ/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-GRA/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-GSX/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-GW8/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-GWA/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-GY4/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-H13/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-HC6/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-HJF/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-HQR/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-HSD/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-HT6/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-J3J/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-J4V/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-J9G/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-JAM/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-JBA/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-JBC/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-JJE/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-JKB/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-JQE/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-JTR/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-JVA/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-JXN/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-K29/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-K6M/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-KCM/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-KG9/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-KQD/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_Csy4_ratio_1_100_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/Csy4_ratio_1_100.parquet": 1
+    },
+    "S12-KY1/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-M2V/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-M38/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-M5V/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-M97/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-MH6/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-MTV/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-MYB/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-N27/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-N3K/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-NFM/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-NGX/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-NHB/YF": {
+      "2023-03-26_MatrixCsy4_(8xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(8xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-NV0/NG": {
+      "2023-10-29_ConstraintsV2_3_6xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/6xPgu.parquet": 1
+    },
+    "S12-P35/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R8x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R8x_Y+B).parquet": 1
+    },
+    "S12-P3G/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-P4A/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-P5M/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-P5R/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-P9T/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-P9W/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-PDV/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-PGN/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-PK8/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR3x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR3x_Y+B).parquet": 1
+    },
+    "S12-PNX/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-PPC/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-Q1A/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR6x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR6x_Y+B).parquet": 1
+    },
+    "S12-Q1M/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-Q4B/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-QAQ/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-QAV/YF": {
+      "2023-03-26_MatrixCsy4_(3xCsy4)+(Csy4R6x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(3xCsy4)+(Csy4R6x_Y+B).parquet": 1
+    },
+    "S12-QAW/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-QFB/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER1x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER1x_Y+B).parquet": 1
+    },
+    "S12-QK2/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-QYB/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-R63/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-R8T/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-RBE/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_CasE_ratio_1_10_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/CasE_ratio_1_10.parquet": 1
+    },
+    "S12-RBZ/NG": {
+      "2023-10-29_ConstraintsV2_3_2xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/2xPgu.parquet": 1
+    },
+    "S12-RHH/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-RP1/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-RYP/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-RZ3/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-S0H/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R1x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R1x_Y+B).parquet": 1
+    },
+    "S12-S25/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_1_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Csy4_out_1_1.parquet": 1
+    },
+    "S12-S7M/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER6x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER6x_Y+B).parquet": 1
+    },
+    "S12-SG5/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER4x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER4x_Y+B).parquet": 1
+    },
+    "S12-SJN/YF": {
+      "2023-11-26_MatrixPgu_(4xPgu)+(PguR2x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(4xPgu)+(PguR2x_Y+B).parquet": 1
+    },
+    "S12-SKE/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_2_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/CasE_out_2_1.parquet": 1
+    },
+    "S12-SRF/YF": {
+      "2023-02-16_Matrix_(R+CasE0x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE0x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-SW2/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-SYG/YF": {
+      "2023-11-26_MatrixPgu_(5xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(5xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-T0Q/NG": {
+      "2023-10-29_ConstraintsV2_3_4xPgu_eBFP2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/4xPgu.parquet": 1
+    },
+    "S12-T75/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-TA3/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-TBM/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-TE1/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-TQ2/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-TYJ/YF": {
+      "2023-02-16_Matrix_(R+CasE8x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE8x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-TZC/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R2x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R2x_Y+B).parquet": 1
+    },
+    "S12-TZJ/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-V1J/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-V25/YF": {
+      "2023-11-26_MatrixPgu_(1xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-V42/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-V6V/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-VE4/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-VJF/NG": {
+      "2023-12-15_PguCsy4_PosTU_DOXEON_Pgu_ratio_1_5_eBFP2-mMaroon1::Experiments/2023-12-15_PguCsy4_PosTU_DOXEON/data/calibrated/FINAL-CYHNYHGVH6NRQ/Pgu_ratio_1_5.parquet": 1
+    },
+    "S12-VWV/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-VXA/NG": {
+      "2023-11-17_PguConstraints1_BP_DR_Pgu_ratio_1_10_eBFP2-mMaroon1::Experiments/2023-11-17_PguConstraints1_BP_DR/data/calibrated/FINAL-GYBJMVF3OKZ3U/Pgu_ratio_1_10.parquet": 1
+    },
+    "S12-W1Q/YF": {
+      "2023-03-26_MatrixCsy4_(Csy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(Csy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-W5X/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-W6A/YF": {
+      "2023-03-26_MatrixCsy4_(6xCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(6xCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-W9M/YF": {
+      "2023-03-26_MatrixCsy4_(1xCsy4)+(Csy4R4x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1xCsy4)+(Csy4R4x_Y+B).parquet": 1
+    },
+    "S12-WBY/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-WCX/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R3x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R3x_Y+B).parquet": 1
+    },
+    "S12-WEA/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR1x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR1x_Y+B).parquet": 1
+    },
+    "S12-WGH/YF": {
+      "2023-02-16_Matrix_(R+CasE4x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE4x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-WGM/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Csy4_out_2_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Csy4_out_2_1.parquet": 1
+    },
+    "S12-WNY/YF": {
+      "2023-03-26_MatrixCsy4_(1wCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(1wCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-WZQ/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-X4R/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER2x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER2x_Y+B).parquet": 1
+    },
+    "S12-X68/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-XA5/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER_Y+B).parquet": 1
+    },
+    "S12-XBQ/YF": {
+      "2023-11-26_MatrixPgu_(6xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(6xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-XDS/YF": {
+      "2023-02-16_Matrix_(R+CasE1x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-XJW/YF": {
+      "2023-11-26_MatrixPgu_(1wPgu)+(PguR5x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(1wPgu)+(PguR5x_Y+B).parquet": 1
+    },
+    "S12-XNE/YF": {
+      "2023-03-26_MatrixCsy4_(4xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(4xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S12-XPA/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R_Y+B).parquet": 1
+    },
+    "S12-XQ6/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_CasE_out_10_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/CasE_out_10_1.parquet": 1
+    },
+    "S12-Y2A/YF": {
+      "2023-02-16_Matrix_(R+CasE3x)+(L2CasER1w_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE3x)+(L2CasER1w_Y+B).parquet": 1
+    },
+    "S12-Y6V/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR8x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR8x_Y+B).parquet": 1
+    },
+    "S12-Y96/YF": {
+      "2023-11-26_MatrixPgu_(8xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(8xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-YKH/YF": {
+      "2023-11-26_MatrixPgu_(Pgu)+(PguR1w_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(Pgu)+(PguR1w_Y+B).parquet": 1
+    },
+    "S12-YPK/YF": {
+      "2023-02-16_Matrix_(R+CasE1w)+(L2CasER3x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE1w)+(L2CasER3x_Y+B).parquet": 1
+    },
+    "S12-YR1/YF": {
+      "2023-11-26_MatrixPgu_(3xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(3xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-Z0G/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-Z0J/YF": {
+      "2023-02-16_Matrix_(R+CasE2x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE2x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-Z82/YF": {
+      "2023-03-26_MatrixCsy4_(2xCsy4)+(Csy4R5x_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(2xCsy4)+(Csy4R5x_Y+B).parquet": 1
+    },
+    "S12-Z9K/YF": {
+      "2023-02-16_Matrix_(R+CasE6x)+(L2CasER5x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE6x)+(L2CasER5x_Y+B).parquet": 1
+    },
+    "S12-ZAN/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR4x_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR4x_Y+B).parquet": 1
+    },
+    "S12-ZBK/YF": {
+      "2023-02-16_Matrix_(R+CasE5x)+(L2CasER8x_Y+B)_eBFP2-mKate::Experiments/2023-02-16_Matrix/data/calibrated/FINAL-PSR2KU3ODRASI/(R+CasE5x)+(L2CasER8x_Y+B).parquet": 1
+    },
+    "S12-ZTV/YF": {
+      "2023-11-26_MatrixPgu_(2xPgu)+(PguR_Y+B)_eBFP2-mMaroon1::Experiments/2023-11-26_MatrixPgu/data/calibrated/FINAL-KNEJE6TDNLNB2/(2xPgu)+(PguR_Y+B).parquet": 1
+    },
+    "S12-ZTX/NG": {
+      "2024-04-16_CasE_Csy4_Pgu_ratiosp_Pgu_out_2_1_eBFP2-mMaroon1::Experiments/2024-04-16_CasE_Csy4_Pgu_ratiosp/data/calibrated/FINAL-PNLSVQEOZSMQI/Pgu_out_2_1.parquet": 1
+    },
+    "S12-ZYC/YF": {
+      "2023-03-26_MatrixCsy4_(5xCsy4)+(Csy4R1w_Y+B)_eBFP2-mKate::Experiments/2023-03-26_MatrixCsy4/data/calibrated/FINAL-LLYVJKRLLAER2/(5xCsy4)+(Csy4R1w_Y+B).parquet": 1
+    },
+    "S13-035/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1xCsy4.parquet": 1
+    },
+    "S13-18G/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_5xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_5xPgu.parquet": 1
+    },
+    "S13-34N/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_0xCasE.parquet": 1
+    },
+    "S13-4F0/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_0xCsy4.parquet": 1
+    },
+    "S13-6Q9/NG": {
+      "2023-10-22_ConstraintsV2_2_5p_sum_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/5p_sum_Csy4.parquet": 1,
+      "2023-10-31_ConstraintsV2_4_rec_0xrec_Csy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/rec_0xrec_Csy4.parquet": 2
+    },
+    "S13-8B5/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1xPgu.parquet": 1
+    },
+    "S13-B1S/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_8xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_8xPgu.parquet": 1
+    },
+    "S13-C7R/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1wCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1wCasE.parquet": 1
+    },
+    "S13-C9S/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_0xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_0xPgu.parquet": 1
+    },
+    "S13-CCC/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_2xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_2xCsy4.parquet": 1
+    },
+    "S13-EDV/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1xCasE.parquet": 1
+    },
+    "S13-EHA/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_3xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_3xPgu.parquet": 1
+    },
+    "S13-ES9/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_4xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_4xPgu.parquet": 1
+    },
+    "S13-FXS/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_3xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_3xCsy4.parquet": 1
+    },
+    "S13-J8G/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_2xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_2xCasE.parquet": 1
+    },
+    "S13-KAG/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_6xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_6xCsy4.parquet": 1
+    },
+    "S13-N02/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_5xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_5xCsy4.parquet": 1
+    },
+    "S13-NYG/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1wCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1wCsy4.parquet": 1
+    },
+    "S13-PY1/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_6xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_6xPgu.parquet": 1
+    },
+    "S13-RQT/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_3xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_3xCasE.parquet": 1
+    },
+    "S13-S10/NG": {
+      "2023-10-22_ConstraintsV2_2_5p_sum_Pgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/5p_sum_Pgu.parquet": 1
+    },
+    "S13-S3J/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_2xPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_2xPgu.parquet": 1
+    },
+    "S13-S7J/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_6xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_6xCasE.parquet": 1
+    },
+    "S13-TE5/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_4xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_4xCsy4.parquet": 1
+    },
+    "S13-TNW/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_1wPgu_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_1wPgu.parquet": 1
+    },
+    "S13-TZ1/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_5xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_5xCasE.parquet": 1
+    },
+    "S13-XJV/NG": {
+      "2023-10-22_ConstraintsV2_2_5p_sum_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-22_ConstraintsV2_2/data/calibrated/FINAL-Q5WBGGX44DDBO/5p_sum_CasE.parquet": 1,
+      "2023-10-31_ConstraintsV2_4_rec_0xrec_CasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-31_ConstraintsV2_4/data/calibrated/FINAL-XJLQ6BEQEYIWK/rec_0xrec_CasE.parquet": 2
+    },
+    "S13-YPA/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_8xCsy4_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_8xCsy4.parquet": 1
+    },
+    "S13-Z32/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_8xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_8xCasE.parquet": 1
+    },
+    "S13-ZBJ/NG": {
+      "2023-10-29_ConstraintsV2_3_ERN_ERNuORFsum_4xCasE_eBFP2-mKO2-mMaroon1::Experiments/2023-10-29_ConstraintsV2_3/data/calibrated/FINAL-PEVYN5UQNWLAI/ERN_ERNuORFsum_4xCasE.parquet": 1
+    }
+  }
+}
