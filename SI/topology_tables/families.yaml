@@ -1,0 +1,53 @@
+# SSOT — the five topology families for the SI per-topology table run.
+#
+# Each family is the slice of the FULL training set (the SMLcLblLbrN model's union of
+# train/generalization/topology_classes/*) that shares an architecture class. Each family is
+# PREDICTED BY THE "FULL MINUS THIS CLASS" MODEL — the model trained on all data EXCEPT this
+# family's atoms (a genuine generalization holdout for every family, NS included). The model
+# name is derived in build_plan.py from `all_atoms` minus the family's `atoms`:
+#
+#   family | architecture            | atoms held out | predicted by  (= full minus atoms)
+#   -------+-------------------------+----------------+-----------------------------------
+#   NS     | single ERN + no-node    | S, N           | MLcLblLbr
+#   M      | multi-node single-layer | M              | SLcLblLbrN
+#   Lc     | cascades                | Lc             | SMLblLbrN
+#   Lbl    | bandpass (TRBL)         | Lbl            | SMLcLbrN
+#   Lbr    | bandpass (TLBR)         | Lbr            | SMLcLblN
+#
+# `selectors` are paths under train/generalization/topology_classes/ (the canonical training
+# selectors — whole basic_sets = every recipe). `color` is the family's header-row bg AND the
+# page-header text colour. The derived model resolves to models/generalization/<model>.bestmodel.pickle.
+# build_plan.py reads this; regenerate the page plan when a selector, the DB, or a model changes.
+
+page_size: 7
+
+# Canonical atom order (S=single ERN, M=multi-node 1-layer, Lc=cascade, Lbl/Lbr=bandpass,
+# N=no-node/noise). The full model = "".join(all_atoms) = SMLcLblLbrN.
+all_atoms: [S, M, Lc, Lbl, Lbr, N]
+
+families:
+  - key: NS
+    label: "NS · single ERN & no-node"
+    selectors: [single_ern.yaml, no_sequestron.yaml]
+    atoms: [S, N]
+    color: FFEBDA
+  - key: M
+    label: "M · multi-node single-layer"
+    selectors: [multi_ern_1layer.yaml]
+    atoms: [M]
+    color: F3CFBC
+  - key: Lc
+    label: "Lc · cascades"
+    selectors: [fine_cascade.yaml]
+    atoms: [Lc]
+    color: B7CFD6
+  - key: Lbl
+    label: "Lbl · bandpass (TRBL)"
+    selectors: [fine_bandpass_TRBL.yaml]
+    atoms: [Lbl]
+    color: 5F9DBB
+  - key: Lbr
+    label: "Lbr · bandpass (TLBR)"
+    selectors: [fine_bandpass_TLBR.yaml]
+    atoms: [Lbr]
+    color: 3D65A3
