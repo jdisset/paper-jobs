@@ -26,7 +26,23 @@
 !set_default with_network_diagram: true
 !set_default debug_networks: false
 
-!define _smooth_overrides: !include file:$DIR/../../common/smooth_paper.yaml
+# fig1 takes the shared paper smoothing profile with two deltas (fig4 keeps the
+# smooth_paper values). Verified: this deep-merges, so `radius: 0.125` survives.
+#
+#   max_centroid_offset_frac  smooth_paper's 0.8 masks any cell whose kernel-weighted
+#     centroid sits off-centre (`thresh = frac * radius/sigma_in_radius`), which punches
+#     holes in the heatmap even where `min_points` (20) is satisfied. HIGHER is more
+#     permissive; 10 is the `smooth_defaults` baseline and masks nothing here (anything
+#     >= 1.6 is already identical to fully off).
+#   rebalance_values  1.0 caps the density weighting at the MINIMUM density
+#     (`_cap` = quantile(dens, 1 - strength)), maximally downweighting the dense
+#     non-transfected population so it stops dominating its neighbourhood. The
+#     parameter is strongly nonlinear: 0 through 0.8 are near-identical, 1.0 is not.
+!define _smooth_overrides:
+  <<: !include file:$DIR/../../common/smooth_paper.yaml
+  max_centroid_offset_frac: 10
+  smooth_params:
+    rebalance_values: 1.0
 
 # Inset between the network-diagram panel border and the diagram. The base
 # PlotPanel theme reserves 0.5 bottom/left for axis labels the diagram never
