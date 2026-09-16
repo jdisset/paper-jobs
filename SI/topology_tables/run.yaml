@@ -52,6 +52,10 @@ jobs:
           - --model-path=${p['model_path']}
           - --rep-groups-file=${rep_groups_file}
           - ++prediction_anchor_line_only=true
+          # Matrix models sample the measured support, so matrix cells and the gRMSE
+          # pills report the same comparison (default `uniform` diverges on
+          # badly-predicted rows, and can exceed the nominal 0-1 range).
+          - ++matrix_predict_on=experiment
           - --dpi=${dpi}
           - ++page=${p['page']}
           - ++n_pages=${p['n_pages']}
