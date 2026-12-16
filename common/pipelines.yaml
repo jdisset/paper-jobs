@@ -32,6 +32,7 @@
     build_experimental_blocks,
     aggregate_runs,
     aggregate_runs_by_line,
+    one_line_aggregate,
     build_support_prediction,
     pick_best_replicate,
     select_replicate,

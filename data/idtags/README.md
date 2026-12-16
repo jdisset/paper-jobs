@@ -32,7 +32,7 @@ classify a circuit off a printed figure without any lookup.
 
 | segment | what | source |
 |---|---|---|
-| `<cat>` | the TOPOLOGY CLASS it was trained under: `N` no sequestron · `S` single ERN · `M` multi-node one layer · `C` cascade · `B` bandpass TRBL · `R` bandpass TLBR | `network_classes.generated.csv` (from the training selectors) |
+| `<cat>` | the TOPOLOGY CLASS it was trained under: `N` no ERN node · `S` single ERN · `M` multi-node one layer · `C` cascade · `B` bandpass TRBL · `R` bandpass TLBR | `network_classes.generated.csv` (from the training selectors) |
 | `<n><m>` | ERN node count, then input count | `network_info.ern_names` / `nb_inputs` |
 | `<Yyy>` | 3 base32 chars, the CIRCUIT, unique within its prefix bucket | `structkey.recipe_fingerprint` (marker-blind) |
 | `/<RO>` | the readout: `NG` mNeonGreen · `YF` eYFP · `BF` eBFP2 · `MR` mMaroon1 · `KO` mKO2 · `TB` tagBFP | `network_info.dependent_outputs` |

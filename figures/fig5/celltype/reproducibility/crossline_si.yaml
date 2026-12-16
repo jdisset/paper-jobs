@@ -1,0 +1,9 @@
+# SI comparison. Three measured columns are keyed to the aggregate cell lines.
+!set_default experimental_columns: {HEK293: HEK293FT, ARPE19: ARPE-19, CHO: CHO}
+!set_default rows_per_page: 3
+!set_default si_table_header_fontsize: 19
+!set_default block_cube_above_grid: true
+!set_default header_prefix: Circuits measured in all three cell lines
+!set_default flat_output: true
+!set_default output_stem: crossline_p${page}
+<<(<): !include file:$DIR/crossline_table.yaml

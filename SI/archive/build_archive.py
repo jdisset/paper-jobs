@@ -157,7 +157,7 @@ A tag reads `<category><nodes><inputs>-<circuit>/<readout>[.repeat]`:
     S12-K7Q/NG     single-ERN circuit, 1 node, 2 inputs, read out on mNeonGreen
     C23-9PP/YF.2   cascade, 2 nodes, 3 inputs, eYFP readout, second repeat
 
-    category   N no sequestron · S single ERN · M multi-node one layer · C cascade
+    category   N no ERN node · S single ERN · M multi-node one layer · C cascade
                B bandpass TRBL · R bandpass TLBR
     readout    NG mNeonGreen · YF eYFP · BF eBFP2 · MR mMaroon1 · KO mKO2 · TB tagBFP
 

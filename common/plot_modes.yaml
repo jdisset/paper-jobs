@@ -163,8 +163,12 @@
 # Active table columns in canonical order, then their headers + widths (consumed by
 # dataset_table.yaml). Listcomps (asteval-safe), keyed off the active `panels`.
 !set_default _table_columns:  ${[k for k in _COLUMN_ORDER if k in panels]}
-!set_default _table_headers:  ${[_COLUMN_LABELS.get(k, k) for k in _table_columns]}
-!set_default _table_widths:   ${[_COLUMN_WIDTHS.get(k, 'auto') for k in _table_columns]}
+# Optional per-cell-line columns for comparison tables, in publication order.
+# Mapping keys are the data's cell_type_for() identifiers and values are the printed headings.
+!set_default experimental_columns: {}
+!define _display_columns: ${[c for k in _table_columns for c in (list(experimental_columns) + ['repeat_summary'] if k == 'experimental' and experimental_columns else [k])]}
+!set_default _table_headers:  ${[experimental_columns.get(k, 'Pooled runs' if k == 'repeat_summary' else _COLUMN_LABELS.get(k, k)) for k in _display_columns]}
+!set_default _table_widths:   ${[_COLUMN_WIDTHS.get(k, 'auto') for k in _display_columns]}
 
 # List comprehension, not a generator expression: asteval-based loaders (e.g.
 # broodmon's subprocess workers) reject genexps but accept listcomps.

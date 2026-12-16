@@ -56,6 +56,7 @@
 !set_default:float block_cube_cell_units:
   default: 1.4
   help: "3D block: cube width in face-cell-widths (room for the projection; ~1 = face-sized)"
+!set_default block_cube_above_grid: false
 !set_default:float block_cube_grid_gap: 0.34
 
 # 3D z-slice grid: a 2x2 grid of 4 slices, z linspaced over block_slice_zrange (LATENT),
@@ -63,6 +64,8 @@
 !set_default block_slice_grid: [2, 2]
 !set_default block_slice_zrange: [0.05, 0.5]
 !set_default block_slice_colorbar: true
+# Share the cube axes and dedicate more of the grid to the z-slice heatmaps.
+!set_default block_compact_slices: false
 # Draw x/y tick labels on every z-slice (not just the bottom row / left column). For a wide
 # single-row strip (block_slice_grid [1, N]) where each slice is read independently.
 !set_default block_slice_all_ticks: false

@@ -8,7 +8,7 @@ parquet is missing or whose X-column count disagrees with the network (same rule
   pages/<KEY>_p<NN>.yaml   one DBSource content list per page (the page's NetworkDataPairs)
   plan.generated.yaml      manifest: one entry per page (family, page, n_pages, model, colour, …)
 
-So each page job loads ONLY its ~7 recipes (fast) and never hits a missing file (robust).
+So each page job loads ONLY its selected recipes (fast) and never hits a missing file (robust).
 The page membership is explicit + deterministic; regenerate whenever a selector, the DB, or a
 model changes. Pass family keys as args to restrict (e.g. `build_plan.py M Lbr`); default = all.
 

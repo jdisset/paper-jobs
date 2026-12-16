@@ -5,15 +5,32 @@ entry point plus a generated plan + a broodmon launcher. Both write PDF **and** 
 
 | block | what it is | pages | entry point it wraps |
 |---|---|---|---|
-| **`topology_tables/`** | **the main SI block** — every recipe in the full training set as a per-topology table (`Network · Genetic circuit · Prediction · Experimental data · gRMSE matrix`), 7 rows/page, paginated per family, each family predicted by its "full minus this class" held-out model | **76** | `plot/jobs/dataset_table.yaml` |
+| **`topology_tables/`** | **the main SI block** — every recipe in the full training set as a per-topology table (`Network · Genetic circuit · Prediction · Experimental data · gRMSE matrix`), up to 4 rows/page, paginated per family, each family predicted by its "full minus this class" held-out model | **131** | `plot/jobs/dataset_table.yaml` |
 | **`uorf_matrices/`** | single-node uORF 9×9 matrices per ERN (Pgu/CasE/Csy4): the data matrix + 3 sparse-subset-trained prediction matrices | **12** | `figures/fig3/_matrix_base.yaml` |
 
 Each block has its own README with the full story. Read those before touching either.
 
+## Circuit-response recipe tables
+
+Run `python SI/recipe_tables/build.py /path/to/manuscript` from paper-jobs to regenerate
+the composition recipe index and the two-color uORF-sum response table. Add
+`--check` to verify the manuscript copies. The composition index follows the
+atlas selectors and uses the archive IDs. Both tables read construct identities
+and DNA amounts from the experimental Dracon recipes. The uORF table uses each
+saved plot's displayed input order.
+
+## Packaging atlas sheets for Overleaf
+
+From the paper-jobs root, run
+`python SI/pack_pdf.py --output /path/to/staging SI/out/{NS,M,Lc,Lbl,Lbr}/*.pdf`.
+The staged files use lossless Flate compression. Their page boxes, vector text,
+image samples and transparency masks are retained. Include the staged sheets
+with the generated manuscript index.
+
 ## Where the outputs are
 
 ```
-SI/out/<family>/<FAM>_p<NN>.pdf            topology tables (76 pages: NS 57 · Lc 8 · Lbl 5 · M 4 · Lbr 2)
+SI/out/<family>/<FAM>_p<NN>.pdf            topology tables (131 pages: NS 99 · Lc 14 · Lbl 8 · M 7 · Lbr 3)
 SI/out_svg/<family>/<FAM>_p<NN>.svg        the SVG twins, own root, same render pass
 SI/out/_broodmon/                          run artifacts (per-job meta.json + the composed pipeline)
 SI/uorf_matrices/out/<ern>/<stem>.{pdf,svg}   uORF matrices (12: <ern>_{data,single,triple,diagonal})
@@ -27,10 +44,10 @@ SI/archive/out/                            reader-facing data archive (tag -> da
 
 | block | last full run | status |
 |---|---|---|
-| `topology_tables` | **2026-09-15 20:55–21:22** — 76/76 passed at parallelism 3, 387 MB of PDF + 802 MB of SVG | **current** |
+| `topology_tables` | **2026-11-24** — all 131 four-row sheets, the example and the manuscript index passed | **current** |
 | `uorf_matrices` | 2026-06-15 20:02–20:05 (12/12) | **stale** — same drift as below, though the fig3 matrix body moved less |
 
-The topology tables were re-rendered on 2026-08-27 against the current plotting stack and the
+The topology tables use the
 updated cross-line grouping. Every page now carries the data-ID tags and the cross-line replicate
 grid; verified on `M_p02` (7-repeat cross-line row, 9-entity matrix) and `Lc_p01` / `NS_p02`.
 
@@ -141,3 +158,12 @@ table you are looking at: `Lbl`→`B`, `Lbr`→`R`, `Lc`→`C`, `M`→`M`, `NS`�
 
 Full scheme: `biocomp-doc/structure/biocomptools/idtags.md`; the paper-jobs side:
 `data/idtags/README.md`; the reader-facing archive built on it: `SI/archive/README.md`.
+
+## Response maps, cross-cell-line sheets and topology transfer
+
+From the paper-jobs root, run `broodmon +SI/response_figures/run.yaml --headless`.
+The output directories under `SI/out` match the manuscript's figure directories.
+Both ERN maps use the Fig. 1 slice template. The cross-cell-line sheets use the
+SI table theme and pool measurements by cell-line key. The transfer job renders
+the matrix and the bidirectional summary from one six-class fit analysis.
+The formatting benchmark extracts the compiled pages at their original scale.

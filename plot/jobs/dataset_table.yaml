@@ -79,6 +79,8 @@
 # for the legacy single-table behaviour (provenance subtitle, no fill).
 !set_default page: null
 !set_default n_pages: null
+# Optional pagination of a single selector. Pre-split selectors still render in full.
+!set_default rows_per_page: null
 !set_default header_prefix: null
 !set_default header_color: null     # suptitle text colour (hex); null = neutral dark
 !set_default header_fill: null      # table header-row background (hex); null = theme default
@@ -114,8 +116,9 @@
 !set_default output_stem: ${_resolved_dataset_name + '_table'}
 
 # Page header: "{prefix} ({page}/{n_pages})" when paginating, else the provenance subtitle.
+!define _row_indices: ${list(range(len(D))) if rows_per_page is None else list(range(len(D)))[(int(page)-1)*int(rows_per_page):int(page)*int(rows_per_page)]}
 !define _provenance_subtitle: ${_resolved_dataset_name + '  •  ' + str(len(D)) + ' circuits  •  model ' + str(normalize_model_name(model_short_name(model)) or '?')}
-!define _page_header: ${'{} ({}/{})'.format(header_prefix, int(page), int(n_pages)) if (header_prefix is not None and page is not None and n_pages is not None) else None}
+!define _page_header: ${(header_prefix if int(n_pages) == 1 else header_prefix + ' (' + str(int(page)) + '/' + str(int(n_pages)) + ')') if (header_prefix is not None and page is not None and n_pages is not None) else None}
 !define _subtitle: ${_page_header if _page_header is not None else _provenance_subtitle}
 # Colours arrive as bare hex (no leading '#', so a YAML literal `++header_color=FFEBDA` isn't
 # read as a comment). The header-row fill is the exact family colour; the page-TITLE text is a
@@ -148,7 +151,7 @@ figure: !PaperFigure
     model_source: "${model_path or model_name or '?'}"
     dataset: "${_resolved_dataset_name}"
     dataset_file: "${dataset_file}"
-    n_circuits: "${len(D)}"
+    n_circuits: "${len(_row_indices)}"
     grid_metrics: "${grid_metrics}"
   subtitle: ${_subtitle}
   subtitle_kwargs: ${_subtitle_kwargs}
@@ -166,7 +169,7 @@ figure: !PaperFigure
       column_widths: ${_table_widths}
       header_bg: ${_header_fill_hex}
       rows:
-        !each(_idx) ${list(range(len(D)))}:
+        !each(_idx) ${_row_indices}:
           - !Container
             !define:int network_index: ${_idx}
             # DIRECT value-include (not `<<{+<}` merge): a merge-include shares one

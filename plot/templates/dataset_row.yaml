@@ -172,7 +172,7 @@
 # Structural knobs the experimental blocks share with the prediction block (forwarded to
 # build_experimental_blocks -> DataBlockPanel, so both columns match). Defined here (not
 # inline) so the cell list below stays a pure all-`!each` sequence.
-!define _block_kwargs: ${dict(single_aspect=block_single_aspect, secondary_view=block_secondary_view, gap=block_gap, cube_cell_units=block_cube_cell_units, slice_grid=block_slice_grid, slice_zrange=block_slice_zrange, slice_colorbar=block_slice_colorbar, slice_vlim_quantiles=block_slice_vlim_quantiles, stack_n_slices=block_stack_n_slices, cube_grid_gap=block_cube_grid_gap, show_colorbar=block_show_colorbar)}
+!define _block_kwargs: ${dict(cube_above_grid=block_cube_above_grid, compact_slices=block_compact_slices, single_aspect=block_single_aspect, secondary_view=block_secondary_view, gap=block_gap, cube_cell_units=block_cube_cell_units, slice_grid=block_slice_grid, slice_zrange=block_slice_zrange, slice_colorbar=block_slice_colorbar, slice_vlim_quantiles=block_slice_vlim_quantiles, stack_n_slices=block_stack_n_slices, cube_grid_gap=block_cube_grid_gap, show_colorbar=block_show_colorbar)}
 
 # ── The row's CELL LIST (this file resolves to it) ──────────────────────────────
 # Pulled in via a DIRECT value-include (`children: !include dataset_row.yaml`), NOT a
@@ -191,11 +191,13 @@
 # (`theme_overrides` keyed on the id). `with_badges` (table/gallery mode) swaps the bare
 # GT/prediction surfaces for the `!PaperDataBlock` metric cells (Prediction block + a row
 # of Experimental blocks, all metrics as floating pills + a cell-type chip).
-!each(_nd) ${opt_list(_network) if 'diagram' in panels else []}:
+# Bind annotations with their data in the loop value so each template instance
+# retains its own circuit ID, metric record and badges.
+!each(_nd) ${[dict(network=_network, tag=_id_tag)] if 'diagram' in panels and _network is not None else []}:
   - !PaperNetworkDiagram
-    network: ${_nd}
-    title: ${network_title_for(_nd)}
-    tag_id: ${_id_tag}
+    network: ${_nd['network']}
+    title: ${network_title_for(_nd['network'])}
+    tag_id: ${_nd['tag']}
     # X_1/X_2/... input legend (display order, same as the circuit), no "Layer N" headers.
     # Edge thickness is UNIFORM: `variable_thickness` is left at the panel default (false), so
     # uORF/ratio-dependent stroke widths are off everywhere this template is used (SI tables,
@@ -258,37 +260,55 @@
 # anchor line only under `prediction_anchor_line_only`) + the cell-type chip
 # (below the block, centred). The 3D cube is clipped at the measured iso-level
 # (`contour_reference`) so prediction/data share contours.
-!each(_prb) ${opt_list(_pred_block_data) if ('prediction' in panels and with_badges) else []}:
+!each(_prb) ${[dict(data=_pred_block_data, tag=(None if experimental_columns else _cell_type), caption=_pred_caption, record=_metrics_record, score=_model_grmse['mean'], rescaler=_row_rescaler, reference=_cube_contour_ref)] if ('prediction' in panels and with_badges and _pred_block_data is not None) else []}:
   - !PaperMetricCell
-    tag: ${_cell_type}
-    caption: ${_pred_caption}
-    caption_record: ${_metrics_record}
+    tag: ${_prb['tag']}
+    caption: ${_prb['caption']}
+    caption_record: ${_prb['record']}
     content: !PaperDataBlock
       id: prediction
-      plot_data: ${_prb}
-      rescaler: ${_row_rescaler}
-      contour_reference: ${_cube_contour_ref}
+      plot_data: ${_prb['data']}
+      rescaler: ${_prb['rescaler']}
+      contour_reference: ${_prb['reference']}
       height: ${row_height}
       scale: ${panel_scale}
     badges:
       - kind: model_grmse
-        value: ${_model_grmse['mean']}
+        value: ${_prb['score']}
 # EXPERIMENTAL data cell: the measured data as a DATA BLOCK (the per-line aggregate; a single
 # line → one block, a cross-line recipe → a grid of per-line aggregate blocks), each block with
 # its cell-type chip below (centred). The cell carries the rep gRMSE pill (top-centre) + a caption
 # below (replicate count + total points). Built in Python (`build_experimental_blocks`) — a
 # compose-time `!each` over the runtime `_exp_gts` list shares one cached composition across the
 # table rows and would render every row's first network.
-!each(_ex) ${opt_list(build_experimental_blocks(_exp_gts, _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs, grid=(_rep_kind != 'each'), width_ratio=experimental_width_ratio, contour_reference=_cube_contour_ref)) if ('experimental' in panels and with_badges) else []}:
+!each(_ex) ${[dict(content=build_experimental_blocks(_exp_gts, _row_rescaler, row_height, scale=panel_scale, aspect=block_aspect, block_kwargs=_block_kwargs, grid=(_rep_kind != 'each'), width_ratio=experimental_width_ratio, contour_reference=_cube_contour_ref), tag=(_cell_type if len(_exp_gts) == 1 else None), caption=_exp_caption, score=_rep_grmse)] if ('experimental' in panels and with_badges and not experimental_columns) else []}:
   - !PaperMetricCell
     # one block → a cell-level chip (symmetric with Prediction); a cross-line grid labels each
     # block with its own chip (per-line), so the cell-level chip is dropped there.
-    tag: ${_cell_type if len(_exp_gts) == 1 else None}
-    caption: ${_exp_caption}
-    content: ${_ex}
+    tag: ${_ex['tag']}
+    caption: ${_ex['caption']}
+    content: ${_ex['content']}
     badges:
       - kind: rep_grmse
-        value: ${_rep_grmse}
+        value: ${_ex['score']}
+# One aggregate per fixed header. Index by cell identity so a missing or repeated
+# line cannot silently shift a measurement into a neighbour's column.
+!each(_line) ${[dict(gt=one_line_aggregate(_exp_gts, line), rescaler=_row_rescaler, reference=_cube_contour_ref) for line in experimental_columns] if ('experimental' in panels and with_badges) else []}:
+  - !PaperDataBlock
+    id: experimental
+    plot_data: ${_line['gt']}
+    rescaler: ${_line['rescaler']}
+    contour_reference: ${_line['reference']}
+    height: ${row_height}
+    scale: ${panel_scale}
+!each(_summary) ${[dict(caption=_exp_caption, score=_rep_grmse)] if ('experimental' in panels and with_badges and experimental_columns) else []}:
+  - !PaperMetricCell
+    content: !PaperCaption
+      text: ${_summary['caption']}
+      axes_size: !Size {width: 2.45, height: 0.6}
+    badges:
+      - kind: rep_grmse
+        value: ${_summary['score']}
 !each(_gs) ${opt_list(plot_data) if 'ground_truth_slices' in panels else []}:
   - !PaperSliceGrid
     id: ground_truth_slices

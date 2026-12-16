@@ -2,12 +2,22 @@
 
 Every recipe in the **full training set** (the `SMLcLblLbrN` model's union of
 `train/generalization/topology_classes/*`), rendered as paginated per-topology tables:
-**Network · Genetic circuit · Prediction · Experimental data · gRMSE matrix**, 7 rows per
+**Network · Genetic circuit · Prediction · Experimental data · gRMSE matrix**, up to 4 rows per
 page. One table colour + one prediction model per family.
 
-This is a thin orchestration layer over the canonical `plot/jobs/dataset_table.yaml` job —
-it adds family grouping, the family model/colour, and page slicing. The table itself (data
-block, metric pills, replicate detection, gRMSE matrix) is all the shared row body.
+The atlas and cross-cell-line comparison both include `plot/jobs/si_table.yaml`. This
+publication profile supplies the compact z-slices, panel padding, badges and table type.
+The underlying `dataset_table.yaml` owns row content, scores and the native table structure.
+
+The full run also produces `NS/atlas_example.pdf` using its first sheet's selector, model
+and first row. A final Broodmon job generates `SI/out/si_topology_tables.tex` after all sheets
+finish. To refresh the index independently, run `python manuscript.py path/to/SI_Text/si_topology_tables.tex` from this directory.
+Pass `--renders ROOT` when the PDFs are outside `SI/out`. The family definitions set the index order and descriptions. The page plan supplies the
+counts, models and sheet order. The horizontal key reads scores, biological repeat counts and slice levels
+directly from the corresponding native PDF. Place the generated PDFs
+in the manuscript's `Figures/SI_Figures/SI_topology_tables/`, copy the generated index to
+`SI_Text/si_topology_tables.tex`, and compile as usual.
+To refresh the sample proof, run `python ../formatting_benchmark.py Main.pdf benchmark.pdf`.
 
 **HEK has two arms (since 2026-08-27).** The canonical 2023/2024 source experiments
 (`repro/hek.yaml`, still the anchor + `representative_recipe`) *and* the 2026-07-29 re-measurement
@@ -26,9 +36,9 @@ diluted with cell-line transfer. This is driven by a merged rep grouping
 knob, on for this run). The cross-line ARPE-19 v2 batch must be in the active DB (it has been
 promoted to the shared `biocomp_newnet.sqlite`).
 
-## State of the rendered pages (checked 2026-09-10)
+## Previous seven-row render (2026-09-10)
 
-All **76/76 pages are current**. Every broodmon job reports `success` with a finish time on
+That run produced **76/76 pages**. Every broodmon job reports `success` with a finish time on
 **2026-08-27** between 11:22 and 11:47 (`../out/_broodmon/jobs/<stem>/meta.json`), and every
 one of those commands carries both features described above:
 `--rep-groups-file=rep_groups.generated.yaml` and `++prediction_anchor_line_only=true`.
@@ -131,7 +141,7 @@ SI/
 
 - **Page selectors, not index slicing.** `build_plan.py` resolves each family ONCE against
   the DB, applies the same `filter_compatible` rule the job uses, and writes each page's
-  exact `{network_name, datafile_path}` list. So every page job loads only its ~7 recipes
+  exact `{network_name, datafile_path}` list. So every page job loads only its selected recipes
   (fast) and never trips over a recipe whose calibrated parquet is missing (robust). Page
   membership is explicit and reproducible.
 - **Replicates (biological only).** Each Experimental cell uses the **biological** replicates of
@@ -167,4 +177,4 @@ SI/
 
 ## Counts (as of the last plan; NS skips NoiseFloor recipes with missing parquets)
 
-NS 396→57pp · M 28→4pp · Lc 54→8pp · Lbl 32→5pp · Lbr 12→2pp (≈76 pages total).
+NS 396 → 99 pages · M 28 → 7 · Lc 54 → 14 · Lbl 32 → 8 · Lbr 12 → 3 (131 pages total).

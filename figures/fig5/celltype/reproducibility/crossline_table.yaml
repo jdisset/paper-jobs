@@ -1,10 +1,8 @@
 # fig5 — CROSS-CELL-LINE per-topology table. One row per kernel circuit (the 12 measured
 # across HEK293FT / ARPE-19 / CHO). Columns: Network · Genetic circuit · Prediction ·
 # Experimental data. The full HEK-trained model (SMLcLblLbrN, predict-as-HEK) predicts every
-# row; the Experimental cell shows ALL replicates across ALL cell lines side by side (HEK
-# canonical + ARPE-19 batch-1 + ARPE-19 v2 base/-2 + CHO), each labelled with the model's
-# gRMSE-vs-that-replicate, and the cell carries a cross-line rep gRMSE pill (cross-experiment,
-# protein-aligned, set-matched) + a cell-type chip per block.
+# row. Each experimental block pools the replicates of one cell line. The badges
+# give the model prediction gRMSE and the cross-experiment replicate gRMSE.
 #
 # Thin specialization of plot/jobs/dataset_table.yaml: pins the model + the HEK anchor selector
 # (one canonical row per circuit) + the cross-line replicate grouping (rep_groups_file). All the
@@ -12,9 +10,7 @@
 # default theme applies: 1D/2D cells are a single value plot, 3D cells are a bigger cube + a 2x2
 # z-slice grid (z 0.05..0.5 latent) with an independent colorbar per slice.
 #
-# ARPE-19 v2 (2026-06-04) is only in the LOCAL DB copy, so point the DB there to render:
-#   BIOCOMP_SQLITE_DB_PATH=$PWD/paper-jobs/out/celltype_repro/biocomp_celltype.sqlite \
-#     jeanplot +paper-jobs/figures/fig5/celltype/reproducibility/crossline_table.yaml
+# The shared biocomp_newnet.sqlite includes both ARPE-19 v2 and the July HEK repeats.
 
 # The canonical row anchor: 12 HEK measurements (one per circuit). The model predicts these;
 # the Experimental cell's blocks come from rep_groups_file, not from this selector. A
@@ -51,4 +47,4 @@
 !set_default dpi: 150
 !set_default device: cpu
 
-<<(<): !include file:$DIR/../../../../plot/jobs/dataset_table.yaml
+<<(<): !include file:$DIR/../../../../plot/jobs/si_table.yaml

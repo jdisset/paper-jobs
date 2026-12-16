@@ -211,11 +211,13 @@
   !set_default block_secondary_view: ${block_secondary_view}
   !set_default block_gap: ${block_gap}
   !set_default block_cube_cell_units: ${block_cube_cell_units}
+  !set_default block_compact_slices: ${block_compact_slices}
   !set_default block_slice_grid: ${block_slice_grid}
   !set_default block_slice_zrange: ${block_slice_zrange}
   !set_default block_slice_colorbar: ${block_slice_colorbar}
   !set_default block_slice_vlim_quantiles: ${block_slice_vlim_quantiles}
   !set_default block_stack_n_slices: ${block_stack_n_slices}
+  !set_default block_cube_above_grid: ${block_cube_above_grid}
   !set_default block_cube_grid_gap: ${block_cube_grid_gap}
   !set_default block_show_colorbar: ${block_show_colorbar}
   # marker_axes: canonical eBFP2(x)/mKO2(y)/mMaroon1(z) axis order so prediction + every
@@ -229,11 +231,13 @@
     secondary_view: ${block_secondary_view}
     gap: ${block_gap}
     cube_cell_units: ${block_cube_cell_units}
+    compact_slices: ${block_compact_slices}
     slice_grid: ${block_slice_grid}
     slice_zrange: ${block_slice_zrange}
     slice_colorbar: ${block_slice_colorbar}
     slice_vlim_quantiles: ${block_slice_vlim_quantiles}
     stack_n_slices: ${block_stack_n_slices}
+    cube_above_grid: ${block_cube_above_grid}
     cube_grid_gap: ${block_cube_grid_gap}
     show_colorbar: ${block_show_colorbar}
     contour_reference: ${_cref}

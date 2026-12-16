@@ -23,24 +23,23 @@
 !set_default slice_xlims: [0.05, 0.6]
 !set_default grad_vlims: [0, 2.5]   # gradient-map color range; null = autoscale (0.99 quantile)
 !set_default with_bottom_row: false
+# which slice bundle the bottom row expands: x = X2 held (horizontal lines), y = X1 held (vertical)
+!set_default bottom_slice_axis: x
 !set_default with_network_diagram: true
 !set_default debug_networks: false
 
 # fig1 takes the shared paper smoothing profile with two deltas (fig4 keeps the
 # smooth_paper values). Verified: this deep-merges, so `radius: 0.125` survives.
 #
-#   max_centroid_offset_frac  smooth_paper's 0.8 masks any cell whose kernel-weighted
-#     centroid sits off-centre (`thresh = frac * radius/sigma_in_radius`), which punches
-#     holes in the heatmap even where `min_points` (20) is satisfied. HIGHER is more
-#     permissive; 10 is the `smooth_defaults` baseline and masks nothing here (anything
-#     >= 1.6 is already identical to fully off).
+#   A zero centroid cutoff disables the balance veto for the 2D response and
+#   gradient maps. Both retain the shared minimum local sample count.
 #   rebalance_values  1.0 caps the density weighting at the MINIMUM density
 #     (`_cap` = quantile(dens, 1 - strength)), maximally downweighting the dense
 #     non-transfected population so it stops dominating its neighbourhood. The
 #     parameter is strongly nonlinear: 0 through 0.8 are near-identical, 1.0 is not.
 !define _smooth_overrides:
   <<: !include file:$DIR/../../common/smooth_paper.yaml
-  max_centroid_offset_frac: 10
+  max_centroid_offset_frac: 0
   smooth_params:
     rebalance_values: 1.0
 
@@ -217,25 +216,31 @@
             frameon: false
             fontsize: 8
 
-# Bottom row: per-slice linearity panels for the x bundle (held-eBFP2 slices).
+# Bottom row: per-slice linearity panels for the `bottom_slice_axis` bundle.
+!define _b:
+  !if ${bottom_slice_axis == 'x'}:
+    then: ${_x}
+    else: ${_y}
+!define _btitle: ${get_pretty_axis_label(int(bottom_slice_axis == 'y'), D)}
+
 !define _bottom_row: !Container
   layout: ${_row_layout}
   children:
-    !each(i) ${range(len(_x['args']['slices_latent']))}:
+    !each(i) ${range(len(_b['args']['slices_latent']))}:
       - !PaperSlicePanel
-        plot_data: ${_x['plot_data']}
-        slice: ${_x['args']['slices_latent'][i]}
-        color: ${_x['colors'][i]}
-        label: ${_x['labels'][i]}
-        title: ${_x['labels'][i]}
-        xtitle: ${_xtitle}
+        plot_data: ${_b['plot_data']}
+        slice: ${_b['args']['slices_latent'][i]}
+        color: ${_b['colors'][i]}
+        label: ${_b['labels'][i]}
+        title: ${_b['labels'][i]}
+        xtitle: ${_btitle}
         xlims: ${slice_xlims}
         vlims: ${diag_vlims}
         axes_size: ${_panel_size}
         show_legend: ${i == 0}
         smooth_params: ${_shared_smooth_grid.smooth_params}
         linref: true
-        linref_X: ${_x['args']['X']}
+        linref_X: ${_b['args']['X']}
         linref_Y: ${_Ylat}
 
 !define _rows:

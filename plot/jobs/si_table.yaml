@@ -1,0 +1,38 @@
+# Publication layout shared by the SI circuit atlas and the cross-cell-line comparison.
+!set_default block_compact_slices: true
+!set_default block_cube_grid_gap: 0.12
+!set_default si_table_header_fontsize: 12
+!set_default theme_overrides:
+  # These two panels are layout containers. Their drawable children reserve the
+  # space for axes and labels, including the gutter for each slice's colorbar.
+  DataBlockPanel:
+    style.padding: [0, 0, 0, 0]
+    style.margin: [0, 0, 0, 0]
+  SmoothPanel3D:
+    style.padding: [0, 0, 0, 0]
+    style.margin: [0, 0, 0, 0]
+    SmoothPanel2D:
+      style.margin: [0, 0, 0, 0]
+  NetworkDiagramPanel:
+    title_kwargs: {fontsize: 12, fontweight: bold, wrap: true}
+  MetricBadgePanel:
+    font_size: 11
+    badge_height: 0.25
+  TagBadgePanel:
+    font_size: 10
+    badge_height: 0.24
+  "TagBadgePanel[kind=cell_type_block]":
+    font_size: 10
+    badge_height: 0.23
+  "ConstantTextPanel[style_class=metric-caption]":
+    fontsize: 10
+  "Table[style_class=topology-table]":
+    "TableCell[style_class=table-header-cell]":
+      ConstantTextPanel:
+        fontsize: ${si_table_header_fontsize}
+        fontweight: bold
+  GRMSEMatrixPanel:
+    text_fontsize: 9
+    pill_fontsize: 8.5
+
+<<(<): !include file:$DIR/dataset_table.yaml

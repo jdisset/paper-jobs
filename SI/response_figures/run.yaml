@@ -1,0 +1,50 @@
+# Publication figures used directly by the SI and its extracted benchmark.
+!set_default output_root: ${DIR}/../out
+!define root: ${DIR}/../..
+!define _groups: !include file:$DIR/../../data/cell_types/repro/crossline_groups.yaml@groups
+!set_default rows_per_page: 3
+!define n_pages: ${(len(_groups) + rows_per_page - 1) // rows_per_page}
+parallelism: 3
+artifact_dir: ${output_root}/_broodmon_response
+jobs:
+  !each(ern) ${['pgu', 'csy4']}:
+    - !Job
+      name: ern_${ern}
+      pty: false
+      run: !Cmd
+        bin: jeanplot
+        args:
+          - +${root}/figures/fig1/ern_nonlinear.yaml
+          - ++ern=${ern}
+          - ++output_dir=${output_root}/SI_ern_nonlinear
+  !each(page) ${list(range(1, n_pages + 1))}:
+    - !Job
+      name: crossline_p${page}
+      pty: false
+      run: !Cmd
+        bin: jeanplot
+        args:
+          - +${root}/figures/fig5/celltype/reproducibility/crossline_si.yaml
+          - ++page=${page}
+          - ++n_pages=${n_pages}
+          - ++rows_per_page=${rows_per_page}
+          - ++output_dir=${output_root}/SI_cross_cell
+  !each(task) ${['topology_transfer']}:
+    - !Job
+      name: ${task}
+      pty: false
+      run: !Cmd
+        bin: python
+        args:
+          - ${DIR}/transfer.py
+          - ${output_root}/SI_shapley
+    - !Job
+      name: crossline_index
+      depends_on: ${['crossline_p' + str(i) for i in range(1, n_pages + 1)]}
+      pty: false
+      run: !Cmd
+        bin: python
+        args:
+          - ${DIR}/crossline_index.py
+          - ${output_root}/SI_cross_cell
+          - ${str(n_pages)}

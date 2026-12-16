@@ -1,0 +1,4 @@
+# Plot paths are relative to Figures/SI_Figures. The saved plots own the axis order.
+two_color_sums:
+  directory: SI_sup_14_2uORFsums2C
+  table: sup_14_2uORFsums2C_multifig.tex

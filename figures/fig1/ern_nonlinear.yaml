@@ -2,13 +2,15 @@
 # combined x+y slice column) PLUS a bottom row of per-slice linearity panels
 # (the eBFP2 / x-bundle slices), via with_bottom_row.
 #   jeanplot +figures/fig1/ern_nonlinear.yaml ++ern={pgu|case|csy4}
+#   vertical bottom-row slices:  ++bottom_slice_axis=y
 #   compare gradient estimator: ++gradient_method=finite_diff
 
 !define data_substrate: ${DIR}/../../common/data/matrix.yaml
 
 !set_default ern: pgu
 !set_default positive_uorfs: "1w"
-!set_default output_stem: "ern_nonlinear_${ern}_${positive_uorfs or 'none'}"
+!set_default bottom_slice_axis: x   # y = vertical slices (X1 held, output vs X2)
+!set_default output_stem: "ern_nonlinear_${ern}_${positive_uorfs or 'none'}${'_vertical' if bottom_slice_axis == 'y' else ''}"
 !set_default xlims: [0.05, 0.57]
 !set_default ylims: [0.05, 0.57]
 !set_default grid_resolution: 350

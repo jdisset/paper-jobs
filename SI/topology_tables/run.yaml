@@ -1,7 +1,7 @@
 # SI per-topology table run — one parallel job per PAGE.
 #
 # Reads the generated page plan (plan.generated.yaml) and renders each page as its own
-# `dataset_table.yaml` job: a 7-row table of that family's recipes, predicted by the family's
+# `dataset_table.yaml` job: a paginated table of that family's recipes, predicted by the family's
 # model, with the family colour as the table header-row bg + a coloured "{family} (page/n)"
 # header. PDFs land in out/<family>/<stem>.pdf and the SVG twins in out_svg/<family>/<stem>.svg
 # (one render pass, two roots — see `svg_output_root`).
@@ -13,7 +13,7 @@
 #
 # Regenerate the plan whenever a family selector, the DB, or a model changes.
 
-!set_default plot_job: ${DIR + '/../../plot/jobs/dataset_table.yaml'}
+!set_default plot_job: ${DIR + '/../../plot/jobs/si_table.yaml'}
 !set_default output_root: ${DIR + '/../out'}          # PDFs  -> paper-jobs/SI/out/<family>
 # SVG twins land in their OWN root, same <family>/<stem> layout, from the SAME render pass (no
 # second pass: jeanplot's `also_save_dir` just redirects the twin). null = beside the PDFs.
@@ -21,6 +21,8 @@
 !set_default:int dpi: 300
 # Restrict to a subset of pages for testing: a list of stems (e.g. [M_p01, Lbr_p02]). null = all.
 !set_default select_pages: null
+# Full runs also publish the manuscript page list and row keys from the finished PDFs.
+!set_default write_index: ${select_pages is None}
 
 # Cross-cell-line replicates: the ~12 kernel circuits measured in HEK + ARPE-19 + CHO show every
 # line's replicate in their Experimental cell (the merged rep grouping from gen_rep_groups.py);
@@ -31,7 +33,9 @@
 !set_default rep_groups_file: ${DIR + '/rep_groups.generated.yaml'}
 
 !define _plan: !include file:$DIR/plan.generated.yaml
-!define _pages: ${[p for p in _plan['pages'] if (select_pages is None or p['stem'] in select_pages)]}
+# The index illustrates one actual row of the atlas with its production model and data.
+!define _example: ${[dict(p, stem='atlas_example', label='Example row', page=1, n_pages=1, rows_per_page=1) for p in _plan['pages'] if p['stem'] == 'NS_p01']}
+!define _pages: ${[p for p in _plan['pages'] + _example if (select_pages is None or p['stem'] in select_pages)]}
 
 parallelism: 3
 artifact_dir: ${output_root}/_broodmon
@@ -57,6 +61,7 @@ jobs:
           # badly-predicted rows, and can exceed the nominal 0-1 range).
           - ++matrix_predict_on=experiment
           - --dpi=${dpi}
+          - ++rows_per_page=${p.get('rows_per_page', 'null')}
           - ++page=${p['page']}
           - ++n_pages=${p['n_pages']}
           - ++header_prefix=${p['label']}
@@ -68,3 +73,15 @@ jobs:
           - ++flat_output=true
           - ++output_stem=${p['stem']}
           - --quiet
+  !each(_index) ${[1] if write_index else []}:
+    - !Job
+      name: manuscript_index
+      pty: false
+      depends_on: ${[p['stem'] for p in _pages]}
+      run: !Cmd
+        bin: python
+        args:
+          - ${DIR + '/manuscript.py'}
+          - ${output_root + '/si_topology_tables.tex'}
+          - --renders
+          - ${output_root}

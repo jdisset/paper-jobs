@@ -30,6 +30,7 @@ jeanplot +figures/fig1/addition.yaml                  # ++gradient_method=finite
 jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=pgu   # main
 jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=case  # SI
 jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=csy4  # SI
+jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=pgu ++bottom_slice_axis=y   # vertical slices -> *_vertical.pdf
 ```
 
 > **Heatmap colour floor set to 0.05 (2026-09-15).** `_slice_figure.yaml` now carries
@@ -60,7 +61,13 @@ jeanplot +figures/fig1/ern_nonlinear.yaml ++ern=csy4  # SI
 `addition.yaml` / `ern_nonlinear.yaml` share the same layout (heatmap |
 gradient | combined x+y slice column, plus an optional per-slice linearity
 bottom row). Common knobs: `++positive_uorfs=...`, `++with_bottom_row=false`,
-`++gradient_method=finite_diff`.
+`++gradient_method=finite_diff`, `++bottom_slice_axis=y`.
+
+`bottom_slice_axis` picks which slice bundle the bottom row expands: `x` (default) holds X2
+fixed and plots the output vs X1, i.e. horizontal lines through the heatmap; `y` holds X1
+fixed and plots the output vs X2, i.e. vertical lines, using the `y` slice values and the
+green palette of the slice column. In `ern_nonlinear` the `y` form writes to
+`ern_nonlinear_<ern>_<uorfs>_vertical.pdf`, so it never overwrites the default.
 
 ## Building blocks
 

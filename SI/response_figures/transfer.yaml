@@ -1,0 +1,24 @@
+# Published six-class, target-excluded transfer analysis.
+!define source: ${DIR}/../../../biocomp-jobs/analysis/generalization/v2/data_cw
+metrics: ${source}/generalization_v3b_cw_all.parquet
+experiments: ${source}/network_to_experiment_v3b_cw.json
+view:
+  players: [N, S, M, Lc, Lbl, Lbr]
+  labels: {N: 'N: No Seq.', S: 'S: Single ERN', M: 'M: Multi-ERN 1L', Lc: 'Lc: Cascade', Lbl: 'Lbl: BP Left', Lbr: 'Lbr: BP Right'}
+  colors: {N: "#845213", S: "#19604a", M: "#9a3545", Lc: "#314d79", Lbl: "#785b1c", Lbr: "#684286"}
+metric: grid_nrmse
+loss_filter: regression
+shapley_conf:
+  exclude_target: true
+  weighted: true
+  aggregation: median
+  marginal_mode: percent
+  show_tension: false
+  title_text: ''
+  subtitle_template: ''
+  footnote_text: ''
+  avg_fontsize: 9.5
+  rank_fontsize: 8
+  ylabel_pad: 138
+  xlabel_pad: 9
+  symlog_linthresh: 0.3

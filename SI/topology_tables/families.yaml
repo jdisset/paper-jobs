@@ -19,7 +19,7 @@
 # page-header text colour. The derived model resolves to models/generalization/<model>.bestmodel.pickle.
 # build_plan.py reads this; regenerate the page plan when a selector, the DB, or a model changes.
 
-page_size: 7
+page_size: 4
 
 # Canonical atom order (S=single ERN, M=multi-node 1-layer, Lc=cascade, Lbl/Lbr=bandpass,
 # N=no-node/noise). The full model = "".join(all_atoms) = SMLcLblLbrN.
@@ -27,26 +27,31 @@ all_atoms: [S, M, Lc, Lbl, Lbr, N]
 
 families:
   - key: NS
+    description: "One ERN node or no ERN node."
     label: "NS · single ERN & no-node"
     selectors: [single_ern.yaml, no_sequestron.yaml]
     atoms: [S, N]
     color: FFEBDA
   - key: M
+    description: "Several ERN nodes in parallel within one layer."
     label: "M · multi-node single-layer"
     selectors: [multi_ern_1layer.yaml]
     atoms: [M]
     color: F3CFBC
   - key: Lc
+    description: "One node drives the next across layers."
     label: "Lc · cascades"
     selectors: [fine_cascade.yaml]
     atoms: [Lc]
     color: B7CFD6
   - key: Lbl
+    description: "High expression at the top right and bottom left."
     label: "Lbl · bandpass (TRBL)"
     selectors: [fine_bandpass_TRBL.yaml]
     atoms: [Lbl]
     color: 5F9DBB
   - key: Lbr
+    description: "High expression at the top left and bottom right."
     label: "Lbr · bandpass (TLBR)"
     selectors: [fine_bandpass_TLBR.yaml]
     atoms: [Lbr]
