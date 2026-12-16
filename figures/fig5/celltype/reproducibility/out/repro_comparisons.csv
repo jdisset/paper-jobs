@@ -1,0 +1,219 @@
+arch,n_inputs,complexity,kind,level,eval_line,value
+3Rv1_1,3,complex,split-half,0_splithalf,HEK,0.019747969752783402
+3Rv1_1,3,complex,split-half,0_splithalf,HEK,0.01852199256136568
+3Rv1_1,3,complex,split-half,0_splithalf,ARPE19,0.01535997148142597
+3Rv1_1,3,complex,split-half,0_splithalf,ARPE19,0.013075015620349273
+3Rv1_1,3,complex,split-half,0_splithalf,ARPE19,0.013829888982918117
+3Rv1_1,3,complex,split-half,0_splithalf,CHO,0.026763133051820428
+3Rv1_1,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.013223856096107545
+3Rv1_1,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.01629731428453826
+3Rv1_1,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.01681804417012116
+3Rv1_1,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.06378366213221094
+3Rv1_1,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.033921519295683454
+3Rv1_1,3,complex,HEK26-CHO,3_line_matched,CHO,0.03973429534561981
+3Rv1_1,3,complex,HEK–ARPE,3_line,ARPE19,0.03170017755749658
+3Rv1_1,3,complex,HEK–CHO,3_line,CHO,0.06636680679431103
+3Rv1_1,3,complex,ARPE–CHO,3_line,CHO,0.05710118892033046
+3Rv1_1,3,complex,model→HEK,4_model_HEK,HEK,0.038354118298189355
+3Rv1_1,3,complex,model→HEK,4_model_HEK,HEK,0.05198262471702772
+3Rv1_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.02256600540216519
+3Rv1_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.023747946362568554
+3Rv1_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.026326540724034196
+3Rv1_1,3,complex,model→CHO,4_model_CHO,CHO,0.05874168519931013
+BPBLTRv1_10,3,complex,split-half,0_splithalf,HEK,0.011676326959270237
+BPBLTRv1_10,3,complex,split-half,0_splithalf,HEK,0.008781833898208573
+BPBLTRv1_10,3,complex,split-half,0_splithalf,ARPE19,0.009140768400797644
+BPBLTRv1_10,3,complex,split-half,0_splithalf,ARPE19,0.007873750436226542
+BPBLTRv1_10,3,complex,split-half,0_splithalf,ARPE19,0.005160024144421222
+BPBLTRv1_10,3,complex,split-half,0_splithalf,CHO,0.014056184191972987
+BPBLTRv1_10,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.005502570880391227
+BPBLTRv1_10,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.009029304707608925
+BPBLTRv1_10,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.009475278427706258
+BPBLTRv1_10,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.04071715116920774
+BPBLTRv1_10,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.015096155114717642
+BPBLTRv1_10,3,complex,HEK26-CHO,3_line_matched,CHO,0.027951736574026005
+BPBLTRv1_10,3,complex,HEK–ARPE,3_line,ARPE19,0.026986723081453758
+BPBLTRv1_10,3,complex,HEK–CHO,3_line,CHO,0.03000823952918363
+BPBLTRv1_10,3,complex,ARPE–CHO,3_line,CHO,0.038379788877324766
+BPBLTRv1_10,3,complex,model→HEK,4_model_HEK,HEK,0.027501718722475078
+BPBLTRv1_10,3,complex,model→HEK,4_model_HEK,HEK,0.036240169819200425
+BPBLTRv1_10,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.019030010159257323
+BPBLTRv1_10,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.021655594691712743
+BPBLTRv1_10,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.02260471376837267
+BPBLTRv1_10,3,complex,model→CHO,4_model_CHO,CHO,0.03407559823076722
+BPBLTRv1_7,3,complex,split-half,0_splithalf,HEK,0.011778573210904926
+BPBLTRv1_7,3,complex,split-half,0_splithalf,HEK,0.008399690893996819
+BPBLTRv1_7,3,complex,split-half,0_splithalf,ARPE19,0.005951273587359261
+BPBLTRv1_7,3,complex,split-half,0_splithalf,ARPE19,0.008799326843425158
+BPBLTRv1_7,3,complex,split-half,0_splithalf,ARPE19,0.009026994323336979
+BPBLTRv1_7,3,complex,split-half,0_splithalf,CHO,0.01219935260619523
+BPBLTRv1_7,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.006155833706318969
+BPBLTRv1_7,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.009069226559044555
+BPBLTRv1_7,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.009480198581270442
+BPBLTRv1_7,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.06602680580646263
+BPBLTRv1_7,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.02201006032489569
+BPBLTRv1_7,3,complex,HEK26-CHO,3_line_matched,CHO,0.023036225401805797
+BPBLTRv1_7,3,complex,HEK–ARPE,3_line,ARPE19,0.067804664457733
+BPBLTRv1_7,3,complex,HEK–CHO,3_line,CHO,0.045478394779459766
+BPBLTRv1_7,3,complex,ARPE–CHO,3_line,CHO,0.04116455996644517
+BPBLTRv1_7,3,complex,model→HEK,4_model_HEK,HEK,0.02487958709165052
+BPBLTRv1_7,3,complex,model→HEK,4_model_HEK,HEK,0.06614687384600043
+BPBLTRv1_7,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.055320645623499407
+BPBLTRv1_7,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.057648897044793104
+BPBLTRv1_7,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.05559085498939566
+BPBLTRv1_7,3,complex,model→CHO,4_model_CHO,CHO,0.03551271834904881
+BPv3_3,3,complex,split-half,0_splithalf,HEK,0.01981195030772161
+BPv3_3,3,complex,split-half,0_splithalf,HEK,0.012718179605543264
+BPv3_3,3,complex,split-half,0_splithalf,ARPE19,0.022128063807403935
+BPv3_3,3,complex,split-half,0_splithalf,ARPE19,0.0141972203011472
+BPv3_3,3,complex,split-half,0_splithalf,ARPE19,0.01340093075597316
+BPv3_3,3,complex,split-half,0_splithalf,CHO,0.018156518274958795
+BPv3_3,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.0129589783520319
+BPv3_3,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.020826193978820472
+BPv3_3,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.020128901304919428
+BPv3_3,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.04228138584166646
+BPv3_3,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.022901285366077377
+BPv3_3,3,complex,HEK26-CHO,3_line_matched,CHO,0.04928774655353959
+BPv3_3,3,complex,HEK–ARPE,3_line,ARPE19,0.036595203450233246
+BPv3_3,3,complex,HEK–CHO,3_line,CHO,0.062200939514006744
+BPv3_3,3,complex,ARPE–CHO,3_line,CHO,0.057825679864736364
+BPv3_3,3,complex,model→HEK,4_model_HEK,HEK,0.03755689601103249
+BPv3_3,3,complex,model→HEK,4_model_HEK,HEK,0.042789001220434254
+BPv3_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.023951929650516804
+BPv3_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.0321904403093525
+BPv3_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.031286425805191136
+BPv3_3,3,complex,model→CHO,4_model_CHO,CHO,0.06318858614500922
+BPv5_1,3,complex,split-half,0_splithalf,HEK,0.01939209369143425
+BPv5_1,3,complex,split-half,0_splithalf,HEK,0.012253341704108835
+BPv5_1,3,complex,split-half,0_splithalf,ARPE19,0.012621246365988131
+BPv5_1,3,complex,split-half,0_splithalf,ARPE19,0.011180261976868541
+BPv5_1,3,complex,split-half,0_splithalf,ARPE19,0.010709961042558294
+BPv5_1,3,complex,split-half,0_splithalf,CHO,0.012907911458659129
+BPv5_1,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.010853974638939931
+BPv5_1,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.017631071639485664
+BPv5_1,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.01504327874760583
+BPv5_1,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.042795761434629466
+BPv5_1,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.023167490791586986
+BPv5_1,3,complex,HEK26-CHO,3_line_matched,CHO,0.04267594110147775
+BPv5_1,3,complex,HEK–ARPE,3_line,ARPE19,0.05124128291696928
+BPv5_1,3,complex,HEK–CHO,3_line,CHO,0.04342195119443009
+BPv5_1,3,complex,ARPE–CHO,3_line,CHO,0.057952529182856746
+BPv5_1,3,complex,model→HEK,4_model_HEK,HEK,0.028364284045143812
+BPv5_1,3,complex,model→HEK,4_model_HEK,HEK,0.03617380459717653
+BPv5_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.030333823431656887
+BPv5_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.02917611475427017
+BPv5_1,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.029106924310631468
+BPv5_1,3,complex,model→CHO,4_model_CHO,CHO,0.04192456306709552
+CasE_out_1_1,2,simple,split-half,0_splithalf,HEK,0.01454769673085599
+CasE_out_1_1,2,simple,split-half,0_splithalf,HEK,0.004766447182710297
+CasE_out_1_1,2,simple,split-half,0_splithalf,ARPE19,0.012138006381079963
+CasE_out_1_1,2,simple,split-half,0_splithalf,CHO,0.007935285000450622
+CasE_out_1_1,2,simple,HEK batch (src-2026),2_batch_hek,HEK,0.041687522807726855
+CasE_out_1_1,2,simple,HEK26-ARPE,3_line_matched,ARPE19,0.022623547237636717
+CasE_out_1_1,2,simple,HEK26-CHO,3_line_matched,CHO,0.035839335524975105
+CasE_out_1_1,2,simple,HEK–ARPE,3_line,ARPE19,0.028096123585686125
+CasE_out_1_1,2,simple,HEK–CHO,3_line,CHO,0.04716543371869293
+CasE_out_1_1,2,simple,ARPE–CHO,3_line,CHO,0.02733607206877918
+CasE_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.025548411659197457
+CasE_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.05275305405219533
+CasE_out_1_1,2,simple,model→ARPE19,4_model_ARPE19,ARPE19,0.03558262767262884
+CasE_out_1_1,2,simple,model→CHO,4_model_CHO,CHO,0.04652592250718847
+CascadeCasECsy4,3,complex,split-half,0_splithalf,HEK,0.023256331067315915
+CascadeCasECsy4,3,complex,split-half,0_splithalf,HEK,0.014258929421787716
+CascadeCasECsy4,3,complex,split-half,0_splithalf,ARPE19,0.013278215984495667
+CascadeCasECsy4,3,complex,split-half,0_splithalf,ARPE19,0.014105546134951371
+CascadeCasECsy4,3,complex,split-half,0_splithalf,ARPE19,0.013586327638298127
+CascadeCasECsy4,3,complex,split-half,0_splithalf,CHO,0.018178139699159778
+CascadeCasECsy4,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.012666309164733196
+CascadeCasECsy4,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.015864862561626943
+CascadeCasECsy4,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.015950438876295776
+CascadeCasECsy4,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.03041297800660453
+CascadeCasECsy4,3,complex,HEK26-CHO,3_line_matched,CHO,0.04185364291526314
+CascadeCasECsy4,3,complex,ARPE–CHO,3_line,CHO,0.03681575562704714
+CascadeCasECsy4,3,complex,model→HEK,4_model_HEK,HEK,0.043917516169852226
+CascadeCasECsy4,3,complex,model→HEK,4_model_HEK,HEK,0.06160378500423576
+CascadeCasECsy4,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.03689206426856344
+CascadeCasECsy4,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.04084194020775063
+CascadeCasECsy4,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.041999510743254906
+CascadeCasECsy4,3,complex,model→CHO,4_model_CHO,CHO,0.04546096614628208
+CascadeCasEPgu,3,complex,split-half,0_splithalf,HEK,0.02017674842321939
+CascadeCasEPgu,3,complex,split-half,0_splithalf,HEK,0.011110713622804445
+CascadeCasEPgu,3,complex,split-half,0_splithalf,ARPE19,0.01161972674745133
+CascadeCasEPgu,3,complex,split-half,0_splithalf,ARPE19,0.0121478968122602
+CascadeCasEPgu,3,complex,split-half,0_splithalf,ARPE19,0.010547154763566607
+CascadeCasEPgu,3,complex,split-half,0_splithalf,CHO,0.020188527409265147
+CascadeCasEPgu,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.010991815494192047
+CascadeCasEPgu,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.013295939920016204
+CascadeCasEPgu,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.014667839290428737
+CascadeCasEPgu,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.036967693974948826
+CascadeCasEPgu,3,complex,HEK26-CHO,3_line_matched,CHO,0.0356656577949559
+CascadeCasEPgu,3,complex,ARPE–CHO,3_line,CHO,0.030616578294829618
+CascadeCasEPgu,3,complex,model→HEK,4_model_HEK,HEK,0.03461473558382671
+CascadeCasEPgu,3,complex,model→HEK,4_model_HEK,HEK,0.0587130137885009
+CascadeCasEPgu,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.04186596463740258
+CascadeCasEPgu,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.04632926051251502
+CascadeCasEPgu,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.04522810342221755
+CascadeCasEPgu,3,complex,model→CHO,4_model_CHO,CHO,0.045426578747875895
+Csy4_out_1_1,2,simple,split-half,0_splithalf,HEK,0.013715908051100918
+Csy4_out_1_1,2,simple,split-half,0_splithalf,HEK,0.013304449205690022
+Csy4_out_1_1,2,simple,split-half,0_splithalf,ARPE19,0.014870864281175039
+Csy4_out_1_1,2,simple,split-half,0_splithalf,CHO,0.009421750550192023
+Csy4_out_1_1,2,simple,HEK batch (src-2026),2_batch_hek,HEK,0.07261598986030883
+Csy4_out_1_1,2,simple,HEK26-ARPE,3_line_matched,ARPE19,0.030794015174278343
+Csy4_out_1_1,2,simple,HEK26-CHO,3_line_matched,CHO,0.037152053601343875
+Csy4_out_1_1,2,simple,HEK–ARPE,3_line,ARPE19,0.058894237991180966
+Csy4_out_1_1,2,simple,HEK–CHO,3_line,CHO,0.07161261360763121
+Csy4_out_1_1,2,simple,ARPE–CHO,3_line,CHO,0.04111973731123814
+Csy4_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.048476772253389006
+Csy4_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.06912456867322343
+Csy4_out_1_1,2,simple,model→ARPE19,4_model_ARPE19,ARPE19,0.043609181954288846
+Csy4_out_1_1,2,simple,model→CHO,4_model_CHO,CHO,0.06372619965531122
+DRBLTRv1_3,3,complex,split-half,0_splithalf,HEK,0.020132089102681706
+DRBLTRv1_3,3,complex,split-half,0_splithalf,HEK,0.013846162642314952
+DRBLTRv1_3,3,complex,split-half,0_splithalf,ARPE19,0.015520665952630365
+DRBLTRv1_3,3,complex,split-half,0_splithalf,ARPE19,0.015164373737350688
+DRBLTRv1_3,3,complex,split-half,0_splithalf,ARPE19,0.0168093195546769
+DRBLTRv1_3,3,complex,split-half,0_splithalf,CHO,0.017325515171859894
+DRBLTRv1_3,3,complex,ARPE tech (v2a–v2b),1_technical,ARPE19,0.0161688330613952
+DRBLTRv1_3,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.01609895182349226
+DRBLTRv1_3,3,complex,ARPE batch (b1–v2),2_batch,ARPE19,0.020210011868336007
+DRBLTRv1_3,3,complex,HEK batch (src-2026),2_batch_hek,HEK,0.07356543666914966
+DRBLTRv1_3,3,complex,HEK26-ARPE,3_line_matched,ARPE19,0.030185419552186194
+DRBLTRv1_3,3,complex,HEK26-CHO,3_line_matched,CHO,0.04189763901695984
+DRBLTRv1_3,3,complex,HEK–ARPE,3_line,ARPE19,0.04441648862298332
+DRBLTRv1_3,3,complex,HEK–CHO,3_line,CHO,0.054952622338130086
+DRBLTRv1_3,3,complex,ARPE–CHO,3_line,CHO,0.03301956582512267
+DRBLTRv1_3,3,complex,model→HEK,4_model_HEK,HEK,0.05501860975677359
+DRBLTRv1_3,3,complex,model→HEK,4_model_HEK,HEK,0.05346366420655629
+DRBLTRv1_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.02459494504251955
+DRBLTRv1_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.028249515880580355
+DRBLTRv1_3,3,complex,model→ARPE19,4_model_ARPE19,ARPE19,0.029726679371816483
+DRBLTRv1_3,3,complex,model→CHO,4_model_CHO,CHO,0.03529286089885197
+DRv2_T2,2,simple,split-half,0_splithalf,HEK,0.011586722314366768
+DRv2_T2,2,simple,split-half,0_splithalf,HEK,0.017673004944685985
+DRv2_T2,2,simple,split-half,0_splithalf,ARPE19,0.012357772135379018
+DRv2_T2,2,simple,split-half,0_splithalf,CHO,0.013537623362184434
+DRv2_T2,2,simple,HEK batch (src-2026),2_batch_hek,HEK,0.11160643119479742
+DRv2_T2,2,simple,HEK26-ARPE,3_line_matched,ARPE19,0.04810391513653587
+DRv2_T2,2,simple,HEK26-CHO,3_line_matched,CHO,0.05833345751205818
+DRv2_T2,2,simple,HEK–ARPE,3_line,ARPE19,0.08899927431083274
+DRv2_T2,2,simple,HEK–CHO,3_line,CHO,0.08092582765640306
+DRv2_T2,2,simple,ARPE–CHO,3_line,CHO,0.032731943297397585
+DRv2_T2,2,simple,model→HEK,4_model_HEK,HEK,0.08521202570889375
+DRv2_T2,2,simple,model→HEK,4_model_HEK,HEK,0.07965027356349272
+DRv2_T2,2,simple,model→ARPE19,4_model_ARPE19,ARPE19,0.036069352622978765
+DRv2_T2,2,simple,model→CHO,4_model_CHO,CHO,0.03812448108453517
+Pgu_out_1_1,2,simple,split-half,0_splithalf,HEK,0.006943021397303295
+Pgu_out_1_1,2,simple,split-half,0_splithalf,HEK,0.0036293313755671863
+Pgu_out_1_1,2,simple,split-half,0_splithalf,ARPE19,0.007141870751548114
+Pgu_out_1_1,2,simple,split-half,0_splithalf,CHO,0.005966220837010738
+Pgu_out_1_1,2,simple,HEK batch (src-2026),2_batch_hek,HEK,0.052654387737402816
+Pgu_out_1_1,2,simple,HEK26-ARPE,3_line_matched,ARPE19,0.018846734335639936
+Pgu_out_1_1,2,simple,HEK26-CHO,3_line_matched,CHO,0.037558381717644036
+Pgu_out_1_1,2,simple,HEK–ARPE,3_line,ARPE19,0.03384985165630706
+Pgu_out_1_1,2,simple,HEK–CHO,3_line,CHO,0.03556198702931479
+Pgu_out_1_1,2,simple,ARPE–CHO,3_line,CHO,0.0204441371707159
+Pgu_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.032453312852781864
+Pgu_out_1_1,2,simple,model→HEK,4_model_HEK,HEK,0.04610611571498928
+Pgu_out_1_1,2,simple,model→ARPE19,4_model_ARPE19,ARPE19,0.030754298859197875
+Pgu_out_1_1,2,simple,model→CHO,4_model_CHO,CHO,0.028861321297611833

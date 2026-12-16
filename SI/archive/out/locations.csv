@@ -1,0 +1,523 @@
+tag,location,circuit,readout,replicate,name,data_file,recipe_file
+B33-0E1/NG,"Lbl:5,2",B33-0E1,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 8x REC),data/B33-0E1/NG.parquet,recipes/B33-0E1.recipe.yaml
+B33-2VA/NG,"Lbl:1,4",B33-2VA,NG,1,bandpass right CasE+PgU→Csy4,data/B33-2VA/NG.parquet,recipes/B33-2VA.recipe.yaml
+B33-3XC/NG,"Lbl:8,2",B33-3XC,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-3XC/NG.parquet,recipes/B33-3XC.recipe.yaml
+B33-4HW/NG,"Lbl:5,4",B33-4HW,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 5x ERN; CasE: 5x REC; PgU: 5x REC),data/B33-4HW/NG.parquet,recipes/B33-4HW.recipe.yaml
+B33-4PE/NG,"Lbl:8,3",B33-4PE,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 3x REC; PgU: 8x REC),data/B33-4PE/NG.parquet,recipes/B33-4PE.recipe.yaml
+B33-56S/NG,"Lbl:7,1",B33-56S,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-56S/NG.parquet,recipes/B33-56S.recipe.yaml
+B33-5SQ/NG,"Lbl:5,3",B33-5SQ,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 5x ERN; CasE: 5x REC; PgU: 5x REC),data/B33-5SQ/NG.parquet,recipes/B33-5SQ.recipe.yaml
+B33-5X9/NG,"Lbl:2,4",B33-5X9,NG,1,bandpass right CasE+PgU→Csy4,data/B33-5X9/NG.parquet,recipes/B33-5X9.recipe.yaml
+B33-642/NG,"Lbl:4,4",B33-642,NG,1,bandpass right CasE+PgU→Csy4,data/B33-642/NG.parquet,recipes/B33-642.recipe.yaml
+B33-7BB/NG,"Lbl:4,2",B33-7BB,NG,1,bandpass right CasE+PgU→Csy4,data/B33-7BB/NG.parquet,recipes/B33-7BB.recipe.yaml
+B33-85S/NG,"Lbl:3,2",B33-85S,NG,1,bandpass right CasE+PgU→Csy4,data/B33-85S/NG.parquet,recipes/B33-85S.recipe.yaml
+B33-8E3/NG,"Lbl:8,4",B33-8E3,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 3x REC; PgU: 8x REC),data/B33-8E3/NG.parquet,recipes/B33-8E3.recipe.yaml
+B33-98D/NG,"Lbl:6,3",B33-98D,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 5x REC),data/B33-98D/NG.parquet,recipes/B33-98D.recipe.yaml
+B33-9KS/NG,"Lbl:2,3",B33-9KS,NG,1,bandpass right CasE+PgU→Csy4,data/B33-9KS/NG.parquet,recipes/B33-9KS.recipe.yaml
+B33-9W0/NG,"Lbl:7,2",B33-9W0,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-9W0/NG.parquet,recipes/B33-9W0.recipe.yaml
+B33-A9B/NG,"Lbl:7,3",B33-A9B,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 3x REC; PgU: 8x REC),data/B33-A9B/NG.parquet,recipes/B33-A9B.recipe.yaml
+B33-DGT/NG,"Lbl:1,2",B33-DGT,NG,1,bandpass right CasE+PgU→Csy4,data/B33-DGT/NG.parquet,recipes/B33-DGT.recipe.yaml
+B33-F0V/NG,"Lbl:6,4",B33-F0V,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-F0V/NG.parquet,recipes/B33-F0V.recipe.yaml
+B33-F1H/NG,"Lbl:3,1",B33-F1H,NG,1,bandpass right CasE+PgU→Csy4,data/B33-F1H/NG.parquet,recipes/B33-F1H.recipe.yaml
+B33-FNC/NG,"Lbl:3,4",B33-FNC,NG,1,bandpass right CasE+PgU→Csy4,data/B33-FNC/NG.parquet,recipes/B33-FNC.recipe.yaml
+B33-GQZ/NG,"Lbl:4,1",B33-GQZ,NG,1,bandpass right CasE+PgU→Csy4,data/B33-GQZ/NG.parquet,recipes/B33-GQZ.recipe.yaml
+B33-J3Y/NG,"Lbl:4,3",B33-J3Y,NG,1,bandpass right CasE+PgU→Csy4,data/B33-J3Y/NG.parquet,recipes/B33-J3Y.recipe.yaml
+B33-KH0/NG,"Lbl:2,1",B33-KH0,NG,1,bandpass right CasE+PgU→Csy4,data/B33-KH0/NG.parquet,recipes/B33-KH0.recipe.yaml
+B33-P7S/NG,"Lbl:1,1",B33-P7S,NG,1,bandpass right CasE+PgU→Csy4,data/B33-P7S/NG.parquet,recipes/B33-P7S.recipe.yaml
+B33-Q97/NG,"Lbl:1,3",B33-Q97,NG,1,bandpass right CasE+PgU→Csy4,data/B33-Q97/NG.parquet,recipes/B33-Q97.recipe.yaml
+B33-S7W/NG,"Lbl:6,1",B33-S7W,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 5x ERN; CasE: 5x REC; PgU: 5x REC),data/B33-S7W/NG.parquet,recipes/B33-S7W.recipe.yaml
+B33-SH4/NG,"Lbl:2,2",B33-SH4,NG,1,bandpass right CasE+PgU→Csy4,data/B33-SH4/NG.parquet,recipes/B33-SH4.recipe.yaml
+B33-Y5F/NG,"Lbl:7,4",B33-Y5F,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 1x REC; PgU: 8x REC),data/B33-Y5F/NG.parquet,recipes/B33-Y5F.recipe.yaml
+B33-YXH/NG,"Lbl:5,1",B33-YXH,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 8x REC),data/B33-YXH/NG.parquet,recipes/B33-YXH.recipe.yaml
+B33-Z1E/NG,"Lbl:3,3",B33-Z1E,NG,1,bandpass right CasE+PgU→Csy4,data/B33-Z1E/NG.parquet,recipes/B33-Z1E.recipe.yaml
+B33-Z61/NG,"Lbl:8,1",B33-Z61,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-Z61/NG.parquet,recipes/B33-Z61.recipe.yaml
+B33-Z6Y/NG,"Lbl:6,2",B33-Z6Y,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 5x REC; PgU: 8x REC),data/B33-Z6Y/NG.parquet,recipes/B33-Z6Y.recipe.yaml
+C23-08F/NG,"Lc:12,1",C23-08F,NG,1,cascade CasE→PgU (CasE: 6x ERN; PgU: 6x REC),data/C23-08F/NG.parquet,recipes/C23-08F.recipe.yaml
+C23-17B/NG,"Lc:6,2",C23-17B,NG,1,cascade CasE→PgU (CasE: 8x REC; PgU: 8x ERN),data/C23-17B/NG.parquet,recipes/C23-17B.recipe.yaml
+C23-2HK/NG,"Lc:7,2",C23-2HK,NG,1,cascade Csy4→CasE (Csy4: 3x REC; CasE: 3x ERN),data/C23-2HK/NG.parquet,recipes/C23-2HK.recipe.yaml
+C23-2N2/NG,"Lc:14,2",C23-2N2,NG,1,cascade Csy4→PgU (Csy4: 8x ERN; PgU: 8x REC),data/C23-2N2/NG.parquet,recipes/C23-2N2.recipe.yaml
+C23-2WF/NG,"Lc:13,4",C23-2WF,NG,1,cascade Csy4→PgU (Csy4: 5x ERN; PgU: 5x REC),data/C23-2WF/NG.parquet,recipes/C23-2WF.recipe.yaml
+C23-34R/NG,"Lc:6,1",C23-34R,NG,1,cascade CasE→PgU (CasE: 6x REC; PgU: 6x ERN),data/C23-34R/NG.parquet,recipes/C23-34R.recipe.yaml
+C23-3GT/NG,"Lc:13,2",C23-3GT,NG,1,cascade Csy4→PgU (Csy4: 3x ERN; PgU: 3x REC),data/C23-3GT/NG.parquet,recipes/C23-3GT.recipe.yaml
+C23-3RP/NG,"Lc:9,2",C23-3RP,NG,1,cascade Csy4→PgU (Csy4: 3x REC; PgU: 3x ERN),data/C23-3RP/NG.parquet,recipes/C23-3RP.recipe.yaml
+C23-4B3/NG,"Lc:5,4",C23-4B3,NG,1,cascade CasE→PgU (CasE: 5x REC; PgU: 5x ERN),data/C23-4B3/NG.parquet,recipes/C23-4B3.recipe.yaml
+C23-4PS/NG,"Lc:7,1",C23-4PS,NG,1,cascade Csy4→CasE (Csy4: 2x REC; CasE: 2x ERN),data/C23-4PS/NG.parquet,recipes/C23-4PS.recipe.yaml
+C23-4R4/NG,"Lc:12,3",C23-4R4,NG,1,cascade Csy4→PgU (Csy4: weak ERN; PgU: weak REC),data/C23-4R4/NG.parquet,recipes/C23-4R4.recipe.yaml
+C23-5BN/NG,"Lc:9,1",C23-5BN,NG,1,cascade Csy4→PgU (Csy4: 2x REC; PgU: 2x ERN),data/C23-5BN/NG.parquet,recipes/C23-5BN.recipe.yaml
+C23-660/NG,"Lc:6,4",C23-660,NG,1,cascade Csy4→CasE (Csy4: 1x REC; CasE: 1x ERN),data/C23-660/NG.parquet,recipes/C23-660.recipe.yaml
+C23-6F7/NG,"Lc:7,3",C23-6F7,NG,1,cascade Csy4→CasE (Csy4: 4x REC; CasE: 4x ERN),data/C23-6F7/NG.parquet,recipes/C23-6F7.recipe.yaml
+C23-7FJ/NG,"Lc:7,4",C23-7FJ,NG,1,cascade Csy4→CasE (Csy4: 5x REC; CasE: 5x ERN),data/C23-7FJ/NG.parquet,recipes/C23-7FJ.recipe.yaml
+C23-7WJ/NG,"Lc:1,2",C23-7WJ,NG,1,cascade CasE→PgU,data/C23-7WJ/NG.parquet,recipes/C23-7WJ.recipe.yaml
+C23-7XK/NG,"Lc:10,2",C23-7XK,NG,1,cascade Csy4→PgU (Csy4: 8x REC; PgU: 8x ERN),data/C23-7XK/NG.parquet,recipes/C23-7XK.recipe.yaml
+C23-878/NG,"Lc:10,3",C23-878,NG,1,cascade CasE→PgU (CasE: weak ERN; PgU: weak REC),data/C23-878/NG.parquet,recipes/C23-878.recipe.yaml
+C23-8JF/NG,"Lc:5,3",C23-8JF,NG,1,cascade CasE→PgU (CasE: 4x REC; PgU: 4x ERN),data/C23-8JF/NG.parquet,recipes/C23-8JF.recipe.yaml
+C23-8KS/NG,"Lc:11,3",C23-8KS,NG,1,cascade CasE→PgU (CasE: 4x ERN; PgU: 4x REC),data/C23-8KS/NG.parquet,recipes/C23-8KS.recipe.yaml
+C23-ABD/NG,"Lc:12,4",C23-ABD,NG,1,cascade Csy4→PgU (Csy4: 1x ERN; PgU: 1x REC),data/C23-ABD/NG.parquet,recipes/C23-ABD.recipe.yaml
+C23-AE5/NG,"Lc:11,1",C23-AE5,NG,1,cascade CasE→PgU (CasE: 2x ERN; PgU: 2x REC),data/C23-AE5/NG.parquet,recipes/C23-AE5.recipe.yaml
+C23-AKJ/NG,"Lc:1,3",C23-AKJ,NG,1,cascade Csy4→CasE,data/C23-AKJ/NG.parquet,recipes/C23-AKJ.recipe.yaml
+C23-AKT/NG,"Lc:13,1",C23-AKT,NG,1,cascade Csy4→PgU (Csy4: 2x ERN; PgU: 2x REC),data/C23-AKT/NG.parquet,recipes/C23-AKT.recipe.yaml
+C23-CCD/NG,"Lc:13,3",C23-CCD,NG,1,cascade Csy4→PgU (Csy4: 4x ERN; PgU: 4x REC),data/C23-CCD/NG.parquet,recipes/C23-CCD.recipe.yaml
+C23-D7N/NG,"Lc:5,2",C23-D7N,NG,1,cascade CasE→PgU (CasE: 3x REC; PgU: 3x ERN),data/C23-D7N/NG.parquet,recipes/C23-D7N.recipe.yaml
+C23-DG6/NG,"Lc:2,4",C23-DG6,NG,1,cascade Csy4→CasE (Csy4: 1x ERN; CasE: 1x REC),data/C23-DG6/NG.parquet,recipes/C23-DG6.recipe.yaml
+C23-DXY/NG,"Lc:4,3",C23-DXY,NG,1,cascade CasE→PgU (CasE: weak REC; PgU: weak ERN),data/C23-DXY/NG.parquet,recipes/C23-DXY.recipe.yaml
+C23-EH9/NG,"Lc:9,4",C23-EH9,NG,1,cascade Csy4→PgU (Csy4: 5x REC; PgU: 5x ERN),data/C23-EH9/NG.parquet,recipes/C23-EH9.recipe.yaml
+C23-EYQ/NG,"Lc:4,2",C23-EYQ,NG,1,cascade Csy4→CasE (Csy4: 8x ERN; CasE: 8x REC),data/C23-EYQ/NG.parquet,recipes/C23-EYQ.recipe.yaml
+C23-GG0/NG,"Lc:1,1",C23-GG0,NG,1,cascade Csy4→CasE,data/C23-GG0/NG.parquet,recipes/C23-GG0.recipe.yaml
+C23-J45/NG,"Lc:2,2",C23-J45,NG,1,cascade Csy4→PgU,data/C23-J45/NG.parquet,recipes/C23-J45.recipe.yaml
+C23-J7F/NG,"Lc:3,2",C23-J7F,NG,1,cascade Csy4→CasE (Csy4: 3x ERN; CasE: 3x REC),data/C23-J7F/NG.parquet,recipes/C23-J7F.recipe.yaml
+C23-JKT/NG,"Lc:5,1",C23-JKT,NG,1,cascade CasE→PgU (CasE: 2x REC; PgU: 2x ERN),data/C23-JKT/NG.parquet,recipes/C23-JKT.recipe.yaml
+C23-KKN/NG,"Lc:3,1",C23-KKN,NG,1,cascade Csy4→CasE (Csy4: 2x ERN; CasE: 2x REC),data/C23-KKN/NG.parquet,recipes/C23-KKN.recipe.yaml
+C23-MDQ/NG,"Lc:11,4",C23-MDQ,NG,1,cascade CasE→PgU (CasE: 5x ERN; PgU: 5x REC),data/C23-MDQ/NG.parquet,recipes/C23-MDQ.recipe.yaml
+C23-MDY/NG,"Lc:2,1",C23-MDY,NG,1,cascade CasE→PgU,data/C23-MDY/NG.parquet,recipes/C23-MDY.recipe.yaml
+C23-MMX/NG,"Lc:10,1",C23-MMX,NG,1,cascade Csy4→PgU (Csy4: 6x REC; PgU: 6x ERN),data/C23-MMX/NG.parquet,recipes/C23-MMX.recipe.yaml
+C23-MP3/NG,"Lc:4,4",C23-MP3,NG,1,cascade CasE→PgU (CasE: 1x REC; PgU: 1x ERN),data/C23-MP3/NG.parquet,recipes/C23-MP3.recipe.yaml
+C23-PX0/NG,"Lc:8,1",C23-PX0,NG,1,cascade Csy4→CasE (Csy4: 6x REC; CasE: 6x ERN),data/C23-PX0/NG.parquet,recipes/C23-PX0.recipe.yaml
+C23-RGB/NG,"Lc:3,4",C23-RGB,NG,1,cascade Csy4→CasE (Csy4: 5x ERN; CasE: 5x REC),data/C23-RGB/NG.parquet,recipes/C23-RGB.recipe.yaml
+C23-RRM/NG,"Lc:1,4",C23-RRM,NG,1,cascade Csy4→PgU,data/C23-RRM/NG.parquet,recipes/C23-RRM.recipe.yaml
+C23-S6Z/NG,"Lc:2,3",C23-S6Z,NG,1,cascade Csy4→CasE (Csy4: weak ERN; CasE: weak REC),data/C23-S6Z/NG.parquet,recipes/C23-S6Z.recipe.yaml
+C23-SNR/NG,"Lc:6,3",C23-SNR,NG,1,cascade Csy4→CasE (Csy4: weak REC; CasE: weak ERN),data/C23-SNR/NG.parquet,recipes/C23-SNR.recipe.yaml
+C23-SWB/NG,"Lc:10,4",C23-SWB,NG,1,cascade CasE→PgU (CasE: 1x ERN; PgU: 1x REC),data/C23-SWB/NG.parquet,recipes/C23-SWB.recipe.yaml
+C23-T4H/NG,"Lc:8,3",C23-T4H,NG,1,cascade Csy4→PgU (Csy4: weak REC; PgU: weak ERN),data/C23-T4H/NG.parquet,recipes/C23-T4H.recipe.yaml
+C23-TV3/NG,"Lc:14,1",C23-TV3,NG,1,cascade Csy4→PgU (Csy4: 6x ERN; PgU: 6x REC),data/C23-TV3/NG.parquet,recipes/C23-TV3.recipe.yaml
+C23-V54/NG,"Lc:3,3",C23-V54,NG,1,cascade Csy4→CasE (Csy4: 4x ERN; CasE: 4x REC),data/C23-V54/NG.parquet,recipes/C23-V54.recipe.yaml
+C23-WNV/NG,"Lc:9,3",C23-WNV,NG,1,cascade Csy4→PgU (Csy4: 4x REC; PgU: 4x ERN),data/C23-WNV/NG.parquet,recipes/C23-WNV.recipe.yaml
+C23-X0M/NG,"Lc:8,4",C23-X0M,NG,1,cascade Csy4→PgU (Csy4: 1x REC; PgU: 1x ERN),data/C23-X0M/NG.parquet,recipes/C23-X0M.recipe.yaml
+C23-XF4/NG,"Lc:8,2",C23-XF4,NG,1,cascade Csy4→CasE (Csy4: 8x REC; CasE: 8x ERN),data/C23-XF4/NG.parquet,recipes/C23-XF4.recipe.yaml
+C23-YKX/NG,"Lc:11,2",C23-YKX,NG,1,cascade CasE→PgU (CasE: 3x ERN; PgU: 3x REC),data/C23-YKX/NG.parquet,recipes/C23-YKX.recipe.yaml
+C23-YTH/NG,"Lc:12,2",C23-YTH,NG,1,cascade CasE→PgU (CasE: 8x ERN; PgU: 8x REC),data/C23-YTH/NG.parquet,recipes/C23-YTH.recipe.yaml
+C23-ZRA/NG,"Lc:4,1",C23-ZRA,NG,1,cascade Csy4→CasE (Csy4: 6x ERN; CasE: 6x REC),data/C23-ZRA/NG.parquet,recipes/C23-ZRA.recipe.yaml
+M22-0GN/NG,"M:1,4",M22-0GN,NG,1,dual region CasE+PgU,data/M22-0GN/NG.parquet,recipes/M22-0GN.recipe.yaml
+M22-7K8/NG,"M:2,1",M22-7K8,NG,1,dual region CasE+PgU,data/M22-7K8/NG.parquet,recipes/M22-7K8.recipe.yaml
+M22-CAB/NG,"M:1,1",M22-CAB,NG,1,dual region CasE+PgU,data/M22-CAB/NG.parquet,recipes/M22-CAB.recipe.yaml
+M22-DJZ/NG,"M:1,3",M22-DJZ,NG,1,dual region CasE+PgU,data/M22-DJZ/NG.parquet,recipes/M22-DJZ.recipe.yaml
+M22-Z9H/NG,"M:1,2",M22-Z9H,NG,1,dual region CasE+PgU,data/M22-Z9H/NG.parquet,recipes/M22-Z9H.recipe.yaml
+M23-0Y0/NG,"M:6,1",M23-0Y0,NG,1,dual region Csy4+CasE,data/M23-0Y0/NG.parquet,recipes/M23-0Y0.recipe.yaml
+M23-1M1/NG,"M:2,4",M23-1M1,NG,1,dual region CasE+PgU,data/M23-1M1/NG.parquet,recipes/M23-1M1.recipe.yaml
+M23-3E5/NG,"M:2,3",M23-3E5,NG,1,dual region CasE+PgU,data/M23-3E5/NG.parquet,recipes/M23-3E5.recipe.yaml
+M23-BCB/NG,"M:6,2",M23-BCB,NG,1,dual region Csy4+CasE,data/M23-BCB/NG.parquet,recipes/M23-BCB.recipe.yaml
+M23-BGQ/NG,"M:2,2",M23-BGQ,NG,1,dual region CasE+PgU,data/M23-BGQ/NG.parquet,recipes/M23-BGQ.recipe.yaml
+M23-CRH/NG,"M:7,4",M23-CRH,NG,1,dual region Csy4+CasE,data/M23-CRH/NG.parquet,recipes/M23-CRH.recipe.yaml
+M23-DKE/NG,"M:6,3",M23-DKE,NG,1,dual region Csy4+CasE,data/M23-DKE/NG.parquet,recipes/M23-DKE.recipe.yaml
+M23-FQ3/NG,"M:5,3",M23-FQ3,NG,1,dual region Csy4+CasE,data/M23-FQ3/NG.parquet,recipes/M23-FQ3.recipe.yaml
+M23-H83/NG,"M:7,3",M23-H83,NG,1,dual region Csy4+CasE,data/M23-H83/NG.parquet,recipes/M23-H83.recipe.yaml
+M23-KJS/NG,"M:5,2",M23-KJS,NG,1,dual region Csy4+CasE,data/M23-KJS/NG.parquet,recipes/M23-KJS.recipe.yaml
+M23-NTB/NG,"M:5,1",M23-NTB,NG,1,dual region Csy4+CasE,data/M23-NTB/NG.parquet,recipes/M23-NTB.recipe.yaml
+M23-PZ1/NG,"M:5,4",M23-PZ1,NG,1,dual region Csy4+CasE,data/M23-PZ1/NG.parquet,recipes/M23-PZ1.recipe.yaml
+M23-QMZ/NG,"M:6,4",M23-QMZ,NG,1,dual region Csy4+CasE,data/M23-QMZ/NG.parquet,recipes/M23-QMZ.recipe.yaml
+M23-RBJ/NG,"M:7,1",M23-RBJ,NG,1,dual region Csy4+CasE,data/M23-RBJ/NG.parquet,recipes/M23-RBJ.recipe.yaml
+M23-VTD/NG,"M:7,2",M23-VTD,NG,1,dual region Csy4+CasE,data/M23-VTD/NG.parquet,recipes/M23-VTD.recipe.yaml
+M23-ZHC/NG,"M:3,1",M23-ZHC,NG,1,dual region CasE+PgU,data/M23-ZHC/NG.parquet,recipes/M23-ZHC.recipe.yaml
+M33-5H3/NG,"M:4,1",M33-5H3,NG,1,triple region Csy4+CasE+PgU,data/M33-5H3/NG.parquet,recipes/M33-5H3.recipe.yaml
+M33-6RZ/NG,"M:3,4",M33-6RZ,NG,1,triple region Csy4+CasE+PgU,data/M33-6RZ/NG.parquet,recipes/M33-6RZ.recipe.yaml
+M33-8AK/NG,"M:3,3",M33-8AK,NG,1,triple region Csy4+CasE+PgU,data/M33-8AK/NG.parquet,recipes/M33-8AK.recipe.yaml
+M33-BGG/NG,"M:4,2",M33-BGG,NG,1,triple region Csy4+CasE+PgU,data/M33-BGG/NG.parquet,recipes/M33-BGG.recipe.yaml
+M33-NMZ/NG,"M:4,3",M33-NMZ,NG,1,triple region Csy4+CasE+PgU,data/M33-NMZ/NG.parquet,recipes/M33-NMZ.recipe.yaml
+M33-SZR/NG,"M:3,2",M33-SZR,NG,1,triple region Csy4+CasE+PgU,data/M33-SZR/NG.parquet,recipes/M33-SZR.recipe.yaml
+M33-Z5Y/NG,"M:4,4",M33-Z5Y,NG,1,triple region Csy4+CasE+PgU,data/M33-Z5Y/NG.parquet,recipes/M33-Z5Y.recipe.yaml
+N01-09K/MR,"NS:79,4",N01-09K,MR,1,constitutive 1-input,data/N01-09K/MR.parquet,recipes/N01-09K.recipe.yaml
+N01-09K/NG,"NS:79,3",N01-09K,NG,1,constitutive 1-input,data/N01-09K/NG.parquet,recipes/N01-09K.recipe.yaml
+N01-3YY/MR,"NS:80,2",N01-3YY,MR,1,constitutive 1-input,data/N01-3YY/MR.parquet,recipes/N01-3YY.recipe.yaml
+N01-3YY/NG,"NS:80,1",N01-3YY,NG,1,constitutive 1-input,data/N01-3YY/NG.parquet,recipes/N01-3YY.recipe.yaml
+N01-4VX/BF,"NS:84,3",N01-4VX,BF,1,constitutive 1-input,data/N01-4VX/BF.parquet,recipes/N01-4VX.recipe.yaml
+N01-4VX/YF,"NS:84,4",N01-4VX,YF,1,constitutive 1-input,data/N01-4VX/YF.parquet,recipes/N01-4VX.recipe.yaml
+N01-4X2/MR,"NS:81,2",N01-4X2,MR,1,constitutive 1-input,data/N01-4X2/MR.parquet,recipes/N01-4X2.recipe.yaml
+N01-4X2/NG,"NS:81,1",N01-4X2,NG,1,constitutive 1-input,data/N01-4X2/NG.parquet,recipes/N01-4X2.recipe.yaml
+N01-53Q/MR,"NS:82,2",N01-53Q,MR,1,constitutive 1-input,data/N01-53Q/MR.parquet,recipes/N01-53Q.recipe.yaml
+N01-53Q/NG,"NS:82,1",N01-53Q,NG,1,constitutive 1-input,data/N01-53Q/NG.parquet,recipes/N01-53Q.recipe.yaml
+N01-5FM/MR,"NS:78,4",N01-5FM,MR,1,constitutive 1-input,data/N01-5FM/MR.parquet,recipes/N01-5FM.recipe.yaml
+N01-5FM/NG,"NS:78,3",N01-5FM,NG,1,constitutive 1-input,data/N01-5FM/NG.parquet,recipes/N01-5FM.recipe.yaml
+N01-5H3/BF,"NS:88,4",N01-5H3,BF,1,constitutive 1-input,data/N01-5H3/BF.parquet,recipes/N01-5H3.recipe.yaml
+N01-5H3/BF.2,"NS:90,3",N01-5H3,BF,2,constitutive 1-input,data/N01-5H3/BF.2.parquet,recipes/N01-5H3.recipe.yaml
+N01-5H3/MR,"NS:88,2",N01-5H3,MR,1,constitutive 1-input,data/N01-5H3/MR.parquet,recipes/N01-5H3.recipe.yaml
+N01-5H3/MR.2,"NS:90,4",N01-5H3,MR,2,constitutive 1-input,data/N01-5H3/MR.2.parquet,recipes/N01-5H3.recipe.yaml
+N01-6KY/BF,"NS:94,3",N01-6KY,BF,1,constitutive 1-input,data/N01-6KY/BF.parquet,recipes/N01-6KY.recipe.yaml
+N01-6KY/BF.2,"NS:89,1",N01-6KY,BF,2,constitutive 1-input,data/N01-6KY/BF.2.parquet,recipes/N01-6KY.recipe.yaml
+N01-6KY/MR,"NS:94,2",N01-6KY,MR,1,constitutive 1-input,data/N01-6KY/MR.parquet,recipes/N01-6KY.recipe.yaml
+N01-6KY/MR.2,"NS:96,4",N01-6KY,MR,2,constitutive 1-input,data/N01-6KY/MR.2.parquet,recipes/N01-6KY.recipe.yaml
+N01-9M1/BF,"NS:83,1",N01-9M1,BF,1,constitutive 1-input,data/N01-9M1/BF.parquet,recipes/N01-9M1.recipe.yaml
+N01-9M1/YF,"NS:83,2",N01-9M1,YF,1,constitutive 1-input,data/N01-9M1/YF.parquet,recipes/N01-9M1.recipe.yaml
+N01-B8D/BF,"NS:88,1",N01-B8D,BF,1,constitutive 1-input,data/N01-B8D/BF.parquet,recipes/N01-B8D.recipe.yaml
+N01-B8D/BF.2,"NS:92,1",N01-B8D,BF,2,constitutive 1-input,data/N01-B8D/BF.2.parquet,recipes/N01-B8D.recipe.yaml
+N01-B8D/MR,"NS:92,4",N01-B8D,MR,1,constitutive 1-input,data/N01-B8D/MR.parquet,recipes/N01-B8D.recipe.yaml
+N01-B8D/MR.2,"NS:95,4",N01-B8D,MR,2,constitutive 1-input,data/N01-B8D/MR.2.parquet,recipes/N01-B8D.recipe.yaml
+N01-CNR/BF,"NS:86,1",N01-CNR,BF,1,constitutive 1-input,data/N01-CNR/BF.parquet,recipes/N01-CNR.recipe.yaml
+N01-CNR/YF,"NS:86,2",N01-CNR,YF,1,constitutive 1-input,data/N01-CNR/YF.parquet,recipes/N01-CNR.recipe.yaml
+N01-EA9/BF,"NS:85,1",N01-EA9,BF,1,constitutive 1-input,data/N01-EA9/BF.parquet,recipes/N01-EA9.recipe.yaml
+N01-EA9/YF,"NS:85,2",N01-EA9,YF,1,constitutive 1-input,data/N01-EA9/YF.parquet,recipes/N01-EA9.recipe.yaml
+N01-GV0/MR,"NS:79,2",N01-GV0,MR,1,constitutive 1-input,data/N01-GV0/MR.parquet,recipes/N01-GV0.recipe.yaml
+N01-GV0/NG,"NS:79,1",N01-GV0,NG,1,constitutive 1-input,data/N01-GV0/NG.parquet,recipes/N01-GV0.recipe.yaml
+N01-HX5/BF,"NS:85,3",N01-HX5,BF,1,constitutive 1-input,data/N01-HX5/BF.parquet,recipes/N01-HX5.recipe.yaml
+N01-HX5/YF,"NS:85,4",N01-HX5,YF,1,constitutive 1-input,data/N01-HX5/YF.parquet,recipes/N01-HX5.recipe.yaml
+N01-HXV/BF,"NS:87,3",N01-HXV,BF,1,constitutive 1-input,data/N01-HXV/BF.parquet,recipes/N01-HXV.recipe.yaml
+N01-HXV/BF.2,"NS:87,4",N01-HXV,BF,2,constitutive 1-input,data/N01-HXV/BF.2.parquet,recipes/N01-HXV.recipe.yaml
+N01-HXV/MR,"NS:78,2",N01-HXV,MR,1,constitutive 1-input,data/N01-HXV/MR.parquet,recipes/N01-HXV.recipe.yaml
+N01-HXV/MR.2,"NS:87,1",N01-HXV,MR,2,constitutive 1-input,data/N01-HXV/MR.2.parquet,recipes/N01-HXV.recipe.yaml
+N01-HXV/MR.3,"NS:87,2",N01-HXV,MR,3,constitutive 1-input,data/N01-HXV/MR.3.parquet,recipes/N01-HXV.recipe.yaml
+N01-HXV/NG,"NS:78,1",N01-HXV,NG,1,constitutive 1-input,data/N01-HXV/NG.parquet,recipes/N01-HXV.recipe.yaml
+N01-MZQ/BF,"NS:93,4",N01-MZQ,BF,1,constitutive 1-input,data/N01-MZQ/BF.parquet,recipes/N01-MZQ.recipe.yaml
+N01-MZQ/BF.2,"NS:93,1",N01-MZQ,BF,2,constitutive 1-input,data/N01-MZQ/BF.2.parquet,recipes/N01-MZQ.recipe.yaml
+N01-MZQ/MR,"NS:90,1",N01-MZQ,MR,1,constitutive 1-input,data/N01-MZQ/MR.parquet,recipes/N01-MZQ.recipe.yaml
+N01-MZQ/MR.2,"NS:89,2",N01-MZQ,MR,2,constitutive 1-input,data/N01-MZQ/MR.2.parquet,recipes/N01-MZQ.recipe.yaml
+N01-NEW/BF,"NS:82,3",N01-NEW,BF,1,constitutive 1-input,data/N01-NEW/BF.parquet,recipes/N01-NEW.recipe.yaml
+N01-NEW/YF,"NS:82,4",N01-NEW,YF,1,constitutive 1-input,data/N01-NEW/YF.parquet,recipes/N01-NEW.recipe.yaml
+N01-PFD/BF,"NS:86,3",N01-PFD,BF,1,constitutive 1-input,data/N01-PFD/BF.parquet,recipes/N01-PFD.recipe.yaml
+N01-PFD/YF,"NS:86,4",N01-PFD,YF,1,constitutive 1-input,data/N01-PFD/YF.parquet,recipes/N01-PFD.recipe.yaml
+N01-Q94/BF,"NS:91,3",N01-Q94,BF,1,constitutive 1-input,data/N01-Q94/BF.parquet,recipes/N01-Q94.recipe.yaml
+N01-Q94/BF.2,"NS:95,1",N01-Q94,BF,2,constitutive 1-input,data/N01-Q94/BF.2.parquet,recipes/N01-Q94.recipe.yaml
+N01-Q94/MR,"NS:92,2",N01-Q94,MR,1,constitutive 1-input,data/N01-Q94/MR.parquet,recipes/N01-Q94.recipe.yaml
+N01-Q94/MR.2,"NS:95,2",N01-Q94,MR,2,constitutive 1-input,data/N01-Q94/MR.2.parquet,recipes/N01-Q94.recipe.yaml
+N01-QWZ/BF,"NS:94,4",N01-QWZ,BF,1,constitutive 1-input,data/N01-QWZ/BF.parquet,recipes/N01-QWZ.recipe.yaml
+N01-QWZ/BF.2,"NS:89,4",N01-QWZ,BF,2,constitutive 1-input,data/N01-QWZ/BF.2.parquet,recipes/N01-QWZ.recipe.yaml
+N01-QWZ/MR,"NS:91,4",N01-QWZ,MR,1,constitutive 1-input,data/N01-QWZ/MR.parquet,recipes/N01-QWZ.recipe.yaml
+N01-QWZ/MR.2,"NS:95,3",N01-QWZ,MR,2,constitutive 1-input,data/N01-QWZ/MR.2.parquet,recipes/N01-QWZ.recipe.yaml
+N01-SFR/BF,"NS:96,2",N01-SFR,BF,1,constitutive 1-input,data/N01-SFR/BF.parquet,recipes/N01-SFR.recipe.yaml
+N01-SFR/BF.2,"NS:96,1",N01-SFR,BF,2,constitutive 1-input,data/N01-SFR/BF.2.parquet,recipes/N01-SFR.recipe.yaml
+N01-SFR/MR,"NS:91,2",N01-SFR,MR,1,constitutive 1-input,data/N01-SFR/MR.parquet,recipes/N01-SFR.recipe.yaml
+N01-SFR/MR.2,"NS:89,3",N01-SFR,MR,2,constitutive 1-input,data/N01-SFR/MR.2.parquet,recipes/N01-SFR.recipe.yaml
+N01-VGS/MR,"NS:81,4",N01-VGS,MR,1,constitutive 1-input,data/N01-VGS/MR.parquet,recipes/N01-VGS.recipe.yaml
+N01-VGS/NG,"NS:81,3",N01-VGS,NG,1,constitutive 1-input,data/N01-VGS/NG.parquet,recipes/N01-VGS.recipe.yaml
+N01-VTE/BF,"NS:84,1",N01-VTE,BF,1,constitutive 1-input,data/N01-VTE/BF.parquet,recipes/N01-VTE.recipe.yaml
+N01-VTE/YF,"NS:84,2",N01-VTE,YF,1,constitutive 1-input,data/N01-VTE/YF.parquet,recipes/N01-VTE.recipe.yaml
+N01-XR1/MR,"NS:80,4",N01-XR1,MR,1,constitutive 1-input,data/N01-XR1/MR.parquet,recipes/N01-XR1.recipe.yaml
+N01-XR1/NG,"NS:80,3",N01-XR1,NG,1,constitutive 1-input,data/N01-XR1/NG.parquet,recipes/N01-XR1.recipe.yaml
+N01-Y19/BF,"NS:83,3",N01-Y19,BF,1,constitutive 1-input,data/N01-Y19/BF.parquet,recipes/N01-Y19.recipe.yaml
+N01-Y19/YF,"NS:83,4",N01-Y19,YF,1,constitutive 1-input,data/N01-Y19/YF.parquet,recipes/N01-Y19.recipe.yaml
+N01-Z0P/BF,"NS:92,3",N01-Z0P,BF,1,constitutive 1-input,data/N01-Z0P/BF.parquet,recipes/N01-Z0P.recipe.yaml
+N01-Z0P/BF.2,"NS:90,2",N01-Z0P,BF,2,constitutive 1-input,data/N01-Z0P/BF.2.parquet,recipes/N01-Z0P.recipe.yaml
+N01-Z0P/MR,"NS:93,2",N01-Z0P,MR,1,constitutive 1-input,data/N01-Z0P/MR.parquet,recipes/N01-Z0P.recipe.yaml
+N01-Z0P/MR.2,"NS:91,1",N01-Z0P,MR,2,constitutive 1-input,data/N01-Z0P/MR.2.parquet,recipes/N01-Z0P.recipe.yaml
+N01-ZMC/BF,"NS:93,3",N01-ZMC,BF,1,constitutive 1-input,data/N01-ZMC/BF.parquet,recipes/N01-ZMC.recipe.yaml
+N01-ZMC/BF.2,"NS:94,1",N01-ZMC,BF,2,constitutive 1-input,data/N01-ZMC/BF.2.parquet,recipes/N01-ZMC.recipe.yaml
+N01-ZMC/MR,"NS:96,3",N01-ZMC,MR,1,constitutive 1-input,data/N01-ZMC/MR.parquet,recipes/N01-ZMC.recipe.yaml
+N01-ZMC/MR.2,"NS:88,3",N01-ZMC,MR,2,constitutive 1-input,data/N01-ZMC/MR.2.parquet,recipes/N01-ZMC.recipe.yaml
+N02-0S1/NG,"NS:97,2",N02-0S1,NG,1,constitutive 2-input,data/N02-0S1/NG.parquet,recipes/N02-0S1.recipe.yaml
+N02-47Y/NG,"NS:97,1",N02-47Y,NG,1,constitutive 2-input,data/N02-47Y/NG.parquet,recipes/N02-47Y.recipe.yaml
+N02-QAA/NG,"NS:97,3",N02-QAA,NG,1,constitutive 2-input,data/N02-QAA/NG.parquet,recipes/N02-QAA.recipe.yaml
+N03-7YM/NG,"NS:99,4",N03-7YM,NG,1,constitutive 3-input,data/N03-7YM/NG.parquet,recipes/N03-7YM.recipe.yaml
+N03-CQE/NG,"NS:98,2",N03-CQE,NG,1,constitutive 3-input,data/N03-CQE/NG.parquet,recipes/N03-CQE.recipe.yaml
+N03-FX0/NG,"NS:97,4",N03-FX0,NG,1,constitutive 3-input,data/N03-FX0/NG.parquet,recipes/N03-FX0.recipe.yaml
+N03-HE7/NG,"NS:98,1",N03-HE7,NG,1,constitutive 3-input,data/N03-HE7/NG.parquet,recipes/N03-HE7.recipe.yaml
+N03-HMT/NG,"NS:99,1",N03-HMT,NG,1,constitutive 3-input,data/N03-HMT/NG.parquet,recipes/N03-HMT.recipe.yaml
+N03-MR4/NG,"NS:99,2",N03-MR4,NG,1,constitutive 3-input,data/N03-MR4/NG.parquet,recipes/N03-MR4.recipe.yaml
+N03-RE7/NG,"NS:99,3",N03-RE7,NG,1,constitutive 3-input,data/N03-RE7/NG.parquet,recipes/N03-RE7.recipe.yaml
+N03-S64/NG,"NS:98,4",N03-S64,NG,1,constitutive 3-input,data/N03-S64/NG.parquet,recipes/N03-S64.recipe.yaml
+N03-WEZ/NG,"NS:98,3",N03-WEZ,NG,1,constitutive 3-input,data/N03-WEZ/NG.parquet,recipes/N03-WEZ.recipe.yaml
+R33-2FD/NG,"Lbr:1,3",R33-2FD,NG,1,bandpass right CasE+PgU→Csy4,data/R33-2FD/NG.parquet,recipes/R33-2FD.recipe.yaml
+R33-2XW/NG,"Lbr:1,4",R33-2XW,NG,1,bandpass right CasE+PgU→Csy4,data/R33-2XW/NG.parquet,recipes/R33-2XW.recipe.yaml
+R33-4A0/NG,"Lbr:3,2",R33-4A0,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 8x REC),data/R33-4A0/NG.parquet,recipes/R33-4A0.recipe.yaml
+R33-5Q5/NG,"Lbr:2,2",R33-5Q5,NG,1,bandpass right CasE+PgU→Csy4,data/R33-5Q5/NG.parquet,recipes/R33-5Q5.recipe.yaml
+R33-64P/NG,"Lbr:1,1",R33-64P,NG,1,bandpass right CasE+PgU→Csy4,data/R33-64P/NG.parquet,recipes/R33-64P.recipe.yaml
+R33-94S/NG,"Lbr:2,3",R33-94S,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 5x REC),data/R33-94S/NG.parquet,recipes/R33-94S.recipe.yaml
+R33-EW3/NG,"Lbr:1,2",R33-EW3,NG,1,bandpass right CasE+PgU→Csy4,data/R33-EW3/NG.parquet,recipes/R33-EW3.recipe.yaml
+R33-H15/NG,"Lbr:3,3",R33-H15,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 8x REC),data/R33-H15/NG.parquet,recipes/R33-H15.recipe.yaml
+R33-JXP/NG,"Lbr:2,1",R33-JXP,NG,1,bandpass right CasE+PgU→Csy4,data/R33-JXP/NG.parquet,recipes/R33-JXP.recipe.yaml
+R33-M18/NG,"Lbr:3,4",R33-M18,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 1x ERN + 8x REC),data/R33-M18/NG.parquet,recipes/R33-M18.recipe.yaml
+R33-M98/NG,"Lbr:3,1",R33-M98,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 8x REC),data/R33-M98/NG.parquet,recipes/R33-M98.recipe.yaml
+R33-XHS/NG,"Lbr:2,4",R33-XHS,NG,1,bandpass right CasE+PgU→Csy4 (Csy4: 8x ERN; CasE: 8x REC; PgU: 5x REC),data/R33-XHS/NG.parquet,recipes/R33-XHS.recipe.yaml
+S12-01D/YF,"NS:18,4",S12-01D,YF,1,single CasE (6x ERN),data/S12-01D/YF.parquet,recipes/S12-01D.recipe.yaml
+S12-04F/YF,"NS:15,1",S12-04F,YF,1,single CasE (4x ERN + 2x REC),data/S12-04F/YF.parquet,recipes/S12-04F.recipe.yaml
+S12-073/YF,"NS:49,1",S12-073,YF,1,single PgU (weak ERN + 3x REC),data/S12-073/YF.parquet,recipes/S12-073.recipe.yaml
+S12-0AA/YF,"NS:15,4",S12-0AA,YF,1,single CasE (4x ERN + 5x REC),data/S12-0AA/YF.parquet,recipes/S12-0AA.recipe.yaml
+S12-0BY/YF,"NS:32,1",S12-0BY,YF,1,single Csy4 (1x ERN + 8x REC),data/S12-0BY/YF.parquet,recipes/S12-0BY.recipe.yaml
+S12-0MY/YF,"NS:66,3",S12-0MY,YF,1,single PgU (2x REC),data/S12-0MY/YF.parquet,recipes/S12-0MY.recipe.yaml
+S12-0V2/NG,"NS:3,1",S12-0V2,NG,1,single PgU (8x ERN),data/S12-0V2/NG.parquet,recipes/S12-0V2.recipe.yaml
+S12-13V/YF,"NS:53,2",S12-13V,YF,1,single PgU (2x ERN + 2x REC),data/S12-13V/YF.parquet,recipes/S12-13V.recipe.yaml
+S12-142/YF,"NS:66,2",S12-142,YF,1,single PgU (1x REC),data/S12-142/YF.parquet,recipes/S12-142.recipe.yaml
+S12-185/YF,"NS:40,1",S12-185,YF,1,single Csy4 (5x ERN + 3x REC),data/S12-185/YF.parquet,recipes/S12-185.recipe.yaml
+S12-1BQ/YF,"NS:25,4",S12-1BQ,YF,1,single CasE (1x REC),data/S12-1BQ/YF.parquet,recipes/S12-1BQ.recipe.yaml
+S12-1DN/YF,"NS:60,3",S12-1DN,YF,1,single PgU (5x ERN + 4x REC),data/S12-1DN/YF.parquet,recipes/S12-1DN.recipe.yaml
+S12-1EP/YF,"NS:19,2",S12-1EP,YF,1,single CasE (6x ERN + 1x REC),data/S12-1EP/YF.parquet,recipes/S12-1EP.recipe.yaml
+S12-1JM/YF,"NS:59,3",S12-1JM,YF,1,single PgU (5x ERN + weak REC),data/S12-1JM/YF.parquet,recipes/S12-1JM.recipe.yaml
+S12-1KC/YF,"NS:25,2",S12-1KC,YF,1,single CasE (weak ERN + 8x REC),data/S12-1KC/YF.parquet,recipes/S12-1KC.recipe.yaml
+S12-1V4/YF,"NS:29,4",S12-1V4,YF,1,single Csy4 (weak ERN + 8x REC),data/S12-1V4/YF.parquet,recipes/S12-1V4.recipe.yaml
+S12-21Q/YF,"NS:18,2",S12-21Q,YF,1,single CasE (5x ERN + 6x REC),data/S12-21Q/YF.parquet,recipes/S12-21Q.recipe.yaml
+S12-23D/YF,"NS:54,3",S12-23D,YF,1,single PgU (2x ERN + 8x REC),data/S12-23D/YF.parquet,recipes/S12-23D.recipe.yaml
+S12-23H/YF,"NS:33,1",S12-23H,YF,1,single Csy4 (2x ERN + 2x REC),data/S12-23H/YF.parquet,recipes/S12-23H.recipe.yaml
+S12-2AB/YF,"NS:32,2",S12-2AB,YF,1,single Csy4 (2x ERN),data/S12-2AB/YF.parquet,recipes/S12-2AB.recipe.yaml
+S12-2D4/YF,"NS:58,1",S12-2D4,YF,1,single PgU (4x ERN + 3x REC),data/S12-2D4/YF.parquet,recipes/S12-2D4.recipe.yaml
+S12-2DH/YF,"NS:47,3",S12-2DH,YF,1,single Csy4 (8x REC),data/S12-2DH/YF.parquet,recipes/S12-2DH.recipe.yaml
+S12-2DK/YF,"NS:21,1",S12-2DK,YF,1,single CasE (8x ERN),data/S12-2DK/YF.parquet,recipes/S12-2DK.recipe.yaml
+S12-2ER/YF,"NS:43,1",S12-2ER,YF,1,single Csy4 (6x ERN + 6x REC),data/S12-2ER/YF.parquet,recipes/S12-2ER.recipe.yaml
+S12-2M1/YF,"NS:26,1",S12-2M1,YF,1,single CasE (2x REC),data/S12-2M1/YF.parquet,recipes/S12-2M1.recipe.yaml
+S12-301/NG,"NS:5,3",S12-301,NG,1,single Csy4,data/S12-301/NG.parquet,recipes/S12-301.recipe.yaml
+S12-34V/YF,"NS:30,1",S12-34V,YF,1,single Csy4 (1x ERN),data/S12-34V/YF.parquet,recipes/S12-34V.recipe.yaml
+S12-36T/NG,"NS:68,4",S12-36T,NG,1,single PgU,data/S12-36T/NG.parquet,recipes/S12-36T.recipe.yaml
+S12-3B6/YF,"NS:60,1",S12-3B6,YF,1,single PgU (5x ERN + 2x REC),data/S12-3B6/YF.parquet,recipes/S12-3B6.recipe.yaml
+S12-3BA/YF,"NS:64,4",S12-3BA,YF,1,single PgU (8x ERN + 3x REC),data/S12-3BA/YF.parquet,recipes/S12-3BA.recipe.yaml
+S12-3H3/YF,"NS:42,3",S12-3H3,YF,1,single Csy4 (6x ERN + 4x REC),data/S12-3H3/YF.parquet,recipes/S12-3H3.recipe.yaml
+S12-3M8/YF,"NS:22,3",S12-3M8,YF,1,single CasE (8x ERN + 5x REC),data/S12-3M8/YF.parquet,recipes/S12-3M8.recipe.yaml
+S12-3MS/YF,"NS:52,1",S12-3MS,YF,1,single PgU (1x ERN + 6x REC),data/S12-3MS/YF.parquet,recipes/S12-3MS.recipe.yaml
+S12-3NZ/YF,"NS:20,3",S12-3NZ,YF,1,single CasE (6x ERN + 6x REC),data/S12-3NZ/YF.parquet,recipes/S12-3NZ.recipe.yaml
+S12-3WC/YF,"NS:63,3",S12-3WC,YF,1,single PgU (6x ERN + 8x REC),data/S12-3WC/YF.parquet,recipes/S12-3WC.recipe.yaml
+S12-40P/YF,"NS:46,2",S12-40P,YF,1,single Csy4 (2x REC),data/S12-40P/YF.parquet,recipes/S12-40P.recipe.yaml
+S12-43Q/YF,"NS:25,1",S12-43Q,YF,1,single CasE (weak ERN + 6x REC),data/S12-43Q/YF.parquet,recipes/S12-43Q.recipe.yaml
+S12-457/YF,"NS:38,1",S12-457,YF,1,single Csy4 (4x ERN + 4x REC),data/S12-457/YF.parquet,recipes/S12-457.recipe.yaml
+S12-48C/YF,"NS:19,1",S12-48C,YF,1,single CasE (6x ERN + weak REC),data/S12-48C/YF.parquet,recipes/S12-48C.recipe.yaml
+S12-4BS/YF,"NS:54,4",S12-4BS,YF,1,single PgU (3x ERN),data/S12-4BS/YF.parquet,recipes/S12-4BS.recipe.yaml
+S12-4FA/YF,"NS:65,4",S12-4FA,YF,1,single PgU (8x ERN + 8x REC),data/S12-4FA/YF.parquet,recipes/S12-4FA.recipe.yaml
+S12-4JP/YF,"NS:14,4",S12-4JP,YF,1,single CasE (4x ERN + 1x REC),data/S12-4JP/YF.parquet,recipes/S12-4JP.recipe.yaml
+S12-4KJ/YF,"NS:17,1",S12-4KJ,YF,1,single CasE (5x ERN + 1x REC),data/S12-4KJ/YF.parquet,recipes/S12-4KJ.recipe.yaml
+S12-4N7/YF,"NS:8,3",S12-4N7,YF,1,single CasE (1x ERN + 3x REC),data/S12-4N7/YF.parquet,recipes/S12-4N7.recipe.yaml
+S12-4ST/YF,"NS:41,2",S12-4ST,YF,1,single Csy4 (6x ERN),data/S12-4ST/YF.parquet,recipes/S12-4ST.recipe.yaml
+S12-4YZ/YF,"NS:64,1",S12-4YZ,YF,1,single PgU (8x ERN + weak REC),data/S12-4YZ/YF.parquet,recipes/S12-4YZ.recipe.yaml
+S12-52A/NG,"NS:1,3",S12-52A,NG,1,single PgU (1x ERN),data/S12-52A/NG.parquet,recipes/S12-52A.recipe.yaml
+S12-54J/YF,"NS:37,3",S12-54J,YF,1,single Csy4 (4x ERN + 2x REC),data/S12-54J/YF.parquet,recipes/S12-54J.recipe.yaml
+S12-58V/YF,"NS:28,2",S12-58V,YF,1,single Csy4 (weak ERN + 1x REC),data/S12-58V/YF.parquet,recipes/S12-58V.recipe.yaml
+S12-5B3/YF,"NS:51,2",S12-5B3,YF,1,single PgU (1x ERN + 3x REC),data/S12-5B3/YF.parquet,recipes/S12-5B3.recipe.yaml
+S12-5CH/YF,"NS:62,2",S12-5CH,YF,1,single PgU (6x ERN + 2x REC),data/S12-5CH/YF.parquet,recipes/S12-5CH.recipe.yaml
+S12-5NP/YF,"NS:55,4",S12-5NP,YF,1,single PgU (3x ERN + 3x REC),data/S12-5NP/YF.parquet,recipes/S12-5NP.recipe.yaml
+S12-5R7/YF,"NS:61,4",S12-5R7,YF,1,single PgU (6x ERN + weak REC),data/S12-5R7/YF.parquet,recipes/S12-5R7.recipe.yaml
+S12-5TE/YF,"NS:12,4",S12-5TE,YF,1,single CasE (3x ERN + 2x REC),data/S12-5TE/YF.parquet,recipes/S12-5TE.recipe.yaml
+S12-5W6/NG,"NS:69,4",S12-5W6,NG,1,single PgU,data/S12-5W6/NG.parquet,recipes/S12-5W6.recipe.yaml
+S12-5WC/YF,"NS:62,1",S12-5WC,YF,1,single PgU (6x ERN + 1x REC),data/S12-5WC/YF.parquet,recipes/S12-5WC.recipe.yaml
+S12-61B/YF,"NS:58,4",S12-61B,YF,1,single PgU (4x ERN + 6x REC),data/S12-61B/YF.parquet,recipes/S12-61B.recipe.yaml
+S12-6A9/YF,"NS:30,2",S12-6A9,YF,1,single Csy4 (1x ERN + weak REC),data/S12-6A9/YF.parquet,recipes/S12-6A9.recipe.yaml
+S12-6AM/YF,"NS:45,3",S12-6AM,YF,1,single Csy4 (8x ERN + 8x REC),data/S12-6AM/YF.parquet,recipes/S12-6AM.recipe.yaml
+S12-6E0/YF,"NS:52,2",S12-6E0,YF,1,single PgU (1x ERN + 8x REC),data/S12-6E0/YF.parquet,recipes/S12-6E0.recipe.yaml
+S12-6KM/YF,"NS:21,3",S12-6KM,YF,1,single CasE (8x ERN + 1x REC),data/S12-6KM/YF.parquet,recipes/S12-6KM.recipe.yaml
+S12-6MV/YF,"NS:57,3",S12-6MV,YF,1,single PgU (4x ERN + 1x REC),data/S12-6MV/YF.parquet,recipes/S12-6MV.recipe.yaml
+S12-6YA/YF,"NS:24,3",S12-6YA,YF,1,single CasE (weak ERN + 4x REC),data/S12-6YA/YF.parquet,recipes/S12-6YA.recipe.yaml
+S12-73G/NG,"NS:4,2",S12-73G,NG,1,single CasE,data/S12-73G/NG.parquet,recipes/S12-73G.recipe.yaml
+S12-74W/YF,"NS:9,2",S12-74W,YF,1,single CasE (1x ERN + 6x REC),data/S12-74W/YF.parquet,recipes/S12-74W.recipe.yaml
+S12-798/YF,"NS:59,1",S12-798,YF,1,single PgU (4x ERN + 8x REC),data/S12-798/YF.parquet,recipes/S12-798.recipe.yaml
+S12-7HN/YF,"NS:9,4",S12-7HN,YF,1,single CasE (2x ERN),data/S12-7HN/YF.parquet,recipes/S12-7HN.recipe.yaml
+S12-7JH/NG,"NS:2,1",S12-7JH,NG,1,single PgU (3x ERN),data/S12-7JH/NG.parquet,recipes/S12-7JH.recipe.yaml
+S12-7M9/YF,"NS:26,2",S12-7M9,YF,1,single CasE (3x REC),data/S12-7M9/YF.parquet,recipes/S12-7M9.recipe.yaml
+S12-7SB/YF,"NS:43,2",S12-7SB,YF,1,single Csy4 (6x ERN + 8x REC),data/S12-7SB/YF.parquet,recipes/S12-7SB.recipe.yaml
+S12-7Y6/YF,"NS:52,4",S12-7Y6,YF,1,single PgU (2x ERN + weak REC),data/S12-7Y6/YF.parquet,recipes/S12-7Y6.recipe.yaml
+S12-83H/YF,"NS:10,1",S12-83H,YF,1,single CasE (2x ERN + weak REC),data/S12-83H/YF.parquet,recipes/S12-83H.recipe.yaml
+S12-86D/YF,"NS:62,4",S12-86D,YF,1,single PgU (6x ERN + 4x REC),data/S12-86D/YF.parquet,recipes/S12-86D.recipe.yaml
+S12-8K2/YF,"NS:22,4",S12-8K2,YF,1,single CasE (8x ERN + 6x REC),data/S12-8K2/YF.parquet,recipes/S12-8K2.recipe.yaml
+S12-8R9/NG,"NS:3,2",S12-8R9,NG,1,single CasE,data/S12-8R9/NG.parquet,recipes/S12-8R9.recipe.yaml
+S12-8RT/NG,"NS:1,2",S12-8RT,NG,1,single PgU (weak ERN),data/S12-8RT/NG.parquet,recipes/S12-8RT.recipe.yaml
+S12-8S6/YF,"NS:55,2",S12-8S6,YF,1,single PgU (3x ERN + 1x REC),data/S12-8S6/YF.parquet,recipes/S12-8S6.recipe.yaml
+S12-8TN/YF,"NS:11,3",S12-8TN,YF,1,single CasE (2x ERN + 6x REC),data/S12-8TN/YF.parquet,recipes/S12-8TN.recipe.yaml
+S12-90E/YF,"NS:44,1",S12-90E,YF,1,single Csy4 (8x ERN + 1x REC),data/S12-90E/YF.parquet,recipes/S12-90E.recipe.yaml
+S12-91D/NG,"NS:69,3",S12-91D,NG,1,single PgU,data/S12-91D/NG.parquet,recipes/S12-91D.recipe.yaml
+S12-962/YF,"NS:23,3",S12-962,YF,1,single CasE (weak ERN + weak REC),data/S12-962/YF.parquet,recipes/S12-962.recipe.yaml
+S12-9A7/YF,"NS:50,2",S12-9A7,YF,1,single PgU (1x ERN),data/S12-9A7/YF.parquet,recipes/S12-9A7.recipe.yaml
+S12-9DD/YF,"NS:62,3",S12-9DD,YF,1,single PgU (6x ERN + 3x REC),data/S12-9DD/YF.parquet,recipes/S12-9DD.recipe.yaml
+S12-9GB/NG,"NS:7,1",S12-9GB,NG,1,single Csy4,data/S12-9GB/NG.parquet,recipes/S12-9GB.recipe.yaml
+S12-9GZ/YF,"NS:44,2",S12-9GZ,YF,1,single Csy4 (8x ERN + 2x REC),data/S12-9GZ/YF.parquet,recipes/S12-9GZ.recipe.yaml
+S12-9K9/YF,"NS:67,3",S12-9K9,YF,1,single PgU (6x REC),data/S12-9K9/YF.parquet,recipes/S12-9K9.recipe.yaml
+S12-9Q4/NG,"NS:4,1",S12-9Q4,NG,1,single CasE,data/S12-9Q4/NG.parquet,recipes/S12-9Q4.recipe.yaml
+S12-9Q8/YF,"NS:63,1",S12-9Q8,YF,1,single PgU (6x ERN + 5x REC),data/S12-9Q8/YF.parquet,recipes/S12-9Q8.recipe.yaml
+S12-9T9/YF,"NS:42,4",S12-9T9,YF,1,single Csy4 (6x ERN + 5x REC),data/S12-9T9/YF.parquet,recipes/S12-9T9.recipe.yaml
+S12-9TX/YF,"NS:57,2",S12-9TX,YF,1,single PgU (4x ERN + weak REC),data/S12-9TX/YF.parquet,recipes/S12-9TX.recipe.yaml
+S12-9ZM/YF,"NS:48,1",S12-9ZM,YF,1,single PgU (weak ERN),data/S12-9ZM/YF.parquet,recipes/S12-9ZM.recipe.yaml
+S12-A0B/YF,"NS:14,3",S12-A0B,YF,1,single CasE (4x ERN + weak REC),data/S12-A0B/YF.parquet,recipes/S12-A0B.recipe.yaml
+S12-A93/YF,"NS:47,1",S12-A93,YF,1,single Csy4 (5x REC),data/S12-A93/YF.parquet,recipes/S12-A93.recipe.yaml
+S12-AAK/YF,"NS:38,4",S12-AAK,YF,1,single Csy4 (4x ERN + 8x REC),data/S12-AAK/YF.parquet,recipes/S12-AAK.recipe.yaml
+S12-ABE/YF,"NS:12,3",S12-ABE,YF,1,single CasE (3x ERN + 1x REC),data/S12-ABE/YF.parquet,recipes/S12-ABE.recipe.yaml
+S12-AEH/YF,"NS:48,4",S12-AEH,YF,1,single PgU (weak ERN + 2x REC),data/S12-AEH/YF.parquet,recipes/S12-AEH.recipe.yaml
+S12-AG3/YF,"NS:51,4",S12-AG3,YF,1,single PgU (1x ERN + 5x REC),data/S12-AG3/YF.parquet,recipes/S12-AG3.recipe.yaml
+S12-AGV/YF,"NS:35,4",S12-AGV,YF,1,single Csy4 (3x ERN + 4x REC),data/S12-AGV/YF.parquet,recipes/S12-AGV.recipe.yaml
+S12-AQN/YF,"NS:61,1",S12-AQN,YF,1,single PgU (5x ERN + 6x REC),data/S12-AQN/YF.parquet,recipes/S12-AQN.recipe.yaml
+S12-B3D/YF,"NS:50,4",S12-B3D,YF,1,single PgU (1x ERN + 1x REC),data/S12-B3D/YF.parquet,recipes/S12-B3D.recipe.yaml
+S12-B3X/NG,"NS:1,1",S12-B3X,NG,1,single PgU,data/S12-B3X/NG.parquet,recipes/S12-B3X.recipe.yaml
+S12-B3X/NG.2,"NS:68,1",S12-B3X,NG,2,single PgU,data/S12-B3X/NG.2.parquet,recipes/S12-B3X.recipe.yaml
+S12-B7Q/YF,"NS:38,3",S12-B7Q,YF,1,single Csy4 (4x ERN + 6x REC),data/S12-B7Q/YF.parquet,recipes/S12-B7Q.recipe.yaml
+S12-B8N/YF,"NS:60,2",S12-B8N,YF,1,single PgU (5x ERN + 3x REC),data/S12-B8N/YF.parquet,recipes/S12-B8N.recipe.yaml
+S12-B9C/YF,"NS:40,4",S12-B9C,YF,1,single Csy4 (5x ERN + 6x REC),data/S12-B9C/YF.parquet,recipes/S12-B9C.recipe.yaml
+S12-BBQ/YF,"NS:15,2",S12-BBQ,YF,1,single CasE (4x ERN + 3x REC),data/S12-BBQ/YF.parquet,recipes/S12-BBQ.recipe.yaml
+S12-BJW/NG,"NS:6,4",S12-BJW,NG,1,single Csy4,data/S12-BJW/NG.parquet,recipes/S12-BJW.recipe.yaml
+S12-BQY/NG,"NS:6,1",S12-BQY,NG,1,single Csy4,data/S12-BQY/NG.parquet,recipes/S12-BQY.recipe.yaml
+S12-BWQ/YF,"NS:49,4",S12-BWQ,YF,1,single PgU (weak ERN + 6x REC),data/S12-BWQ/YF.parquet,recipes/S12-BWQ.recipe.yaml
+S12-BWV/YF,"NS:17,2",S12-BWV,YF,1,single CasE (5x ERN + 2x REC),data/S12-BWV/YF.parquet,recipes/S12-BWV.recipe.yaml
+S12-C1S/YF,"NS:34,4",S12-C1S,YF,1,single Csy4 (3x ERN + weak REC),data/S12-C1S/YF.parquet,recipes/S12-C1S.recipe.yaml
+S12-C5T/YF,"NS:7,3",S12-C5T,YF,1,single CasE (1x ERN),data/S12-C5T/YF.parquet,recipes/S12-C5T.recipe.yaml
+S12-C7S/NG,"NS:5,1",S12-C7S,NG,1,single CasE,data/S12-C7S/NG.parquet,recipes/S12-C7S.recipe.yaml
+S12-CGX/YF,"NS:63,2",S12-CGX,YF,1,single PgU (6x ERN + 6x REC),data/S12-CGX/YF.parquet,recipes/S12-CGX.recipe.yaml
+S12-CMV/YF,"NS:43,3",S12-CMV,YF,1,single Csy4 (8x ERN),data/S12-CMV/YF.parquet,recipes/S12-CMV.recipe.yaml
+S12-CPT/YF,"NS:50,1",S12-CPT,YF,1,single PgU (weak ERN + 8x REC),data/S12-CPT/YF.parquet,recipes/S12-CPT.recipe.yaml
+S12-CZV/NG,"NS:2,3",S12-CZV,NG,1,single PgU (5x ERN),data/S12-CZV/NG.parquet,recipes/S12-CZV.recipe.yaml
+S12-D39/YF,"NS:45,2",S12-D39,YF,1,single Csy4 (8x ERN + 6x REC),data/S12-D39/YF.parquet,recipes/S12-D39.recipe.yaml
+S12-DA9/YF,"NS:61,2",S12-DA9,YF,1,single PgU (5x ERN + 8x REC),data/S12-DA9/YF.parquet,recipes/S12-DA9.recipe.yaml
+S12-DKK/YF,"NS:26,3",S12-DKK,YF,1,single CasE (4x REC),data/S12-DKK/YF.parquet,recipes/S12-DKK.recipe.yaml
+S12-DQQ/YF,"NS:14,1",S12-DQQ,YF,1,single CasE (3x ERN + 8x REC),data/S12-DQQ/YF.parquet,recipes/S12-DQQ.recipe.yaml
+S12-DZB/YF,"NS:67,4",S12-DZB,YF,1,single PgU (8x REC),data/S12-DZB/YF.parquet,recipes/S12-DZB.recipe.yaml
+S12-E2V/YF,"NS:8,2",S12-E2V,YF,1,single CasE (1x ERN + 2x REC),data/S12-E2V/YF.parquet,recipes/S12-E2V.recipe.yaml
+S12-E4T/YF,"NS:39,4",S12-E4T,YF,1,single Csy4 (5x ERN + 2x REC),data/S12-E4T/YF.parquet,recipes/S12-E4T.recipe.yaml
+S12-E5B/NG,"NS:6,2",S12-E5B,NG,1,single Csy4,data/S12-E5B/NG.parquet,recipes/S12-E5B.recipe.yaml
+S12-E6B/YF,"NS:35,1",S12-E6B,YF,1,single Csy4 (3x ERN + 1x REC),data/S12-E6B/YF.parquet,recipes/S12-E6B.recipe.yaml
+S12-E7F/YF,"NS:47,2",S12-E7F,YF,1,single Csy4 (6x REC),data/S12-E7F/YF.parquet,recipes/S12-E7F.recipe.yaml
+S12-E8Y/YF,"NS:60,4",S12-E8Y,YF,1,single PgU (5x ERN + 5x REC),data/S12-E8Y/YF.parquet,recipes/S12-E8Y.recipe.yaml
+S12-E9V/YF,"NS:13,1",S12-E9V,YF,1,single CasE (3x ERN + 3x REC),data/S12-E9V/YF.parquet,recipes/S12-E9V.recipe.yaml
+S12-F02/YF,"NS:44,4",S12-F02,YF,1,single Csy4 (8x ERN + 4x REC),data/S12-F02/YF.parquet,recipes/S12-F02.recipe.yaml
+S12-F1W/YF,"NS:58,2",S12-F1W,YF,1,single PgU (4x ERN + 4x REC),data/S12-F1W/YF.parquet,recipes/S12-F1W.recipe.yaml
+S12-F35/YF,"NS:34,2",S12-F35,YF,1,single Csy4 (2x ERN + 8x REC),data/S12-F35/YF.parquet,recipes/S12-F35.recipe.yaml
+S12-F4J/YF,"NS:27,1",S12-F4J,YF,1,single CasE (6x REC),data/S12-F4J/YF.parquet,recipes/S12-F4J.recipe.yaml
+S12-F7D/NG,"NS:68,3",S12-F7D,NG,1,single PgU,data/S12-F7D/NG.parquet,recipes/S12-F7D.recipe.yaml
+S12-F8M/YF,"NS:59,2",S12-F8M,YF,1,single PgU (5x ERN),data/S12-F8M/YF.parquet,recipes/S12-F8M.recipe.yaml
+S12-FDQ/YF,"NS:33,3",S12-FDQ,YF,1,single Csy4 (2x ERN + 4x REC),data/S12-FDQ/YF.parquet,recipes/S12-FDQ.recipe.yaml
+S12-FK0/YF,"NS:57,1",S12-FK0,YF,1,single PgU (4x ERN),data/S12-FK0/YF.parquet,recipes/S12-FK0.recipe.yaml
+S12-FPP/YF,"NS:27,3",S12-FPP,YF,1,single Csy4,data/S12-FPP/YF.parquet,recipes/S12-FPP.recipe.yaml
+S12-FQP/YF,"NS:49,2",S12-FQP,YF,1,single PgU (weak ERN + 4x REC),data/S12-FQP/YF.parquet,recipes/S12-FQP.recipe.yaml
+S12-G59/YF,"NS:56,2",S12-G59,YF,1,single PgU (3x ERN + 5x REC),data/S12-G59/YF.parquet,recipes/S12-G59.recipe.yaml
+S12-G5Z/NG,"NS:3,4",S12-G5Z,NG,1,single CasE,data/S12-G5Z/NG.parquet,recipes/S12-G5Z.recipe.yaml
+S12-GCN/YF,"NS:31,3",S12-GCN,YF,1,single Csy4 (1x ERN + 5x REC),data/S12-GCN/YF.parquet,recipes/S12-GCN.recipe.yaml
+S12-GDV/YF,"NS:31,4",S12-GDV,YF,1,single Csy4 (1x ERN + 6x REC),data/S12-GDV/YF.parquet,recipes/S12-GDV.recipe.yaml
+S12-GJZ/YF,"NS:15,3",S12-GJZ,YF,1,single CasE (4x ERN + 4x REC),data/S12-GJZ/YF.parquet,recipes/S12-GJZ.recipe.yaml
+S12-GRA/YF,"NS:7,2",S12-GRA,YF,1,single CasE,data/S12-GRA/YF.parquet,recipes/S12-GRA.recipe.yaml
+S12-GSX/YF,"NS:16,4",S12-GSX,YF,1,single CasE (5x ERN + weak REC),data/S12-GSX/YF.parquet,recipes/S12-GSX.recipe.yaml
+S12-GW8/YF,"NS:36,1",S12-GW8,YF,1,single Csy4 (3x ERN + 5x REC),data/S12-GW8/YF.parquet,recipes/S12-GW8.recipe.yaml
+S12-GWA/YF,"NS:20,4",S12-GWA,YF,1,single CasE (6x ERN + 8x REC),data/S12-GWA/YF.parquet,recipes/S12-GWA.recipe.yaml
+S12-GY4/YF,"NS:17,3",S12-GY4,YF,1,single CasE (5x ERN + 3x REC),data/S12-GY4/YF.parquet,recipes/S12-GY4.recipe.yaml
+S12-H13/YF,"NS:23,4",S12-H13,YF,1,single CasE (weak ERN + 1x REC),data/S12-H13/YF.parquet,recipes/S12-H13.recipe.yaml
+S12-HC6/YF,"NS:32,4",S12-HC6,YF,1,single Csy4 (2x ERN + 1x REC),data/S12-HC6/YF.parquet,recipes/S12-HC6.recipe.yaml
+S12-HJF/YF,"NS:54,2",S12-HJF,YF,1,single PgU (2x ERN + 6x REC),data/S12-HJF/YF.parquet,recipes/S12-HJF.recipe.yaml
+S12-HQR/YF,"NS:20,1",S12-HQR,YF,1,single CasE (6x ERN + 4x REC),data/S12-HQR/YF.parquet,recipes/S12-HQR.recipe.yaml
+S12-HSD/YF,"NS:10,2",S12-HSD,YF,1,single CasE (2x ERN + 1x REC),data/S12-HSD/YF.parquet,recipes/S12-HSD.recipe.yaml
+S12-HT6/YF,"NS:65,1",S12-HT6,YF,1,single PgU (8x ERN + 4x REC),data/S12-HT6/YF.parquet,recipes/S12-HT6.recipe.yaml
+S12-J3J/YF,"NS:29,3",S12-J3J,YF,1,single Csy4 (weak ERN + 6x REC),data/S12-J3J/YF.parquet,recipes/S12-J3J.recipe.yaml
+S12-J4V/YF,"NS:47,4",S12-J4V,YF,1,single PgU,data/S12-J4V/YF.parquet,recipes/S12-J4V.recipe.yaml
+S12-J9G/YF,"NS:54,1",S12-J9G,YF,1,single PgU (2x ERN + 5x REC),data/S12-J9G/YF.parquet,recipes/S12-J9G.recipe.yaml
+S12-JAM/YF,"NS:31,1",S12-JAM,YF,1,single Csy4 (1x ERN + 3x REC),data/S12-JAM/YF.parquet,recipes/S12-JAM.recipe.yaml
+S12-JBA/YF,"NS:16,1",S12-JBA,YF,1,single CasE (4x ERN + 6x REC),data/S12-JBA/YF.parquet,recipes/S12-JBA.recipe.yaml
+S12-JBC/YF,"NS:30,3",S12-JBC,YF,1,single Csy4 (1x ERN + 1x REC),data/S12-JBC/YF.parquet,recipes/S12-JBC.recipe.yaml
+S12-JJE/YF,"NS:30,4",S12-JJE,YF,1,single Csy4 (1x ERN + 2x REC),data/S12-JJE/YF.parquet,recipes/S12-JJE.recipe.yaml
+S12-JKB/YF,"NS:26,4",S12-JKB,YF,1,single CasE (5x REC),data/S12-JKB/YF.parquet,recipes/S12-JKB.recipe.yaml
+S12-JQE/YF,"NS:19,3",S12-JQE,YF,1,single CasE (6x ERN + 2x REC),data/S12-JQE/YF.parquet,recipes/S12-JQE.recipe.yaml
+S12-JTR/YF,"NS:56,3",S12-JTR,YF,1,single PgU (3x ERN + 6x REC),data/S12-JTR/YF.parquet,recipes/S12-JTR.recipe.yaml
+S12-JVA/YF,"NS:14,2",S12-JVA,YF,1,single CasE (4x ERN),data/S12-JVA/YF.parquet,recipes/S12-JVA.recipe.yaml
+S12-JXN/YF,"NS:41,1",S12-JXN,YF,1,single Csy4 (5x ERN + 8x REC),data/S12-JXN/YF.parquet,recipes/S12-JXN.recipe.yaml
+S12-K29/YF,"NS:38,2",S12-K29,YF,1,single Csy4 (4x ERN + 5x REC),data/S12-K29/YF.parquet,recipes/S12-K29.recipe.yaml
+S12-K6M/YF,"NS:45,4",S12-K6M,YF,1,single Csy4 (weak REC),data/S12-K6M/YF.parquet,recipes/S12-K6M.recipe.yaml
+S12-KCM/YF,"NS:13,2",S12-KCM,YF,1,single CasE (3x ERN + 4x REC),data/S12-KCM/YF.parquet,recipes/S12-KCM.recipe.yaml
+S12-KG9/YF,"NS:58,3",S12-KG9,YF,1,single PgU (4x ERN + 5x REC),data/S12-KG9/YF.parquet,recipes/S12-KG9.recipe.yaml
+S12-KQD/NG,"NS:5,4",S12-KQD,NG,1,single Csy4,data/S12-KQD/NG.parquet,recipes/S12-KQD.recipe.yaml
+S12-KY1/YF,"NS:51,1",S12-KY1,YF,1,single PgU (1x ERN + 2x REC),data/S12-KY1/YF.parquet,recipes/S12-KY1.recipe.yaml
+S12-M2V/YF,"NS:41,4",S12-M2V,YF,1,single Csy4 (6x ERN + 1x REC),data/S12-M2V/YF.parquet,recipes/S12-M2V.recipe.yaml
+S12-M38/YF,"NS:43,4",S12-M38,YF,1,single Csy4 (8x ERN + weak REC),data/S12-M38/YF.parquet,recipes/S12-M38.recipe.yaml
+S12-M5V/YF,"NS:9,3",S12-M5V,YF,1,single CasE (1x ERN + 8x REC),data/S12-M5V/YF.parquet,recipes/S12-M5V.recipe.yaml
+S12-M97/YF,"NS:36,4",S12-M97,YF,1,single Csy4 (4x ERN),data/S12-M97/YF.parquet,recipes/S12-M97.recipe.yaml
+S12-MH6/YF,"NS:44,3",S12-MH6,YF,1,single Csy4 (8x ERN + 3x REC),data/S12-MH6/YF.parquet,recipes/S12-MH6.recipe.yaml
+S12-MTV/YF,"NS:51,3",S12-MTV,YF,1,single PgU (1x ERN + 4x REC),data/S12-MTV/YF.parquet,recipes/S12-MTV.recipe.yaml
+S12-MYB/YF,"NS:19,4",S12-MYB,YF,1,single CasE (6x ERN + 3x REC),data/S12-MYB/YF.parquet,recipes/S12-MYB.recipe.yaml
+S12-N27/YF,"NS:65,2",S12-N27,YF,1,single PgU (8x ERN + 5x REC),data/S12-N27/YF.parquet,recipes/S12-N27.recipe.yaml
+S12-N3K/YF,"NS:66,4",S12-N3K,YF,1,single PgU (3x REC),data/S12-N3K/YF.parquet,recipes/S12-N3K.recipe.yaml
+S12-NFM/YF,"NS:34,3",S12-NFM,YF,1,single Csy4 (3x ERN),data/S12-NFM/YF.parquet,recipes/S12-NFM.recipe.yaml
+S12-NGX/YF,"NS:27,2",S12-NGX,YF,1,single CasE (8x REC),data/S12-NGX/YF.parquet,recipes/S12-NGX.recipe.yaml
+S12-NHB/YF,"NS:45,1",S12-NHB,YF,1,single Csy4 (8x ERN + 5x REC),data/S12-NHB/YF.parquet,recipes/S12-NHB.recipe.yaml
+S12-NV0/NG,"NS:2,4",S12-NV0,NG,1,single PgU (6x ERN),data/S12-NV0/NG.parquet,recipes/S12-NV0.recipe.yaml
+S12-P35/YF,"NS:36,3",S12-P35,YF,1,single Csy4 (3x ERN + 8x REC),data/S12-P35/YF.parquet,recipes/S12-P35.recipe.yaml
+S12-P3G/YF,"NS:34,1",S12-P3G,YF,1,single Csy4 (2x ERN + 6x REC),data/S12-P3G/YF.parquet,recipes/S12-P3G.recipe.yaml
+S12-P4A/YF,"NS:27,4",S12-P4A,YF,1,single Csy4 (weak ERN),data/S12-P4A/YF.parquet,recipes/S12-P4A.recipe.yaml
+S12-P5M/YF,"NS:46,1",S12-P5M,YF,1,single Csy4 (1x REC),data/S12-P5M/YF.parquet,recipes/S12-P5M.recipe.yaml
+S12-P5R/YF,"NS:35,2",S12-P5R,YF,1,single Csy4 (3x ERN + 2x REC),data/S12-P5R/YF.parquet,recipes/S12-P5R.recipe.yaml
+S12-P9T/YF,"NS:35,3",S12-P9T,YF,1,single Csy4 (3x ERN + 3x REC),data/S12-P9T/YF.parquet,recipes/S12-P9T.recipe.yaml
+S12-P9W/YF,"NS:33,2",S12-P9W,YF,1,single Csy4 (2x ERN + 3x REC),data/S12-P9W/YF.parquet,recipes/S12-P9W.recipe.yaml
+S12-PDV/YF,"NS:55,3",S12-PDV,YF,1,single PgU (3x ERN + 2x REC),data/S12-PDV/YF.parquet,recipes/S12-PDV.recipe.yaml
+S12-PGN/YF,"NS:64,2",S12-PGN,YF,1,single PgU (8x ERN + 1x REC),data/S12-PGN/YF.parquet,recipes/S12-PGN.recipe.yaml
+S12-PK8/YF,"NS:53,3",S12-PK8,YF,1,single PgU (2x ERN + 3x REC),data/S12-PK8/YF.parquet,recipes/S12-PK8.recipe.yaml
+S12-PNX/YF,"NS:8,4",S12-PNX,YF,1,single CasE (1x ERN + 4x REC),data/S12-PNX/YF.parquet,recipes/S12-PNX.recipe.yaml
+S12-PPC/YF,"NS:22,1",S12-PPC,YF,1,single CasE (8x ERN + 3x REC),data/S12-PPC/YF.parquet,recipes/S12-PPC.recipe.yaml
+S12-Q1A/YF,"NS:65,3",S12-Q1A,YF,1,single PgU (8x ERN + 6x REC),data/S12-Q1A/YF.parquet,recipes/S12-Q1A.recipe.yaml
+S12-Q1M/YF,"NS:46,4",S12-Q1M,YF,1,single Csy4 (4x REC),data/S12-Q1M/YF.parquet,recipes/S12-Q1M.recipe.yaml
+S12-Q4B/YF,"NS:28,1",S12-Q4B,YF,1,single Csy4 (weak ERN + weak REC),data/S12-Q4B/YF.parquet,recipes/S12-Q4B.recipe.yaml
+S12-QAQ/YF,"NS:22,2",S12-QAQ,YF,1,single CasE (8x ERN + 4x REC),data/S12-QAQ/YF.parquet,recipes/S12-QAQ.recipe.yaml
+S12-QAV/YF,"NS:36,2",S12-QAV,YF,1,single Csy4 (3x ERN + 6x REC),data/S12-QAV/YF.parquet,recipes/S12-QAV.recipe.yaml
+S12-QAW/YF,"NS:37,2",S12-QAW,YF,1,single Csy4 (4x ERN + 1x REC),data/S12-QAW/YF.parquet,recipes/S12-QAW.recipe.yaml
+S12-QFB/YF,"NS:8,1",S12-QFB,YF,1,single CasE (1x ERN + 1x REC),data/S12-QFB/YF.parquet,recipes/S12-QFB.recipe.yaml
+S12-QK2/YF,"NS:10,3",S12-QK2,YF,1,single CasE (2x ERN + 2x REC),data/S12-QK2/YF.parquet,recipes/S12-QK2.recipe.yaml
+S12-QYB/YF,"NS:11,1",S12-QYB,YF,1,single CasE (2x ERN + 4x REC),data/S12-QYB/YF.parquet,recipes/S12-QYB.recipe.yaml
+S12-R63/YF,"NS:40,2",S12-R63,YF,1,single Csy4 (5x ERN + 4x REC),data/S12-R63/YF.parquet,recipes/S12-R63.recipe.yaml
+S12-R8T/YF,"NS:32,3",S12-R8T,YF,1,single Csy4 (2x ERN + weak REC),data/S12-R8T/YF.parquet,recipes/S12-R8T.recipe.yaml
+S12-RBE/NG,"NS:3,3",S12-RBE,NG,1,single CasE,data/S12-RBE/NG.parquet,recipes/S12-RBE.recipe.yaml
+S12-RBZ/NG,"NS:1,4",S12-RBZ,NG,1,single PgU (2x ERN),data/S12-RBZ/NG.parquet,recipes/S12-RBZ.recipe.yaml
+S12-RHH/YF,"NS:21,4",S12-RHH,YF,1,single CasE (8x ERN + 2x REC),data/S12-RHH/YF.parquet,recipes/S12-RHH.recipe.yaml
+S12-RP1/YF,"NS:13,3",S12-RP1,YF,1,single CasE (3x ERN + 5x REC),data/S12-RP1/YF.parquet,recipes/S12-RP1.recipe.yaml
+S12-RYP/YF,"NS:64,3",S12-RYP,YF,1,single PgU (8x ERN + 2x REC),data/S12-RYP/YF.parquet,recipes/S12-RYP.recipe.yaml
+S12-RZ3/YF,"NS:67,1",S12-RZ3,YF,1,single PgU (4x REC),data/S12-RZ3/YF.parquet,recipes/S12-RZ3.recipe.yaml
+S12-S0H/YF,"NS:39,3",S12-S0H,YF,1,single Csy4 (5x ERN + 1x REC),data/S12-S0H/YF.parquet,recipes/S12-S0H.recipe.yaml
+S12-S25/NG,"NS:5,2",S12-S25,NG,1,single Csy4,data/S12-S25/NG.parquet,recipes/S12-S25.recipe.yaml
+S12-S7M/YF,"NS:13,4",S12-S7M,YF,1,single CasE (3x ERN + 6x REC),data/S12-S7M/YF.parquet,recipes/S12-S7M.recipe.yaml
+S12-SG5/YF,"NS:17,4",S12-SG5,YF,1,single CasE (5x ERN + 4x REC),data/S12-SG5/YF.parquet,recipes/S12-SG5.recipe.yaml
+S12-SJN/YF,"NS:57,4",S12-SJN,YF,1,single PgU (4x ERN + 2x REC),data/S12-SJN/YF.parquet,recipes/S12-SJN.recipe.yaml
+S12-SKE/NG,"NS:4,3",S12-SKE,NG,1,single CasE,data/S12-SKE/NG.parquet,recipes/S12-SKE.recipe.yaml
+S12-SRF/YF,"NS:25,3",S12-SRF,YF,1,single CasE (weak REC),data/S12-SRF/YF.parquet,recipes/S12-SRF.recipe.yaml
+S12-SW2/YF,"NS:23,2",S12-SW2,YF,1,single CasE (weak ERN),data/S12-SW2/YF.parquet,recipes/S12-SW2.recipe.yaml
+S12-SYG/YF,"NS:59,4",S12-SYG,YF,1,single PgU (5x ERN + 1x REC),data/S12-SYG/YF.parquet,recipes/S12-SYG.recipe.yaml
+S12-T0Q/NG,"NS:2,2",S12-T0Q,NG,1,single PgU (4x ERN),data/S12-T0Q/NG.parquet,recipes/S12-T0Q.recipe.yaml
+S12-T75/YF,"NS:7,4",S12-T75,YF,1,single CasE (1x ERN + weak REC),data/S12-T75/YF.parquet,recipes/S12-T75.recipe.yaml
+S12-TA3/YF,"NS:23,1",S12-TA3,YF,1,single CasE (8x ERN + 8x REC),data/S12-TA3/YF.parquet,recipes/S12-TA3.recipe.yaml
+S12-TBM/YF,"NS:40,3",S12-TBM,YF,1,single Csy4 (5x ERN + 5x REC),data/S12-TBM/YF.parquet,recipes/S12-TBM.recipe.yaml
+S12-TE1/YF,"NS:67,2",S12-TE1,YF,1,single PgU (5x REC),data/S12-TE1/YF.parquet,recipes/S12-TE1.recipe.yaml
+S12-TQ2/YF,"NS:42,1",S12-TQ2,YF,1,single Csy4 (6x ERN + 2x REC),data/S12-TQ2/YF.parquet,recipes/S12-TQ2.recipe.yaml
+S12-TYJ/YF,"NS:21,2",S12-TYJ,YF,1,single CasE (8x ERN + weak REC),data/S12-TYJ/YF.parquet,recipes/S12-TYJ.recipe.yaml
+S12-TZC/YF,"NS:28,3",S12-TZC,YF,1,single Csy4 (weak ERN + 2x REC),data/S12-TZC/YF.parquet,recipes/S12-TZC.recipe.yaml
+S12-TZJ/YF,"NS:48,3",S12-TZJ,YF,1,single PgU (weak ERN + 1x REC),data/S12-TZJ/YF.parquet,recipes/S12-TZJ.recipe.yaml
+S12-V1J/YF,"NS:18,1",S12-V1J,YF,1,single CasE (5x ERN + 5x REC),data/S12-V1J/YF.parquet,recipes/S12-V1J.recipe.yaml
+S12-V25/YF,"NS:50,3",S12-V25,YF,1,single PgU (1x ERN + weak REC),data/S12-V25/YF.parquet,recipes/S12-V25.recipe.yaml
+S12-V42/YF,"NS:29,1",S12-V42,YF,1,single Csy4 (weak ERN + 4x REC),data/S12-V42/YF.parquet,recipes/S12-V42.recipe.yaml
+S12-V6V/YF,"NS:41,3",S12-V6V,YF,1,single Csy4 (6x ERN + weak REC),data/S12-V6V/YF.parquet,recipes/S12-V6V.recipe.yaml
+S12-VE4/YF,"NS:10,4",S12-VE4,YF,1,single CasE (2x ERN + 3x REC),data/S12-VE4/YF.parquet,recipes/S12-VE4.recipe.yaml
+S12-VJF/NG,"NS:69,1",S12-VJF,NG,1,single PgU,data/S12-VJF/NG.parquet,recipes/S12-VJF.recipe.yaml
+S12-VWV/YF,"NS:55,1",S12-VWV,YF,1,single PgU (3x ERN + weak REC),data/S12-VWV/YF.parquet,recipes/S12-VWV.recipe.yaml
+S12-VXA/NG,"NS:68,2",S12-VXA,NG,1,single PgU,data/S12-VXA/NG.parquet,recipes/S12-VXA.recipe.yaml
+S12-W1Q/YF,"NS:46,3",S12-W1Q,YF,1,single Csy4 (3x REC),data/S12-W1Q/YF.parquet,recipes/S12-W1Q.recipe.yaml
+S12-W5X/YF,"NS:37,4",S12-W5X,YF,1,single Csy4 (4x ERN + 3x REC),data/S12-W5X/YF.parquet,recipes/S12-W5X.recipe.yaml
+S12-W6A/YF,"NS:42,2",S12-W6A,YF,1,single Csy4 (6x ERN + 3x REC),data/S12-W6A/YF.parquet,recipes/S12-W6A.recipe.yaml
+S12-W9M/YF,"NS:31,2",S12-W9M,YF,1,single Csy4 (1x ERN + 4x REC),data/S12-W9M/YF.parquet,recipes/S12-W9M.recipe.yaml
+S12-WBY/YF,"NS:16,3",S12-WBY,YF,1,single CasE (5x ERN),data/S12-WBY/YF.parquet,recipes/S12-WBY.recipe.yaml
+S12-WCX/YF,"NS:28,4",S12-WCX,YF,1,single Csy4 (weak ERN + 3x REC),data/S12-WCX/YF.parquet,recipes/S12-WCX.recipe.yaml
+S12-WEA/YF,"NS:53,1",S12-WEA,YF,1,single PgU (2x ERN + 1x REC),data/S12-WEA/YF.parquet,recipes/S12-WEA.recipe.yaml
+S12-WGH/YF,"NS:16,2",S12-WGH,YF,1,single CasE (4x ERN + 8x REC),data/S12-WGH/YF.parquet,recipes/S12-WGH.recipe.yaml
+S12-WGM/NG,"NS:6,3",S12-WGM,NG,1,single Csy4,data/S12-WGM/NG.parquet,recipes/S12-WGM.recipe.yaml
+S12-WNY/YF,"NS:29,2",S12-WNY,YF,1,single Csy4 (weak ERN + 5x REC),data/S12-WNY/YF.parquet,recipes/S12-WNY.recipe.yaml
+S12-WZQ/YF,"NS:24,4",S12-WZQ,YF,1,single CasE (weak ERN + 5x REC),data/S12-WZQ/YF.parquet,recipes/S12-WZQ.recipe.yaml
+S12-X4R/YF,"NS:24,1",S12-X4R,YF,1,single CasE (weak ERN + 2x REC),data/S12-X4R/YF.parquet,recipes/S12-X4R.recipe.yaml
+S12-X68/YF,"NS:48,2",S12-X68,YF,1,single PgU (weak ERN + weak REC),data/S12-X68/YF.parquet,recipes/S12-X68.recipe.yaml
+S12-XA5/YF,"NS:12,1",S12-XA5,YF,1,single CasE (3x ERN),data/S12-XA5/YF.parquet,recipes/S12-XA5.recipe.yaml
+S12-XBQ/YF,"NS:61,3",S12-XBQ,YF,1,single PgU (6x ERN),data/S12-XBQ/YF.parquet,recipes/S12-XBQ.recipe.yaml
+S12-XDS/YF,"NS:9,1",S12-XDS,YF,1,single CasE (1x ERN + 5x REC),data/S12-XDS/YF.parquet,recipes/S12-XDS.recipe.yaml
+S12-XJW/YF,"NS:49,3",S12-XJW,YF,1,single PgU (weak ERN + 5x REC),data/S12-XJW/YF.parquet,recipes/S12-XJW.recipe.yaml
+S12-XNE/YF,"NS:37,1",S12-XNE,YF,1,single Csy4 (4x ERN + weak REC),data/S12-XNE/YF.parquet,recipes/S12-XNE.recipe.yaml
+S12-XPA/YF,"NS:39,1",S12-XPA,YF,1,single Csy4 (5x ERN),data/S12-XPA/YF.parquet,recipes/S12-XPA.recipe.yaml
+S12-XQ6/NG,"NS:4,4",S12-XQ6,NG,1,single CasE,data/S12-XQ6/NG.parquet,recipes/S12-XQ6.recipe.yaml
+S12-Y2A/YF,"NS:12,2",S12-Y2A,YF,1,single CasE (3x ERN + weak REC),data/S12-Y2A/YF.parquet,recipes/S12-Y2A.recipe.yaml
+S12-Y6V/YF,"NS:56,4",S12-Y6V,YF,1,single PgU (3x ERN + 8x REC),data/S12-Y6V/YF.parquet,recipes/S12-Y6V.recipe.yaml
+S12-Y96/YF,"NS:63,4",S12-Y96,YF,1,single PgU (8x ERN),data/S12-Y96/YF.parquet,recipes/S12-Y96.recipe.yaml
+S12-YKH/YF,"NS:66,1",S12-YKH,YF,1,single PgU (weak REC),data/S12-YKH/YF.parquet,recipes/S12-YKH.recipe.yaml
+S12-YPK/YF,"NS:24,2",S12-YPK,YF,1,single CasE (weak ERN + 3x REC),data/S12-YPK/YF.parquet,recipes/S12-YPK.recipe.yaml
+S12-YR1/YF,"NS:56,1",S12-YR1,YF,1,single PgU (3x ERN + 4x REC),data/S12-YR1/YF.parquet,recipes/S12-YR1.recipe.yaml
+S12-Z0G/YF,"NS:11,2",S12-Z0G,YF,1,single CasE (2x ERN + 5x REC),data/S12-Z0G/YF.parquet,recipes/S12-Z0G.recipe.yaml
+S12-Z0J/YF,"NS:11,4",S12-Z0J,YF,1,single CasE (2x ERN + 8x REC),data/S12-Z0J/YF.parquet,recipes/S12-Z0J.recipe.yaml
+S12-Z82/YF,"NS:33,4",S12-Z82,YF,1,single Csy4 (2x ERN + 5x REC),data/S12-Z82/YF.parquet,recipes/S12-Z82.recipe.yaml
+S12-Z9K/YF,"NS:20,2",S12-Z9K,YF,1,single CasE (6x ERN + 5x REC),data/S12-Z9K/YF.parquet,recipes/S12-Z9K.recipe.yaml
+S12-ZAN/YF,"NS:53,4",S12-ZAN,YF,1,single PgU (2x ERN + 4x REC),data/S12-ZAN/YF.parquet,recipes/S12-ZAN.recipe.yaml
+S12-ZBK/YF,"NS:18,3",S12-ZBK,YF,1,single CasE (5x ERN + 8x REC),data/S12-ZBK/YF.parquet,recipes/S12-ZBK.recipe.yaml
+S12-ZTV/YF,"NS:52,3",S12-ZTV,YF,1,single PgU (2x ERN),data/S12-ZTV/YF.parquet,recipes/S12-ZTV.recipe.yaml
+S12-ZTX/NG,"NS:69,2",S12-ZTX,NG,1,single PgU,data/S12-ZTX/NG.parquet,recipes/S12-ZTX.recipe.yaml
+S12-ZYC/YF,"NS:39,2",S12-ZYC,YF,1,single Csy4 (5x ERN + weak REC),data/S12-ZYC/YF.parquet,recipes/S12-ZYC.recipe.yaml
+S13-035/NG,"NS:74,2",S13-035,NG,1,Highpass Csy4 (1x ERN),data/S13-035/NG.parquet,recipes/S13-035.recipe.yaml
+S13-18G/NG,"NS:77,2",S13-18G,NG,1,Highpass PgU (5x ERN),data/S13-18G/NG.parquet,recipes/S13-18G.recipe.yaml
+S13-34N/NG,"NS:71,2",S13-34N,NG,1,Highpass CasE,data/S13-34N/NG.parquet,recipes/S13-34N.recipe.yaml
+S13-4F0/NG,"NS:71,3",S13-4F0,NG,1,Highpass Csy4,data/S13-4F0/NG.parquet,recipes/S13-4F0.recipe.yaml
+S13-6Q9/NG,"NS:70,3",S13-6Q9,NG,1,Lowpass Csy4,data/S13-6Q9/NG.parquet,recipes/S13-6Q9.recipe.yaml
+S13-6Q9/NG.2,"NS:70,4",S13-6Q9,NG,2,Lowpass Csy4,data/S13-6Q9/NG.2.parquet,recipes/S13-6Q9.recipe.yaml
+S13-8B5/NG,"NS:76,2",S13-8B5,NG,1,Highpass PgU (1x ERN),data/S13-8B5/NG.parquet,recipes/S13-8B5.recipe.yaml
+S13-B1S/NG,"NS:77,4",S13-B1S,NG,1,Highpass PgU (8x ERN),data/S13-B1S/NG.parquet,recipes/S13-B1S.recipe.yaml
+S13-C7R/NG,"NS:72,1",S13-C7R,NG,1,Highpass CasE (weak ERN),data/S13-C7R/NG.parquet,recipes/S13-C7R.recipe.yaml
+S13-C9S/NG,"NS:71,4",S13-C9S,NG,1,Highpass PgU,data/S13-C9S/NG.parquet,recipes/S13-C9S.recipe.yaml
+S13-CCC/NG,"NS:74,3",S13-CCC,NG,1,Highpass Csy4 (2x ERN),data/S13-CCC/NG.parquet,recipes/S13-CCC.recipe.yaml
+S13-EDV/NG,"NS:72,2",S13-EDV,NG,1,Highpass CasE (1x ERN),data/S13-EDV/NG.parquet,recipes/S13-EDV.recipe.yaml
+S13-EHA/NG,"NS:76,4",S13-EHA,NG,1,Highpass PgU (3x ERN),data/S13-EHA/NG.parquet,recipes/S13-EHA.recipe.yaml
+S13-ES9/NG,"NS:77,1",S13-ES9,NG,1,Highpass PgU (4x ERN),data/S13-ES9/NG.parquet,recipes/S13-ES9.recipe.yaml
+S13-FXS/NG,"NS:74,4",S13-FXS,NG,1,Highpass Csy4 (3x ERN),data/S13-FXS/NG.parquet,recipes/S13-FXS.recipe.yaml
+S13-J8G/NG,"NS:72,3",S13-J8G,NG,1,Highpass CasE (2x ERN),data/S13-J8G/NG.parquet,recipes/S13-J8G.recipe.yaml
+S13-KAG/NG,"NS:75,3",S13-KAG,NG,1,Highpass Csy4 (6x ERN),data/S13-KAG/NG.parquet,recipes/S13-KAG.recipe.yaml
+S13-N02/NG,"NS:75,2",S13-N02,NG,1,Highpass Csy4 (5x ERN),data/S13-N02/NG.parquet,recipes/S13-N02.recipe.yaml
+S13-NYG/NG,"NS:74,1",S13-NYG,NG,1,Highpass Csy4 (weak ERN),data/S13-NYG/NG.parquet,recipes/S13-NYG.recipe.yaml
+S13-PY1/NG,"NS:77,3",S13-PY1,NG,1,Highpass PgU (6x ERN),data/S13-PY1/NG.parquet,recipes/S13-PY1.recipe.yaml
+S13-RQT/NG,"NS:72,4",S13-RQT,NG,1,Highpass CasE (3x ERN),data/S13-RQT/NG.parquet,recipes/S13-RQT.recipe.yaml
+S13-S10/NG,"NS:71,1",S13-S10,NG,1,Lowpass PgU,data/S13-S10/NG.parquet,recipes/S13-S10.recipe.yaml
+S13-S3J/NG,"NS:76,3",S13-S3J,NG,1,Highpass PgU (2x ERN),data/S13-S3J/NG.parquet,recipes/S13-S3J.recipe.yaml
+S13-S7J/NG,"NS:73,3",S13-S7J,NG,1,Highpass CasE (6x ERN),data/S13-S7J/NG.parquet,recipes/S13-S7J.recipe.yaml
+S13-TE5/NG,"NS:75,1",S13-TE5,NG,1,Highpass Csy4 (4x ERN),data/S13-TE5/NG.parquet,recipes/S13-TE5.recipe.yaml
+S13-TNW/NG,"NS:76,1",S13-TNW,NG,1,Highpass PgU (weak ERN),data/S13-TNW/NG.parquet,recipes/S13-TNW.recipe.yaml
+S13-TZ1/NG,"NS:73,2",S13-TZ1,NG,1,Highpass CasE (5x ERN),data/S13-TZ1/NG.parquet,recipes/S13-TZ1.recipe.yaml
+S13-XJV/NG,"NS:70,1",S13-XJV,NG,1,Lowpass CasE,data/S13-XJV/NG.parquet,recipes/S13-XJV.recipe.yaml
+S13-XJV/NG.2,"NS:70,2",S13-XJV,NG,2,Lowpass CasE,data/S13-XJV/NG.2.parquet,recipes/S13-XJV.recipe.yaml
+S13-YPA/NG,"NS:75,4",S13-YPA,NG,1,Highpass Csy4 (8x ERN),data/S13-YPA/NG.parquet,recipes/S13-YPA.recipe.yaml
+S13-Z32/NG,"NS:73,4",S13-Z32,NG,1,Highpass CasE (8x ERN),data/S13-Z32/NG.parquet,recipes/S13-Z32.recipe.yaml
+S13-ZBJ/NG,"NS:73,1",S13-ZBJ,NG,1,Highpass CasE (4x ERN),data/S13-ZBJ/NG.parquet,recipes/S13-ZBJ.recipe.yaml

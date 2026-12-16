@@ -1,8 +1,18 @@
 # paper-jobs
 
-Reproducible Dracon jobs for the **"Biomorphic Neural Networks for
-Neuromorphic Synthetic Biology"** manuscript (Disset et al., 2026).
-Each manuscript figure has its own dir under `figures/`.
+Figure and Supplementary Information sources for **Generative Neuromorphic
+Programming of Mammalian Cells** (Disset et al., 2026).
+
+The [standalone statistical demo](https://github.com/jdisset/neuromorphic-analysis/tree/077783c5c57781b092c9ce3baaa8c411260b382c)
+reproduces the three cross-cell prediction error medians from 64 error observations.
+The underlying [comparison table](figures/fig5/celltype/reproducibility/out/repro_comparisons.csv)
+and [summary](figures/fig5/celltype/reproducibility/out/repro_ladder_summary.csv)
+are included here. The [supplementary index](SI/archive/out/locations.csv) maps
+522 measurement identifiers to 470 circuit IDs across 131 table pages. It is an
+index only. The associated measurement archive is not included here.
+
+Some generated files contain paths from the original analysis computer.
+The full working directory depends on local data and is not a standalone distribution.
 
 This is a data + configuration repo, not a Python package. It depends
 on locally-installed companion projects:
